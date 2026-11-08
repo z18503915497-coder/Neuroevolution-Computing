@@ -1,0 +1,69 @@
+{
+  "run_id": "7d3882104bf14935bc0a590b02aedd8b4e23e39b262831bb748d5fe4617abb71_20261108T165634Z_94a5c2b0",
+  "exp_id": "7d3882104bf14935bc0a590b02aedd8b4e23e39b262831bb748d5fe4617abb71",
+  "created_at": "2026-11-08T16:56:34+00:00",
+  "profile": {
+    "id": "P99d22f",
+    "student_id_hash": "99d22fb62b0e7759baf153dc16fc96bf3408197abf9e0fcf93cbb9cde171242c",
+    "base_seed": 433205174,
+    "test_only": true,
+    "path": "configs/profiles/test_only.yaml"
+  },
+  "git": {
+    "commit": "7680c97eee5cc52f50061804293eb23302f50642",
+    "dirty": false
+  },
+  "config_hash": "3542cefe8eeb5f3e0a894fd90160acb09413dc8b1bbb8fd9713ffe9686e64f50",
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "root": "data/raw",
+    "split_manifest": "data/splits/cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "split_sizes": {
+      "train": 43000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 0.02,
+    "train_subset_size": 860,
+    "subset_seed": 1729,
+    "data_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6"
+  },
+  "data_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+  "seed": 433205174,
+  "determinism": {
+    "deterministic": true,
+    "deterministic_strict": false,
+    "amp": false,
+    "num_workers": 0,
+    "num_threads": 4
+  },
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e",
+  "num_parameters": 336298,
+  "resolved_config_path": "config.resolved.yaml",
+  "resume_from": "runs/e94fcc4811e61bdc27085fd8cf1ba772b2c1e3c0625356647a7a5809d5a47e5f_20261108T165456Z_0968265b/checkpoints/last.pt",
+  "run_dir": "runs/7d3882104bf14935bc0a590b02aedd8b4e23e39b262831bb748d5fe4617abb71_20261108T165634Z_94a5c2b0",
+  "config_path": "configs/lab0.yaml",
+  "overrides": [
+    "experiment.name=lab0_smoke_resume",
+    "train.epochs=2",
+    "data.train_fraction=0.02",
+    "train.batch_size=128"
+  ]
+}

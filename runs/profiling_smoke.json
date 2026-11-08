@@ -1,0 +1,45 @@
+{
+  "num_parameters": 336298,
+  "device": "cpu",
+  "input_shape": [
+    3,
+    32,
+    32
+  ],
+  "warmup": 10,
+  "repeats": 30,
+  "batch_sizes": [
+    {
+      "batch_size": 1,
+      "latency_mean_ms": 0.8626466616988182,
+      "latency_median_ms": 0.8244499913416803,
+      "latency_p95_ms": 1.151440001558512,
+      "throughput_samples_per_sec": 1212.9298447473277
+    },
+    {
+      "batch_size": 16,
+      "latency_mean_ms": 6.962813336091737,
+      "latency_median_ms": 6.91835000179708,
+      "latency_p95_ms": 7.878614991204813,
+      "throughput_samples_per_sec": 2312.6901639616253
+    },
+    {
+      "batch_size": 64,
+      "latency_mean_ms": 26.923173332276445,
+      "latency_median_ms": 26.524399989284575,
+      "latency_p95_ms": 29.78757502278313,
+      "throughput_samples_per_sec": 2412.8726766997543
+    },
+    {
+      "batch_size": 256,
+      "latency_mean_ms": 124.82154333265498,
+      "latency_median_ms": 122.02650005929172,
+      "latency_p95_ms": 139.3904949654825,
+      "throughput_samples_per_sec": 2097.90496224682
+    }
+  ],
+  "rss_mb": 365.1953125,
+  "cuda_peak_memory_mb": null,
+  "timestamp": "2026-11-08T16:56:22+00:00",
+  "config_hash_note": "profile report is not a training run"
+}

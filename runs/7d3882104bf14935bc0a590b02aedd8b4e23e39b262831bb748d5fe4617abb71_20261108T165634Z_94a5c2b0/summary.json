@@ -1,0 +1,50 @@
+{
+  "status": "completed",
+  "run_id": "7d3882104bf14935bc0a590b02aedd8b4e23e39b262831bb748d5fe4617abb71_20261108T165634Z_94a5c2b0",
+  "exp_id": "7d3882104bf14935bc0a590b02aedd8b4e23e39b262831bb748d5fe4617abb71",
+  "profile": {
+    "path": "configs/profiles/test_only.yaml",
+    "id": "P99d22f",
+    "student_id_hash": "99d22fb62b0e7759baf153dc16fc96bf3408197abf9e0fcf93cbb9cde171242c",
+    "base_seed": 433205174,
+    "test_only": true
+  },
+  "seed": 433205174,
+  "epochs_requested": 2,
+  "epochs_completed": 1,
+  "start_epoch": 2,
+  "best_epoch": 1,
+  "best_val_accuracy": 0.261,
+  "best_val_loss": 2.1928080028533934,
+  "final_val_accuracy": 0.2482,
+  "final_val_loss": 2.0454801177978514,
+  "test_accuracy": 0.2469,
+  "test_loss": 2.0429713418960573,
+  "num_parameters": 336298,
+  "train_time_sec": 17.654288300080225,
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "root": "data/raw",
+    "split_manifest": "data/splits/cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "split_sizes": {
+      "train": 43000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 0.02,
+    "train_subset_size": 860,
+    "subset_seed": 1729,
+    "data_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6"
+  },
+  "config_hash": "3542cefe8eeb5f3e0a894fd90160acb09413dc8b1bbb8fd9713ffe9686e64f50",
+  "git": {
+    "commit": "7680c97eee5cc52f50061804293eb23302f50642",
+    "dirty": false
+  },
+  "run_dir": "runs/7d3882104bf14935bc0a590b02aedd8b4e23e39b262831bb748d5fe4617abb71_20261108T165634Z_94a5c2b0",
+  "summary_path": "runs/7d3882104bf14935bc0a590b02aedd8b4e23e39b262831bb748d5fe4617abb71_20261108T165634Z_94a5c2b0/summary.json"
+}
