@@ -1,0 +1,61 @@
+experiment:
+  name: lab0_cifar10
+  seed: null
+  deterministic: true
+  deterministic_strict: false
+  num_threads: 4
+  device: auto
+  output_root: runs
+
+data:
+  name: cifar10
+  root: ./data/raw
+  split_dir: ./data/splits
+  download: true
+  train_fraction: 0.25
+  num_workers: 0
+  split_seed: 1729
+  subset_seed: 1729
+  val_size: 5000
+  cal_size: 2000
+  eval_batch_size: 256
+  mean: [0.4914, 0.4822, 0.4465]
+  std: [0.2023, 0.1994, 0.2010]
+  input_shape: [3, 32, 32]
+
+model:
+  name: small_cnn
+  width: 64
+  depth: 4
+  num_classes: 10
+
+optimizer:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+  momentum: 0.9
+
+scheduler:
+  name: cosine
+  warmup_epochs: 1
+  step_size: 3
+  gamma: 0.1
+
+train:
+  epochs: 10
+  batch_size: 128
+  amp: false
+  log_every: 0
+  evaluate_test: true
+
+profiling:
+  batch_sizes: [1, 8, 32, 128]
+  warmup: 10
+  repeats: 30
+
+logging:
+  backend: local
+  save_every: 1
+
+profile:
+  path: configs/profiles/test_only.yaml

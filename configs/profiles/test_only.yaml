@@ -1,0 +1,23 @@
+profile:
+  id: P99d22f
+  student_id_hash: 99d22fb62b0e7759baf153dc16fc96bf3408197abf9e0fcf93cbb9cde171242c
+  base_seed: 433205174
+  test_only: true
+  data:
+    train_fraction: 0.35
+    num_workers: 0
+  model:
+    width: 96
+    depth: 5
+  train:
+    batch_size: 256
+  optimizer:
+    name: adamw
+  scheduler:
+    name: step
+  profiling:
+    batch_sizes:
+    - 1
+    - 16
+    - 64
+    - 256

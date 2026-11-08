@@ -1,0 +1,138 @@
+# Version-control policy (Lab 0, PDF p.12; refined for split manifests and provenance)
+#
+# Keep in Git:
+#   - configs/*.yaml and resolved configs
+#   - data/splits/** (small split manifests)
+#   - runs/*/manifest.json, config.resolved.yaml, metrics.jsonl,
+#     summary.json, environment.txt, git.diff
+#
+# Exclude from Git (but do NOT delete from final deliverables):
+#   - virtual environments, large datasets, caches, model weights,
+#     secrets, bulky logs and temporary files
+#   - checkpoints/ and plots/ under each run
+
+# --- Python / environment ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+htmlcov/
+build/
+dist/
+pip-wheel-metadata/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# --- Sensitive configuration ---
+# Review configs/ before committing; never store credentials in YAML.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.secret
+*.secrets
+secrets/
+credentials/
+configs/local/
+configs/local.*
+configs/**/local.*
+
+# --- Large data and caches ---
+# `data/` as a whole is intentionally NOT ignored:
+# small text split manifests under data/splits/ are required provenance.
+data/raw/
+data/processed/
+data/cache/
+data/downloads/
+data/external/
+data/features/
+data/**/*.npy
+data/**/*.npz
+data/**/*.parquet
+data/*.zip
+data/*.tar
+data/*.tar.gz
+data/*.7z
+data/*.rar
+
+# Allowlist for data/splits/: ignore everything by default, then re-allow
+# only small text manifest/fingerprint formats. Binary arrays, archives,
+# weights and caches stay ignored even inside data/splits/.
+data/splits/**
+!data/splits/
+!data/splits/**/
+!data/splits/**/*.json
+!data/splits/**/*.jsonl
+!data/splits/**/*.yaml
+!data/splits/**/*.yml
+!data/splits/**/*.csv
+!data/splits/**/*.tsv
+!data/splits/**/*.txt
+!data/splits/**/*.md
+!data/splits/**/*.sha256
+!data/splits/**/*.md5
+!data/splits/**/*.fingerprint
+
+# Never track caches/temp dirs even if they sit under data/splits/:
+data/splits/**/cache/
+data/splits/**/.cache/
+data/splits/**/tmp/
+data/splits/**/temp/
+
+# .gitignore cannot enforce file size. Before committing, manually check:
+#   git status --short
+#   git diff --cached --stat
+# and keep only small text manifests/fingerprints under data/splits/.
+
+# --- Model weights / checkpoints ---
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+/checkpoints/
+runs/*/checkpoints/
+runs/*/plots/
+runs/**/*.npy
+runs/**/*.npz
+
+# --- Bulky / reproducible experiment artifacts ---
+# metrics.jsonl, summary.json, manifest.json, environment.txt and git.diff
+# are deliberately NOT ignored.
+*.log
+*.tmp
+*.bak
+*.prof
+wandb/
+mlruns/
+lightning_logs/
+tensorboard/
+.cache/
+pip_cache/
+hf_cache/
+torch_cache/
+matplotlib_cache/
+
+# --- Notebooks ---
+.ipynb_checkpoints/
