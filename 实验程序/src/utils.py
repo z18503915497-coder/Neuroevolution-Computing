@@ -15,7 +15,10 @@ import numpy as np
 import torch
 import yaml
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROGRAM_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = PROGRAM_ROOT.parent
+RESULTS_ROOT = PROJECT_ROOT / "实验结果"
+DATA_ROOT = PROJECT_ROOT / "实验数据"
 
 
 def canonical_json(obj: Any) -> str:
@@ -52,6 +55,58 @@ def iso_now() -> str:
 def resolve_path(path: str | os.PathLike, root: Path = PROJECT_ROOT) -> Path:
     p = Path(path)
     return p if p.is_absolute() else root / p
+
+
+def resolve_program_path(path: str | os.PathLike) -> Path:
+    return resolve_path(path, root=PROGRAM_ROOT)
+
+
+def resolve_project_path(path: str | os.PathLike) -> Path:
+    return resolve_path(path, root=PROJECT_ROOT)
+
+
+def normalize_data_path(path: str | os.PathLike) -> str:
+    normalized = str(path).replace("\\", "/")
+    mapping = {
+        "data/raw": "实验数据/数据集",
+        "./data/raw": "实验数据/数据集",
+        "data/splits": "实验数据/数据划分",
+        "./data/splits": "实验数据/数据划分",
+        "data/cache": "实验数据/缓存",
+        "./data/cache": "实验数据/缓存",
+    }
+    return mapping.get(normalized, str(path))
+
+
+def resolve_data_path(path: str | os.PathLike) -> Path:
+    return resolve_project_path(normalize_data_path(path))
+
+
+def normalize_output_root(path: str | os.PathLike) -> str:
+    normalized = str(path).replace("\\", "/")
+    if normalized in {"runs", "runs/", "./runs", "./runs/"}:
+        return "实验结果/实验0"
+    return str(path)
+
+
+def normalize_run_path(path: str | os.PathLike) -> str:
+    normalized = str(path).replace("\\", "/")
+    if normalized.startswith("runs/"):
+        return "实验结果/实验0/" + normalized[len("runs/") :]
+    if normalized.startswith("./runs/"):
+        return "实验结果/实验0/" + normalized[len("./runs/") :]
+    return str(path)
+
+
+def resolve_run_path(path: str | os.PathLike) -> Path:
+    return resolve_project_path(normalize_run_path(path))
+
+
+def resolve_results_root(config: dict | None = None) -> Path:
+    output_root = "实验结果/实验0"
+    if config is not None:
+        output_root = config.get("experiment", {}).get("output_root", output_root)
+    return resolve_project_path(normalize_output_root(output_root))
 
 
 def relative_path(path: str | os.PathLike) -> str:
@@ -170,7 +225,17 @@ def get_git_state() -> dict:
 
     status_result = _run_git(["status", "--porcelain", "--untracked-files=all"])
     lines = status_result.stdout.splitlines() if status_result and status_result.returncode == 0 else []
-    ignored_prefixes = ("runs/", "data/", ".cache/", ".venv/", ".claude/", "__pycache__/")
+    ignored_prefixes = (
+        "实验结果/",
+        "实验数据/",
+        "runs/",
+        "data/",
+        ".cache/",
+        ".venv/",
+        ".claude/",
+        "__pycache__/",
+        ".pytest_cache/",
+    )
     relevant = []
     for line in lines:
         path = line[3:].strip() if len(line) > 3 else line.strip()
@@ -246,11 +311,11 @@ def get_env_info(device: torch.device) -> dict:
 
 
 def get_lock_hash() -> str | None:
-    return sha256_file(PROJECT_ROOT / "requirements.lock")
+    return sha256_file(PROGRAM_ROOT / "requirements.lock")
 
 
 def get_lock_text() -> str:
-    path = PROJECT_ROOT / "requirements.lock"
+    path = PROGRAM_ROOT / "requirements.lock"
     if not path.is_file():
         return ""
     return path.read_text(encoding="utf-8")

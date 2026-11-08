@@ -14,9 +14,11 @@ from ..utils import (
     append_jsonl,
     get_git_state,
     iso_now,
+    normalize_output_root,
     relative_path,
     resolve_device,
-    resolve_path,
+    resolve_project_path,
+    resolve_run_path,
     save_json,
     seed_everything,
 )
@@ -128,7 +130,9 @@ def run_training(
     cfg_hash = config_hash(config)
     data_fingerprint = data_info["data_fingerprint"]
     exp_id = build_exp_id(cfg_hash, data_fingerprint, seed, git_state)
-    runs_root = resolve_path(config["experiment"].get("output_root", "runs"))
+    runs_root = resolve_project_path(
+        normalize_output_root(config["experiment"].get("output_root", "实验结果/实验0"))
+    )
     run_id, run_dir = create_run_dir(runs_root, exp_id)
     write_resolved_config(run_dir, config)
     manifest = build_manifest(
@@ -141,9 +145,9 @@ def run_training(
         seed=seed,
         device=device,
         num_parameters=sum(p.numel() for p in model.parameters() if p.requires_grad),
-        resume_from=relative_path(resolve_path(resume)) if resume else None,
+        resume_from=relative_path(resolve_run_path(resume)) if resume else None,
+        run_dir=run_dir,
     )
-    manifest["run_dir"] = relative_path(run_dir)
     manifest["config_path"] = config_path
     manifest["overrides"] = overrides or []
     write_manifest(run_dir, manifest)
@@ -160,7 +164,7 @@ def run_training(
     best_path = run_dir / "checkpoints" / "best.pt"
 
     if resume:
-        resume_path = resolve_path(resume)
+        resume_path = resolve_run_path(resume)
         payload = load_checkpoint(
             resume_path, model, optimizer, scheduler, device=device, scaler=scaler
         )

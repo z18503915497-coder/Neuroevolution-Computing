@@ -4,7 +4,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
-from .utils import get_dotted, load_yaml, parse_scalar, resolve_path, set_dotted, sha256_json
+from .utils import get_dotted, load_yaml, parse_scalar, resolve_program_path, set_dotted, sha256_json
 
 
 REQUIRED_PATHS = [
@@ -85,7 +85,7 @@ def apply_profile(config: dict, profile: dict) -> dict:
 
 
 def load_config(path: str | Path, overrides: list[str] | None = None) -> dict:
-    config_path = resolve_path(path)
+    config_path = resolve_program_path(path)
     config = load_yaml(config_path)
     config = deepcopy(config)
     config.setdefault("profile", {})
@@ -93,7 +93,7 @@ def load_config(path: str | Path, overrides: list[str] | None = None) -> dict:
 
     profile_rel = get_dotted(config, "profile.path")
     if profile_rel:
-        profile_path = resolve_path(profile_rel)
+        profile_path = resolve_program_path(profile_rel)
         profile = load_yaml(profile_path)
         apply_profile(config, profile)
         config["profile"]["path"] = profile_rel

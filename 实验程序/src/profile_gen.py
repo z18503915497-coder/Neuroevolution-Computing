@@ -4,7 +4,7 @@ import argparse
 import hashlib
 from pathlib import Path
 
-from .utils import PROJECT_ROOT, save_yaml
+from .utils import PROGRAM_ROOT, save_yaml
 
 
 TRAIN_FRACTIONS = [0.20, 0.25, 0.30, 0.35]
@@ -64,7 +64,7 @@ def main() -> None:
 
     profile = generate_profile(args.student_id)
     meta = profile["profile"]
-    out = Path(args.out) if args.out else PROJECT_ROOT / "configs" / "profiles" / f"{meta['id']}.yaml"
+    out = Path(args.out) if args.out else PROGRAM_ROOT / "configs" / "profiles" / f"{meta['id']}.yaml"
     save_yaml(out, profile)
     print(f"profile.id={meta['id']}")
     print(f"test_only={str(meta['test_only']).lower()}")

@@ -7,7 +7,7 @@ from pathlib import Path
 from .config import load_config
 from .engine.profiling import profile_model
 from .models import build_model
-from .utils import iso_now, relative_path, resolve_device, resolve_path, save_json
+from .utils import iso_now, relative_path, resolve_device, resolve_project_path, save_json
 
 
 def main() -> None:
@@ -32,9 +32,10 @@ def main() -> None:
     report["timestamp"] = iso_now()
     report["config_hash_note"] = "profile report is not a training run"
     out = (
-        Path(args.out)
+        resolve_project_path(args.out)
         if args.out
-        else resolve_path("runs") / f"profiling_{report['timestamp'].replace(':', '').replace('+', '_')}.json"
+        else resolve_project_path("实验结果/实验0/性能分析")
+        / f"profiling_{report['timestamp'].replace(':', '').replace('+', '_')}.json"
     )
     save_json(out, report)
     print(json.dumps({**report, "output": relative_path(out)}, ensure_ascii=False, indent=2))

@@ -7,10 +7,10 @@ from pathlib import Path
 from .config import validate_config
 from .data.cifar10 import build_loaders, load_datasets
 from .engine.checkpoint import load_checkpoint
-from .engine.manifest import find_run_dir
+from .engine.manifest import find_run_dir_any
 from .engine.metrics import evaluate_model
 from .models import build_model
-from .utils import load_json, load_yaml, resolve_device, resolve_path, save_json
+from .utils import load_json, load_yaml, resolve_device, save_json
 
 
 def main() -> None:
@@ -19,16 +19,17 @@ def main() -> None:
     parser.add_argument("--split", choices=["val", "test"], default="val")
     parser.add_argument("--checkpoint", default="best")
     parser.add_argument("--device", default=None)
+    parser.add_argument("--out", default="evaluation.json")
     args = parser.parse_args()
 
-    config = load_yaml(resolve_path("runs") / args.run / "config.resolved.yaml")
+    run_dir = find_run_dir_any(args.run)
+    config = load_yaml(run_dir / "config.resolved.yaml")
     validate_config(config)
     device = resolve_device(args.device if args.device is not None else config["experiment"].get("device", "auto"))
     datasets, _ = load_datasets(config)
     loaders = build_loaders(config, datasets)
     model = build_model(config).to(device)
 
-    run_dir = find_run_dir(resolve_path(config["experiment"].get("output_root", "runs")), args.run)
     checkpoint = Path(args.checkpoint)
     if not checkpoint.is_absolute():
         if args.checkpoint in {"best", "last"}:
@@ -47,6 +48,7 @@ def main() -> None:
     difference = None if expected is None else abs(float(metrics["accuracy"]) - float(expected))
     record = {
         "run_id": args.run,
+        "run_dir": str(run_dir),
         "split": args.split,
         "checkpoint": str(checkpoint),
         "metrics": metrics,
@@ -54,7 +56,10 @@ def main() -> None:
         "summary_expected": expected,
         "absolute_difference": difference,
     }
-    save_json(run_dir / "evaluation.json", record)
+    out_path = Path(args.out)
+    if not out_path.is_absolute():
+        out_path = run_dir / out_path
+    save_json(out_path, record)
     print(json.dumps(record, ensure_ascii=False, indent=2), flush=True)
 
 

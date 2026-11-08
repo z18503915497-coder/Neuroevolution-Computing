@@ -5,12 +5,12 @@ experiment:
   deterministic_strict: false
   num_threads: 4
   device: auto
-  output_root: runs
+  output_root: 实验结果/实验0
 
 data:
   name: cifar10
-  root: ./data/raw
-  split_dir: ./data/splits
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
   download: true
   train_fraction: 0.25
   num_workers: 0

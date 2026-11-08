@@ -4,8 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from .engine.manifest import find_run_dir, load_manifest
-from .utils import flatten_dict, load_json, load_yaml, resolve_path
+from .engine.manifest import find_run_dir_any, load_manifest
+from .utils import flatten_dict, load_json, load_yaml
 
 
 def diff_runs(run_a: Path, run_b: Path) -> list[tuple[str, object, object]]:
@@ -27,10 +27,9 @@ def main() -> None:
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
-    runs_root = resolve_path("runs")
     records = []
     for run_id in args.runs:
-        run_dir = find_run_dir(runs_root, run_id)
+        run_dir = find_run_dir_any(run_id)
         manifest = load_manifest(run_dir)
         summary = load_json(run_dir / "summary.json")
         records.append(
@@ -62,8 +61,8 @@ def main() -> None:
 
     if len(args.runs) >= 2:
         for index in range(len(args.runs) - 1):
-            dir_a = find_run_dir(runs_root, args.runs[index])
-            dir_b = find_run_dir(runs_root, args.runs[index + 1])
+            dir_a = find_run_dir_any(args.runs[index])
+            dir_b = find_run_dir_any(args.runs[index + 1])
             differences = diff_runs(dir_a, dir_b)
             exp_a = load_manifest(dir_a).get("exp_id")
             exp_b = load_manifest(dir_b).get("exp_id")

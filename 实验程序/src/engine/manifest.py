@@ -62,6 +62,7 @@ def build_manifest(
     device,
     num_parameters: int,
     resume_from: str | None = None,
+    run_dir: str | Path | None = None,
 ) -> dict:
     env = get_env_info(device)
     return {
@@ -95,7 +96,7 @@ def build_manifest(
         "num_parameters": int(num_parameters),
         "resolved_config_path": "config.resolved.yaml",
         "resume_from": resume_from,
-        "run_dir": relative_path(Path("runs") / run_id),
+        "run_dir": relative_path(run_dir) if run_dir is not None else None,
     }
 
 
@@ -156,3 +157,18 @@ def load_manifest(run_dir: str | Path) -> dict:
 
     with (Path(run_dir) / "manifest.json").open("r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def find_run_dir_any(run_id: str) -> Path:
+    results_root = PROJECT_ROOT / "实验结果"
+    candidates = [results_root / "实验0", *sorted(results_root.glob("实验*"))]
+    seen: set[Path] = set()
+    for lab_dir in candidates:
+        lab_dir = lab_dir.resolve()
+        if lab_dir in seen:
+            continue
+        seen.add(lab_dir)
+        path = (lab_dir / run_id).resolve()
+        if path.is_dir() and lab_dir in path.parents:
+            return path
+    raise FileNotFoundError(f"run directory not found under {results_root}: {run_id}")

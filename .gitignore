@@ -1,10 +1,10 @@
-# Version-control policy (Lab 0, PDF p.12; refined for split manifests and provenance)
+# Version-control policy for the Chinese top-level structure.
 #
 # Keep in Git:
-#   - configs/*.yaml and resolved configs
-#   - data/splits/** (small split manifests)
-#   - runs/*/manifest.json, config.resolved.yaml, metrics.jsonl,
-#     summary.json, environment.txt, git.diff
+#   - 实验程序/configs/*.yaml and resolved configs
+#   - 实验数据/数据划分/** (small text split manifests/fingerprints)
+#   - 实验结果/**/manifest.json, config.resolved.yaml, metrics.jsonl,
+#     summary.json, environment.txt, git.diff, evaluation*.json
 #
 # Exclude from Git (but do NOT delete from final deliverables):
 #   - virtual environments, large datasets, caches, model weights,
@@ -50,56 +50,45 @@ desktop.ini
 *.secrets
 secrets/
 credentials/
-configs/local/
-configs/local.*
-configs/**/local.*
+实验程序/configs/local/
+实验程序/configs/local.*
+实验程序/configs/**/local.*
 
 # --- Large data and caches ---
-# `data/` as a whole is intentionally NOT ignored:
-# small text split manifests under data/splits/ are required provenance.
-data/raw/
-data/processed/
-data/cache/
-data/downloads/
-data/external/
-data/features/
-data/**/*.npy
-data/**/*.npz
-data/**/*.parquet
-data/*.zip
-data/*.tar
-data/*.tar.gz
-data/*.7z
-data/*.rar
+# `实验数据/` is not ignored as a whole: 实验数据/数据划分/ must be tracked.
+实验数据/数据集/
+实验数据/缓存/
+实验数据/**/*.npy
+实验数据/**/*.npz
+实验数据/**/*.parquet
+实验数据/*.zip
+实验数据/*.tar
+实验数据/*.tar.gz
+实验数据/*.7z
+实验数据/*.rar
 
-# Allowlist for data/splits/: ignore everything by default, then re-allow
-# only small text manifest/fingerprint formats. Binary arrays, archives,
-# weights and caches stay ignored even inside data/splits/.
-data/splits/**
-!data/splits/
-!data/splits/**/
-!data/splits/**/*.json
-!data/splits/**/*.jsonl
-!data/splits/**/*.yaml
-!data/splits/**/*.yml
-!data/splits/**/*.csv
-!data/splits/**/*.tsv
-!data/splits/**/*.txt
-!data/splits/**/*.md
-!data/splits/**/*.sha256
-!data/splits/**/*.md5
-!data/splits/**/*.fingerprint
+# Allowlist for 实验数据/数据划分/: ignore everything by default, then allow
+# only small text manifest/fingerprint formats.
+实验数据/数据划分/**
+!实验数据/数据划分/
+!实验数据/数据划分/**/
+!实验数据/数据划分/**/*.json
+!实验数据/数据划分/**/*.jsonl
+!实验数据/数据划分/**/*.yaml
+!实验数据/数据划分/**/*.yml
+!实验数据/数据划分/**/*.csv
+!实验数据/数据划分/**/*.tsv
+!实验数据/数据划分/**/*.txt
+!实验数据/数据划分/**/*.md
+!实验数据/数据划分/**/*.sha256
+!实验数据/数据划分/**/*.md5
+!实验数据/数据划分/**/*.fingerprint
 
-# Never track caches/temp dirs even if they sit under data/splits/:
-data/splits/**/cache/
-data/splits/**/.cache/
-data/splits/**/tmp/
-data/splits/**/temp/
-
-# .gitignore cannot enforce file size. Before committing, manually check:
-#   git status --short
-#   git diff --cached --stat
-# and keep only small text manifests/fingerprints under data/splits/.
+# Never track caches/temp dirs even if they sit under 实验数据/数据划分/:
+实验数据/数据划分/**/cache/
+实验数据/数据划分/**/.cache/
+实验数据/数据划分/**/tmp/
+实验数据/数据划分/**/temp/
 
 # --- Model weights / checkpoints ---
 *.pt
@@ -112,10 +101,10 @@ data/splits/**/temp/
 *.pkl
 *.joblib
 /checkpoints/
-runs/*/checkpoints/
-runs/*/plots/
-runs/**/*.npy
-runs/**/*.npz
+实验结果/**/checkpoints/
+实验结果/**/plots/
+实验结果/**/*.npy
+实验结果/**/*.npz
 
 # --- Bulky / reproducible experiment artifacts ---
 # metrics.jsonl, summary.json, manifest.json, environment.txt and git.diff
@@ -133,6 +122,10 @@ pip_cache/
 hf_cache/
 torch_cache/
 matplotlib_cache/
+
+# --- Legacy top-level locations (migration compatibility) ---
+data/
+runs/
 
 # --- Notebooks ---
 .ipynb_checkpoints/
