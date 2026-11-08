@@ -1,0 +1,70 @@
+experiment:
+  name: lab0_migration_resume
+  seed: 433205174
+  deterministic: true
+  deterministic_strict: false
+  num_threads: 4
+  device: auto
+  output_root: 实验结果/实验0
+data:
+  name: cifar10
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
+  download: true
+  train_fraction: 0.01
+  num_workers: 0
+  split_seed: 1729
+  subset_seed: 1729
+  val_size: 5000
+  cal_size: 2000
+  eval_batch_size: 256
+  mean:
+  - 0.4914
+  - 0.4822
+  - 0.4465
+  std:
+  - 0.2023
+  - 0.1994
+  - 0.201
+  input_shape:
+  - 3
+  - 32
+  - 32
+model:
+  name: small_cnn
+  width: 96
+  depth: 5
+  num_classes: 10
+optimizer:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+  momentum: 0.9
+scheduler:
+  name: step
+  warmup_epochs: 1
+  step_size: 3
+  gamma: 0.1
+train:
+  epochs: 2
+  batch_size: 128
+  amp: false
+  log_every: 0
+  evaluate_test: true
+profiling:
+  batch_sizes:
+  - 1
+  - 16
+  - 64
+  - 256
+  warmup: 10
+  repeats: 30
+logging:
+  backend: local
+  save_every: 1
+profile:
+  path: configs/profiles/test_only.yaml
+  id: P99d22f
+  student_id_hash: 99d22fb62b0e7759baf153dc16fc96bf3408197abf9e0fcf93cbb9cde171242c
+  base_seed: 433205174
+  test_only: true

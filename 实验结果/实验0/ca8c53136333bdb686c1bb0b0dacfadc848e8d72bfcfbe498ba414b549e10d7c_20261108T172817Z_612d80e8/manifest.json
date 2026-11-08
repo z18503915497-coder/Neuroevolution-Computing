@@ -1,0 +1,69 @@
+{
+  "run_id": "ca8c53136333bdb686c1bb0b0dacfadc848e8d72bfcfbe498ba414b549e10d7c_20261108T172817Z_612d80e8",
+  "exp_id": "ca8c53136333bdb686c1bb0b0dacfadc848e8d72bfcfbe498ba414b549e10d7c",
+  "created_at": "2026-11-08T17:28:17+00:00",
+  "profile": {
+    "id": "P99d22f",
+    "student_id_hash": "99d22fb62b0e7759baf153dc16fc96bf3408197abf9e0fcf93cbb9cde171242c",
+    "base_seed": 433205174,
+    "test_only": true,
+    "path": "configs/profiles/test_only.yaml"
+  },
+  "git": {
+    "commit": "92f75d29764ab6551355c1a0560d186d1be058f2",
+    "dirty": true
+  },
+  "config_hash": "112aa39857bc40971504d3ef3283aa0ee13cc5704a38ff6bb146d916e5dbe389",
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "root": "实验数据/数据集",
+    "split_manifest": "实验数据/数据划分/cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "split_sizes": {
+      "train": 43000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 0.01,
+    "train_subset_size": 430,
+    "subset_seed": 1729,
+    "data_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6"
+  },
+  "data_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+  "seed": 433205174,
+  "determinism": {
+    "deterministic": true,
+    "deterministic_strict": false,
+    "amp": false,
+    "num_workers": 0,
+    "num_threads": 4
+  },
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e",
+  "num_parameters": 336298,
+  "resolved_config_path": "config.resolved.yaml",
+  "resume_from": null,
+  "run_dir": "实验结果/实验0/ca8c53136333bdb686c1bb0b0dacfadc848e8d72bfcfbe498ba414b549e10d7c_20261108T172817Z_612d80e8",
+  "config_path": "configs/lab0.yaml",
+  "overrides": [
+    "experiment.name=lab0_migration_smoke",
+    "train.epochs=1",
+    "data.train_fraction=0.01",
+    "train.batch_size=128"
+  ]
+}
