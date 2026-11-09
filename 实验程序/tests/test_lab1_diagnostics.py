@@ -502,6 +502,27 @@ def test_boundary_report_reads_training_settings_from_run_config(tmp_path):
     assert (tmp_path / "analysis" / "E1_boundary.json").is_file()
 
 
+def test_e3_decision_rule():
+    from src.e3_report import e3_decision
+
+    established = e3_decision([0.10, 0.12, 0.11])
+    assert established["established"] is True
+    assert established["conclusion"] == "差异已确立"
+    assert established["same_sign"] is True
+
+    noisy = e3_decision([0.30, 0.02, 0.15])
+    assert noisy["established"] is False
+    assert noisy["conclusion"] == "差异未确立"
+
+    mixed_sign = e3_decision([0.10, -0.10, 0.20])
+    assert mixed_sign["same_sign"] is False
+    assert mixed_sign["established"] is False
+
+    missing = e3_decision([0.10, None, 0.20])
+    assert missing["established"] is False
+    assert "无法判定" in missing["conclusion"]
+
+
 def test_e2_report_preserves_boolean_growth_fields(tmp_path):
     import json as jsonlib
 

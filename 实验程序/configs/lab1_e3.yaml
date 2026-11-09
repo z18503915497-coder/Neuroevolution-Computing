@@ -28,9 +28,10 @@ data:
   input_shape: [1, 28, 28]
 
 model:
-  name: deep_mlp
+  # A/B differ ONLY in model.residual_alpha (inv_sqrt vs one); set per run via --set.
+  name: residual_mlp
   width: 256
-  depth: 8
+  depth: 24
   num_classes: 10
   input_dim: 784
   activation: relu
@@ -40,8 +41,9 @@ model:
   residual_alpha: one
 
 optimizer:
-  name: sgd_momentum
-  lr: 0.01
+  # Frozen E2 learning rate; profile.lab1_optimizer (adamw) is applied on top.
+  name: adamw
+  lr: 0.001
   weight_decay: 0.0
   momentum: 0.9
 
