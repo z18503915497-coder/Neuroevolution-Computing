@@ -105,6 +105,9 @@ def run_training(
     config_path: str | None = None,
     overrides: list[str] | None = None,
     resume: str | None = None,
+    resume_model_only: str | None = None,
+    start_epoch_override: int | None = None,
+    start_global_step_override: int | None = None,
     stop_after_epoch: int | None = None,
 ) -> dict:
     seed = int(config["experiment"]["seed"])
@@ -150,13 +153,24 @@ def run_training(
         seed=seed,
         device=device,
         num_parameters=sum(p.numel() for p in model.parameters() if p.requires_grad),
-        resume_from=relative_path(resolve_run_path(resume)) if resume else None,
+        resume_from=(
+            relative_path(resolve_run_path(resume))
+            if resume
+            else relative_path(resolve_run_path(resume_model_only))
+            if resume_model_only
+            else None
+        ),
         run_dir=run_dir,
         condition_hash=condition_hash,
     )
     manifest["config_path"] = config_path
     manifest["overrides"] = overrides or []
-    manifest["execution"] = {"stop_after_epoch": stop_after_epoch}
+    manifest["execution"] = {
+        "stop_after_epoch": stop_after_epoch,
+        "resume_model_only": bool(resume_model_only),
+        "start_epoch_override": start_epoch_override,
+        "start_global_step_override": start_global_step_override,
+    }
     write_manifest(run_dir, manifest)
     write_environment(run_dir, device)
     write_git_artifacts(run_dir, git_state)
@@ -175,7 +189,41 @@ def run_training(
     checkpoint_path = run_dir / "checkpoints" / "last.pt"
     best_path = run_dir / "checkpoints" / "best.pt"
 
-    if resume:
+    if resume and resume_model_only:
+        raise ValueError("resume and resume_model_only are mutually exclusive")
+    if resume_model_only:
+        if start_epoch_override is None or start_global_step_override is None:
+            raise ValueError(
+                "resume_model_only requires --start-epoch and --start-global-step"
+            )
+        resume_path = resolve_run_path(resume_model_only)
+        payload = torch.load(resume_path, map_location="cpu", weights_only=False)
+        if "model" not in payload:
+            raise ValueError("model-only checkpoint must contain 'model'")
+        model.load_state_dict(payload["model"])
+        start_epoch = int(start_epoch_override)
+        global_step = int(start_global_step_override)
+        last_epoch = start_epoch - 1
+        last_global_step = global_step
+        append_jsonl(
+            metrics_path,
+            {
+                "type": "resume_model_only",
+                "timestamp": iso_now(),
+                "resume_from": relative_path(resume_path),
+                "epoch": last_epoch,
+                "global_step": global_step,
+                "omitted_state": [
+                    "optimizer",
+                    "scheduler",
+                    "python_rng",
+                    "numpy_rng",
+                    "torch_rng",
+                    "data_generator_state",
+                ],
+            },
+        )
+    elif resume:
         resume_path = resolve_run_path(resume)
         payload = load_checkpoint(
             resume_path, model, optimizer, scheduler, device=device, scaler=scaler
@@ -209,6 +257,12 @@ def run_training(
         )
 
     epochs = int(config["train"]["epochs"])
+    if resume_model_only and not (2 <= start_epoch <= epochs):
+        raise ValueError(
+            f"resume_model_only start_epoch must be in [2, {epochs}], got {start_epoch}"
+        )
+    if resume_model_only and int(global_step) < 0:
+        raise ValueError("resume_model_only start_global_step must be non-negative")
     if stop_after_epoch is not None and not (start_epoch <= stop_after_epoch < epochs):
         raise ValueError(
             f"stop_after_epoch must be in [{start_epoch}, {epochs - 1}], got {stop_after_epoch}"
