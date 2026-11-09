@@ -1,0 +1,4 @@
+DATA_FINGERPRINT before=aae6d40e5b900e3d after=80b8750e7292e505
+......................E3_EQUIVALENCE delta_theta=0 metric_diff=0 loss_diff=0 steps_a=16 steps_b=16 optimizer_steps_equal=True generator_equal=True python_rng_equal=True numpy_rng_equal=True
+.
+23 passed in 2.46s

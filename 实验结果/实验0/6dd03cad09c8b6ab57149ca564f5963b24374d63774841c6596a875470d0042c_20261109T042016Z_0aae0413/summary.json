@@ -1,0 +1,76 @@
+{
+  "status": "completed",
+  "run_id": "6dd03cad09c8b6ab57149ca564f5963b24374d63774841c6596a875470d0042c_20261109T042016Z_0aae0413",
+  "exp_id": "6dd03cad09c8b6ab57149ca564f5963b24374d63774841c6596a875470d0042c",
+  "profile": {
+    "path": "configs/profiles/test_only.yaml",
+    "id": "P99d22f",
+    "student_id_hash": "99d22fb62b0e7759baf153dc16fc96bf3408197abf9e0fcf93cbb9cde171242c",
+    "base_seed": 433205174,
+    "test_only": true
+  },
+  "seed": 433205174,
+  "epochs_requested": 1,
+  "epochs_completed": 1,
+  "start_epoch": 1,
+  "best_epoch": 1,
+  "best_val_accuracy": 0.2328,
+  "best_val_loss": 2.269367774581909,
+  "final_val_accuracy": 0.2328,
+  "final_val_loss": 2.269367774581909,
+  "checkpoints": {
+    "best": {
+      "path": "checkpoints/best.pt",
+      "epoch": 1,
+      "global_step": 4,
+      "val_loss": 2.269367774581909,
+      "val_accuracy": 0.2328
+    },
+    "last": {
+      "path": "checkpoints/last.pt",
+      "epoch": 1,
+      "global_step": 4,
+      "val_loss": 2.269367774581909,
+      "val_accuracy": 0.2328
+    }
+  },
+  "test_evaluated": false,
+  "test_status": "not_evaluated",
+  "test_accuracy": null,
+  "test_loss": null,
+  "test_checkpoint": null,
+  "test_checkpoint_epoch": null,
+  "test_checkpoint_global_step": null,
+  "num_parameters": 336298,
+  "train_time_sec": 4.130836399970576,
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "root": "实验数据/数据集",
+    "split_manifest": "实验数据/数据划分/cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "raw_data_fingerprint": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "train_subset_fingerprint": "f8306869b486a1ead6f1c75be84670e2b78583718ae9f6f1ce0f86e0c5fecdba",
+    "split_sizes": {
+      "train": 43000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 0.01,
+    "train_subset_size": 430,
+    "subset_seed": 1729,
+    "test_loaded": false,
+    "data_fingerprint": "3d7d87ee7fece8caf16c6416ab5d69aa39b6bbf9b245fe7c85a4804e8f1ecc78"
+  },
+  "config_hash": "7300150558fb9e08b68ab6c9cb2866074968d0a42f6cde3d1bcc212215c116e6",
+  "condition_hash": "5d58697b7ca2bfd96680cefdca7bec8709026459fa5ff06abb05d6cdfa88d812",
+  "git": {
+    "commit": "e0b1b6078b00c3ce18491e9b5213f202cb940576",
+    "dirty": true,
+    "code_fingerprint": "c781a474cd47a89f1c3bae806c85a79435d0333dbde109cfab40b9197bdae14e"
+  },
+  "run_dir": "实验结果/实验0/6dd03cad09c8b6ab57149ca564f5963b24374d63774841c6596a875470d0042c_20261109T042016Z_0aae0413",
+  "summary_path": "实验结果/实验0/6dd03cad09c8b6ab57149ca564f5963b24374d63774841c6596a875470d0042c_20261109T042016Z_0aae0413/summary.json"
+}

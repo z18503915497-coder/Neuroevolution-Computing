@@ -26,8 +26,9 @@ def main() -> None:
     config = load_yaml(run_dir / "config.resolved.yaml")
     validate_config(config)
     device = resolve_device(args.device if args.device is not None else config["experiment"].get("device", "auto"))
-    datasets, _ = load_datasets(config)
-    loaders = build_loaders(config, datasets)
+    include_test = args.split == "test"
+    datasets, _ = load_datasets(config, include_test=include_test)
+    loaders = build_loaders(config, datasets, include_test=include_test)
     model = build_model(config).to(device)
 
     checkpoint = Path(args.checkpoint)
@@ -36,21 +37,32 @@ def main() -> None:
             checkpoint = run_dir / "checkpoints" / f"{args.checkpoint}.pt"
         else:
             checkpoint = run_dir / args.checkpoint
-    load_checkpoint(checkpoint, model, device=device, restore_rng=False)
+    payload = load_checkpoint(checkpoint, model, device=device, restore_rng=False)
     metrics = evaluate_model(model, loaders[args.split], device)
     summary = load_json(run_dir / "summary.json")
     summary_key = None
     expected = None
-    if args.split == "val":
-        if args.checkpoint in {"best", "last"}:
-            summary_key = "best_val_accuracy" if args.checkpoint == "best" else "final_val_accuracy"
-            expected = summary.get(summary_key)
+    checkpoint_name = args.checkpoint if args.checkpoint in {"best", "last"} else None
+    checkpoint_summary = summary.get("checkpoints", {}).get(checkpoint_name, {})
+    if args.split == "val" and checkpoint_name:
+        fallback_key = "best_val_accuracy" if checkpoint_name == "best" else "final_val_accuracy"
+        expected = checkpoint_summary.get("val_accuracy", summary.get(fallback_key))
+        summary_key = f"checkpoints.{checkpoint_name}.val_accuracy" if checkpoint_summary else fallback_key
+    elif args.split == "test" and checkpoint_name == "best":
+        if summary.get("test_evaluated") and summary.get("test_accuracy") is not None:
+            expected = summary.get("test_accuracy")
+            summary_key = "test_accuracy"
+        elif summary.get("test_accuracy") is not None:
+            expected = summary.get("test_accuracy")
+            summary_key = "test_accuracy"
     difference = None if expected is None else abs(float(metrics["accuracy"]) - float(expected))
     record = {
         "run_id": args.run,
         "run_dir": str(run_dir),
         "split": args.split,
         "checkpoint": str(checkpoint),
+        "checkpoint_epoch": payload.get("epoch"),
+        "checkpoint_global_step": payload.get("global_step"),
         "metrics": metrics,
         "summary_key": summary_key,
         "summary_expected": expected,

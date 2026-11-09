@@ -7,6 +7,24 @@ from torch import nn
 from torch.utils.data import DataLoader
 
 
+def test_summary_fields(evaluate_test: bool, metrics: dict | None = None) -> dict:
+    if not evaluate_test:
+        return {
+            "test_evaluated": False,
+            "test_status": "not_evaluated",
+            "test_accuracy": None,
+            "test_loss": None,
+        }
+    if metrics is None:
+        raise ValueError("test metrics are required when evaluate_test is true")
+    return {
+        "test_evaluated": True,
+        "test_status": "evaluated",
+        "test_accuracy": float(metrics["accuracy"]),
+        "test_loss": float(metrics["loss"]),
+    }
+
+
 def accuracy_from_logits(logits: torch.Tensor, targets: torch.Tensor) -> float:
     if logits.ndim != 2 or targets.ndim != 1:
         raise ValueError("logits must be (N, C) and targets (N,)")

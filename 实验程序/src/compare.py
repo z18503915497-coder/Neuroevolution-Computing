@@ -49,14 +49,17 @@ def main() -> None:
         print(json.dumps(records, ensure_ascii=False, indent=2))
         return
 
+    def fmt(value, digits=4):
+        return "n/a" if value is None else f"{float(value):.{digits}f}"
+
     header = f"{'RUN_ID':<44} {'EXP_ID':<20} {'seed':>6} {'val_acc':>8} {'val_loss':>9} {'test_acc':>9} {'time_s':>9} {'params':>10}"
     print(header)
     print("-" * len(header))
     for row in records:
         print(
             f"{row['run_id']:<44} {str(row['exp_id'])[:20]:<20} {str(row['seed']):>6} "
-            f"{row['val_accuracy']:>8.4f} {row['val_loss']:>9.4f} {row['test_accuracy']:>9.4f} "
-            f"{row['time_sec']:>9.1f} {row['num_parameters']:>10}"
+            f"{fmt(row['val_accuracy']):>8} {fmt(row['val_loss']):>9} {fmt(row['test_accuracy']):>9} "
+            f"{fmt(row['time_sec'], 1):>9} {row['num_parameters']:>10}"
         )
 
     if len(args.runs) >= 2:

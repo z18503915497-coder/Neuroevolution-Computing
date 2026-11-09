@@ -17,13 +17,27 @@ from ..utils import (
 )
 
 
-def build_exp_id(config_hash: str, data_fingerprint: str, seed: int, git_state: dict) -> str:
+def build_exp_id(
+    condition_hash: str,
+    data_fingerprint: str,
+    seed: int,
+    git_state: dict,
+) -> str:
+    code_fingerprint = git_state.get("code_fingerprint")
+    if not code_fingerprint:
+        code_fingerprint = sha256_json(
+            {
+                "commit": git_state.get("commit"),
+                "dirty": bool(git_state.get("dirty")),
+            }
+        )
     payload = {
         "code": {
             "commit": git_state.get("commit"),
             "dirty": bool(git_state.get("dirty")),
+            "fingerprint": code_fingerprint,
         },
-        "config_hash": config_hash,
+        "condition_hash": condition_hash,
         "data_fingerprint": data_fingerprint,
         "seed": int(seed),
     }
@@ -63,6 +77,7 @@ def build_manifest(
     num_parameters: int,
     resume_from: str | None = None,
     run_dir: str | Path | None = None,
+    condition_hash: str | None = None,
 ) -> dict:
     env = get_env_info(device)
     return {
@@ -79,8 +94,11 @@ def build_manifest(
         "git": {
             "commit": git_state.get("commit"),
             "dirty": bool(git_state.get("dirty")),
+            "code_fingerprint": git_state.get("code_fingerprint"),
+            "dirty_scope": git_state.get("dirty_scope"),
         },
         "config_hash": config_hash,
+        "condition_hash": condition_hash,
         "data": data_info,
         "data_fingerprint": data_info.get("data_fingerprint"),
         "seed": int(seed),

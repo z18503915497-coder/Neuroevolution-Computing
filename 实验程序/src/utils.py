@@ -218,41 +218,55 @@ def _run_git(args: list[str]) -> subprocess.CompletedProcess | None:
 def get_git_state() -> dict:
     inside = _run_git(["rev-parse", "--is-inside-work-tree"])
     if inside is None or inside.returncode != 0:
-        return {"commit": None, "dirty": True, "status": "not-a-git-repository", "diff": ""}
+        return {
+            "commit": None,
+            "dirty": True,
+            "status": "not-a-git-repository",
+            "diff": "",
+            "code_fingerprint": sha256_json({"commit": None, "dirty": True, "diff": ""}),
+            "dirty_scope": "experiment code/config",
+        }
 
     commit_result = _run_git(["rev-parse", "HEAD"])
     commit = commit_result.stdout.strip() if commit_result and commit_result.returncode == 0 else None
 
-    status_result = _run_git(["status", "--porcelain", "--untracked-files=all"])
-    lines = status_result.stdout.splitlines() if status_result and status_result.returncode == 0 else []
-    ignored_prefixes = (
-        "实验结果/",
-        "实验数据/",
-        "runs/",
-        "data/",
-        ".cache/",
-        ".venv/",
-        ".claude/",
-        "__pycache__/",
-        ".pytest_cache/",
+    code_paths = ["--", "实验程序/src", "实验程序/configs"]
+    status_result = _run_git(
+        ["status", "--porcelain", "--untracked-files=all", *code_paths]
     )
-    relevant = []
-    for line in lines:
-        path = line[3:].strip() if len(line) > 3 else line.strip()
-        if not path.startswith(ignored_prefixes):
-            relevant.append(line)
-    dirty = bool(relevant)
+    lines = status_result.stdout.splitlines() if status_result and status_result.returncode == 0 else []
+    dirty = bool(lines)
 
     diff = ""
     if commit:
-        diff_result = _run_git(["diff", "HEAD", "--"])
+        diff_result = _run_git(["diff", "HEAD", *code_paths])
         if diff_result and diff_result.returncode == 0:
             diff = diff_result.stdout
+
+    untracked: dict[str, str | None] = {}
+    for line in lines:
+        if not line.startswith("?? "):
+            continue
+        relative = line[3:].strip()
+        path = PROJECT_ROOT / relative
+        if path.is_file():
+            untracked[relative] = sha256_file(path)
+
+    code_fingerprint = sha256_json(
+        {
+            "commit": commit,
+            "dirty": dirty,
+            "diff": diff,
+            "untracked": untracked,
+        }
+    )
     return {
         "commit": commit,
         "dirty": dirty,
-        "status": "\n".join(relevant),
+        "status": "\n".join(lines),
         "diff": diff,
+        "code_fingerprint": code_fingerprint,
+        "dirty_scope": "实验程序/src, 实验程序/configs",
     }
 
 

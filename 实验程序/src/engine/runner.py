@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from ..config import config_hash
+from ..config import config_hash, experiment_conditions_hash
 from ..data.cifar10 import build_loaders, load_datasets
 from ..models import build_model
 from ..utils import (
@@ -32,7 +32,7 @@ from .manifest import (
     write_manifest,
     write_resolved_config,
 )
-from .metrics import evaluate_model, train_one_epoch
+from .metrics import evaluate_model, test_summary_fields, train_one_epoch
 
 
 def _build_optimizer(config: dict, model: nn.Module) -> torch.optim.Optimizer:
@@ -112,9 +112,10 @@ def run_training(
     num_threads = config["experiment"].get("num_threads")
     seed_everything(seed, deterministic=deterministic, strict=strict, num_threads=num_threads)
     device = resolve_device(config["experiment"].get("device", "auto"))
+    evaluate_test = bool(config["train"].get("evaluate_test", False))
 
-    datasets, data_info = load_datasets(config)
-    loaders = build_loaders(config, datasets)
+    datasets, data_info = load_datasets(config, include_test=evaluate_test)
+    loaders = build_loaders(config, datasets, include_test=evaluate_test)
     model = build_model(config).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = _build_optimizer(config, model)
@@ -128,8 +129,9 @@ def run_training(
 
     git_state = get_git_state()
     cfg_hash = config_hash(config)
+    condition_hash = experiment_conditions_hash(config)
     data_fingerprint = data_info["data_fingerprint"]
-    exp_id = build_exp_id(cfg_hash, data_fingerprint, seed, git_state)
+    exp_id = build_exp_id(condition_hash, data_fingerprint, seed, git_state)
     runs_root = resolve_project_path(
         normalize_output_root(config["experiment"].get("output_root", "实验结果/实验0"))
     )
@@ -147,6 +149,7 @@ def run_training(
         num_parameters=sum(p.numel() for p in model.parameters() if p.requires_grad),
         resume_from=relative_path(resolve_run_path(resume)) if resume else None,
         run_dir=run_dir,
+        condition_hash=condition_hash,
     )
     manifest["config_path"] = config_path
     manifest["overrides"] = overrides or []
@@ -160,6 +163,11 @@ def run_training(
     best_val_accuracy = -1.0
     best_val_loss = None
     best_epoch = 0
+    best_global_step = 0
+    last_epoch = 0
+    last_global_step = 0
+    last_val_loss = None
+    last_val_accuracy = None
     checkpoint_path = run_dir / "checkpoints" / "last.pt"
     best_path = run_dir / "checkpoints" / "best.pt"
 
@@ -173,6 +181,11 @@ def run_training(
         best_val_accuracy = float(payload.get("best_val_accuracy", -1.0))
         best_val_loss = payload.get("best_val_loss")
         best_epoch = int(payload.get("best_epoch", 0))
+        best_global_step = int(payload.get("best_global_step", 0))
+        last_epoch = int(payload.get("epoch", 0))
+        last_global_step = int(payload.get("global_step", 0))
+        last_val_loss = payload.get("last_val_loss")
+        last_val_accuracy = payload.get("last_val_accuracy")
         if payload.get("data_generator_state") is not None:
             loaders["train_generator"].set_state(payload["data_generator_state"])
         append_jsonl(
@@ -219,17 +232,26 @@ def run_training(
         }
         append_jsonl(metrics_path, record)
         records.append(record)
+        last_epoch = int(epoch)
+        last_global_step = int(global_step)
+        last_val_loss = float(val_metrics["loss"])
+        last_val_accuracy = float(val_metrics["accuracy"])
 
         improved = val_metrics["accuracy"] > best_val_accuracy
         if improved:
             best_val_accuracy = float(val_metrics["accuracy"])
             best_val_loss = float(val_metrics["loss"])
             best_epoch = int(epoch)
+            best_global_step = int(global_step)
         extra = {
             "best_val_accuracy": best_val_accuracy,
             "best_val_loss": best_val_loss,
             "best_epoch": best_epoch,
+            "best_global_step": best_global_step,
+            "last_val_loss": last_val_loss,
+            "last_val_accuracy": last_val_accuracy,
             "config_hash": cfg_hash,
+            "condition_hash": condition_hash,
             "exp_id": exp_id,
             "run_id": run_id,
             "data_generator_state": loaders["train_generator"].get_state(),
@@ -262,9 +284,14 @@ def run_training(
             flush=True,
         )
 
-    if best_path.is_file():
-        load_checkpoint(best_path, model, device=device, restore_rng=False)
-    test_metrics = evaluate_model(model, loaders["test"], device, criterion)
+    if evaluate_test:
+        if best_path.is_file():
+            load_checkpoint(best_path, model, device=device, restore_rng=False)
+        test_metrics = evaluate_model(model, loaders["test"], device, criterion)
+    else:
+        test_metrics = None
+    test_fields = test_summary_fields(evaluate_test, test_metrics)
+
     if records:
         final_val = {
             "loss": records[-1]["val_loss"],
@@ -272,7 +299,26 @@ def run_training(
         }
     else:
         final_val = evaluate_model(model, loaders["val"], device, criterion)
+        last_val_loss = float(final_val["loss"])
+        last_val_accuracy = float(final_val["accuracy"])
     total_time = time.perf_counter() - total_start
+
+    checkpoints = {
+        "best": {
+            "path": "checkpoints/best.pt" if best_path.is_file() else None,
+            "epoch": best_epoch,
+            "global_step": best_global_step,
+            "val_loss": best_val_loss,
+            "val_accuracy": best_val_accuracy,
+        },
+        "last": {
+            "path": "checkpoints/last.pt" if checkpoint_path.is_file() else None,
+            "epoch": last_epoch,
+            "global_step": last_global_step,
+            "val_loss": last_val_loss,
+            "val_accuracy": last_val_accuracy,
+        },
+    }
     summary = {
         "status": "completed",
         "run_id": run_id,
@@ -287,13 +333,21 @@ def run_training(
         "best_val_loss": best_val_loss,
         "final_val_accuracy": float(final_val["accuracy"]),
         "final_val_loss": float(final_val["loss"]),
-        "test_accuracy": float(test_metrics["accuracy"]),
-        "test_loss": float(test_metrics["loss"]),
+        "checkpoints": checkpoints,
+        **test_fields,
+        "test_checkpoint": "checkpoints/best.pt" if evaluate_test and best_path.is_file() else None,
+        "test_checkpoint_epoch": best_epoch if evaluate_test and best_path.is_file() else None,
+        "test_checkpoint_global_step": best_global_step if evaluate_test and best_path.is_file() else None,
         "num_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad),
         "train_time_sec": float(total_time),
         "data": data_info,
         "config_hash": cfg_hash,
-        "git": {"commit": git_state.get("commit"), "dirty": bool(git_state.get("dirty"))},
+        "condition_hash": condition_hash,
+        "git": {
+            "commit": git_state.get("commit"),
+            "dirty": bool(git_state.get("dirty")),
+            "code_fingerprint": git_state.get("code_fingerprint"),
+        },
         "run_dir": relative_path(run_dir),
         "summary_path": relative_path(run_dir / "summary.json"),
     }

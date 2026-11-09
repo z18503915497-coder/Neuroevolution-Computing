@@ -1,0 +1,16 @@
+{
+  "run_id": "6dd03cad09c8b6ab57149ca564f5963b24374d63774841c6596a875470d0042c_20261109T042016Z_0aae0413",
+  "run_dir": "W:\\研二\\神经进化计算\\实验结果\\实验0\\6dd03cad09c8b6ab57149ca564f5963b24374d63774841c6596a875470d0042c_20261109T042016Z_0aae0413",
+  "split": "test",
+  "checkpoint": "W:\\研二\\神经进化计算\\实验结果\\实验0\\6dd03cad09c8b6ab57149ca564f5963b24374d63774841c6596a875470d0042c_20261109T042016Z_0aae0413\\checkpoints\\best.pt",
+  "checkpoint_epoch": 1,
+  "checkpoint_global_step": 4,
+  "metrics": {
+    "loss": 2.269786637878418,
+    "accuracy": 0.2348,
+    "count": 10000
+  },
+  "summary_key": null,
+  "summary_expected": null,
+  "absolute_difference": null
+}

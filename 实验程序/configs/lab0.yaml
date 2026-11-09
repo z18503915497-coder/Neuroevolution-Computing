@@ -18,6 +18,7 @@ data:
   subset_seed: 1729
   val_size: 5000
   cal_size: 2000
+  test_size: 10000
   eval_batch_size: 256
   mean: [0.4914, 0.4822, 0.4465]
   std: [0.2023, 0.1994, 0.2010]
@@ -46,7 +47,7 @@ train:
   batch_size: 128
   amp: false
   log_every: 0
-  evaluate_test: true
+  evaluate_test: false
 
 profiling:
   batch_sizes: [1, 8, 32, 128]

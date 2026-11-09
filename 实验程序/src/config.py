@@ -131,6 +131,16 @@ def config_hash(config: dict) -> str:
     return sha256_json(config)
 
 
+def experiment_conditions(config: dict) -> dict:
+    conditions = deepcopy(config)
+    conditions.setdefault("experiment", {}).pop("seed", None)
+    return conditions
+
+
+def experiment_conditions_hash(config: dict) -> str:
+    return sha256_json(experiment_conditions(config))
+
+
 def apply_overrides(config: dict, overrides: list[str] | None) -> dict:
     for item in overrides or []:
         key, value = item.split("=", 1)
