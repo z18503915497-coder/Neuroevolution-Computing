@@ -59,4 +59,4 @@ logging:
   save_every: 1
 
 profile:
-  path: configs/profiles/test_only.yaml
+  path: configs/profiles/P3fdba3.yaml

@@ -1,0 +1,23 @@
+profile:
+  id: P3fdba3
+  student_id_hash: 3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278
+  base_seed: 1071358815
+  test_only: false
+  data:
+    train_fraction: 0.2
+    num_workers: 0
+  model:
+    width: 48
+    depth: 5
+  train:
+    batch_size: 128
+  optimizer:
+    name: sgd
+  scheduler:
+    name: cosine
+  profiling:
+    batch_sizes:
+    - 1
+    - 8
+    - 32
+    - 64
