@@ -11,6 +11,8 @@ from .trainability import (
     gradient_imbalance,
     make_probe_vector,
     measure_forward_backward,
+    measure_loss_gradient,
+    measure_residual_growth,
     rho_T,
 )
 
@@ -25,6 +27,8 @@ __all__ = [
     "chi_estimates",
     "make_probe_vector",
     "measure_forward_backward",
+    "measure_loss_gradient",
+    "measure_residual_growth",
     "EPS",
     "UNDERFLOW_THRESHOLD",
 ]

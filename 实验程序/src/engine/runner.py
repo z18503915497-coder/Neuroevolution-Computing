@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import math
 import time
 from pathlib import Path
 
@@ -10,7 +11,13 @@ from torch import nn
 from ..config import config_hash, experiment_conditions_hash
 from ..data import cifar10 as _cifar10
 from ..data import fashion_mnist as _fashion_mnist
-from ..diagnostics.trainability import build_trainability_summary, measure_forward_backward, rho_T
+from ..diagnostics.trainability import (
+    build_trainability_summary,
+    measure_forward_backward,
+    measure_loss_gradient,
+    measure_residual_growth,
+    rho_T,
+)
 from ..models import build_model
 from ..utils import (
     append_jsonl,
@@ -91,14 +98,14 @@ def _build_scheduler(config: dict, optimizer: torch.optim.Optimizer):
     raise ValueError(f"unknown scheduler: {sched_cfg['name']}")
 
 
-def _fixed_probe_batch(dataset, batch_size: int) -> torch.Tensor:
+def _fixed_probe_batch(dataset, batch_size: int) -> tuple[torch.Tensor, torch.Tensor]:
     from torch.utils.data import DataLoader
 
     loader = DataLoader(
         dataset, batch_size=int(batch_size), shuffle=False, num_workers=0, drop_last=False
     )
-    inputs, _ = next(iter(loader))
-    return inputs
+    inputs, targets = next(iter(loader))
+    return inputs, targets
 
 
 def _fixed_subset_ce(
@@ -158,14 +165,22 @@ def _aggregate_trainability(
         numerical = numerical or bool(pre.get("numerical_failure"))
     zero_values = [float(v) for v in zeros if v is not None]
     saturated_values = [float(v) for v in saturated if v is not None]
+    rho_value = rho_T(loss_T, num_classes) if math.isfinite(float(loss_T)) else None
     return {
-        "rho_T": rho_T(loss_T, num_classes),
-        "GI": _median(gis),
-        "AVD": _median(avds),
-        "max_zero_fraction": max(zero_values) if zero_values else None,
-        "max_saturated_fraction": max(saturated_values) if saturated_values else None,
+        "rho_T": rho_value,
+        "GI": None if numerical else _median(gis),
+        "AVD": None if numerical else _median(avds),
+        "max_zero_fraction": None if numerical else (max(zero_values) if zero_values else None),
+        "max_saturated_fraction": (
+            None if numerical else (max(saturated_values) if saturated_values else None)
+        ),
         "numerical_failure": numerical,
-        "aggregation": "GI/AVD = median over per-epoch probe measurements; zero/saturated = max over measurements",
+        "invalid_reason": "numerical_failure" if numerical else None,
+        "gradient_source": "train_loss_fixed_batch",
+        "aggregation": "GI/AVD = median over per-epoch measurements; zero/saturated = max over measurements",
+        "rho_T_source": "cross-entropy on fixed training subset after training (no test/cal)",
+        "GI_source": "per-epoch g_l from the real supervised train-loss gradient on a fixed labeled batch; median over epochs",
+        "AVD_source": "per-epoch activation variance from the same fixed labeled-batch forward; median over epochs",
         "epochs_measured": len(epoch_summaries),
     }
 
@@ -274,20 +289,28 @@ def run_training(
             "probe_batch_size": probe_batch_size,
             "measurement_mode": "eval",
             "probe_batch_source": "first N samples of the deterministic train subset",
+            "pre_training_measurement": "label-free probe (1.18) on the fixed probe batch; structural diagnostics only",
+            "epoch_measurement": "real supervised cross-entropy gradient and forward activations on the fixed labeled batch; source for GI/AVD/g_l",
+            "loss_T_measurement": "cross-entropy on the first N samples of the training subset after training; source for rho_T",
             "loss_subset_size": int(diag_cfg.get("loss_subset_size", 2000)),
+            "residual_growth_measurement": "stem output q0, first-branch F(h0) and last-block qL, eval mode (E2)",
         }
     write_manifest(run_dir, manifest)
     write_environment(run_dir, device)
     write_git_artifacts(run_dir, git_state)
 
-    probe_batch = None
+    probe_inputs = None
+    probe_targets = None
     pre_trainability = None
+    residual_growth = None
     epoch_trainabilities: list[dict] = []
     trainability_steps_path = run_dir / "trainability_steps.jsonl"
     if diag_enabled:
-        probe_batch = _fixed_probe_batch(datasets["train"], probe_batch_size).to(device)
+        probe_inputs, probe_targets = _fixed_probe_batch(datasets["train"], probe_batch_size)
+        probe_inputs = probe_inputs.to(device)
+        probe_targets = probe_targets.to(device)
         model.eval()
-        pre_measurement = measure_forward_backward(model, probe_batch, probe_seed=probe_seed)
+        pre_measurement = measure_forward_backward(model, probe_inputs, probe_seed=probe_seed)
         pre_trainability = build_trainability_summary(pre_measurement)
         save_json(
             run_dir / "trainability_pre.json",
@@ -295,10 +318,26 @@ def run_training(
                 "mode": "eval",
                 "probe_seed": probe_seed,
                 "probe_batch_size": probe_batch_size,
+                "gradient_source": "label_free_probe",
                 "measurement": pre_measurement,
                 "summary": pre_trainability,
             },
         )
+        if hasattr(model, "blocks") and getattr(model, "stem", None) is not None:
+            residual_growth = measure_residual_growth(model, probe_inputs, mode="eval")
+            save_json(
+                run_dir / "residual_growth.json",
+                {
+                    "mode": "eval",
+                    "probe_batch_size": probe_batch_size,
+                    "measurement_mode": "eval",
+                    "growth": residual_growth,
+                },
+            )
+            print(
+                f"residual_growth: {json.dumps(residual_growth, ensure_ascii=False)}",
+                flush=True,
+            )
         model.train()
 
     metrics_path = run_dir / "metrics.jsonl"
@@ -421,13 +460,17 @@ def run_training(
         epoch_diag = None
         if diag_enabled:
             model.eval()
-            epoch_measurement = measure_forward_backward(model, probe_batch, probe_seed=probe_seed)
+            epoch_measurement = measure_loss_gradient(
+                model, probe_inputs, probe_targets, criterion=criterion
+            )
             epoch_diag = build_trainability_summary(epoch_measurement)
             epoch_trainabilities.append(epoch_diag)
             append_jsonl(
                 trainability_steps_path,
                 {
                     "epoch": int(epoch),
+                    "gradient_source": epoch_diag["gradient_source"],
+                    "loss": epoch_measurement["loss"],
                     "GI": epoch_diag["GI"],
                     "AVD": epoch_diag["AVD"],
                     "layer_g_l": epoch_diag["layer_g_l"],
@@ -617,6 +660,9 @@ def run_training(
         summary["evidence"]["trainability_steps"] = relative_path(trainability_steps_path)
         summary["evidence"]["trainability_pre"] = relative_path(run_dir / "trainability_pre.json")
         summary["evidence"]["trainability_final"] = relative_path(run_dir / "trainability_final.json")
+        if residual_growth is not None:
+            summary["residual_growth"] = residual_growth
+            summary["evidence"]["residual_growth"] = relative_path(run_dir / "residual_growth.json")
     save_json(run_dir / "summary.json", summary)
     _save_loss_plot(run_dir / "plots" / "loss_curve.png", records)
     print(json.dumps({"run_id": run_id, "run_dir": str(run_dir), "summary": summary}, ensure_ascii=False), flush=True)

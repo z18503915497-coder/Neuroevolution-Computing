@@ -1,0 +1,72 @@
+{
+  "stage": "Lab 1 pre-experiment metric verification (synthetic data)",
+  "note": "Targeted synthetic checks only; NOT E1/E2/E3 results and not training evidence.",
+  "residual_growth_alpha_one": {
+    "mode": "eval",
+    "depth_blocks": 4,
+    "alpha": 1.0,
+    "alpha_mode": "one",
+    "q0": 1.006735071883006,
+    "qL": 58.696726411285894,
+    "branch_msq": 1.728845160439276,
+    "numerical_failure": false,
+    "reason": null,
+    "c": 1.717279161841088,
+    "q_ratio": 58.304044480638815,
+    "growth_per_block": 2.763278580242466,
+    "theory_1_plus_c": 2.717279161841088,
+    "rel_err": 0.01692848458389946,
+    "threshold": 0.2,
+    "pass": true,
+    "criterion": "(qL/q0)^(1/L) vs 1+c, relative error <= 0.2"
+  },
+  "residual_growth_inv_sqrt": {
+    "mode": "eval",
+    "depth_blocks": 4,
+    "alpha": 0.5,
+    "alpha_mode": "inv_sqrt",
+    "q0": 1.0186811554612776,
+    "qL": 6.663930001286012,
+    "branch_msq": 2.064680555232147,
+    "numerical_failure": false,
+    "reason": null,
+    "c": 2.0268172667798314,
+    "q_ratio": 6.541723055894228,
+    "growth_per_block": null,
+    "theory_1_plus_c": null,
+    "rel_err": null,
+    "threshold": 9.107869532225296,
+    "pass": true,
+    "criterion": "qL/q0 <= 1.2*exp(c)"
+  },
+  "gaussian_underflow_chi": {
+    "width": 256,
+    "depth": 96,
+    "sigma": 0.02,
+    "theoretical_chi": 0.0512,
+    "chi": {
+      "chi_fwd": 0.05070737056270914,
+      "chi_bwd": null,
+      "layers_total": 96,
+      "layers_used": 23,
+      "layers_excluded": 73,
+      "reason": "delta_values_unavailable_or_nonpositive",
+      "q_first": 0.15656485257833597,
+      "q_last": 5.084617285862499e-30
+    },
+    "rel_err_fwd": 0.009621668697087199,
+    "pass_fwd_20pct": true,
+    "note_bwd": "chi_bwd not computable: delta mean squares underflow to 0 in float32 before the q<1e-30 cut; recorded as None with reason, not faked"
+  },
+  "numerical_failure_example": {
+    "summary": {
+      "rho_T": null,
+      "GI": null,
+      "AVD": null,
+      "max_zero_fraction": null,
+      "numerical_failure": true,
+      "invalid_reason": "numerical_failure",
+      "gradient_source": "label_free_probe"
+    }
+  }
+}

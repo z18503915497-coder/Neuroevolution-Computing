@@ -79,6 +79,13 @@ def _chi_check(config: dict, chi: dict) -> dict:
         else None
     )
     threshold = float(config.get("diagnostics", {}).get("chi_threshold", 0.2))
+    computable = rel_fwd is not None and rel_bwd is not None
+    if not computable:
+        status = "not_computable"
+    elif rel_fwd <= threshold and rel_bwd <= threshold:
+        status = "pass"
+    else:
+        status = "fail"
     return {
         "chi_theory": theory,
         "rel_err_fwd": rel_fwd,
@@ -86,6 +93,8 @@ def _chi_check(config: dict, chi: dict) -> dict:
         "threshold": threshold,
         "pass_fwd": rel_fwd is not None and rel_fwd <= threshold,
         "pass_bwd": rel_bwd is not None and rel_bwd <= threshold,
+        "status": status,
+        "reason": chi.get("reason"),
         "note": "acceptance applies to the largest profile depth; evaluate here per run",
     }
 

@@ -17,6 +17,8 @@ from src.diagnostics.trainability import (
     chi_estimates,
     gradient_imbalance,
     measure_forward_backward,
+    measure_loss_gradient,
+    measure_residual_growth,
     rho_T,
 )
 from src.models.deep_mlp import DeepMLP, init_linear, theoretical_chi
@@ -299,4 +301,168 @@ def test_gaussian_underflow_is_excluded_from_chi_tail():
     }
     chi = chi_estimates(activation_stats, delta_stats)
     assert chi["layers_used"] == 1
+    assert chi["layers_excluded"] == 2
+    assert chi["reason"] == "insufficient_valid_layers"
     assert chi["chi_fwd"] is None and chi["chi_bwd"] is None
+
+
+# ---------- Numerical failure invalidates derived metrics ----------
+
+def test_numerical_failure_invalidates_gi_avd():
+    torch.manual_seed(0)
+    model = DeepMLP(input_dim=16, width=8, depth=2, init="he")
+    inputs = torch.randn(8, 16)
+    targets = torch.randint(0, 10, (8,))
+    with torch.no_grad():
+        model.blocks[0][0].weight[0, 0] = float("nan")
+    measurement = measure_loss_gradient(model, inputs, targets)
+    summary = build_trainability_summary(measurement, loss_T=1.0)
+    assert summary["numerical_failure"] is True
+    assert summary["invalid_reason"] == "numerical_failure"
+    assert summary["GI"] is None
+    assert summary["AVD"] is None
+    assert summary["max_zero_fraction"] is None
+    nan_loss = build_trainability_summary(measurement, loss_T=float("nan"))
+    assert nan_loss["rho_T"] is None
+
+
+def test_chi_numerical_failure_returns_none_with_reason():
+    activation_stats = {
+        "h1": {"msq": 1.0, "var": 1.0, "zero_fraction": 0.0, "nonfinite_fraction": 0.5},
+        "h2": {"msq": 1.0, "var": 1.0, "zero_fraction": 0.0, "nonfinite_fraction": 0.0},
+    }
+    delta_stats = {"h1": {"msq_delta": 1.0, "nonfinite": True}, "h2": {"msq_delta": 1.0, "nonfinite": False}}
+    chi = chi_estimates(activation_stats, delta_stats)
+    assert chi["chi_fwd"] is None and chi["chi_bwd"] is None
+    assert chi["reason"] == "numerical_failure"
+    assert chi["layers_used"] == 0 and chi["layers_excluded"] == 2
+
+
+# ---------- Metric provenance: probe vs real training loss ----------
+
+def test_training_loss_gradient_source_and_rho():
+    torch.manual_seed(0)
+    model = DeepMLP(input_dim=32, width=16, depth=2, init="he")
+    inputs = torch.randn(8, 32)
+    targets = torch.randint(0, 10, (8,))
+    measurement = measure_loss_gradient(model, inputs, targets)
+    assert measurement["gradient_source"] == "train_loss_fixed_batch"
+    assert measurement["loss_info"]["kind"] == "train_loss_fixed_batch"
+    summary = build_trainability_summary(measurement, loss_T=math.log(10) * 0.3)
+    assert summary["gradient_source"] == "train_loss_fixed_batch"
+    assert abs(summary["rho_T"] - 0.3) < 1e-12
+    probe = measure_forward_backward(model, inputs, probe_seed=1)
+    probe_summary = build_trainability_summary(probe)
+    assert probe_summary["gradient_source"] == "label_free_probe"
+    assert probe_summary["rho_T"] is None
+
+
+def test_aggregate_invalidates_metrics_on_numerical_failure():
+    from src.engine.runner import _aggregate_trainability
+
+    pre = {"numerical_failure": False}
+    epoch_failed = [
+        {
+            "GI": 1.0,
+            "AVD": 0.5,
+            "max_zero_fraction": 0.1,
+            "max_saturated_fraction": None,
+            "numerical_failure": True,
+        }
+    ]
+    aggregated = _aggregate_trainability(pre, epoch_failed, float("nan"), 10)
+    assert aggregated["numerical_failure"] is True
+    assert aggregated["GI"] is None and aggregated["AVD"] is None
+    assert aggregated["max_zero_fraction"] is None
+    assert aggregated["rho_T"] is None
+
+    healthy = [
+        {
+            "GI": 1.0,
+            "AVD": 0.5,
+            "max_zero_fraction": 0.1,
+            "max_saturated_fraction": None,
+            "numerical_failure": False,
+        }
+    ]
+    ok = _aggregate_trainability(pre, healthy, math.log(10), 10)
+    assert ok["numerical_failure"] is False
+    assert ok["GI"] == 1.0 and ok["AVD"] == 0.5
+    assert ok["rho_T"] == pytest.approx(1.0)
+    assert ok["gradient_source"] == "train_loss_fixed_batch"
+
+
+def test_fixed_subset_ce_reads_only_the_given_dataset():
+    from src.engine.runner import _fixed_subset_ce
+
+    class CountingDataset(torch.utils.data.Dataset):
+        def __init__(self, n=64):
+            self.n = n
+            self.accessed = 0
+
+        def __len__(self):
+            return self.n
+
+        def __getitem__(self, index):
+            self.accessed += 1
+            return torch.zeros(1, 28, 28), index % 10
+
+    model = DeepMLP(input_dim=784, width=8, depth=1, init="he")
+    dataset = CountingDataset(64)
+    loss = _fixed_subset_ce(
+        model, dataset, torch.device("cpu"), nn.CrossEntropyLoss(), max_samples=10, batch_size=256
+    )
+    assert math.isfinite(loss)
+    assert dataset.accessed == 10
+
+
+# ---------- E2 residual growth measurement ----------
+
+def test_residual_growth_alpha_one():
+    torch.manual_seed(0)
+    model = ResidualMLP(input_dim=784, num_classes=10, width=64, depth=4, init="he", residual_alpha="one")
+    growth = measure_residual_growth(model, torch.randn(64, 1, 28, 28))
+    assert growth["mode"] == "eval"
+    assert growth["depth_blocks"] == 4
+    assert growth["alpha"] == 1.0
+    assert growth["alpha_mode"] == "one"
+    assert growth["numerical_failure"] is False
+    assert growth["q0"] is not None and growth["qL"] is not None
+    assert growth["c"] is not None and growth["c"] > 0
+    assert growth["growth_per_block"] is not None
+    assert growth["theory_1_plus_c"] == pytest.approx(1.0 + growth["c"])
+    assert growth["rel_err"] is not None and growth["rel_err"] <= 0.2
+    assert growth["pass"] is True
+    assert growth["threshold"] == 0.2
+
+
+def test_residual_growth_inv_sqrt():
+    torch.manual_seed(0)
+    model = ResidualMLP(
+        input_dim=784, num_classes=10, width=64, depth=4, init="he", residual_alpha="inv_sqrt"
+    )
+    growth = measure_residual_growth(model, torch.randn(64, 1, 28, 28))
+    assert growth["alpha"] == pytest.approx(0.5)
+    assert growth["alpha_mode"] == "inv_sqrt"
+    assert growth["q_ratio"] is not None
+    assert growth["threshold"] == pytest.approx(1.2 * math.exp(growth["c"]))
+    assert growth["q_ratio"] <= growth["threshold"]
+    assert growth["pass"] is True
+
+
+def test_residual_growth_nan_is_recorded_not_faked():
+    torch.manual_seed(0)
+    model = ResidualMLP(input_dim=784, num_classes=10, width=32, depth=2, init="he", residual_alpha="one")
+    with torch.no_grad():
+        model.blocks[0].branch[0].weight[0, 0] = float("nan")
+    growth = measure_residual_growth(model, torch.randn(16, 1, 28, 28))
+    assert growth["numerical_failure"] is True
+    assert growth["reason"] == "non_finite_activation"
+    assert growth["q0"] is None and growth["qL"] is None and growth["c"] is None
+    assert growth["pass"] is None
+
+
+def test_residual_growth_requires_residual_model():
+    model = DeepMLP(input_dim=784, width=16, depth=2)
+    with pytest.raises(TypeError):
+        measure_residual_growth(model, torch.randn(8, 1, 28, 28))
