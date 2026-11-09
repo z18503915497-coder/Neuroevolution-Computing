@@ -105,6 +105,7 @@ def run_training(
     config_path: str | None = None,
     overrides: list[str] | None = None,
     resume: str | None = None,
+    stop_after_epoch: int | None = None,
 ) -> dict:
     seed = int(config["experiment"]["seed"])
     deterministic = bool(config["experiment"].get("deterministic", True))
@@ -155,6 +156,7 @@ def run_training(
     )
     manifest["config_path"] = config_path
     manifest["overrides"] = overrides or []
+    manifest["execution"] = {"stop_after_epoch": stop_after_epoch}
     write_manifest(run_dir, manifest)
     write_environment(run_dir, device)
     write_git_artifacts(run_dir, git_state)
@@ -207,6 +209,11 @@ def run_training(
         )
 
     epochs = int(config["train"]["epochs"])
+    if stop_after_epoch is not None and not (start_epoch <= stop_after_epoch < epochs):
+        raise ValueError(
+            f"stop_after_epoch must be in [{start_epoch}, {epochs - 1}], got {stop_after_epoch}"
+        )
+    stopped = False
     records: list[dict] = []
     steps_path = run_dir / "train_steps.jsonl"
     first_batch_path = run_dir / "first_batch.json"
@@ -297,6 +304,9 @@ def run_training(
             f"val_acc={val_metrics['accuracy']:.4f} lr={lr:.6g} time={epoch_time:.1f}s",
             flush=True,
         )
+        if stop_after_epoch is not None and epoch >= stop_after_epoch:
+            stopped = True
+            break
 
     if evaluate_test:
         if best_path.is_file():
@@ -336,7 +346,9 @@ def run_training(
         },
     }
     summary = {
-        "status": "completed",
+        "status": "stopped" if stopped else "completed",
+        "stop_after_epoch": stop_after_epoch,
+        "stopped_after_epoch": last_epoch if stopped else None,
         "run_id": run_id,
         "exp_id": exp_id,
         "profile": config.get("profile", {}),

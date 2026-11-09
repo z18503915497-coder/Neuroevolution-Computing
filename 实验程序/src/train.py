@@ -12,6 +12,7 @@ def main() -> None:
     parser.add_argument("--config", required=True)
     parser.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
     parser.add_argument("--resume", default=None)
+    parser.add_argument("--stop-after-epoch", type=int, default=None)
     args = parser.parse_args()
 
     config = load_config(args.config, args.set)
@@ -20,6 +21,7 @@ def main() -> None:
         config_path=args.config,
         overrides=args.set,
         resume=args.resume,
+        stop_after_epoch=args.stop_after_epoch,
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2), flush=True)
 
