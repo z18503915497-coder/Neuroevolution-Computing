@@ -1,0 +1,241 @@
+{
+  "stage": "E1 read-only consistency check",
+  "checks": [
+    {
+      "check": "three depth-96 probe runs found (e323b36)",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "check": "d96-gaussian: run_id dir/manifest/summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-gaussian: exp_id manifest==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-gaussian: config_hash manifest==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-gaussian: git commit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-gaussian: git dirty false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-gaussian: seed",
+      "ok": true,
+      "detail": "1355489063"
+    },
+    {
+      "check": "d96-gaussian: data fingerprint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-gaussian: probe seed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-gaussian: probe batch 128",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-gaussian: chi probe.json==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-gaussian: chi_check probe.json==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-he: run_id dir/manifest/summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-he: exp_id manifest==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-he: config_hash manifest==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-he: git commit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-he: git dirty false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-he: seed",
+      "ok": true,
+      "detail": "1355489063"
+    },
+    {
+      "check": "d96-he: data fingerprint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-he: probe seed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-he: probe batch 128",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-he: chi probe.json==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-he: chi_check probe.json==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-xavier: run_id dir/manifest/summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-xavier: exp_id manifest==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-xavier: config_hash manifest==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-xavier: git commit",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-xavier: git dirty false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-xavier: seed",
+      "ok": true,
+      "detail": "1355489063"
+    },
+    {
+      "check": "d96-xavier: data fingerprint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-xavier: probe seed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-xavier: probe batch 128",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-xavier: chi probe.json==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "d96-xavier: chi_check probe.json==summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: run_id dir/manifest/summary",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: exp_id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: config_hash",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: git commit",
+      "ok": true,
+      "detail": "e323b3610c674ae476dde2c1713cf5a4b0affd02"
+    },
+    {
+      "check": "boundary-d96: commit e323b36 clean",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: seed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: data fingerprint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: optimizer/lr in config",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: batch/epochs in config",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: num_workers 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: post probe seed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: pre chi summary==json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "boundary-d96: post chi summary==json",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "all_ok": true
+}

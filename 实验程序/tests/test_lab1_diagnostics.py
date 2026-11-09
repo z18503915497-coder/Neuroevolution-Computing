@@ -425,6 +425,82 @@ def test_gi_uses_layer_medians_not_epoch_gi_median():
     assert aggregated["GI_layer_medians"] == {"h1": pytest.approx(50.5), "h2": pytest.approx(50.5)}
 
 
+def test_gi_missing_layer_g_l_returns_null_with_reason():
+    from src.engine.runner import _aggregate_trainability
+
+    epochs = [
+        {
+            "GI": 1.0,
+            "AVD": 0.5,
+            "max_zero_fraction": 0.1,
+            "max_saturated_fraction": None,
+            "numerical_failure": False,
+        }
+    ]
+    aggregated = _aggregate_trainability({"numerical_failure": False}, epochs, math.log(10), 10)
+    assert aggregated["GI"] is None
+    assert aggregated["GI_method"] == "unavailable_missing_layer_g_l"
+    assert aggregated["GI_unavailable_reason"]
+    assert aggregated["GI_per_epoch_median"] == 1.0
+
+
+def test_boundary_report_reads_training_settings_from_run_config(tmp_path):
+    import json as jsonlib
+
+    from src.e1_report import boundary_report
+    from src.utils import save_yaml
+
+    run_id = "RUN-BOUNDARY-TEST"
+    run_dir = tmp_path / run_id
+    run_dir.mkdir()
+    chi = {
+        "chi_fwd": 1.0,
+        "chi_bwd": 1.0,
+        "layers_total": 2,
+        "layers_used": 2,
+        "layers_excluded": 0,
+        "reason": None,
+    }
+    summary = {
+        "run_id": run_id,
+        "git": {"dirty": False},
+        "epochs_completed": 1,
+        "final_val_accuracy": 0.4,
+        "final_val_loss": 1.5,
+        "trainability": {"rho_T": 0.7, "numerical_failure": False},
+        "probe_pre_training": {"chi": chi},
+        "probe_post_training": {"chi": chi},
+        "chi_comparison": {"chi_fwd_pre": 1.0, "chi_fwd_post": 1.0},
+    }
+    (run_dir / "summary.json").write_text(jsonlib.dumps(summary), encoding="utf-8")
+    save_yaml(
+        run_dir / "config.resolved.yaml",
+        {
+            "optimizer": {"name": "sgd_momentum", "lr": 0.003, "weight_decay": 0.0001, "momentum": 0.9},
+            "train": {"batch_size": 64, "epochs": 1},
+            "experiment": {"seed": 7, "num_threads": 2},
+            "data": {"num_workers": 0},
+        },
+    )
+    measurement = {"activations": {"h1": {"msq": 1.0}, "h2": {"msq": 2.0}}}
+    (run_dir / "trainability_pre.json").write_text(
+        jsonlib.dumps({"measurement": measurement}), encoding="utf-8"
+    )
+    (run_dir / "probe_post_training.json").write_text(
+        jsonlib.dumps({"measurement": measurement}), encoding="utf-8"
+    )
+    record = boundary_report(run_id, tmp_path, tmp_path / "analysis")
+    training = record["training"]
+    assert training["optimizer"] == "sgd_momentum"
+    assert training["lr"] == 0.003
+    assert training["batch_size"] == 64
+    assert training["epochs"] == 1
+    assert training["seed"] == 7
+    assert training["num_threads"] == 2
+    assert training["source"] == "run config.resolved.yaml"
+    assert (tmp_path / "analysis" / "E1_boundary.json").is_file()
+
+
 def test_chi_comparison_reports_pre_post_and_computability():
     from src.engine.runner import _chi_comparison
 

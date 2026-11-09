@@ -182,13 +182,19 @@ def _aggregate_trainability(
     if layer_medians:
         gi_value = None if numerical else gradient_imbalance(layer_medians)
         gi_method = "layer_median_then_GI"
+        gi_reason = None
     else:
-        gi_value = None if numerical else _median(gis)
-        gi_method = "epoch_GI_median_fallback" if gis else "not_available"
+        gi_value = None
+        gi_method = "unavailable_missing_layer_g_l"
+        gi_reason = (
+            "per-layer g_l is missing or non-finite; formal GI is not computed. "
+            "GI_per_epoch_median is kept only as an auxiliary statistic and does not replace GI."
+        )
     return {
         "rho_T": rho_value,
         "GI": gi_value,
         "GI_method": gi_method,
+        "GI_unavailable_reason": gi_reason,
         "GI_per_epoch_median": _median(gis),
         "GI_layer_medians": layer_medians,
         "AVD": None if numerical else _median(avds),

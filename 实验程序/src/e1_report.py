@@ -167,6 +167,7 @@ def boundary_report(run_id: str, runs_root: Path, out_dir: Path) -> dict:
     summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
     if bool(summary.get("git", {}).get("dirty", True)):
         raise SystemExit(f"boundary run is not from a clean git state: {run_id}")
+    config = load_yaml(run_dir / "config.resolved.yaml")
     pre = json.loads((run_dir / "trainability_pre.json").read_text(encoding="utf-8"))
     post = json.loads((run_dir / "probe_post_training.json").read_text(encoding="utf-8"))
     pre_act = pre["measurement"]["activations"]
@@ -207,10 +208,16 @@ def boundary_report(run_id: str, runs_root: Path, out_dir: Path) -> dict:
         "post_chi": summary["probe_post_training"]["chi"],
         "chi_comparison": summary["chi_comparison"],
         "training": {
-            "optimizer": "adamw",
-            "lr": 0.001,
-            "batch_size": 128,
-            "epochs": 1,
+            "optimizer": config["optimizer"]["name"],
+            "lr": float(config["optimizer"]["lr"]),
+            "weight_decay": float(config["optimizer"].get("weight_decay", 0.0)),
+            "momentum": config["optimizer"].get("momentum"),
+            "batch_size": int(config["train"]["batch_size"]),
+            "epochs": int(config["train"]["epochs"]),
+            "seed": int(config["experiment"]["seed"]),
+            "num_threads": config["experiment"].get("num_threads"),
+            "num_workers": int(config["data"].get("num_workers", 0)),
+            "source": "run config.resolved.yaml",
         },
         "plot": relative_path(path),
     }
