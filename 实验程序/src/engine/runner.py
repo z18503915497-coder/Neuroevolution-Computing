@@ -208,6 +208,8 @@ def run_training(
 
     epochs = int(config["train"]["epochs"])
     records: list[dict] = []
+    steps_path = run_dir / "train_steps.jsonl"
+    first_batch_path = run_dir / "first_batch.json"
     total_start = time.perf_counter()
     for epoch in range(start_epoch, epochs + 1):
         epoch_start = time.perf_counter()
@@ -221,6 +223,9 @@ def run_training(
             amp=amp,
             scaler=scaler,
             log_every=int(config["train"].get("log_every", 0)),
+            epoch=epoch,
+            step_log_path=steps_path,
+            batch_checksum_path=first_batch_path,
         )
         val_metrics = evaluate_model(model, loaders["val"], device, criterion)
         lr = float(optimizer.param_groups[0]["lr"])
@@ -363,6 +368,10 @@ def run_training(
         },
         "run_dir": relative_path(run_dir),
         "summary_path": relative_path(run_dir / "summary.json"),
+        "evidence": {
+            "train_steps": relative_path(steps_path),
+            "first_batch": relative_path(first_batch_path),
+        },
     }
     save_json(run_dir / "summary.json", summary)
     _save_loss_plot(run_dir / "plots" / "loss_curve.png", records)
