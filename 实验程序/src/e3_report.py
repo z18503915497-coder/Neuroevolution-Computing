@@ -278,16 +278,28 @@ def main() -> None:
     decision = e3_decision([d["delta"] for d in diffs])
 
     prereg_time = git_commit_time(args.git_commit)
-    first_created = min(run["summary"].get("created_at") or "" for run in runs)
+    first_created = min(run["manifest"].get("created_at") or "" for run in runs)
+
+    def _parse_time(value: str | None):
+        if not value:
+            return None
+        try:
+            return datetime.fromisoformat(value)
+        except ValueError:
+            return None
+
+    prereg_dt = _parse_time(prereg_time)
+    first_dt = _parse_time(first_created)
+    prereg_before_runs = (
+        prereg_dt is not None and first_dt is not None and prereg_dt <= first_dt
+    )
     record = {
         "stage": "Lab 1 E3 main comparison",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "preregistration_commit": args.git_commit,
         "preregistration_commit_time": prereg_time,
         "first_run_created_at": first_created,
-        "preregistration_before_runs": (
-            prereg_time is not None and first_created and prereg_time <= first_created
-        ),
+        "preregistration_before_runs": prereg_before_runs,
         "hypothesis_path": "实验程序/hypothesis.md",
         "config_A": "ResidualMLP depth=24 residual_alpha=inv_sqrt (alpha=1/sqrt(24))",
         "config_B": "ResidualMLP depth=24 residual_alpha=one (alpha=1)",
