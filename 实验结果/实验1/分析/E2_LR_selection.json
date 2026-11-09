@@ -1,0 +1,83 @@
+{
+  "stage": "Lab 1 E2 learning-rate selection",
+  "git_commit": "34df3f09fac7fe1e497930e35bc9f7b721193d92",
+  "rule": "highest final val accuracy; tie -> lower final val loss; tie -> smaller LR; numerical-failure candidates excluded",
+  "candidates": [
+    {
+      "lr": 0.001,
+      "run_id": "e9c75693638cf8da68a8a14e71cc5294eee05d5cae1b14b79caca19b36e9c0d0_20261109T161031Z_7c392f91",
+      "exp_id": "e9c75693638cf8da68a8a14e71cc5294eee05d5cae1b14b79caca19b36e9c0d0",
+      "final_val_accuracy": 0.859,
+      "final_val_loss": 0.38762449264526366,
+      "best_val_accuracy": 0.8598,
+      "epochs_completed": 3,
+      "status": "completed",
+      "numerical_failure": false,
+      "train_time_sec": 24.3615099999588,
+      "commit": "34df3f09fac7fe1e497930e35bc9f7b721193d92"
+    },
+    {
+      "lr": 0.003,
+      "run_id": "23b1430dacb5f09e53a822a4e5dd2d0c90cec873911573893bafa84a28368b33_20261109T161100Z_426f6d76",
+      "exp_id": "23b1430dacb5f09e53a822a4e5dd2d0c90cec873911573893bafa84a28368b33",
+      "final_val_accuracy": 0.8474,
+      "final_val_loss": 0.4342570907592773,
+      "best_val_accuracy": 0.8474,
+      "epochs_completed": 3,
+      "status": "completed",
+      "numerical_failure": false,
+      "train_time_sec": 35.341017599916086,
+      "commit": "34df3f09fac7fe1e497930e35bc9f7b721193d92"
+    },
+    {
+      "lr": 0.01,
+      "run_id": "3a75af6e6592cf4e5a9e87b250445d0418e9fba16b87837102e38fbafbd4727c_20261109T161139Z_291d8f44",
+      "exp_id": "3a75af6e6592cf4e5a9e87b250445d0418e9fba16b87837102e38fbafbd4727c",
+      "final_val_accuracy": 0.8196,
+      "final_val_loss": 0.5436293153762818,
+      "best_val_accuracy": 0.829,
+      "epochs_completed": 3,
+      "status": "completed",
+      "numerical_failure": false,
+      "train_time_sec": 26.931167300092056,
+      "commit": "34df3f09fac7fe1e497930e35bc9f7b721193d92"
+    },
+    {
+      "lr": 0.03,
+      "run_id": "d2e88a0fa1c985496f190c06fb922a2e708a642fd3f65af919d5ef53ae6dceb5_20261109T161210Z_92c15bc4",
+      "exp_id": "d2e88a0fa1c985496f190c06fb922a2e708a642fd3f65af919d5ef53ae6dceb5",
+      "final_val_accuracy": 0.1,
+      "final_val_loss": 2.303668881225586,
+      "best_val_accuracy": 0.6898,
+      "epochs_completed": 3,
+      "status": "completed",
+      "numerical_failure": false,
+      "train_time_sec": 32.40567250002641,
+      "commit": "34df3f09fac7fe1e497930e35bc9f7b721193d92"
+    },
+    {
+      "lr": 0.1,
+      "run_id": "1f8d9def8f77fdd8bf1a19c512ead48b4134409bcfa6d40417aac6658cd20eb9_20261109T161246Z_a2f1d5b0",
+      "exp_id": "1f8d9def8f77fdd8bf1a19c512ead48b4134409bcfa6d40417aac6658cd20eb9",
+      "final_val_accuracy": 0.1,
+      "final_val_loss": 2.3069590419769286,
+      "best_val_accuracy": 0.1,
+      "epochs_completed": 3,
+      "status": "completed",
+      "numerical_failure": false,
+      "train_time_sec": 27.434781400021166,
+      "commit": "34df3f09fac7fe1e497930e35bc9f7b721193d92"
+    }
+  ],
+  "selected_lr": 0.001,
+  "selected_run_id": "e9c75693638cf8da68a8a14e71cc5294eee05d5cae1b14b79caca19b36e9c0d0_20261109T161031Z_7c392f91",
+  "selected_reason": "highest final val accuracy 0.859000 (loss 0.387624) among 5 eligible candidates",
+  "test_or_cal_used": false,
+  "grid": [
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1
+  ]
+}

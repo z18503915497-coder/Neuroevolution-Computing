@@ -43,7 +43,8 @@ model:
 optimizer:
   # Lab 1 profile selects the optimizer via lab1_optimizer (adamw for P0de9b5).
   name: adamw
-  lr: 0.01
+  # Frozen after the 5-candidate E2 LR experiment (2026-11-09), see E2_LR_selection.json.
+  lr: 0.001
   weight_decay: 0.0
   momentum: 0.9
 
