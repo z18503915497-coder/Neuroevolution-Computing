@@ -13,6 +13,8 @@ from ..data import cifar10 as _cifar10
 from ..data import fashion_mnist as _fashion_mnist
 from ..diagnostics.trainability import (
     build_trainability_summary,
+    chi_estimates,
+    gradient_imbalance,
     measure_forward_backward,
     measure_loss_gradient,
     measure_residual_growth,
@@ -150,6 +152,16 @@ def _median(values: list[float | None]) -> float | None:
     return (finite[middle - 1] + finite[middle]) / 2.0
 
 
+def _median_layer_g(epoch_summaries: list[dict]) -> dict[str, float]:
+    """Median of each layer's g_l across epoch measurements (PDF 1.15)."""
+    layer_values: dict[str, list[float]] = {}
+    for summary in epoch_summaries:
+        for name, value in (summary.get("layer_g_l") or {}).items():
+            if value is not None and math.isfinite(float(value)):
+                layer_values.setdefault(name, []).append(float(value))
+    return {name: _median(values) for name, values in layer_values.items()}
+
+
 def _aggregate_trainability(
     pre: dict | None,
     epoch_summaries: list[dict],
@@ -166,9 +178,19 @@ def _aggregate_trainability(
     zero_values = [float(v) for v in zeros if v is not None]
     saturated_values = [float(v) for v in saturated if v is not None]
     rho_value = rho_T(loss_T, num_classes) if math.isfinite(float(loss_T)) else None
+    layer_medians = _median_layer_g(epoch_summaries)
+    if layer_medians:
+        gi_value = None if numerical else gradient_imbalance(layer_medians)
+        gi_method = "layer_median_then_GI"
+    else:
+        gi_value = None if numerical else _median(gis)
+        gi_method = "epoch_GI_median_fallback" if gis else "not_available"
     return {
         "rho_T": rho_value,
-        "GI": None if numerical else _median(gis),
+        "GI": gi_value,
+        "GI_method": gi_method,
+        "GI_per_epoch_median": _median(gis),
+        "GI_layer_medians": layer_medians,
         "AVD": None if numerical else _median(avds),
         "max_zero_fraction": None if numerical else (max(zero_values) if zero_values else None),
         "max_saturated_fraction": (
@@ -177,11 +199,40 @@ def _aggregate_trainability(
         "numerical_failure": numerical,
         "invalid_reason": "numerical_failure" if numerical else None,
         "gradient_source": "train_loss_fixed_batch",
-        "aggregation": "GI/AVD = median over per-epoch measurements; zero/saturated = max over measurements",
+        "aggregation": "GI = per-layer median g_l across epoch measurements, then formula (1.16); AVD = median over per-epoch AVD; zero/saturated = max over measurements",
         "rho_T_source": "cross-entropy on fixed training subset after training (no test/cal)",
-        "GI_source": "per-epoch g_l from the real supervised train-loss gradient on a fixed labeled batch; median over epochs",
+        "GI_source": "per-epoch g_l from the real supervised train-loss gradient on a fixed labeled batch; per-layer median over epochs before GI",
         "AVD_source": "per-epoch activation variance from the same fixed labeled-batch forward; median over epochs",
         "epochs_measured": len(epoch_summaries),
+    }
+
+
+def _chi_comparison(pre_chi: dict | None, post_chi: dict | None) -> dict:
+    pre_chi = pre_chi or {}
+    post_chi = post_chi or {}
+
+    def pair(key: str):
+        before = pre_chi.get(key)
+        after = post_chi.get(key)
+        relative = None
+        if before is not None and after is not None and float(before) != 0:
+            relative = abs(float(after) - float(before)) / abs(float(before))
+        return before, after, relative
+
+    fwd_pre, fwd_post, fwd_rel = pair("chi_fwd")
+    bwd_pre, bwd_post, bwd_rel = pair("chi_bwd")
+    return {
+        "chi_fwd_pre": fwd_pre,
+        "chi_fwd_post": fwd_post,
+        "rel_change_fwd": fwd_rel,
+        "chi_bwd_pre": bwd_pre,
+        "chi_bwd_post": bwd_post,
+        "rel_change_bwd": bwd_rel,
+        "computable_pre": fwd_pre is not None and bwd_pre is not None,
+        "computable_post": fwd_post is not None and bwd_post is not None,
+        "reason_pre": pre_chi.get("reason"),
+        "reason_post": post_chi.get("reason"),
+        "source": "label-free probe (1.18), identical fixed inputs/u/seed, eval mode",
     }
 
 
@@ -292,6 +343,7 @@ def run_training(
             "pre_training_measurement": "label-free probe (1.18) on the fixed probe batch; structural diagnostics only",
             "epoch_measurement": "real supervised cross-entropy gradient and forward activations on the fixed labeled batch; source for GI/AVD/g_l",
             "loss_T_measurement": "cross-entropy on the first N samples of the training subset after training; source for rho_T",
+            "post_training_measurement": "label-free probe (1.18) repeated after training with identical inputs/u/seed/eval mode; source for post-training chi",
             "loss_subset_size": int(diag_cfg.get("loss_subset_size", 2000)),
             "residual_growth_measurement": "stem output q0, first-branch F(h0) and last-block qL, eval mode (E2)",
         }
@@ -302,6 +354,7 @@ def run_training(
     probe_inputs = None
     probe_targets = None
     pre_trainability = None
+    pre_chi = None
     residual_growth = None
     epoch_trainabilities: list[dict] = []
     trainability_steps_path = run_dir / "trainability_steps.jsonl"
@@ -312,6 +365,7 @@ def run_training(
         model.eval()
         pre_measurement = measure_forward_backward(model, probe_inputs, probe_seed=probe_seed)
         pre_trainability = build_trainability_summary(pre_measurement)
+        pre_chi = chi_estimates(pre_measurement["activations"], pre_measurement["delta"])
         save_json(
             run_dir / "trainability_pre.json",
             {
@@ -319,6 +373,7 @@ def run_training(
                 "probe_seed": probe_seed,
                 "probe_batch_size": probe_batch_size,
                 "gradient_source": "label_free_probe",
+                "chi": pre_chi,
                 "measurement": pre_measurement,
                 "summary": pre_trainability,
             },
@@ -552,6 +607,8 @@ def run_training(
             break
 
     final_trainability = None
+    post_chi = None
+    post_probe_summary = None
     if diag_enabled:
         loss_T = _fixed_subset_ce(
             model,
@@ -576,6 +633,29 @@ def run_training(
             },
         )
         print(f"trainability: {json.dumps(final_trainability, ensure_ascii=False)}", flush=True)
+
+        # Post-training label-free probe (1.18): identical inputs, u, seed and eval mode.
+        model.eval()
+        post_measurement = measure_forward_backward(model, probe_inputs, probe_seed=probe_seed)
+        post_chi = chi_estimates(post_measurement["activations"], post_measurement["delta"])
+        post_probe_summary = build_trainability_summary(post_measurement)
+        save_json(
+            run_dir / "probe_post_training.json",
+            {
+                "mode": "eval",
+                "probe_seed": probe_seed,
+                "probe_batch_size": probe_batch_size,
+                "same_probe_inputs": True,
+                "gradient_source": "label_free_probe",
+                "chi": post_chi,
+                "summary": post_probe_summary,
+                "measurement": post_measurement,
+            },
+        )
+        print(
+            f"probe_post_training chi: {json.dumps(post_chi, ensure_ascii=False)}",
+            flush=True,
+        )
 
     if evaluate_test:
         if best_path.is_file():
@@ -660,6 +740,21 @@ def run_training(
         summary["evidence"]["trainability_steps"] = relative_path(trainability_steps_path)
         summary["evidence"]["trainability_pre"] = relative_path(run_dir / "trainability_pre.json")
         summary["evidence"]["trainability_final"] = relative_path(run_dir / "trainability_final.json")
+        summary["probe_pre_training"] = {
+            "mode": "eval",
+            "probe_seed": probe_seed,
+            "chi": pre_chi,
+        }
+        summary["probe_post_training"] = {
+            "mode": "eval",
+            "probe_seed": probe_seed,
+            "same_probe_inputs": True,
+            "chi": post_chi,
+        }
+        summary["chi_comparison"] = _chi_comparison(pre_chi, post_chi)
+        summary["evidence"]["probe_post_training"] = relative_path(
+            run_dir / "probe_post_training.json"
+        )
         if residual_growth is not None:
             summary["residual_growth"] = residual_growth
             summary["evidence"]["residual_growth"] = relative_path(run_dir / "residual_growth.json")

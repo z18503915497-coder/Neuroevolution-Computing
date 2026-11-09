@@ -383,13 +383,61 @@ def test_aggregate_invalidates_metrics_on_numerical_failure():
             "max_zero_fraction": 0.1,
             "max_saturated_fraction": None,
             "numerical_failure": False,
+            "layer_g_l": {"h1": 1.0, "h2": 10.0},
         }
     ]
     ok = _aggregate_trainability(pre, healthy, math.log(10), 10)
     assert ok["numerical_failure"] is False
-    assert ok["GI"] == 1.0 and ok["AVD"] == 0.5
+    assert ok["GI"] == pytest.approx(1.0)
+    assert ok["GI_method"] == "layer_median_then_GI"
+    assert ok["AVD"] == 0.5
     assert ok["rho_T"] == pytest.approx(1.0)
     assert ok["gradient_source"] == "train_loss_fixed_batch"
+
+
+def test_gi_uses_layer_medians_not_epoch_gi_median():
+    from src.engine.runner import _aggregate_trainability
+
+    pre = {"numerical_failure": False}
+    epochs = [
+        {
+            "GI": 2.0,
+            "AVD": 0.5,
+            "max_zero_fraction": 0.1,
+            "max_saturated_fraction": None,
+            "numerical_failure": False,
+            "layer_g_l": {"h1": 1.0, "h2": 100.0},
+        },
+        {
+            "GI": 2.0,
+            "AVD": 0.6,
+            "max_zero_fraction": 0.2,
+            "max_saturated_fraction": None,
+            "numerical_failure": False,
+            "layer_g_l": {"h1": 100.0, "h2": 1.0},
+        },
+    ]
+    aggregated = _aggregate_trainability(pre, epochs, math.log(10), 10)
+    # Per-layer medians: h1 = h2 = 50.5 -> GI = 0; median(epoch GI) = 2.
+    assert aggregated["GI"] == pytest.approx(0.0, abs=1e-9)
+    assert aggregated["GI_method"] == "layer_median_then_GI"
+    assert aggregated["GI_per_epoch_median"] == pytest.approx(2.0)
+    assert aggregated["GI_layer_medians"] == {"h1": pytest.approx(50.5), "h2": pytest.approx(50.5)}
+
+
+def test_chi_comparison_reports_pre_post_and_computability():
+    from src.engine.runner import _chi_comparison
+
+    pre = {"chi_fwd": 1.0, "chi_bwd": 0.9, "reason": None}
+    post = {"chi_fwd": 1.2, "chi_bwd": None, "reason": "delta_values_unavailable_or_nonpositive"}
+    comparison = _chi_comparison(pre, post)
+    assert comparison["chi_fwd_pre"] == 1.0 and comparison["chi_fwd_post"] == 1.2
+    assert comparison["rel_change_fwd"] == pytest.approx(0.2)
+    assert comparison["chi_bwd_pre"] == 0.9 and comparison["chi_bwd_post"] is None
+    assert comparison["rel_change_bwd"] is None
+    assert comparison["computable_pre"] is True
+    assert comparison["computable_post"] is False
+    assert comparison["reason_post"] == "delta_values_unavailable_or_nonpositive"
 
 
 def test_fixed_subset_ce_reads_only_the_given_dataset():
