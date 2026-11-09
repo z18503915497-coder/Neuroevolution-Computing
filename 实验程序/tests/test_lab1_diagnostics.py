@@ -284,6 +284,7 @@ def test_lab1_profile_applies_and_keeps_configured_width(tmp_path):
     assert config["profile"]["lab1_depths"] == profile["profile"]["lab1_depths"]
     assert config["profile"]["lab1_bad_sigma"] == profile["profile"]["lab1_bad_sigma"]
     assert config["profile"]["lab1_optimizer"] == profile["profile"]["lab1_optimizer"]
+    assert config["optimizer"]["name"] == profile["profile"]["lab1_optimizer"]
     assert int(config["model"]["width"]) == 256
     assert int(config["model"]["depth"]) == 8
 

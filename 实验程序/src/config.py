@@ -74,6 +74,8 @@ def apply_profile(config: dict, profile: dict) -> dict:
     popt = profile.get("optimizer", {})
     if "name" in popt:
         config["optimizer"]["name"] = str(popt["name"])
+    if "lab1_optimizer" in profile:
+        config.setdefault("optimizer", {})["name"] = str(profile["lab1_optimizer"])
 
     psched = profile.get("scheduler", {})
     if "name" in psched:

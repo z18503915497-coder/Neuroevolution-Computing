@@ -41,7 +41,8 @@ model:
   residual_alpha: one
 
 optimizer:
-  name: sgd_momentum
+  # Lab 1 profile selects the optimizer via lab1_optimizer (adamw for P0de9b5).
+  name: adamw
   lr: 0.01
   weight_decay: 0.0
   momentum: 0.9
