@@ -1,0 +1,50 @@
+{
+  "run_id": "889bec663225ecba54ba20e5ef662509f9c87906b883c7a79d484b015fd9eafe_20261109T155726Z_52024512",
+  "run_dir": "实验结果/实验1/889bec663225ecba54ba20e5ef662509f9c87906b883c7a79d484b015fd9eafe_20261109T155726Z_52024512",
+  "epochs": 1,
+  "final_val_accuracy": 0.393,
+  "final_val_loss": 1.6099537242889403,
+  "rho_T": 0.6857977117193186,
+  "rho_T_status": "borderline",
+  "numerical_failure": false,
+  "pre_chi": {
+    "chi_fwd": 1.2755984839115284,
+    "chi_bwd": 1.2880064684625288,
+    "layers_total": 96,
+    "layers_used": 96,
+    "layers_excluded": 0,
+    "q_first": 4.45418055929654,
+    "q_last": 49158348707.59279,
+    "reason": null
+  },
+  "post_chi": {
+    "chi_fwd": 1.013305826808692,
+    "chi_bwd": 1.0195260920685323,
+    "layers_total": 96,
+    "layers_used": 96,
+    "layers_excluded": 0,
+    "q_first": 4.690748872904072,
+    "q_last": 16.466203599979185,
+    "reason": null
+  },
+  "chi_comparison": {
+    "chi_fwd_pre": 1.2755984839115284,
+    "chi_fwd_post": 1.013305826808692,
+    "rel_change_fwd": 0.20562321170101686,
+    "chi_bwd_pre": 1.2880064684625288,
+    "chi_bwd_post": 1.0195260920685323,
+    "rel_change_bwd": 0.20844645036175702,
+    "computable_pre": true,
+    "computable_post": true,
+    "reason_pre": null,
+    "reason_post": null,
+    "source": "label-free probe (1.18), identical fixed inputs/u/seed, eval mode"
+  },
+  "training": {
+    "optimizer": "adamw",
+    "lr": 0.001,
+    "batch_size": 128,
+    "epochs": 1
+  },
+  "plot": "实验结果/实验1/分析/E1_boundary_gaussian_d96.png"
+}
