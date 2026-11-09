@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import argparse
+import getpass
 import hashlib
+import sys
 from pathlib import Path
 
 from .utils import PROGRAM_ROOT, save_yaml
@@ -18,6 +20,10 @@ PROFILE_BATCH_SIZES = [
     [1, 8, 32, 128],
     [1, 16, 64, 256],
 ]
+
+LAB1_DEPTHS = [[4, 16, 32, 64], [8, 24, 48, 96]]
+LAB1_BAD_SIGMAS = [0.02, 0.05, 0.10]
+LAB1_OPTIMIZERS = ["sgd_momentum", "adamw"]
 
 
 def generate_profile(student_id: str) -> dict:
@@ -56,12 +62,85 @@ def generate_profile(student_id: str) -> dict:
     return profile
 
 
+def lab_pick(student_id: str, lab: int, a: int, b: int, options: list):
+    """Exact implementation of the lab_pick rule from the Lab 1 PDF (p. 6)."""
+    hk = hashlib.sha256(f"{student_id}:lab{lab}".encode("utf-8")).hexdigest()
+    return options[int(hk[a:b], 16) % len(options)]
+
+
+def generate_lab1_profile(student_id: str) -> dict:
+    student_id = student_id.strip()
+    if not student_id:
+        raise ValueError("student_id must not be empty")
+    lab_hash = hashlib.sha256(f"{student_id}:lab1".encode("utf-8")).hexdigest()
+    student_hash = hashlib.sha256(student_id.encode("utf-8")).hexdigest()
+    profile = {
+        "profile": {
+            "id": "P" + lab_hash[0:6],
+            "student_id_hash": student_hash,
+            "base_seed": int(lab_hash[6:14], 16) % (2**31),
+            "test_only": student_id.upper().startswith("TEST"),
+            "lab": 1,
+            "lab1_depths": lab_pick(student_id, 1, 0, 2, LAB1_DEPTHS),
+            "lab1_bad_sigma": lab_pick(student_id, 1, 2, 4, LAB1_BAD_SIGMAS),
+            "lab1_optimizer": lab_pick(student_id, 1, 4, 6, LAB1_OPTIMIZERS),
+        }
+    }
+    return profile
+
+
+def _read_student_id_interactive() -> str:
+    if not sys.stdin.isatty():
+        raise SystemExit(
+            "Error: no interactive terminal detected; refusing to read student_id "
+            "without hidden input. Run this command in a local Windows terminal."
+        )
+    value = getpass.getpass("student_id (hidden input, not echoed): ")
+    value = value.strip()
+    if not value:
+        raise SystemExit("Error: empty student_id")
+    return value
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate a Lab 0 profile from student_id")
-    parser.add_argument("--student-id", required=True)
+    parser = argparse.ArgumentParser(description="Generate a profile from student_id")
+    parser.add_argument("--lab", type=int, default=0, choices=[0, 1])
+    parser.add_argument("--interactive", action="store_true")
+    parser.add_argument("--student-id", default=None)
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
 
+    if args.lab == 1:
+        if args.student_id is not None:
+            raise SystemExit(
+                "Error: Lab 1 profile requires hidden interactive input; "
+                "do not pass student_id on the command line."
+            )
+        if not args.interactive:
+            raise SystemExit(
+                "Error: Lab 1 profile must be generated with --interactive "
+                "in a local terminal."
+            )
+        profile = generate_lab1_profile(_read_student_id_interactive())
+        meta = profile["profile"]
+        out = (
+            Path(args.out)
+            if args.out
+            else PROGRAM_ROOT / "configs" / "profiles" / f"{meta['id']}.yaml"
+        )
+        if out.exists():
+            raise SystemExit(f"Error: profile already exists, not overwritten: {out}")
+        save_yaml(out, profile)
+        print(f"profile.id={meta['id']}")
+        print(f"lab=1")
+        print(f"lab1_depths={meta['lab1_depths']}")
+        print(f"lab1_bad_sigma={meta['lab1_bad_sigma']}")
+        print(f"lab1_optimizer={meta['lab1_optimizer']}")
+        print(f"written={out}")
+        return
+
+    if args.student_id is None:
+        raise SystemExit("Error: Lab 0 profile requires --student-id")
     profile = generate_profile(args.student_id)
     meta = profile["profile"]
     out = Path(args.out) if args.out else PROGRAM_ROOT / "configs" / "profiles" / f"{meta['id']}.yaml"

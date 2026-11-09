@@ -1,0 +1,67 @@
+# Lab 1, E2: depth x architecture (plain vs residual alpha=1 vs alpha=1/sqrt(L)).
+# Single configuration per run; enumerate architectures/depths via --set.
+# optimizer.lr is selected ONCE on the shallowest plain network over
+# {1e-3, 3e-3, 1e-2, 3e-2, 1e-1} and then frozen for all E2 runs.
+experiment:
+  name: lab1_e2_depth_residual
+  seed: null
+  deterministic: true
+  deterministic_strict: false
+  num_threads: 4
+  device: auto
+  output_root: 实验结果/实验1
+
+data:
+  name: fashion_mnist
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
+  download: false
+  train_fraction: 1.0
+  num_workers: 0
+  split_seed: 1729
+  subset_seed: 1729
+  val_size: 5000
+  cal_size: 2000
+  test_size: 10000
+  eval_batch_size: 256
+  mean: [0.2860]
+  std: [0.3530]
+  input_shape: [1, 28, 28]
+
+model:
+  name: deep_mlp
+  width: 256
+  depth: 8
+  num_classes: 10
+  input_dim: 784
+  activation: relu
+  norm: none
+  init: he
+  gaussian_sigma: null
+  residual_alpha: one
+
+optimizer:
+  name: sgd_momentum
+  lr: 0.01
+  weight_decay: 0.0
+  momentum: 0.9
+
+scheduler:
+  name: constant
+
+train:
+  epochs: 3
+  batch_size: 128
+  amp: false
+  log_every: 0
+  evaluate_test: false
+
+diagnostics:
+  enabled: true
+  probe_batch_size: 128
+  probe_seed_offset: 0
+  loss_subset_size: 2000
+  chi_threshold: 0.2
+
+profile:
+  path: null

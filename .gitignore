@@ -124,8 +124,9 @@ torch_cache/
 matplotlib_cache/
 
 # --- Legacy top-level locations (migration compatibility) ---
-data/
-runs/
+# Root-only patterns: must not swallow 实验程序/src/data/ modules.
+/data/
+/runs/
 
 # --- Notebooks ---
 .ipynb_checkpoints/

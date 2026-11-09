@@ -32,6 +32,7 @@ def main() -> None:
         run_dir = find_run_dir_any(run_id)
         manifest = load_manifest(run_dir)
         summary = load_json(run_dir / "summary.json")
+        trainability = summary.get("trainability") or {}
         records.append(
             {
                 "run_id": run_id,
@@ -42,6 +43,10 @@ def main() -> None:
                 "test_accuracy": summary.get("test_accuracy"),
                 "time_sec": summary.get("train_time_sec"),
                 "num_parameters": summary.get("num_parameters"),
+                "rho_T": trainability.get("rho_T"),
+                "GI": trainability.get("GI"),
+                "AVD": trainability.get("AVD"),
+                "numerical_failure": trainability.get("numerical_failure"),
             }
         )
 
@@ -52,15 +57,24 @@ def main() -> None:
     def fmt(value, digits=4):
         return "n/a" if value is None else f"{float(value):.{digits}f}"
 
+    has_trainability = any(row["rho_T"] is not None for row in records)
     header = f"{'RUN_ID':<44} {'EXP_ID':<20} {'seed':>6} {'val_acc':>8} {'val_loss':>9} {'test_acc':>9} {'time_s':>9} {'params':>10}"
+    if has_trainability:
+        header += f" {'rho_T':>7} {'GI':>7} {'AVD':>7}"
     print(header)
     print("-" * len(header))
     for row in records:
-        print(
+        params = "n/a" if row["num_parameters"] is None else str(row["num_parameters"])
+        line = (
             f"{row['run_id']:<44} {str(row['exp_id'])[:20]:<20} {str(row['seed']):>6} "
             f"{fmt(row['val_accuracy']):>8} {fmt(row['val_loss']):>9} {fmt(row['test_accuracy']):>9} "
-            f"{fmt(row['time_sec'], 1):>9} {row['num_parameters']:>10}"
+            f"{fmt(row['time_sec'], 1):>9} {params:>10}"
         )
+        if has_trainability:
+            line += (
+                f" {fmt(row['rho_T']):>7} {fmt(row['GI'], 2):>7} {fmt(row['AVD'], 2):>7}"
+            )
+        print(line)
 
     if len(args.runs) >= 2:
         for index in range(len(args.runs) - 1):

@@ -50,6 +50,9 @@ def apply_profile(config: dict, profile: dict) -> dict:
             "test_only": bool(profile.get("test_only", False)),
         }
     )
+    for key in ("lab", "lab1_depths", "lab1_bad_sigma", "lab1_optimizer"):
+        if key in profile:
+            config["profile"][key] = profile[key]
     config["experiment"]["seed"] = int(profile["base_seed"])
 
     pdata = profile.get("data", {})
@@ -79,7 +82,7 @@ def apply_profile(config: dict, profile: dict) -> dict:
     pprof = profile.get("profiling", {})
     batch_sizes = pprof.get("batch_sizes", profile.get("profile_batch_sizes"))
     if batch_sizes is not None:
-        config["profiling"]["batch_sizes"] = [int(x) for x in batch_sizes]
+        config.setdefault("profiling", {})["batch_sizes"] = [int(x) for x in batch_sizes]
 
     return config
 
@@ -89,7 +92,18 @@ def load_config(path: str | Path, overrides: list[str] | None = None) -> dict:
     config = load_yaml(config_path)
     config = deepcopy(config)
     config.setdefault("profile", {})
-    config["profile"]["path"] = str(get_dotted(config, "profile.path", ""))
+
+    # profile.path must be resolvable before profiles are merged; the remaining
+    # overrides are applied after the profile, as before.
+    for item in overrides or []:
+        if "=" not in item:
+            raise ValueError(f"--set value must be key=value, got: {item}")
+        key, value = item.split("=", 1)
+        if key.strip() == "profile.path":
+            set_dotted(config, "profile.path", parse_scalar(value))
+
+    raw_profile_path = get_dotted(config, "profile.path")
+    config["profile"]["path"] = str(raw_profile_path) if raw_profile_path else ""
 
     profile_rel = get_dotted(config, "profile.path")
     if profile_rel:

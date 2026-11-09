@@ -1,0 +1,67 @@
+# Lab 1, E1: signal propagation before training (no optimizer).
+# Run per (depth x init) by overriding model.depth/init; Gaussian runs also set
+# model.gaussian_sigma from profile.lab1_bad_sigma.
+experiment:
+  name: lab1_e1_pretrain_signal
+  seed: null
+  deterministic: true
+  deterministic_strict: false
+  num_threads: 4
+  device: auto
+  output_root: 实验结果/实验1
+
+data:
+  name: fashion_mnist
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
+  download: false
+  train_fraction: 1.0
+  num_workers: 0
+  split_seed: 1729
+  subset_seed: 1729
+  # PDF does not specify FashionMNIST split ratios: project-defined 5000/2000,
+  # same Lab 0 mechanism; recorded as a project decision, not an official protocol.
+  val_size: 5000
+  cal_size: 2000
+  test_size: 10000
+  eval_batch_size: 256
+  mean: [0.2860]
+  std: [0.3530]
+  input_shape: [1, 28, 28]
+
+model:
+  name: deep_mlp
+  width: 256
+  depth: 8
+  num_classes: 10
+  input_dim: 784
+  activation: relu
+  norm: none
+  init: he
+  gaussian_sigma: null
+
+optimizer:
+  name: sgd_momentum
+  lr: 0.01
+  weight_decay: 0.0
+  momentum: 0.9
+
+scheduler:
+  name: constant
+
+train:
+  epochs: 1
+  batch_size: 128
+  amp: false
+  log_every: 0
+  evaluate_test: false
+
+diagnostics:
+  enabled: true
+  probe_batch_size: 128
+  probe_seed_offset: 0
+  loss_subset_size: 2000
+  chi_threshold: 0.2
+
+profile:
+  path: null

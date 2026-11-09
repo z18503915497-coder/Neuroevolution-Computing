@@ -8,7 +8,9 @@ import torch
 from torch import nn
 
 from ..config import config_hash, experiment_conditions_hash
-from ..data.cifar10 import build_loaders, load_datasets
+from ..data import cifar10 as _cifar10
+from ..data import fashion_mnist as _fashion_mnist
+from ..diagnostics.trainability import build_trainability_summary, measure_forward_backward, rho_T
 from ..models import build_model
 from ..utils import (
     append_jsonl,
@@ -35,6 +37,15 @@ from .manifest import (
 from .metrics import evaluate_model, test_summary_fields, train_one_epoch
 
 
+def _dataset_module(name: str):
+    normalized = str(name).lower()
+    if normalized in {"cifar10", "cifar-10"}:
+        return _cifar10
+    if normalized in {"fashion_mnist", "fashionmnist", "fashion-mnist"}:
+        return _fashion_mnist
+    raise ValueError(f"unknown dataset: {name}")
+
+
 def _build_optimizer(config: dict, model: nn.Module) -> torch.optim.Optimizer:
     opt_cfg = config["optimizer"]
     name = str(opt_cfg["name"]).lower()
@@ -44,7 +55,7 @@ def _build_optimizer(config: dict, model: nn.Module) -> torch.optim.Optimizer:
     }
     if name == "adamw":
         return torch.optim.AdamW(model.parameters(), **kwargs)
-    if name == "sgd":
+    if name in {"sgd", "sgd_momentum"}:
         kwargs["momentum"] = float(opt_cfg.get("momentum", 0.9))
         return torch.optim.SGD(model.parameters(), **kwargs)
     raise ValueError(f"unknown optimizer: {opt_cfg['name']}")
@@ -55,6 +66,8 @@ def _build_scheduler(config: dict, optimizer: torch.optim.Optimizer):
     name = str(sched_cfg["name"]).lower()
     epochs = int(config["train"]["epochs"])
     warmup = int(sched_cfg.get("warmup_epochs", 0))
+    if name in {"none", "constant", "identity"}:
+        return None
     if name == "cosine":
         if warmup > 0 and epochs > warmup:
             warm = torch.optim.lr_scheduler.LinearLR(
@@ -76,6 +89,85 @@ def _build_scheduler(config: dict, optimizer: torch.optim.Optimizer):
             gamma=float(sched_cfg.get("gamma", 0.1)),
         )
     raise ValueError(f"unknown scheduler: {sched_cfg['name']}")
+
+
+def _fixed_probe_batch(dataset, batch_size: int) -> torch.Tensor:
+    from torch.utils.data import DataLoader
+
+    loader = DataLoader(
+        dataset, batch_size=int(batch_size), shuffle=False, num_workers=0, drop_last=False
+    )
+    inputs, _ = next(iter(loader))
+    return inputs
+
+
+def _fixed_subset_ce(
+    model: nn.Module,
+    dataset,
+    device: torch.device,
+    criterion: nn.Module,
+    max_samples: int,
+    batch_size: int = 256,
+) -> float:
+    from torch.utils.data import DataLoader, Subset
+
+    count = min(int(max_samples), len(dataset))
+    if count <= 0:
+        raise ValueError("loss subset must not be empty")
+    loader = DataLoader(
+        Subset(dataset, list(range(count))),
+        batch_size=int(batch_size),
+        shuffle=False,
+        num_workers=0,
+    )
+    model.eval()
+    total = 0.0
+    seen = 0
+    with torch.no_grad():
+        for inputs, targets in loader:
+            inputs = inputs.to(device)
+            targets = targets.to(device)
+            loss = criterion(model(inputs), targets)
+            total += float(loss.item()) * int(targets.numel())
+            seen += int(targets.numel())
+    return total / seen
+
+
+def _median(values: list[float | None]) -> float | None:
+    finite = sorted(float(v) for v in values if v is not None)
+    if not finite:
+        return None
+    middle = len(finite) // 2
+    if len(finite) % 2:
+        return finite[middle]
+    return (finite[middle - 1] + finite[middle]) / 2.0
+
+
+def _aggregate_trainability(
+    pre: dict | None,
+    epoch_summaries: list[dict],
+    loss_T: float,
+    num_classes: int,
+) -> dict:
+    gis = [summary.get("GI") for summary in epoch_summaries]
+    avds = [summary.get("AVD") for summary in epoch_summaries]
+    zeros = [summary.get("max_zero_fraction") for summary in epoch_summaries]
+    saturated = [summary.get("max_saturated_fraction") for summary in epoch_summaries]
+    numerical = any(bool(summary.get("numerical_failure")) for summary in epoch_summaries)
+    if pre is not None:
+        numerical = numerical or bool(pre.get("numerical_failure"))
+    zero_values = [float(v) for v in zeros if v is not None]
+    saturated_values = [float(v) for v in saturated if v is not None]
+    return {
+        "rho_T": rho_T(loss_T, num_classes),
+        "GI": _median(gis),
+        "AVD": _median(avds),
+        "max_zero_fraction": max(zero_values) if zero_values else None,
+        "max_saturated_fraction": max(saturated_values) if saturated_values else None,
+        "numerical_failure": numerical,
+        "aggregation": "GI/AVD = median over per-epoch probe measurements; zero/saturated = max over measurements",
+        "epochs_measured": len(epoch_summaries),
+    }
 
 
 def _save_loss_plot(path: Path, records: list[dict]) -> None:
@@ -118,8 +210,9 @@ def run_training(
     device = resolve_device(config["experiment"].get("device", "auto"))
     evaluate_test = bool(config["train"].get("evaluate_test", False))
 
-    datasets, data_info = load_datasets(config, include_test=evaluate_test)
-    loaders = build_loaders(config, datasets, include_test=evaluate_test)
+    data_module = _dataset_module(config["data"]["name"])
+    datasets, data_info = data_module.load_datasets(config, include_test=evaluate_test)
+    loaders = data_module.build_loaders(config, datasets, include_test=evaluate_test)
     model = build_model(config).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = _build_optimizer(config, model)
@@ -171,9 +264,42 @@ def run_training(
         "start_epoch_override": start_epoch_override,
         "start_global_step_override": start_global_step_override,
     }
+    diag_cfg = config.get("diagnostics") or {}
+    diag_enabled = bool(diag_cfg.get("enabled", False))
+    probe_seed = int(seed) + int(diag_cfg.get("probe_seed_offset", 0))
+    probe_batch_size = int(diag_cfg.get("probe_batch_size", 64))
+    if diag_enabled:
+        manifest["diagnostics"] = {
+            "probe_seed": probe_seed,
+            "probe_batch_size": probe_batch_size,
+            "measurement_mode": "eval",
+            "probe_batch_source": "first N samples of the deterministic train subset",
+            "loss_subset_size": int(diag_cfg.get("loss_subset_size", 2000)),
+        }
     write_manifest(run_dir, manifest)
     write_environment(run_dir, device)
     write_git_artifacts(run_dir, git_state)
+
+    probe_batch = None
+    pre_trainability = None
+    epoch_trainabilities: list[dict] = []
+    trainability_steps_path = run_dir / "trainability_steps.jsonl"
+    if diag_enabled:
+        probe_batch = _fixed_probe_batch(datasets["train"], probe_batch_size).to(device)
+        model.eval()
+        pre_measurement = measure_forward_backward(model, probe_batch, probe_seed=probe_seed)
+        pre_trainability = build_trainability_summary(pre_measurement)
+        save_json(
+            run_dir / "trainability_pre.json",
+            {
+                "mode": "eval",
+                "probe_seed": probe_seed,
+                "probe_batch_size": probe_batch_size,
+                "measurement": pre_measurement,
+                "summary": pre_trainability,
+            },
+        )
+        model.train()
 
     metrics_path = run_dir / "metrics.jsonl"
     start_epoch = 1
@@ -290,7 +416,27 @@ def run_training(
         )
         val_metrics = evaluate_model(model, loaders["val"], device, criterion)
         lr = float(optimizer.param_groups[0]["lr"])
-        scheduler.step()
+        if scheduler is not None:
+            scheduler.step()
+        epoch_diag = None
+        if diag_enabled:
+            model.eval()
+            epoch_measurement = measure_forward_backward(model, probe_batch, probe_seed=probe_seed)
+            epoch_diag = build_trainability_summary(epoch_measurement)
+            epoch_trainabilities.append(epoch_diag)
+            append_jsonl(
+                trainability_steps_path,
+                {
+                    "epoch": int(epoch),
+                    "GI": epoch_diag["GI"],
+                    "AVD": epoch_diag["AVD"],
+                    "layer_g_l": epoch_diag["layer_g_l"],
+                    "max_zero_fraction": epoch_diag["max_zero_fraction"],
+                    "max_saturated_fraction": epoch_diag["max_saturated_fraction"],
+                    "numerical_failure": epoch_diag["numerical_failure"],
+                },
+            )
+            model.train()
         epoch_time = time.perf_counter() - epoch_start
         record = {
             "epoch": int(epoch),
@@ -361,6 +507,32 @@ def run_training(
         if stop_after_epoch is not None and epoch >= stop_after_epoch:
             stopped = True
             break
+
+    final_trainability = None
+    if diag_enabled:
+        loss_T = _fixed_subset_ce(
+            model,
+            datasets["train"],
+            device,
+            criterion,
+            int(diag_cfg.get("loss_subset_size", 2000)),
+        )
+        final_trainability = _aggregate_trainability(
+            pre_trainability,
+            epoch_trainabilities,
+            loss_T,
+            int(config["model"].get("num_classes", 10)),
+        )
+        save_json(
+            run_dir / "trainability_final.json",
+            {
+                "loss_T": loss_T,
+                "summary": final_trainability,
+                "pre": pre_trainability,
+                "epoch_measurements": epoch_trainabilities,
+            },
+        )
+        print(f"trainability: {json.dumps(final_trainability, ensure_ascii=False)}", flush=True)
 
     if evaluate_test:
         if best_path.is_file():
@@ -439,6 +611,12 @@ def run_training(
             "first_batch": relative_path(first_batch_path),
         },
     }
+    if diag_enabled:
+        summary["trainability"] = final_trainability
+        summary["trainability_pre"] = pre_trainability
+        summary["evidence"]["trainability_steps"] = relative_path(trainability_steps_path)
+        summary["evidence"]["trainability_pre"] = relative_path(run_dir / "trainability_pre.json")
+        summary["evidence"]["trainability_final"] = relative_path(run_dir / "trainability_final.json")
     save_json(run_dir / "summary.json", summary)
     _save_loss_plot(run_dir / "plots" / "loss_curve.png", records)
     print(json.dumps({"run_id": run_id, "run_dir": str(run_dir), "summary": summary}, ensure_ascii=False), flush=True)
