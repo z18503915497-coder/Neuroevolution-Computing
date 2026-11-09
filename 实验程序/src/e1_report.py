@@ -23,9 +23,15 @@ INIT_LABEL = {
 }
 
 
-def collect_probe_runs(runs_root: Path, *, require_clean: bool = True) -> tuple[list[dict], int]:
+def collect_probe_runs(
+    runs_root: Path,
+    *,
+    require_clean: bool = True,
+    git_commit: str | None = None,
+) -> tuple[list[dict], int]:
     runs = []
     skipped_dirty = 0
+    skipped_commit = 0
     for run_dir in sorted(Path(runs_root).glob("*")):
         summary_path = run_dir / "summary.json"
         if not summary_path.is_file():
@@ -35,6 +41,9 @@ def collect_probe_runs(runs_root: Path, *, require_clean: bool = True) -> tuple[
             continue
         if require_clean and bool(summary.get("git", {}).get("dirty", True)):
             skipped_dirty += 1
+            continue
+        if git_commit and not str(summary.get("git", {}).get("commit", "")).startswith(git_commit):
+            skipped_commit += 1
             continue
         config = load_yaml(run_dir / "config.resolved.yaml")
         probe = json.loads((run_dir / "probe.json").read_text(encoding="utf-8"))
@@ -49,7 +58,7 @@ def collect_probe_runs(runs_root: Path, *, require_clean: bool = True) -> tuple[
                 "sigma": config["model"].get("gaussian_sigma"),
             }
         )
-    return runs, skipped_dirty
+    return runs, skipped_dirty + skipped_commit
 
 
 def _init_sort_key(run: dict):
@@ -156,6 +165,8 @@ def plot_depth(runs_for_depth: list[dict], depth: int, path: Path) -> None:
 def boundary_report(run_id: str, runs_root: Path, out_dir: Path) -> dict:
     run_dir = runs_root / run_id
     summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+    if bool(summary.get("git", {}).get("dirty", True)):
+        raise SystemExit(f"boundary run is not from a clean git state: {run_id}")
     pre = json.loads((run_dir / "trainability_pre.json").read_text(encoding="utf-8"))
     post = json.loads((run_dir / "probe_post_training.json").read_text(encoding="utf-8"))
     pre_act = pre["measurement"]["activations"]
@@ -212,14 +223,19 @@ def main() -> None:
     parser.add_argument("--runs-root", default="实验结果/实验1")
     parser.add_argument("--out-dir", default="实验结果/实验1/分析")
     parser.add_argument("--boundary-run", default=None)
+    parser.add_argument("--git-commit", default=None, help="only use runs whose git commit starts with this prefix")
     parser.add_argument("--include-dirty", action="store_true")
     args = parser.parse_args()
 
     runs_root = resolve_project_path(args.runs_root)
     out_dir = resolve_project_path(args.out_dir)
-    runs, skipped_dirty = collect_probe_runs(runs_root, require_clean=not args.include_dirty)
-    if skipped_dirty:
-        print(f"skipped dirty-git probe runs: {skipped_dirty} (use --include-dirty to include)")
+    runs, skipped = collect_probe_runs(
+        runs_root,
+        require_clean=not args.include_dirty,
+        git_commit=args.git_commit,
+    )
+    if skipped:
+        print(f"skipped probe runs (dirty git or commit filter): {skipped}")
     if not runs:
         raise SystemExit(f"no lab1_probe runs found under {runs_root}")
     rows = build_chi_rows(runs)
