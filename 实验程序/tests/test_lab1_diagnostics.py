@@ -502,6 +502,116 @@ def test_boundary_report_reads_training_settings_from_run_config(tmp_path):
     assert (tmp_path / "analysis" / "E1_boundary.json").is_file()
 
 
+def test_e2_report_preserves_boolean_growth_fields(tmp_path):
+    import json as jsonlib
+
+    from src.e2_report import run_record
+
+    run_dir = tmp_path / "RUN"
+    run_dir.mkdir()
+    (run_dir / "residual_growth.json").write_text(
+        jsonlib.dumps(
+            {
+                "growth": {
+                    "pass": True,
+                    "numerical_failure": False,
+                    "q0": 1.0,
+                    "qL": 2.0,
+                    "q_ratio": 2.0,
+                    "c": 1.0,
+                    "alpha": 0.5,
+                    "alpha_mode": "inv_sqrt",
+                    "depth_blocks": 8,
+                    "mode": "eval",
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    summary = {
+        "trainability": {
+            "rho_T": 0.2,
+            "GI": 1.0,
+            "AVD": 0.3,
+            "numerical_failure": False,
+            "gradient_source": "train_loss_fixed_batch",
+        },
+        "seed": 1,
+        "final_val_accuracy": 0.5,
+        "data": {"data_fingerprint": "x"},
+        "git": {"commit": "c", "dirty": False},
+        "run_id": "RUN",
+    }
+    record = run_record(
+        {
+            "run_dir": run_dir,
+            "summary": summary,
+            "config": {"optimizer": {"lr": 0.001}},
+            "arch": "residual_inv_sqrt",
+            "depth": 8,
+            "lr": 0.001,
+        }
+    )
+    growth = record["residual_growth"]
+    assert growth["pass"] is True
+    assert growth["numerical_failure"] is False
+    assert isinstance(growth["pass"], bool)
+    assert isinstance(growth["numerical_failure"], bool)
+
+
+def test_e2_verify_fixed_conditions_detects_seed_mismatch():
+    from src.e2_report import ARCH_SPECS, DEPTHS, EXPECTED_CONDITIONS, verify_fixed_conditions
+
+    records = [{"arch": arch, "depth": depth} for arch, _, _ in ARCH_SPECS for depth in DEPTHS]
+    config = {
+        "profile": {"id": "P0de9b5"},
+        "optimizer": {"name": "adamw", "lr": 0.001},
+        "model": {
+            "name": "deep_mlp",
+            "width": 256,
+            "activation": "relu",
+            "norm": "none",
+            "init": "he",
+            "input_dim": 784,
+            "num_classes": 10,
+        },
+        "train": {"batch_size": 128, "epochs": 3, "evaluate_test": False, "amp": False},
+        "data": {"num_workers": 0, "name": "fashion_mnist", "train_fraction": 1.0},
+        "experiment": {"deterministic": True, "seed": 999},
+        "scheduler": {"name": "constant"},
+        "diagnostics": {"enabled": True},
+    }
+    manifest = {
+        "profile": {"id": "P0de9b5"},
+        "git": {"commit": "c", "dirty": False},
+        "seed": 1355489063,
+        "data_fingerprint": EXPECTED_CONDITIONS["data_fingerprint"],
+        "num_parameters": 664074,
+    }
+    summary = {
+        "seed": 1355489063,
+        "data": {
+            "data_fingerprint": EXPECTED_CONDITIONS["data_fingerprint"],
+            "split_fingerprint": EXPECTED_CONDITIONS["split_fingerprint"],
+            "split_sizes": EXPECTED_CONDITIONS["split_sizes"],
+        },
+        "epochs_completed": 3,
+        "status": "completed",
+        "git": {"commit": "c", "dirty": False},
+        "num_parameters": 664074,
+        "trainability": {"gradient_source": "train_loss_fixed_batch"},
+    }
+    run = {
+        "arch": "plain",
+        "depth": 8,
+        "config": config,
+        "manifest": manifest,
+        "summary": summary,
+    }
+    problems = verify_fixed_conditions([run], records, EXPECTED_CONDITIONS)
+    assert any("config.experiment.seed" in problem for problem in problems)
+
+
 def test_chi_comparison_reports_pre_post_and_computability():
     from src.engine.runner import _chi_comparison
 

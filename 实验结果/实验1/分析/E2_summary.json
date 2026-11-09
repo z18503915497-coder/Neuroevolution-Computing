@@ -1,6 +1,6 @@
 {
   "stage": "Lab 1 E2 summary",
-  "generated_at": "2026-11-09T16:38:43+00:00",
+  "generated_at": "2026-11-09T16:50:01+00:00",
   "git_commit": "416606b",
   "fixed_conditions": {
     "dataset": "fashion_mnist",
@@ -179,8 +179,8 @@
         "theory_1_plus_c": 2.533363627987246,
         "rel_err": 0.1418177117596613,
         "threshold": 0.2,
-        "pass": 1.0,
-        "numerical_failure": 0.0,
+        "pass": true,
+        "numerical_failure": false,
         "reason": null,
         "criterion": "(qL/q0)^(1/L) vs 1+c, relative error <= 0.2"
       }
@@ -227,8 +227,8 @@
         "theory_1_plus_c": 2.7703960000810284,
         "rel_err": 0.10125874985216687,
         "threshold": 0.2,
-        "pass": 1.0,
-        "numerical_failure": 0.0,
+        "pass": true,
+        "numerical_failure": false,
         "reason": null,
         "criterion": "(qL/q0)^(1/L) vs 1+c, relative error <= 0.2"
       }
@@ -275,8 +275,8 @@
         "theory_1_plus_c": 3.5879964312613892,
         "rel_err": 0.17173344021951814,
         "threshold": 0.2,
-        "pass": 1.0,
-        "numerical_failure": 0.0,
+        "pass": true,
+        "numerical_failure": false,
         "reason": null,
         "criterion": "(qL/q0)^(1/L) vs 1+c, relative error <= 0.2"
       }
@@ -323,8 +323,8 @@
         "theory_1_plus_c": 3.2410529593444317,
         "rel_err": 0.0836549891277793,
         "threshold": 0.2,
-        "pass": 1.0,
-        "numerical_failure": 0.0,
+        "pass": true,
+        "numerical_failure": false,
         "reason": null,
         "criterion": "(qL/q0)^(1/L) vs 1+c, relative error <= 0.2"
       }
@@ -371,8 +371,8 @@
         "theory_1_plus_c": null,
         "rel_err": null,
         "threshold": 5.560484166523486,
-        "pass": 0.0,
-        "numerical_failure": 0.0,
+        "pass": false,
+        "numerical_failure": false,
         "reason": null,
         "criterion": "qL/q0 <= 1.2*exp(c)"
       }
@@ -419,8 +419,8 @@
         "theory_1_plus_c": null,
         "rel_err": null,
         "threshold": 7.047814416206692,
-        "pass": 1.0,
-        "numerical_failure": 0.0,
+        "pass": true,
+        "numerical_failure": false,
         "reason": null,
         "criterion": "qL/q0 <= 1.2*exp(c)"
       }
@@ -467,8 +467,8 @@
         "theory_1_plus_c": null,
         "rel_err": null,
         "threshold": 15.963709471714111,
-        "pass": 1.0,
-        "numerical_failure": 0.0,
+        "pass": true,
+        "numerical_failure": false,
         "reason": null,
         "criterion": "qL/q0 <= 1.2*exp(c)"
       }
@@ -515,8 +515,8 @@
         "theory_1_plus_c": null,
         "rel_err": null,
         "threshold": 11.283872751034108,
-        "pass": 1.0,
-        "numerical_failure": 0.0,
+        "pass": true,
+        "numerical_failure": false,
         "reason": null,
         "criterion": "qL/q0 <= 1.2*exp(c)"
       }
@@ -535,9 +535,9 @@
       "theory": 2.533363627987246,
       "rel_err": 0.1418177117596613,
       "threshold": 0.2,
-      "pass": 1.0,
+      "pass": true,
       "criterion": "(qL/q0)^(1/L) vs 1+c, relative error <= 0.2",
-      "numerical_failure": 0.0,
+      "numerical_failure": false,
       "run_id": "24248218f7904754a93d8818b992dd92fcfd7033910c6e022b22462b8718c79d_20261109T161901Z_ba41afc3"
     },
     {
@@ -552,9 +552,9 @@
       "theory": 2.7703960000810284,
       "rel_err": 0.10125874985216687,
       "threshold": 0.2,
-      "pass": 1.0,
+      "pass": true,
       "criterion": "(qL/q0)^(1/L) vs 1+c, relative error <= 0.2",
-      "numerical_failure": 0.0,
+      "numerical_failure": false,
       "run_id": "24008ecd39a03410d3912d36d2fa9faeb9ee6d8053cebb5b582eeca1e15503e0_20261109T161945Z_6dba6f3e"
     },
     {
@@ -569,9 +569,9 @@
       "theory": 3.5879964312613892,
       "rel_err": 0.17173344021951814,
       "threshold": 0.2,
-      "pass": 1.0,
+      "pass": true,
       "criterion": "(qL/q0)^(1/L) vs 1+c, relative error <= 0.2",
-      "numerical_failure": 0.0,
+      "numerical_failure": false,
       "run_id": "b6f65fc8eff3766b7b238768af61d24e28edbc3583e3fb931c6fb850131d4cf7_20261109T162138Z_cd027fa0"
     },
     {
@@ -586,9 +586,9 @@
       "theory": 3.2410529593444317,
       "rel_err": 0.0836549891277793,
       "threshold": 0.2,
-      "pass": 1.0,
+      "pass": true,
       "criterion": "(qL/q0)^(1/L) vs 1+c, relative error <= 0.2",
-      "numerical_failure": 0.0,
+      "numerical_failure": false,
       "run_id": "f634eed7d130fd550030f66030ea6ca64fffe13bdaf9c67f088b0d0828682c2c_20261109T162349Z_a550f6af"
     },
     {
@@ -603,9 +603,9 @@
       "theory": null,
       "rel_err": null,
       "threshold": 5.560484166523486,
-      "pass": 0.0,
+      "pass": false,
       "criterion": "qL/q0 <= 1.2*exp(c)",
-      "numerical_failure": 0.0,
+      "numerical_failure": false,
       "run_id": "dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f"
     },
     {
@@ -620,9 +620,9 @@
       "theory": null,
       "rel_err": null,
       "threshold": 7.047814416206692,
-      "pass": 1.0,
+      "pass": true,
       "criterion": "qL/q0 <= 1.2*exp(c)",
-      "numerical_failure": 0.0,
+      "numerical_failure": false,
       "run_id": "c8c97e659a23ffeb4a4a550c9640d93e258adbb38671176e4316233c9e13e530_20261109T163129Z_09c22c1c"
     },
     {
@@ -637,9 +637,9 @@
       "theory": null,
       "rel_err": null,
       "threshold": 15.963709471714111,
-      "pass": 1.0,
+      "pass": true,
       "criterion": "qL/q0 <= 1.2*exp(c)",
-      "numerical_failure": 0.0,
+      "numerical_failure": false,
       "run_id": "fd60b9c41869b5a51cedca0ca0c2a156d83f13e9b1179e3f72831c597f58263d_20261109T163231Z_4e51427b"
     },
     {
@@ -654,12 +654,36 @@
       "theory": null,
       "rel_err": null,
       "threshold": 11.283872751034108,
-      "pass": 1.0,
+      "pass": true,
       "criterion": "qL/q0 <= 1.2*exp(c)",
-      "numerical_failure": 0.0,
+      "numerical_failure": false,
       "run_id": "bd16c1396bdc296c1435c78cc5344718a4275ed2fbe0aad046b1f5c5573e4103_20261109T163420Z_cf25d196"
     }
   ],
+  "residual_growth_summary": {
+    "alpha_one": {
+      "passed": 4,
+      "total": 4
+    },
+    "inv_sqrt": {
+      "passed": 3,
+      "total": 4
+    },
+    "overall": {
+      "passed": 7,
+      "total": 8
+    },
+    "failures": [
+      {
+        "arch": "residual_inv_sqrt",
+        "depth": 8,
+        "q_ratio": 6.357790641591676,
+        "threshold": 5.560484166523486,
+        "relative_excess": 0.14338795888824185,
+        "run_id": "dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f"
+      }
+    ]
+  },
   "first_failure_depth": {
     "plain": {
       "depth": 96,
@@ -847,5 +871,52 @@
       "run_id_a": "f287590f00b0c8fa634de41b529a068f1749eea98d8d52ffe959b69455c879a8_20261109T161625Z_bab102b7",
       "run_id_b": "bd16c1396bdc296c1435c78cc5344718a4275ed2fbe0aad046b1f5c5573e4103_20261109T163420Z_cf25d196"
     }
-  ]
+  ],
+  "verification": {
+    "expected": {
+      "profile_id": "P0de9b5",
+      "optimizer": "adamw",
+      "lr": 0.001,
+      "width": 256,
+      "activation": "relu",
+      "norm": "none",
+      "init": "he",
+      "batch_size": 128,
+      "epochs": 3,
+      "num_workers": 0,
+      "seed": 1355489063,
+      "dataset": "fashion_mnist",
+      "data_fingerprint": "f9dbe33394abe5cf17a7c6f73e8c3e7c4ccf6283f83e237b223ab586ab26c980",
+      "split_fingerprint": "ce744d8fb9da57a1390e31a0b6200facb221e3b49df95d339247eac4822d8273",
+      "split_sizes": {
+        "train": 53000,
+        "val": 5000,
+        "cal": 2000,
+        "test": 10000
+      },
+      "deterministic": true,
+      "evaluate_test": false,
+      "amp": false,
+      "scheduler": "constant",
+      "train_fraction": 1.0,
+      "num_classes": 10,
+      "input_dim": 784,
+      "expected_num_parameters": {
+        "plain:8": 664074,
+        "plain:24": 1716746,
+        "plain:48": 3295754,
+        "plain:96": 6453770,
+        "residual_alpha1:8": 1256202,
+        "residual_alpha1:24": 3361546,
+        "residual_alpha1:48": 6519562,
+        "residual_alpha1:96": 12835594,
+        "residual_inv_sqrt:8": 1256202,
+        "residual_inv_sqrt:24": 3361546,
+        "residual_inv_sqrt:48": 6519562,
+        "residual_inv_sqrt:96": 12835594
+      }
+    },
+    "problems": [],
+    "passed": true
+  }
 }

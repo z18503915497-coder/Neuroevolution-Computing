@@ -1,0 +1,141 @@
+{
+  "stage": "Lab 1 E2 depth=8 alpha=1/sqrt(L) growth-failure diagnostic (no training)",
+  "note": "Initialization rebuilt from the frozen config and seed; fixed probe batch = first 128 train-subset samples; eval mode.",
+  "config": {
+    "profile": "P0de9b5",
+    "seed": 1355489063,
+    "depth_blocks": 8,
+    "alpha": 0.35355339059327373,
+    "width": 256,
+    "init": "he",
+    "activation": "relu",
+    "norm": "none",
+    "data_fingerprint": "f9dbe33394abe5cf17a7c6f73e8c3e7c4ccf6283f83e237b223ab586ab26c980",
+    "split_fingerprint": "ce744d8fb9da57a1390e31a0b6200facb221e3b49df95d339247eac4822d8273"
+  },
+  "measurement_positions": {
+    "q0": "input of block 1 (stem activation)",
+    "qL": "output of block L",
+    "c_l": "mean square of branch output F(h_l) divided by q_l",
+    "cross": "E[h_l * F(h_l)] over the fixed batch"
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "q_in": 1.0743113891787643,
+      "q_out": 1.333811153170981,
+      "branch_msq": 1.6473099509613331,
+      "c_l": 1.533363573684708,
+      "cross_e_h_f": 0.07578207641020075,
+      "cross_ratio_2aQ": 0.04987941174393841,
+      "growth_local_observed": 1.241549858454527,
+      "growth_local_formula": 1.241549858454527,
+      "identity_abs_error": 0.0
+    },
+    {
+      "block": 2,
+      "q_in": 1.333811153170981,
+      "q_out": 1.6322563772780023,
+      "branch_msq": 2.494876603972126,
+      "c_l": 1.87048713608433,
+      "cross_e_h_f": -0.018970757665461357,
+      "cross_ratio_2aQ": -0.010057159409413648,
+      "growth_local_observed": 1.2237537326011274,
+      "growth_local_formula": 1.2237537326011276,
+      "identity_abs_error": 2.220446049250313e-16
+    },
+    {
+      "block": 3,
+      "q_in": 1.6322563772780023,
+      "q_out": 2.0899245403551734,
+      "branch_msq": 3.912125112161312,
+      "c_l": 2.3967589691303792,
+      "cross_e_h_f": -0.04433202562474506,
+      "cross_ratio_2aQ": -0.01920499523198002,
+      "growth_local_observed": 1.2803898759093175,
+      "growth_local_formula": 1.2803898759093173,
+      "identity_abs_error": 2.220446049250313e-16
+    },
+    {
+      "block": 4,
+      "q_in": 2.0899245403551734,
+      "q_out": 2.6962957507959247,
+      "branch_msq": 4.023865790783716,
+      "c_l": 1.9253641521908142,
+      "cross_e_h_f": 0.14621269282596747,
+      "cross_ratio_2aQ": 0.04946972227773206,
+      "growth_local_observed": 1.2901402413015837,
+      "growth_local_formula": 1.2901402413015837,
+      "identity_abs_error": 0.0
+    },
+    {
+      "block": 5,
+      "q_in": 2.6962957507959247,
+      "q_out": 3.3980340865945275,
+      "branch_msq": 5.400088026568292,
+      "c_l": 2.002780305155408,
+      "cross_e_h_f": 0.03779815607582949,
+      "cross_ratio_2aQ": 0.009912611578190872,
+      "growth_local_observed": 1.260260149722617,
+      "growth_local_formula": 1.260260149722617,
+      "identity_abs_error": 0.0
+    },
+    {
+      "block": 6,
+      "q_in": 3.3980340865945275,
+      "q_out": 4.21031507256431,
+      "branch_msq": 7.012313478700339,
+      "c_l": 2.0636383567676337,
+      "cross_e_h_f": -0.09087481633245281,
+      "cross_ratio_2aQ": -0.018910404436866098,
+      "growth_local_observed": 1.239044390159088,
+      "growth_local_formula": 1.239044390159088,
+      "identity_abs_error": 0.0
+    },
+    {
+      "block": 7,
+      "q_in": 4.21031507256431,
+      "q_out": 5.469184073686554,
+      "branch_msq": 8.219113989485079,
+      "c_l": 1.952137511760894,
+      "cross_e_h_f": 0.3273618053106197,
+      "cross_ratio_2aQ": 0.05497919952475809,
+      "growth_local_observed": 1.2989963884948699,
+      "growth_local_formula": 1.2989963884948699,
+      "identity_abs_error": 0.0
+    },
+    {
+      "block": 8,
+      "q_in": 5.469184073686554,
+      "q_out": 6.830246896276101,
+      "branch_msq": 9.758425571958941,
+      "c_l": 1.7842561962594878,
+      "cross_e_h_f": 0.199771279038846,
+      "cross_ratio_2aQ": 0.025828281548304268,
+      "growth_local_observed": 1.2488603060807406,
+      "growth_local_formula": 1.2488603060807402,
+      "identity_abs_error": 4.440892098500626e-16
+    }
+  ],
+  "facts": {
+    "measured_ratio": 6.357790641591676,
+    "first_block_c": 1.533363573684708,
+    "prediction_from_first_block_c": 4.066767575054648,
+    "exp_c_first": 4.633736553812577,
+    "acceptance_threshold_1p2_exp_c": 5.560483864575092,
+    "measured_exceeds_threshold": true,
+    "relative_excess": 0.14338802097711167,
+    "c_l_min": 1.533363573684708,
+    "c_l_max": 2.3967589691303792,
+    "c_l_mean": 1.941098275129207,
+    "c_l_max_over_min": 1.56307284864666,
+    "mean_abs_cross_contribution": 0.029780223218897933,
+    "identity_max_abs_error": 4.440892098500626e-16,
+    "compound_product_matches_qL_over_q0": true
+  },
+  "conclusions": [
+    "Per-block branch gain c_l is not uniform: max/min = 1.563; predicting the compound growth from the first-block c alone gives (1+c/L)^L=4.0668 vs measured 6.3578.",
+    "The finite-batch cross term 2*alpha*E[h*F(h)]/q(l) is non-zero (mean |contribution| = 0.0298), which the simplified (1.4)/(1.13) derivation sets to zero.",
+    "Identity check: q(l+1)/q(l) = 1 + alpha^2*c_l + 2*alpha*E[h*F]/q(l) holds up to float64 error 4.441e-16. The depth-8 threshold failure is therefore explained by the measured compound growth exceeding the first-block-c extrapolation, not by a measurement position error."
+  ]
+}
