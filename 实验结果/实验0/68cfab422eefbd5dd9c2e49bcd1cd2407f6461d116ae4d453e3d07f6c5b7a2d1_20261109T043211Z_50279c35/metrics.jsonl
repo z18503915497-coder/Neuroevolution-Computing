@@ -1,0 +1,2 @@
+{"type": "resume", "timestamp": "2026-11-09T04:32:11+00:00", "resume_from": "实验结果/实验0/6dd03cad09c8b6ab57149ca564f5963b24374d63774841c6596a875470d0042c_20261109T042016Z_0aae0413/checkpoints/last.pt", "epoch": 1, "global_step": 4}
+{"epoch": 2, "global_step": 8, "train_loss": 1.842371209832125, "train_accuracy": 0.3930232558139535, "val_loss": 2.180597867965698, "val_accuracy": 0.2664, "lr": 0.001, "epoch_time_sec": 4.37451009999495, "timestamp": "2026-11-09T04:32:16+00:00"}

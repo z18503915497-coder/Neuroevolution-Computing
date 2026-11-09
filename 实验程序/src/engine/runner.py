@@ -22,7 +22,7 @@ from ..utils import (
     save_json,
     seed_everything,
 )
-from .checkpoint import load_checkpoint, save_checkpoint
+from .checkpoint import inherit_best_checkpoint, load_checkpoint, save_checkpoint
 from .manifest import (
     build_exp_id,
     build_manifest,
@@ -136,6 +136,8 @@ def run_training(
         normalize_output_root(config["experiment"].get("output_root", "实验结果/实验0"))
     )
     run_id, run_dir = create_run_dir(runs_root, exp_id)
+    best_source = "current_run"
+    best_source_run_id = run_id
     write_resolved_config(run_dir, config)
     manifest = build_manifest(
         run_id=run_id,
@@ -178,14 +180,19 @@ def run_training(
         )
         start_epoch = int(payload.get("epoch", 0)) + 1
         global_step = int(payload.get("global_step", 0))
-        best_val_accuracy = float(payload.get("best_val_accuracy", -1.0))
-        best_val_loss = payload.get("best_val_loss")
-        best_epoch = int(payload.get("best_epoch", 0))
-        best_global_step = int(payload.get("best_global_step", 0))
         last_epoch = int(payload.get("epoch", 0))
         last_global_step = int(payload.get("global_step", 0))
         last_val_loss = payload.get("last_val_loss")
         last_val_accuracy = payload.get("last_val_accuracy")
+        best_info = inherit_best_checkpoint(resume_path, run_dir, payload)
+        best_val_accuracy = (
+            float(best_info["val_accuracy"]) if best_info["val_accuracy"] is not None else -1.0
+        )
+        best_val_loss = best_info["val_loss"]
+        best_epoch = int(best_info["epoch"] or 0)
+        best_global_step = int(best_info["global_step"] or 0)
+        best_source = best_info["source"]
+        best_source_run_id = best_info["source_run_id"]
         if payload.get("data_generator_state") is not None:
             loaders["train_generator"].set_state(payload["data_generator_state"])
         append_jsonl(
@@ -243,6 +250,8 @@ def run_training(
             best_val_loss = float(val_metrics["loss"])
             best_epoch = int(epoch)
             best_global_step = int(global_step)
+            best_source = "current_run"
+            best_source_run_id = run_id
         extra = {
             "best_val_accuracy": best_val_accuracy,
             "best_val_loss": best_val_loss,
@@ -310,6 +319,8 @@ def run_training(
             "global_step": best_global_step,
             "val_loss": best_val_loss,
             "val_accuracy": best_val_accuracy,
+            "source": best_source,
+            "source_run_id": best_source_run_id,
         },
         "last": {
             "path": "checkpoints/last.pt" if checkpoint_path.is_file() else None,
@@ -326,7 +337,9 @@ def run_training(
         "profile": config.get("profile", {}),
         "seed": seed,
         "epochs_requested": epochs,
-        "epochs_completed": len(records),
+        "epochs_completed": last_epoch,
+        "epochs_completed_this_run": len(records),
+        "epochs_completed_total": last_epoch,
         "start_epoch": start_epoch,
         "best_epoch": best_epoch,
         "best_val_accuracy": best_val_accuracy,

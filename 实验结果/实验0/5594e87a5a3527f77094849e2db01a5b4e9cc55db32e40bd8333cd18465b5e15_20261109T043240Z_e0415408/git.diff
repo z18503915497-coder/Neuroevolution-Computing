@@ -1,0 +1,251 @@
+git status --porcelain:
+ M 实验程序/src/engine/checkpoint.py
+ M 实验程序/src/engine/runner.py
+ M 实验程序/src/utils.py
+
+git diff HEAD:
+diff --git a/实验程序/src/engine/checkpoint.py b/实验程序/src/engine/checkpoint.py
+index 05a28ee..c189f82 100644
+--- a/实验程序/src/engine/checkpoint.py
++++ b/实验程序/src/engine/checkpoint.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import random
++import shutil
+ from pathlib import Path
+ 
+ import numpy as np
+@@ -37,6 +38,71 @@ def save_checkpoint(
+     return payload
+ 
+ 
++def _checkpoint_metric(payload: dict, names: list[str]):
++    for name in names:
++        if payload.get(name) is not None:
++            return payload[name]
++    return None
++
++
++def inherit_best_checkpoint(
++    resume_path: str | Path,
++    run_dir: str | Path,
++    resume_payload: dict,
++) -> dict:
++    """Copy the best available historical checkpoint into the new run.
++
++    The historical best model is preferred over the resume checkpoint. If no
++    best checkpoint exists, the resume checkpoint itself becomes the available
++    best model, and its metrics are used; metrics are never inherited without a
++    corresponding model file.
++    """
++    resume_path = Path(resume_path)
++    run_dir = Path(run_dir)
++    best_path = run_dir / "checkpoints" / "best.pt"
++    best_path.parent.mkdir(parents=True, exist_ok=True)
++
++    if resume_path.parent.name == "checkpoints":
++        resume_run_dir = resume_path.parent.parent
++    else:
++        resume_run_dir = resume_path.parent
++    historical_best = resume_run_dir / "checkpoints" / "best.pt"
++
++    if historical_best.is_file():
++        source = historical_best
++        source_kind = "inherited_best"
++    elif resume_path.name == "best.pt":
++        source = resume_path
++        source_kind = "resume_best"
++    else:
++        source = resume_path
++        source_kind = "resume_checkpoint"
++
++    shutil.copy2(source, best_path)
++    source_payload = torch.load(source, map_location="cpu", weights_only=False)
++    if source_kind == "resume_checkpoint":
++        metric_names = ["last_val_accuracy", "best_val_accuracy"]
++        loss_names = ["last_val_loss", "best_val_loss"]
++    else:
++        metric_names = ["best_val_accuracy", "last_val_accuracy"]
++        loss_names = ["best_val_loss", "last_val_loss"]
++
++    val_accuracy = _checkpoint_metric(source_payload, metric_names)
++    val_loss = _checkpoint_metric(source_payload, loss_names)
++    epoch = _checkpoint_metric(source_payload, ["best_epoch", "epoch"])
++    global_step = _checkpoint_metric(source_payload, ["best_global_step", "global_step"])
++
++    return {
++        "path": "checkpoints/best.pt",
++        "epoch": int(epoch) if epoch is not None else None,
++        "global_step": int(global_step) if global_step is not None else None,
++        "val_loss": float(val_loss) if val_loss is not None else None,
++        "val_accuracy": float(val_accuracy) if val_accuracy is not None else None,
++        "source": source_kind,
++        "source_run_id": resume_run_dir.name,
++    }
++
++
+ def load_checkpoint(
+     path: str | Path,
+     model: torch.nn.Module,
+diff --git a/实验程序/src/engine/runner.py b/实验程序/src/engine/runner.py
+index 94fd204..454ea3f 100644
+--- a/实验程序/src/engine/runner.py
++++ b/实验程序/src/engine/runner.py
+@@ -22,7 +22,7 @@ from ..utils import (
+     save_json,
+     seed_everything,
+ )
+-from .checkpoint import load_checkpoint, save_checkpoint
++from .checkpoint import inherit_best_checkpoint, load_checkpoint, save_checkpoint
+ from .manifest import (
+     build_exp_id,
+     build_manifest,
+@@ -136,6 +136,8 @@ def run_training(
+         normalize_output_root(config["experiment"].get("output_root", "实验结果/实验0"))
+     )
+     run_id, run_dir = create_run_dir(runs_root, exp_id)
++    best_source = "current_run"
++    best_source_run_id = run_id
+     write_resolved_config(run_dir, config)
+     manifest = build_manifest(
+         run_id=run_id,
+@@ -178,14 +180,19 @@ def run_training(
+         )
+         start_epoch = int(payload.get("epoch", 0)) + 1
+         global_step = int(payload.get("global_step", 0))
+-        best_val_accuracy = float(payload.get("best_val_accuracy", -1.0))
+-        best_val_loss = payload.get("best_val_loss")
+-        best_epoch = int(payload.get("best_epoch", 0))
+-        best_global_step = int(payload.get("best_global_step", 0))
+         last_epoch = int(payload.get("epoch", 0))
+         last_global_step = int(payload.get("global_step", 0))
+         last_val_loss = payload.get("last_val_loss")
+         last_val_accuracy = payload.get("last_val_accuracy")
++        best_info = inherit_best_checkpoint(resume_path, run_dir, payload)
++        best_val_accuracy = (
++            float(best_info["val_accuracy"]) if best_info["val_accuracy"] is not None else -1.0
++        )
++        best_val_loss = best_info["val_loss"]
++        best_epoch = int(best_info["epoch"] or 0)
++        best_global_step = int(best_info["global_step"] or 0)
++        best_source = best_info["source"]
++        best_source_run_id = best_info["source_run_id"]
+         if payload.get("data_generator_state") is not None:
+             loaders["train_generator"].set_state(payload["data_generator_state"])
+         append_jsonl(
+@@ -243,6 +250,8 @@ def run_training(
+             best_val_loss = float(val_metrics["loss"])
+             best_epoch = int(epoch)
+             best_global_step = int(global_step)
++            best_source = "current_run"
++            best_source_run_id = run_id
+         extra = {
+             "best_val_accuracy": best_val_accuracy,
+             "best_val_loss": best_val_loss,
+@@ -310,6 +319,8 @@ def run_training(
+             "global_step": best_global_step,
+             "val_loss": best_val_loss,
+             "val_accuracy": best_val_accuracy,
++            "source": best_source,
++            "source_run_id": best_source_run_id,
+         },
+         "last": {
+             "path": "checkpoints/last.pt" if checkpoint_path.is_file() else None,
+@@ -326,7 +337,9 @@ def run_training(
+         "profile": config.get("profile", {}),
+         "seed": seed,
+         "epochs_requested": epochs,
+-        "epochs_completed": len(records),
++        "epochs_completed": last_epoch,
++        "epochs_completed_this_run": len(records),
++        "epochs_completed_total": last_epoch,
+         "start_epoch": start_epoch,
+         "best_epoch": best_epoch,
+         "best_val_accuracy": best_val_accuracy,
+diff --git a/实验程序/src/utils.py b/实验程序/src/utils.py
+index fdab4ff..f6c3183 100644
+--- a/实验程序/src/utils.py
++++ b/实验程序/src/utils.py
+@@ -200,11 +200,14 @@ def flatten_dict(data: dict, prefix: str = "") -> dict:
+     return result
+ 
+ 
+-def _run_git(args: list[str]) -> subprocess.CompletedProcess | None:
++def _run_git(
++    args: list[str],
++    root: str | os.PathLike = PROJECT_ROOT,
++) -> subprocess.CompletedProcess | None:
+     try:
+         return subprocess.run(
+             ["git", *args],
+-            cwd=PROJECT_ROOT,
++            cwd=Path(root),
+             capture_output=True,
+             text=True,
+             encoding="utf-8",
+@@ -215,8 +218,9 @@ def _run_git(args: list[str]) -> subprocess.CompletedProcess | None:
+         return None
+ 
+ 
+-def get_git_state() -> dict:
+-    inside = _run_git(["rev-parse", "--is-inside-work-tree"])
++def get_git_state(root: str | os.PathLike | None = None) -> dict:
++    root = Path(root).resolve() if root is not None else PROJECT_ROOT
++    inside = _run_git(["rev-parse", "--is-inside-work-tree"], root)
+     if inside is None or inside.returncode != 0:
+         return {
+             "commit": None,
+@@ -227,28 +231,33 @@ def get_git_state() -> dict:
+             "dirty_scope": "experiment code/config",
+         }
+ 
+-    commit_result = _run_git(["rev-parse", "HEAD"])
++    commit_result = _run_git(["rev-parse", "HEAD"], root)
+     commit = commit_result.stdout.strip() if commit_result and commit_result.returncode == 0 else None
+ 
+     code_paths = ["--", "实验程序/src", "实验程序/configs"]
+     status_result = _run_git(
+-        ["status", "--porcelain", "--untracked-files=all", *code_paths]
++        ["status", "--porcelain", "-z", "--untracked-files=all", *code_paths],
++        root,
+     )
+-    lines = status_result.stdout.splitlines() if status_result and status_result.returncode == 0 else []
+-    dirty = bool(lines)
++    entries = (
++        [entry for entry in status_result.stdout.split("\0") if entry]
++        if status_result and status_result.returncode == 0
++        else []
++    )
++    dirty = bool(entries)
+ 
+     diff = ""
+     if commit:
+-        diff_result = _run_git(["diff", "HEAD", *code_paths])
++        diff_result = _run_git(["diff", "HEAD", *code_paths], root)
+         if diff_result and diff_result.returncode == 0:
+             diff = diff_result.stdout
+ 
+     untracked: dict[str, str | None] = {}
+-    for line in lines:
+-        if not line.startswith("?? "):
++    for entry in entries:
++        if not entry.startswith("?? "):
+             continue
+-        relative = line[3:].strip()
+-        path = PROJECT_ROOT / relative
++        relative = entry[3:]
++        path = root / relative
+         if path.is_file():
+             untracked[relative] = sha256_file(path)
+ 
+@@ -263,7 +272,7 @@ def get_git_state() -> dict:
+     return {
+         "commit": commit,
+         "dirty": dirty,
+-        "status": "\n".join(lines),
++        "status": "\n".join(entries),
+         "diff": diff,
+         "code_fingerprint": code_fingerprint,
+         "dirty_scope": "实验程序/src, 实验程序/configs",
+

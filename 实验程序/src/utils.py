@@ -200,11 +200,14 @@ def flatten_dict(data: dict, prefix: str = "") -> dict:
     return result
 
 
-def _run_git(args: list[str]) -> subprocess.CompletedProcess | None:
+def _run_git(
+    args: list[str],
+    root: str | os.PathLike = PROJECT_ROOT,
+) -> subprocess.CompletedProcess | None:
     try:
         return subprocess.run(
             ["git", *args],
-            cwd=PROJECT_ROOT,
+            cwd=Path(root),
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -215,8 +218,9 @@ def _run_git(args: list[str]) -> subprocess.CompletedProcess | None:
         return None
 
 
-def get_git_state() -> dict:
-    inside = _run_git(["rev-parse", "--is-inside-work-tree"])
+def get_git_state(root: str | os.PathLike | None = None) -> dict:
+    root = Path(root).resolve() if root is not None else PROJECT_ROOT
+    inside = _run_git(["rev-parse", "--is-inside-work-tree"], root)
     if inside is None or inside.returncode != 0:
         return {
             "commit": None,
@@ -227,28 +231,33 @@ def get_git_state() -> dict:
             "dirty_scope": "experiment code/config",
         }
 
-    commit_result = _run_git(["rev-parse", "HEAD"])
+    commit_result = _run_git(["rev-parse", "HEAD"], root)
     commit = commit_result.stdout.strip() if commit_result and commit_result.returncode == 0 else None
 
     code_paths = ["--", "实验程序/src", "实验程序/configs"]
     status_result = _run_git(
-        ["status", "--porcelain", "--untracked-files=all", *code_paths]
+        ["status", "--porcelain", "-z", "--untracked-files=all", *code_paths],
+        root,
     )
-    lines = status_result.stdout.splitlines() if status_result and status_result.returncode == 0 else []
-    dirty = bool(lines)
+    entries = (
+        [entry for entry in status_result.stdout.split("\0") if entry]
+        if status_result and status_result.returncode == 0
+        else []
+    )
+    dirty = bool(entries)
 
     diff = ""
     if commit:
-        diff_result = _run_git(["diff", "HEAD", *code_paths])
+        diff_result = _run_git(["diff", "HEAD", *code_paths], root)
         if diff_result and diff_result.returncode == 0:
             diff = diff_result.stdout
 
     untracked: dict[str, str | None] = {}
-    for line in lines:
-        if not line.startswith("?? "):
+    for entry in entries:
+        if not entry.startswith("?? "):
             continue
-        relative = line[3:].strip()
-        path = PROJECT_ROOT / relative
+        relative = entry[3:]
+        path = root / relative
         if path.is_file():
             untracked[relative] = sha256_file(path)
 
@@ -263,7 +272,7 @@ def get_git_state() -> dict:
     return {
         "commit": commit,
         "dirty": dirty,
-        "status": "\n".join(lines),
+        "status": "\n".join(entries),
         "diff": diff,
         "code_fingerprint": code_fingerprint,
         "dirty_scope": "实验程序/src, 实验程序/configs",
