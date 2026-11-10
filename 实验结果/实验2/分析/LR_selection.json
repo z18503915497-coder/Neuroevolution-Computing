@@ -1,0 +1,121 @@
+{
+  "stage": "Lab 2 learning-rate selection (r=1, val accuracy)",
+  "rule": "highest final val accuracy; ties -> lower val loss; then smaller LR",
+  "grid": [
+    0.0003,
+    0.001,
+    0.003
+  ],
+  "candidates": [
+    {
+      "role": "cnn",
+      "arch": "resnet8",
+      "lr": 0.0003,
+      "run_id": "0e1ea95aabec6e3fdf7fa3a963ba994b969737f087aad2b5c360024a32388435_20261110T120825Z_f679de5b",
+      "final_val_accuracy": 0.7632,
+      "final_val_loss": 0.6693456624031067,
+      "final_test_accuracy": 0.7618,
+      "steps": 3000,
+      "train_time_sec": 2128.137851900001,
+      "git": {
+        "commit": "0700d594acf8127ad397378cd15b87841b0daf52",
+        "dirty": false,
+        "code_fingerprint": "4b71846a4ebe0ea88e6909916e3609f7c5ec24ecae04b97d512d8698aae1ba72"
+      }
+    },
+    {
+      "role": "cnn",
+      "arch": "resnet8",
+      "lr": 0.001,
+      "run_id": "25bd7ac34a556ea20208bdadd38ed7df914391d49b1c283da23faaf4645ade11_20261110T124432Z_e012788c",
+      "final_val_accuracy": 0.8316,
+      "final_val_loss": 0.4905358573913574,
+      "final_test_accuracy": 0.8249,
+      "steps": 3000,
+      "train_time_sec": 2262.655080200002,
+      "git": {
+        "commit": "0700d594acf8127ad397378cd15b87841b0daf52",
+        "dirty": false,
+        "code_fingerprint": "4b71846a4ebe0ea88e6909916e3609f7c5ec24ecae04b97d512d8698aae1ba72"
+      }
+    },
+    {
+      "role": "cnn",
+      "arch": "resnet8",
+      "lr": 0.003,
+      "run_id": "81890128a1d1fbdf82ea522a2e7a5d4d6bb4464db83c64ea2f1f6008608bf287_20261110T132320Z_5d8da5b5",
+      "final_val_accuracy": 0.8612,
+      "final_val_loss": 0.41412944221496584,
+      "final_test_accuracy": 0.8476,
+      "steps": 3000,
+      "train_time_sec": 3353.9808347,
+      "git": {
+        "commit": "0700d594acf8127ad397378cd15b87841b0daf52",
+        "dirty": false,
+        "code_fingerprint": "4b71846a4ebe0ea88e6909916e3609f7c5ec24ecae04b97d512d8698aae1ba72"
+      }
+    },
+    {
+      "role": "vit",
+      "arch": "vit_tiny",
+      "lr": 0.0003,
+      "run_id": "79499f8aa124343fffcc4c789d283c716ecde14c1994a49318022b933190c68b_20261110T142009Z_74d8938a",
+      "final_val_accuracy": 0.6542,
+      "final_val_loss": 0.9539584369659424,
+      "final_test_accuracy": 0.6348,
+      "steps": 3000,
+      "train_time_sec": 2269.751977300002,
+      "git": {
+        "commit": "0700d594acf8127ad397378cd15b87841b0daf52",
+        "dirty": false,
+        "code_fingerprint": "4b71846a4ebe0ea88e6909916e3609f7c5ec24ecae04b97d512d8698aae1ba72"
+      }
+    },
+    {
+      "role": "vit",
+      "arch": "vit_tiny",
+      "lr": 0.001,
+      "run_id": "330e21cd6132f8e1d7c0288fd766f7d90e6174c4dedca24aacd50ed048877b67_20261110T145841Z_af63e93a",
+      "final_val_accuracy": 0.7032,
+      "final_val_loss": 0.8337496856689454,
+      "final_test_accuracy": 0.6836,
+      "steps": 3000,
+      "train_time_sec": 2243.4243830999985,
+      "git": {
+        "commit": "0700d594acf8127ad397378cd15b87841b0daf52",
+        "dirty": false,
+        "code_fingerprint": "4b71846a4ebe0ea88e6909916e3609f7c5ec24ecae04b97d512d8698aae1ba72"
+      }
+    },
+    {
+      "role": "vit",
+      "arch": "vit_tiny",
+      "lr": 0.003,
+      "run_id": "72e88aa7b5aa0478a354d7d1c2ee524a09d8eb34453025ddb4f32560b10531e0_20261110T153646Z_3ef23852",
+      "final_val_accuracy": 0.622,
+      "final_val_loss": 1.0446337934494019,
+      "final_test_accuracy": 0.6156,
+      "steps": 3000,
+      "train_time_sec": 2081.8787766000023,
+      "git": {
+        "commit": "0700d594acf8127ad397378cd15b87841b0daf52",
+        "dirty": false,
+        "code_fingerprint": "4b71846a4ebe0ea88e6909916e3609f7c5ec24ecae04b97d512d8698aae1ba72"
+      }
+    }
+  ],
+  "selected": {
+    "cnn": {
+      "lr": 0.003,
+      "final_val_accuracy": 0.8612,
+      "final_val_loss": 0.41412944221496584,
+      "run_id": "81890128a1d1fbdf82ea522a2e7a5d4d6bb4464db83c64ea2f1f6008608bf287_20261110T132320Z_5d8da5b5"
+    },
+    "vit": {
+      "lr": 0.001,
+      "final_val_accuracy": 0.7032,
+      "final_val_loss": 0.8337496856689454,
+      "run_id": "330e21cd6132f8e1d7c0288fd766f7d90e6174c4dedca24aacd50ed048877b67_20261110T145841Z_af63e93a"
+    }
+  }
+}

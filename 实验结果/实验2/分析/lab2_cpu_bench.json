@@ -1,0 +1,55 @@
+{
+  "threads": 16,
+  "batch_size": 128,
+  "steps_measured": 5,
+  "models": {
+    "cnn_resnet8": {
+      "median_step_sec": 0.5192385000009381,
+      "estimated_3000_steps_min": 25.961925000046904,
+      "resources": {
+        "num_parameters": 1227594,
+        "num_trainable_parameters": 1227594,
+        "cm_measured": 194710016,
+        "cm_formula": 194710016,
+        "cm_relative_error": 0.0,
+        "latency_b1_median_sec": 0.00264699999934237,
+        "throughput_b128_samples_per_sec": 872.917529067538,
+        "throughput_b128_median_sec": 0.14663470000050438,
+        "cuda_peak_memory_mb": null,
+        "cuda_peak_memory_status": "not_applicable_no_cuda",
+        "parameters_unchanged_by_profiler": true,
+        "measurement": {
+          "warmup": 10,
+          "repeats": 30,
+          "statistic": "median",
+          "device": "cpu",
+          "macs_batch_for_hooks": 2
+        }
+      }
+    },
+    "vit_tiny": {
+      "median_step_sec": 0.4245969999974477,
+      "estimated_3000_steps_min": 21.229849999872386,
+      "resources": {
+        "num_parameters": 1358986,
+        "num_trainable_parameters": 1358986,
+        "cm_measured": 27909120,
+        "cm_formula": 27909120,
+        "cm_relative_error": 0.0,
+        "latency_b1_median_sec": 0.003200749999450636,
+        "throughput_b128_samples_per_sec": 1220.6367718836725,
+        "throughput_b128_median_sec": 0.10486329999912414,
+        "cuda_peak_memory_mb": null,
+        "cuda_peak_memory_status": "not_applicable_no_cuda",
+        "parameters_unchanged_by_profiler": true,
+        "measurement": {
+          "warmup": 10,
+          "repeats": 30,
+          "statistic": "median",
+          "device": "cpu",
+          "macs_batch_for_hooks": 2
+        }
+      }
+    }
+  }
+}
