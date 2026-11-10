@@ -1,0 +1,18 @@
+experiment:
+  name: lab2_e2_distribution_shift
+  seed: 1
+  num_threads: 4
+  device: cpu
+
+data:
+  name: cifar10
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
+  split_seed: 1729
+
+eval:
+  severities: [0, 1, 2, 3]
+  batch_size: 256
+
+profile:
+  path: configs/profiles/P0de9b5.yaml

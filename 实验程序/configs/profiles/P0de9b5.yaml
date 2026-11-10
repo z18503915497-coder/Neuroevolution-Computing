@@ -11,3 +11,14 @@ profile:
   - 96
   lab1_bad_sigma: 0.1
   lab1_optimizer: adamw
+  lab2_fractions:
+  - 0.05
+  - 0.1
+  - 0.25
+  - 0.5
+  - 1.0
+  lab2_corruptions:
+  - gaussian_noise
+  - occlusion
+  - translation
+  lab2_strong_aug: trivialaugment+mixup

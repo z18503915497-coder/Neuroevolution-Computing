@@ -50,7 +50,15 @@ def apply_profile(config: dict, profile: dict) -> dict:
             "test_only": bool(profile.get("test_only", False)),
         }
     )
-    for key in ("lab", "lab1_depths", "lab1_bad_sigma", "lab1_optimizer"):
+    for key in (
+        "lab",
+        "lab1_depths",
+        "lab1_bad_sigma",
+        "lab1_optimizer",
+        "lab2_fractions",
+        "lab2_corruptions",
+        "lab2_strong_aug",
+    ):
         if key in profile:
             config["profile"][key] = profile[key]
     config["experiment"]["seed"] = int(profile["base_seed"])
