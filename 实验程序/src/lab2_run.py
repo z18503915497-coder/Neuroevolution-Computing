@@ -169,25 +169,46 @@ def phase_lr() -> None:
 def phase_e1() -> None:
     lrs = load_json(PROJECT_ROOT / OUTPUT_ROOT / "分析/LR_selection.json")["selected"]
     fractions = [0.05, 0.1, 0.25, 0.5, 1.0]
+    failures = []
+    for attempt in (1, 2):
+        done = collect_runs("lab2_e1_data_efficiency")
+        existing = {(r["model"], r["fraction"]) for r in done}
+        pending = [
+            (role, fraction)
+            for role in MODEL_ARCH
+            for fraction in fractions
+            if (MODEL_ARCH[role], fraction) not in existing
+        ]
+        if not pending:
+            break
+        for role, fraction in pending:
+            tag = f"e1_{role}_{fraction:g}_a{attempt}"
+            try:
+                run_training(
+                    tag,
+                    [
+                        "experiment.name=lab2_e1_data_efficiency",
+                        "experiment.seed=1",
+                        f"lab2.fraction={fraction:g}",
+                        f"model.name={MODEL_ARCH[role]}",
+                        f"optimizer.lr={lrs[role]['lr']}",
+                        "train.steps=3000",
+                        f"experiment.output_root={OUTPUT_ROOT}",
+                    ],
+                )
+            except Exception as error:  # noqa: BLE001
+                failures.append({"role": role, "fraction": fraction, "attempt": attempt, "error": str(error)})
+                print(f"[lab2] FAILED {tag}: {error}", flush=True)
     done = collect_runs("lab2_e1_data_efficiency")
     existing = {(r["model"], r["fraction"]) for r in done}
-    for role, arch in MODEL_ARCH.items():
-        for fraction in fractions:
-            if (arch, fraction) in existing:
-                continue
-            tag = f"e1_{role}_{fraction:g}"
-            run_training(
-                tag,
-                [
-                    "experiment.name=lab2_e1_data_efficiency",
-                    "experiment.seed=1",
-                    f"lab2.fraction={fraction:g}",
-                    f"model.name={arch}",
-                    f"optimizer.lr={lrs[role]['lr']}",
-                    "train.steps=3000",
-                    f"experiment.output_root={OUTPUT_ROOT}",
-                ],
-            )
+    missing = [
+        (role, fraction)
+        for role in MODEL_ARCH
+        for fraction in fractions
+        if (MODEL_ARCH[role], fraction) not in existing
+    ]
+    if missing:
+        raise RuntimeError(f"E1 incomplete after retries: {missing}; failures={failures}")
 
 
 def phase_e3_extra() -> None:
@@ -196,21 +217,46 @@ def phase_e3_extra() -> None:
     cfg = yaml.safe_load((PROGRAM_ROOT / "configs/lab2_e3.yaml").read_text(encoding="utf-8"))
     fraction = float(cfg["lab2"]["fraction"])
     lrs = load_json(PROJECT_ROOT / OUTPUT_ROOT / "分析/LR_selection.json")["selected"]
-    for seed in (2, 3):
-        for role, arch in MODEL_ARCH.items():
-            tag = f"e3_{role}_s{seed}"
-            run_training(
-                tag,
-                [
-                    "experiment.name=lab2_e3_main_comparison",
-                    "experiment.seed={}".format(seed),
-                    f"lab2.fraction={fraction:g}",
-                    f"model.name={arch}",
-                    f"optimizer.lr={lrs[role]['lr']}",
-                    "train.steps=3000",
-                    f"experiment.output_root={OUTPUT_ROOT}",
-                ],
-            )
+    failures = []
+    for attempt in (1, 2):
+        done = collect_runs("lab2_e3_main_comparison")
+        existing = {(r["model"], int(r["seed"])) for r in done}
+        pending = [
+            (role, seed)
+            for seed in (2, 3)
+            for role in MODEL_ARCH
+            if (MODEL_ARCH[role], seed) not in existing
+        ]
+        if not pending:
+            break
+        for role, seed in pending:
+            tag = f"e3_{role}_s{seed}_a{attempt}"
+            try:
+                run_training(
+                    tag,
+                    [
+                        "experiment.name=lab2_e3_main_comparison",
+                        "experiment.seed={}".format(seed),
+                        f"lab2.fraction={fraction:g}",
+                        f"model.name={MODEL_ARCH[role]}",
+                        f"optimizer.lr={lrs[role]['lr']}",
+                        "train.steps=3000",
+                        f"experiment.output_root={OUTPUT_ROOT}",
+                    ],
+                )
+            except Exception as error:  # noqa: BLE001
+                failures.append({"role": role, "seed": seed, "attempt": attempt, "error": str(error)})
+                print(f"[lab2] FAILED {tag}: {error}", flush=True)
+    done = collect_runs("lab2_e3_main_comparison")
+    existing = {(r["model"], int(r["seed"])) for r in done}
+    missing = [
+        (role, seed)
+        for seed in (2, 3)
+        for role in MODEL_ARCH
+        if (MODEL_ARCH[role], seed) not in existing
+    ]
+    if missing:
+        raise RuntimeError(f"E3 incomplete after retries: {missing}; failures={failures}")
 
 
 def phase_q2() -> None:
