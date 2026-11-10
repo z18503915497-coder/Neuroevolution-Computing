@@ -502,6 +502,27 @@ def test_boundary_report_reads_training_settings_from_run_config(tmp_path):
     assert (tmp_path / "analysis" / "E1_boundary.json").is_file()
 
 
+def test_e2_growth_discussion_reflects_partial_acceptance():
+    from src.e2_report import growth_acceptance_sentence, growth_discussion_sentence
+
+    summary = {
+        "alpha_one": {"passed": 4, "total": 4},
+        "inv_sqrt": {"passed": 3, "total": 4},
+        "overall": {"passed": 7, "total": 8},
+        "failures": [
+            {"arch": "residual_inv_sqrt", "depth": 8, "q_ratio": 6.3578, "threshold": 5.5605}
+        ],
+    }
+    acceptance = growth_acceptance_sentence(summary)
+    discussion = growth_discussion_sentence(summary)
+    assert "7/8" in acceptance
+    assert "3/4" in acceptance
+    assert "depth=8" in discussion
+    assert "7/8" in discussion
+    assert "四个深度均满足" not in discussion
+    assert "均满足" not in discussion
+
+
 def test_e3_decision_rule():
     from src.e3_report import e3_decision
 

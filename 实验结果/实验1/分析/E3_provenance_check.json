@@ -1,0 +1,124 @@
+{
+  "stage": "Lab 1 E3 read-only provenance and independent recomputation",
+  "preregistration_commit": "8a8e2cdbd848e47bba776fcd83723a71436ec494",
+  "hypothesis_sha256_commit": "8ddcb54354501f46146597cddc2ad25d841fcd9b81223188f3bdd8f3e44c1187",
+  "hypothesis_sha256_current": "8ddcb54354501f46146597cddc2ad25d841fcd9b81223188f3bdd8f3e44c1187",
+  "checks": [
+    {
+      "check": "hypothesis present in preregistration commit",
+      "ok": true,
+      "detail": "returncode=0"
+    },
+    {
+      "check": "hypothesis contains A/B definitions and criterion",
+      "ok": true,
+      "detail": "bytes=1628"
+    },
+    {
+      "check": "hypothesis unchanged after preregistration",
+      "ok": true,
+      "detail": "current file hash equals committed blob"
+    },
+    {
+      "check": "git diff prereg..HEAD empty for hypothesis",
+      "ok": true,
+      "detail": "returncode=0"
+    },
+    {
+      "check": "six E3 runs found",
+      "ok": true,
+      "detail": "found=6"
+    },
+    {
+      "check": "all runs git commit == preregistration",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "all runs git dirty == false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "seeds exactly 1,2,3",
+      "ok": true,
+      "detail": "[1, 2, 3]"
+    },
+    {
+      "check": "alpha modes exactly inv_sqrt/one",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "seed 1: A/B configs differ only in residual_alpha",
+      "ok": true,
+      "detail": "['model.residual_alpha']"
+    },
+    {
+      "check": "seed 2: A/B configs differ only in residual_alpha",
+      "ok": true,
+      "detail": "['model.residual_alpha']"
+    },
+    {
+      "check": "seed 3: A/B configs differ only in residual_alpha",
+      "ok": true,
+      "detail": "['model.residual_alpha']"
+    },
+    {
+      "check": "recomputed diffs match known values",
+      "ok": true,
+      "detail": "[0.21140000000000003, 0.17899999999999994, 0.20540000000000003]"
+    },
+    {
+      "check": "recomputed mean matches",
+      "ok": true,
+      "detail": "0.1986"
+    },
+    {
+      "check": "recomputed sample std matches",
+      "ok": true,
+      "detail": "0.01723716914113225"
+    },
+    {
+      "check": "recomputed 2*std matches",
+      "ok": true,
+      "detail": "0.0344743382822645"
+    },
+    {
+      "check": "decision recomputed as established",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "all_ok": true,
+  "recomputed": {
+    "accuracy": {
+      "inv_sqrt_seed1": 0.8624,
+      "inv_sqrt_seed3": 0.8616,
+      "one_seed2": 0.6874,
+      "inv_sqrt_seed2": 0.8664,
+      "one_seed1": 0.651,
+      "one_seed3": 0.6562
+    },
+    "diffs": [
+      0.21140000000000003,
+      0.17899999999999994,
+      0.20540000000000003
+    ],
+    "mean": 0.1986,
+    "sample_std": 0.01723716914113225,
+    "two_std": 0.0344743382822645,
+    "same_sign": true,
+    "established": true
+  },
+  "known_values": {
+    "diffs": [
+      0.2114,
+      0.179,
+      0.2054
+    ],
+    "mean": 0.1986,
+    "sample_std": 0.0172371691,
+    "two_std": 0.0344743383
+  }
+}

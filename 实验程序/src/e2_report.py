@@ -390,6 +390,17 @@ def plot_metric_vs_depth(
         axis.set_yscale("log")
     if ylim is not None:
         axis.set_ylim(*ylim)
+        finite_values = [float(p[metric]) for p in records if p[metric] is not None]
+        if any(value > ylim[1] for value in finite_values):
+            axis.text(
+                0.02,
+                0.98,
+                "curves above the upper limit are clipped",
+                transform=axis.transAxes,
+                va="top",
+                fontsize=8,
+                color="dimgray",
+            )
     axis.set_xlabel("depth (plain: hidden layers; residual: blocks)")
     axis.set_ylabel(ylabel)
     axis.grid(True, which="both", alpha=0.3)
@@ -431,6 +442,29 @@ def plot_trainability_map(records: list[dict], path: Path) -> None:
     plt.close(fig)
 
 
+def growth_acceptance_sentence(growth_summary: dict) -> str:
+    return (
+        f"合计：残差验收 {growth_summary['overall']['passed']}/{growth_summary['overall']['total']} 通过"
+        f"（alpha=1：{growth_summary['alpha_one']['passed']}/{growth_summary['alpha_one']['total']}；"
+        f"alpha=1/sqrt(L)：{growth_summary['inv_sqrt']['passed']}/{growth_summary['inv_sqrt']['total']}）。"
+    )
+
+
+def growth_discussion_sentence(growth_summary: dict) -> str:
+    failures = [
+        f"depth={item['depth']}"
+        for item in growth_summary.get("failures", [])
+        if item.get("arch") == "residual_inv_sqrt"
+    ]
+    failed_text = "、".join(failures) if failures else "无"
+    return (
+        "- 理论假设：alpha=1 的增长公式 (1.13) 在初始化测量中通过（见第二节），但训练动力学"
+        "（优化器、有限精度、激活分布变化）使深网络实际不可训练；"
+        f"alpha=1/sqrt(L) 的理论界仅部分满足（未通过：{failed_text}；"
+        f"合计 {growth_summary['overall']['passed']}/{growth_summary['overall']['total']} 通过）。"
+    )
+
+
 def build_chinese_summary(records, first_failures, growth_rows, growth_summary, verification, q5, out: Path) -> None:
     lines = []
     lines.append("# Lab 1 E2 中文核查摘要\n")
@@ -465,11 +499,7 @@ def build_chinese_summary(records, first_failures, growth_rows, growth_summary, 
             f"| {ARCH_LABEL[row['arch']]} | {row['depth']} | {row['q0']:.4g} | {row['qL']:.4g} | {row['ratio']:.4g} | {row['c']:.4f} | {row['criterion']} | {measure} | {'pass' if row['pass'] else 'fail'} |"
         )
     lines.append("")
-    lines.append(
-        f"合计：残差验收 {growth_summary['overall']['passed']}/{growth_summary['overall']['total']} 通过"
-        f"（alpha=1：{growth_summary['alpha_one']['passed']}/{growth_summary['alpha_one']['total']}；"
-        f"alpha=1/sqrt(L)：{growth_summary['inv_sqrt']['passed']}/{growth_summary['inv_sqrt']['total']}）。"
-    )
+    lines.append(growth_acceptance_sentence(growth_summary))
     for failure in growth_summary["failures"]:
         lines.append(
             f"- 未通过：{ARCH_LABEL[failure['arch']]} depth={failure['depth']}，"
@@ -504,7 +534,7 @@ def build_chinese_summary(records, first_failures, growth_rows, growth_summary, 
         lines.append(
             "- 但 alpha=1/sqrt(L) 的训练前残差增长验收为 3/4 通过：depth=8 实测 qL/q0=6.3578 超过 1.2*exp(c)=5.5605，depth=24/48/96 通过。该失败已保留，未修改阈值或公式。"
         )
-    lines.append("- 理论假设：alpha=1 的增长公式 (1.13) 在初始化测量中通过（见第二节），但训练动力学（优化器、有限精度、激活分布变化）使深网络实际不可训练；alpha=1/sqrt(L) 时理论界 1.2*exp(c) 在四个深度均满足。")
+    lines.append(growth_discussion_sentence(growth_summary))
     lines.append("")
     lines.append("## 五、Q5 候选（本轮不追加训练）\n")
     if q5:
@@ -642,7 +672,7 @@ def main() -> None:
         out_dir / "E2_rhoT_vs_depth_zoom.png",
         log_y=True,
         ylim=(0.05, 2.0),
-        title_suffix=" (zoom: 0.05 <= rho_T <= 2)",
+        title_suffix=" (zoom)",
     )
     plot_metric_vs_depth(records, "GI", "GI (1.16)", out_dir / "E2_GI_vs_depth.png")
     plot_trainability_map(records, out_dir / "E2_trainability_map.png")
