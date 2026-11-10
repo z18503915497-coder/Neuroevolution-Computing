@@ -502,6 +502,25 @@ def test_boundary_report_reads_training_settings_from_run_config(tmp_path):
     assert (tmp_path / "analysis" / "E1_boundary.json").is_file()
 
 
+def test_q1_extrapolation_uses_formula_1_4():
+    from src.q1_q5_answers import extrapolate_ratio
+
+    assert extrapolate_ratio(1.0, 256) == 1.0
+    chi = 0.9966
+    assert abs(extrapolate_ratio(chi, 256) - chi ** 255) < 1e-15
+    assert abs(extrapolate_ratio(chi, 16) - chi ** 15) < 1e-15
+
+
+def test_q4_distinguishes_root_growth_from_whole_network_ratio():
+    from src.q1_q5_answers import q4_row
+
+    row = q4_row(depth=24, q0=0.9586, qL=4.05e11, c=1.7704)
+    assert abs(row["root_growth_theory"] - 2.7704) < 1e-12
+    assert row["root_relative_error"] <= 0.2
+    assert row["pdf_acceptance_root_20pct"] is True
+    assert row["whole_network_relative_error"] > 1.0
+
+
 def test_e2_growth_discussion_reflects_partial_acceptance():
     from src.e2_report import growth_acceptance_sentence, growth_discussion_sentence
 
