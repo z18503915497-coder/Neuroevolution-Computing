@@ -502,6 +502,26 @@ def test_boundary_report_reads_training_settings_from_run_config(tmp_path):
     assert (tmp_path / "analysis" / "E1_boundary.json").is_file()
 
 
+def test_q3_diagnostic_evidence_reflects_measured_truth():
+    import json as jsonlib
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "实验结果/实验1/分析/Q3_gradient_diagnostic.json"
+    if not path.is_file():
+        pytest.skip("Q3 diagnostic evidence not generated in this checkout")
+    data = jsonlib.loads(path.read_text(encoding="utf-8"))
+    xavier = data["summary"]["xavier"]
+    gaussian = data["summary"]["gaussian"]
+    assert xavier["delta_first"] < xavier["delta_last"]
+    assert xavier["delta_first_over_last"] < 1e-20
+    assert xavier["g_l_weight_only_max_hidden2"] < 1e-10
+    assert xavier["bias_share_last"] > 0.99
+    assert xavier["g_l_total_hidden_ratio"] > 1e6
+    assert gaussian["delta_first"] > gaussian["delta_last"]
+    assert gaussian["g_l_total_hidden_ratio"] < 20
+    assert gaussian["bias_share_last"] < 0.01
+
+
 def test_q1_extrapolation_uses_formula_1_4():
     from src.q1_q5_answers import extrapolate_ratio
 
@@ -538,6 +558,8 @@ def test_e2_growth_discussion_reflects_partial_acceptance():
     assert "3/4" in acceptance
     assert "depth=8" in discussion
     assert "7/8" in discussion
+    assert "alpha=1：4/4" in discussion
+    assert "alpha=1/sqrt(L)：3/4" in discussion
     assert "四个深度均满足" not in discussion
     assert "均满足" not in discussion
 

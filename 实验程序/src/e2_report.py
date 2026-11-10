@@ -461,6 +461,8 @@ def growth_discussion_sentence(growth_summary: dict) -> str:
         "- 理论假设：alpha=1 的增长公式 (1.13) 在初始化测量中通过（见第二节），但训练动力学"
         "（优化器、有限精度、激活分布变化）使深网络实际不可训练；"
         f"alpha=1/sqrt(L) 的理论界仅部分满足（未通过：{failed_text}；"
+        f"alpha=1：{growth_summary['alpha_one']['passed']}/{growth_summary['alpha_one']['total']}；"
+        f"alpha=1/sqrt(L)：{growth_summary['inv_sqrt']['passed']}/{growth_summary['inv_sqrt']['total']}；"
         f"合计 {growth_summary['overall']['passed']}/{growth_summary['overall']['total']} 通过）。"
     )
 

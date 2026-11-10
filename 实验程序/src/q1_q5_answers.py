@@ -149,12 +149,19 @@ def main() -> None:
             f"additionally depends on training dynamics (optimizer, finite precision, activation correlations), "
             f"not only on the initialization signal scale."
         ),
+        "assumption_analysis_levels": {
+            "at_initialization": "Weights are drawn independently and identically by construction; this holds at initialization in E1.",
+            "with_depth": "Finite-width fluctuations, ReLU nonlinearity and accumulated correlations make the "
+                          "mean-field/independence approximation increasingly inaccurate as depth grows; measured chi "
+                          "deviates from 1 and this deviation compounds (chi^255=0.4155).",
+            "after_training": "Parameter updates depend on data, biases become non-zero and the i.i.d./zero-bias "
+                              "assumptions of (1.4) no longer hold after training.",
+        },
         "assumption_analysis": (
-            "Formula (1.4) assumes independent, identically distributed weights/inputs, zero biases and a "
-            "mean-field (linearized) propagation. With depth the first assumption to break is the independence / "
-            "identical-distribution mean-field approximation: activations become correlated and finite-width "
-            "fluctuations accumulate. This is an interpretation supported by the measured deviation of chi from 1 "
-            "and by the E2 depth trend, not an isolated proof."
+            "The E1/E2 data do not isolate which assumption fails first in time. The most plausible first violation "
+            "for very deep propagation is the independence / mean-field approximation (accumulated correlations and "
+            "finite-width fluctuations), but this is a mechanism hypothesis consistent with the measurements, not an "
+            "isolated causal proof. The report must present it as an interpretation, not as an established fact."
         ),
         "labels": {
             "theory": "chi=1 => q(256)/q(1)=1 (idealized)",
@@ -220,75 +227,110 @@ def main() -> None:
             f"({q2_check['rel_err_bwd']*100:.2f}%), both <=20%. He initialization would NOT change chi with width, "
             "because its variance is sigma^2=2/fan_in and rescales with fan-in automatically."
         ),
+        "grid_note": (
+            "This depth=16 run is a counterfactual supplementary probe outside the Profile's formal E1 depths "
+            "[8, 24, 48, 96]; it must not be presented as part of the original E1 grid experiment."
+        ),
         "limitations": "One seed of the preliminary probe; no training with the enlarged width was performed.",
     }
 
     # ---------- Q3 ----------
     gauss = e1_by(96, "gaussian")
     xavier = e1_by(96, "xavier")
-    probe = json.loads((gauss["run_dir"] / "probe.json").read_text(encoding="utf-8"))
-    act = probe["measurement"]["activations"]
-    delta = probe["measurement"]["delta"]
-    params = probe["measurement"]["params"]
-    names = list(act)
-    q_values = [float(act[n]["msq"]) for n in names]
-    delta_values = [float(delta[n]["msq_delta"]) for n in names]
-    g_values = [float(params[n]["g_l"]) for n in names]
-    delta_ratio = delta_values[0] / delta_values[-1]
-    q_ratio = q_values[-1] / q_values[0]
-    sqrt_products = [
-        (delta_values[i] * q_values[i - 1]) ** 0.5 if i > 0 else None for i in range(len(names))
-    ]
-    g_hidden = g_values[1:]
+    diag = json.loads((out_dir / "Q3_gradient_diagnostic.json").read_text(encoding="utf-8"))
+
+    def layer_snapshot(entry: dict, indexes: list[int]) -> list[dict]:
+        rows = []
+        for index in indexes:
+            layer = entry["layers"][index]
+            rows.append(
+                {
+                    "layer": layer["layer"],
+                    "q_in": layer["q_in"],
+                    "delta_msq": layer["delta_msq"],
+                    "w_grad_norm": layer["w_grad_norm"],
+                    "b_grad_norm": layer["b_grad_norm"],
+                    "g_l_total": layer["g_l_total"],
+                    "g_l_weight_only": layer["g_l_weight_only"],
+                    "bias_share_of_grad_sq": layer["bias_share_of_grad_sq"],
+                }
+            )
+        return rows
+
     q3 = {
         "question_ru": (
             "В E1 при неудачной инициализации градиент по выходам слоёв delta(l) затухает. Почему при этом "
             "величины g_l почти одинаковы во всех скрытых слоях, кроме первого? Найдите это на своих графиках "
             "и объясните, сопоставив формулы (1.4) и (1.8)."
         ),
-        "example_run": {
-            "init": "gaussian",
-            "sigma": 0.1,
-            "width": 256,
-            "depth": 96,
-            "run_id": gauss["summary"]["run_id"],
-        },
-        "measured_layer_data": {
-            "layers": len(names),
-            "q_first": q_values[0],
-            "q_last": q_values[-1],
-            "q_last_over_first": q_ratio,
-            "delta_first": delta_values[0],
-            "delta_last": delta_values[-1],
-            "delta_first_over_last": delta_ratio,
-            "g_l_first": g_values[0],
-            "g_l_min_hidden_l2_96": min(g_hidden),
-            "g_l_max_hidden_l2_96": max(g_hidden),
-            "g_l_max_over_min_hidden_l2_96": max(g_hidden) / min(g_hidden),
-            "sqrt_delta2_times_q_prev_examples": {
-                "layer2": sqrt_products[1],
-                "layer48": sqrt_products[47],
-                "layer96": sqrt_products[95],
+        "data_source": {
+            "e1_runs": {
+                "xavier_d96": xavier["summary"]["run_id"],
+                "gaussian_d96": gauss["summary"]["run_id"],
             },
+            "diagnostic": "Q3_gradient_diagnostic.json (no-training deterministic reconstruction, same seed/batch)",
+            "diagnostic_script": "src/q3_gradient_diagnostic.py",
         },
-        "interpretation": (
-            "This is the failure regime of the Gaussian initialization: the forward signal grows by "
-            f"{q_ratio:.3e} from layer 1 to layer 96, and delta(l) changes by {delta_ratio:.3e} in the opposite "
-            "direction (backward propagation), i.e. activation-gradient magnitudes vary over ~10 orders of "
-            "magnitude. Measured g_l, however, stays within a factor ~"
-            f"{max(g_hidden)/min(g_hidden):.1f} across hidden layers 2..96; the first layer is lower because its "
-            "fan-in (784) and input scale differ. Formula (1.8) explains this: grad_W(l) = delta(l) (x) h(l-1), so "
-            "g_l^2 ~ E[delta(l)^2] * q(l-1); with q(l)=chi^l q0 and delta(l)^2 proportional to chi^(L-l), their "
-            "product is approximately chi^(L-1) * delta(L)^2 * q0, independent of l. The measured sqrt(delta^2*q_prev) "
-            f"is nearly constant ({sqrt_products[1]:.3e}, {sqrt_products[47]:.3e}, {sqrt_products[95]:.3e} at layers 2/48/96)."
+        "theory": (
+            "Formula (1.8): grad_W(l) = delta(l) (x) h(l-1). If q(l)=chi^l q0 and, for uniform hidden width, "
+            "delta(l)^2 is proportional to chi^(L-l), then E[delta(l)^2] * q(l-1) approximately equals "
+            "chi^(L-1) * delta(L)^2 * q0, independent of l. This is the idealized explanation for nearly equal g_l "
+            "across hidden layers, with the first layer as the exception (its fan-in equals the input dimension and "
+            "h(0) is the raw input, not a chi-scaled hidden activation)."
         ),
+        "case_vanishing_xavier": {
+            "role": "true vanishing-gradient case under our profile",
+            "summary": diag["summary"]["xavier"],
+            "sample_layers": layer_snapshot(diag["xavier"], [0, 1, 23, 47, 95]),
+            "observation": (
+                "Backward propagation from layer 96 to layer 1: delta^2 drops from 2.384e-07 (layer 96) to "
+                "1.087e-35 (layer 1), about 28 orders of magnitude - the activation gradient vanishes. "
+                "The weight-gradient norm stays at ~1e-14 across layers, but the bias-gradient norm grows with "
+                "delta(l) (up to 0.707 at layer 96); the bias term accounts for essentially 100% of the gradient "
+                "energy at deep layers. Consequently the measured g_l (formula 1.15, all layer parameters) is NOT "
+                "nearly constant: it spans from ~3.5e-17 (layer 1) to ~2.8e-03 (layer 96), about 14 orders of "
+                "magnitude. This is an empirical counterexample to the idealized claim in our setup, and it is "
+                "reported as such."
+            ),
+            "difference_from_ideal": (
+                "The idealized constant-g_l argument uses the weight gradient delta(l) (x) h(l-1). In our measured "
+                "network the weight-gradient term is tiny and roughly flat while the bias-gradient term, which "
+                "depends only on delta(l), dominates as activations vanish. Therefore g_l follows delta(l) at deep "
+                "layers instead of staying flat."
+            ),
+        },
+        "case_exploding_gaussian": {
+            "role": "exploding-gradient case (Gaussian sigma=0.1, chi≈1.28)",
+            "summary": diag["summary"]["gaussian"],
+            "sample_layers": layer_snapshot(diag["gaussian"], [0, 1, 23, 47, 95]),
+            "observation": (
+                "Backward propagation from layer 96 to layer 1: delta^2 grows from 2.384e-07 to 6.600e+03 "
+                "(about 2.8e10 times) - gradients explode toward the input. Nevertheless the weight-gradient-"
+                "dominated total g_l over hidden layers 2..96 stays within a factor ~7.0 (1.94e+03 to 1.36e+04); "
+                "the bias share is ~0. This demonstrates that nearly flat g_l can coexist with huge delta(l) "
+                "variation in the exploding regime, which is the regime the idealized (1.4)/(1.8) product argument "
+                "describes."
+            ),
+        },
         "metric_distinction": (
-            "delta(l) is the gradient with respect to layer activations; g_l is a parameter-gradient norm divided by "
-            "sqrt(number of parameters). They are different metrics: a reversed-looking delta curve must not be read "
-            "as the same-direction growth of g_l. The first hidden layer is the exception because its fan-in equals "
-            "the input dimension and h(0) is the raw input, not a chi-scaled hidden activation."
+            "delta(l) is the gradient with respect to layer activations; g_l is the parameter-gradient norm divided "
+            "by sqrt(number of parameters) over the layer's parameter set (weights and biases, formula 1.15). They "
+            "are different metrics: a reversed-looking delta curve must not be read as the same-direction growth "
+            "of g_l."
         ),
-        "limitations": "Statement is specific to the selected Gaussian run; no isolated correlation experiment was performed.",
+        "conclusion": (
+            "The PDF premise (delta(l) decays while g_l stays almost equal except the first layer) is only partially "
+            "reproduced. In the true vanishing case (Xavier) delta^2 decays by ~28 orders of magnitude from the last "
+            "to the first layer, but measured g_l is not flat: it spans ~14 orders of magnitude because the "
+            "bias-gradient term dominates once activations vanish. In the exploding case (Gaussian sigma=0.1) g_l "
+            "is nearly flat (factor ~7) while delta^2 grows by ~2.8e10 toward the input. Both facts are reported; no "
+            "theoretical curve was fabricated, and no old RUN_ID or threshold was modified."
+        ),
+        "limitations": (
+            "Diagnostic on one seed and one fixed batch, depth 96, width 256; weight/bias separation exists only in "
+            "this diagnostic, not in the formal E1 metrics. The conclusion about bias dominance is empirical for "
+            "this setup, not a general law."
+        ),
     }
 
     # ---------- Q4 ----------
@@ -416,19 +458,40 @@ def main() -> None:
     lines.append(f"- 实测 He：d8={q1['measured_chi_he_by_depth'][8]['chi_fwd']:.4f}，d24={q1['measured_chi_he_by_depth'][24]['chi_fwd']:.4f}，d48={q1['measured_chi_he_by_depth'][48]['chi_fwd']:.4f}，d96={q1['measured_chi_he_by_depth'][96]['chi_fwd']:.4f}（χ 理论=1）。")
     lines.append(f"- 外推（非实测）：q(256)/q(1)=χ̂^255={q256_over_q1:.4f}；对照 L=16 时={q16_over_q1:.4f}。理论 χ=1 时两者均为 1。")
     lines.append(f"- E2 事实：普通 MLP ρT 随深度 0.148→0.197→0.281→1.000，depth=96 为 not_trainable。")
-    lines.append("- 结论：初始 χ̂≈1 不保证极深网络可训练；与 1 的微小偏差随深度指数累积，训练还受优化器、有限精度与激活相关性影响。最先失效的假设是均值场近似中的“权重与输入独立/同分布”假设（解释性结论，未单独隔离验证）。")
+    lines.append("- 结论：初始 χ̂≈1 不保证极深网络可训练；与 1 的微小偏差随深度指数累积，训练还受优化器、有限精度与激活相关性影响。关于“最先失效的假设”：初始化时权重按构造独立同分布；随深度增大，有限宽度、相关性与均值场近似误差累积；训练后权重依赖数据且偏置非零。现有 E1/E2 无法证明三者在时间顺序上哪一个最先失效，均值场/独立性近似只是与测量一致的机制解释，不是已隔离验证的因果事实。")
     lines.append("- 限制：depth=256 未运行，q(256)/q(1) 是外推。\n")
     lines.append("## Q2：宽度扩大 4 倍\n")
     lines.append(f"- 理论：固定 σ=0.1，χ=nσ²/2，从 1.28（n=256）变为 {q2_theory:.2f}（n=1024）。")
     lines.append(f"- 补充 E1 探针（1 次，depth=16，width=1024）：χ̂fwd={q2_chi['chi_fwd']:.4f}（相对误差 {q2_check['rel_err_fwd']*100:.2f}%），χ̂bwd={q2_chi['chi_bwd']:.4f}（{q2_check['rel_err_bwd']*100:.2f}%），状态 {q2_check['status']}。RUN_ID `{q2_run['summary']['run_id']}`。")
+    lines.append("- 说明：depth=16 是反事实补充探针，不属于 Profile 原有四个正式 E1 深度，报告中单独标注，不冒充原 E1 网格。")
     lines.append("- 深度选择：16 层提供 15 个区间，q(16)≈4e10 仍在 float32 内，CPU 秒级；8 层区间少、噪声大，≥24 层无精度收益且更慢。")
     lines.append("- He 与固定 σ 的 Gaussian 不同：He 随 fan-in 自动缩放（σ²=2/fan_in），χ 不随宽度改变。")
     lines.append("- 限制：单 seed 探针，未训练大宽度网络。\n")
     lines.append("## Q3：δ(l) 与 g_l\n")
-    lines.append(f"- 使用 Gaussian σ=0.1、depth=96 的 E1 run（`{gauss['summary']['run_id']}`）。实测 q 从 {q_values[0]:.3e} 增至 {q_values[-1]:.3e}（×{q_ratio:.2e}）；δ(l) 均方从 {delta_values[0]:.3e} 变到 {delta_values[-1]:.3e}（比值 {delta_ratio:.2e}），跨约 10 个数量级。")
-    lines.append(f"- 实测 g_l 在隐藏层 2..96 间仅相差约 {max(g_hidden)/min(g_hidden):.1f} 倍（{min(g_hidden):.3e}–{max(g_hidden):.3e}），第一层 {g_values[0]:.3e} 为例外。")
-    lines.append("- 解释：(1.8) grad_W(l)=δ(l)⊗h(l−1)，故 g_l²≈E[δ²]·q(l−1)；由 (1.4) q∝χ^l 与反向 δ²∝χ^(L−l)，乘积近似与 l 无关（实测 sqrt(δ²q_prev) 在层 2/48/96 基本恒定）。")
-    lines.append("- 注意：δ(l) 是激活梯度，g_l 是参数梯度范数/√参数量，两者不是同一指标；反向倒序的 δ 曲线不能当作 g_l 同方向增长。\n")
+    xs = diag["summary"]["xavier"]
+    gs = diag["summary"]["gaussian"]
+    lines.append(
+        "- 数据：Xavier 与 Gaussian σ=0.1、depth=96 的 E1 run（`" + xavier["summary"]["run_id"] + "`；`"
+        + gauss["summary"]["run_id"] + "`），并用无训练确定性重建诊断（`Q3_gradient_diagnostic.json`）分离权重/偏置梯度。"
+    )
+    lines.append(
+        f"- 梯度消失案例（Xavier，χ≈0.5）：按反向传播末层→首层，δ² 从 {xs['delta_last']:.3e} 降至 {xs['delta_first']:.3e}"
+        f"（约 28 个数量级）；权重梯度范数≈1e-14 基本不变，偏置梯度随 δ(l) 增大，深层偏置占梯度能量≈100%；"
+        f"实测 g_l（式 1.15，含权重+偏置）从 {xs['g_l_total_first']:.3e} 到 {xs['g_l_total_max_hidden2']:.3e}，跨约 14 个数量级。"
+        "因此“g_l 除第一层外近似相同”在本设置下不成立，已如实报告为反例。"
+    )
+    lines.append(
+        f"- 梯度爆炸案例（Gaussian σ=0.1，χ≈1.28）：反向 δ² 从末层 {gs['delta_last']:.3e} 增至首层 {gs['delta_first']:.3e}"
+        f"（约 2.8e10）；而 g_l 在隐藏层 2..96 仅由 {gs['g_l_total_min_hidden2']:.2e} 到 {gs['g_l_total_max_hidden2']:.2e}（约 {gs['g_l_total_hidden_ratio']:.1f} 倍），"
+        f"权重梯度主导（末层偏置占梯度能量≈0）。这对应理想化乘积论证，但方向是爆炸而非消失。"
+    )
+    lines.append(
+        "- 理论预测与实际观察的差异：理想化推导假设 g_l 只由权重梯度 δ(l)⊗h(l−1) 决定，且 δ²(l)·q(l−1) 近似恒定；"
+        "实测中 Xavier 的权重项≈平、偏置项随 δ(l) 变化并主导深层，故 g_l 不恒定；Gaussian 情形权重项主导，故 g_l 平稳。第一层仍是例外（fan-in=输入维度、h(0) 为原始输入）。"
+    )
+    lines.append("- 指标区分：δ(l) 是激活梯度，g_l 是参数梯度范数/√参数量，两者不是同一指标；反向倒序的 δ 曲线不能当作 g_l 同方向增长。")
+    lines.append("- 限制：单 seed、单固定 batch、depth=96、width=256；权重/偏置分离只存在于本次诊断，正式 E1 指标不分离；结论限于本设置。")
+    lines.append("")
     lines.append("## Q4：残差信号增长\n")
     lines.append("| depth | 实测 qL/q0 | 理论 (1+c)^L | 实测/理论 | 整网相对误差 | 根式增长 | 根式相对误差 | PDF 根式 20% | RUN_ID |")
     lines.append("|---:|---:|---:|---:|---:|---:|---:|---|---|")
@@ -456,7 +519,8 @@ def main() -> None:
     print("written:", out_dir / "Q1_Q5_answers.json")
     print("Q1 q256/q1:", q256_over_q1)
     print("Q2 chi:", q2_chi["chi_fwd"], "status:", q2_check["status"], "run:", q2_run["summary"]["run_id"])
-    print("Q3 delta ratio:", delta_ratio, "g hidden ratio:", max(g_hidden) / min(g_hidden))
+    print("Q3 xavier summary:", json.dumps(diag["summary"]["xavier"], ensure_ascii=False))
+    print("Q3 gaussian summary:", json.dumps(diag["summary"]["gaussian"], ensure_ascii=False))
     for row in growth_rows:
         print("Q4 depth", row["depth"], "whole rel err:", row["whole_network_relative_error"], "root rel err:", row["root_relative_error"], "pass:", row["pdf_acceptance_root_20pct"])
     print("Q5 gaps d8:", d8_acc_gap, d8_gi_gap, "d24:", d24_acc_gap, d24_gi_gap)

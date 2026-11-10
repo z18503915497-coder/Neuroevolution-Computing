@@ -63,7 +63,12 @@
       }
     },
     "conclusion": "Measured chi_fwd(He, depth 96)=0.996561; formula (1.4) extrapolation gives q(256)/q(1)=chi^255=0.4155 (theoretical chi=1 would give 1). A 16-layer network would see q(16)/q(1)=0.9496, yet E2 shows the plain MLP is already not_trainable at depth 96 (rho_T=1.0). Therefore chi≈1 at initialization does not guarantee trainability of very deep networks: the tiny deviation from 1 compounds exponentially with depth, and trainability additionally depends on training dynamics (optimizer, finite precision, activation correlations), not only on the initialization signal scale.",
-    "assumption_analysis": "Formula (1.4) assumes independent, identically distributed weights/inputs, zero biases and a mean-field (linearized) propagation. With depth the first assumption to break is the independence / identical-distribution mean-field approximation: activations become correlated and finite-width fluctuations accumulate. This is an interpretation supported by the measured deviation of chi from 1 and by the E2 depth trend, not an isolated proof.",
+    "assumption_analysis_levels": {
+      "at_initialization": "Weights are drawn independently and identically by construction; this holds at initialization in E1.",
+      "with_depth": "Finite-width fluctuations, ReLU nonlinearity and accumulated correlations make the mean-field/independence approximation increasingly inaccurate as depth grows; measured chi deviates from 1 and this deviation compounds (chi^255=0.4155).",
+      "after_training": "Parameter updates depend on data, biases become non-zero and the i.i.d./zero-bias assumptions of (1.4) no longer hold after training."
+    },
+    "assumption_analysis": "The E1/E2 data do not isolate which assumption fails first in time. The most plausible first violation for very deep propagation is the independence / mean-field approximation (accumulated correlations and finite-width fluctuations), but this is a mechanism hypothesis consistent with the measurements, not an isolated causal proof. The report must present it as an interpretation, not as an established fact.",
     "labels": {
       "theory": "chi=1 => q(256)/q(1)=1 (idealized)",
       "measured_fact": "chi_fwd at depth 96 and E2 rho_T values",
@@ -101,38 +106,164 @@
     },
     "depth_choice": "depth=16: 15 layer-to-layer intervals give a stable geometric estimate of chi, q(16)=q(1)*5.12^15 ~ 4e10 stays well inside float32, and the CPU probe takes seconds. depth=8 would use only 7 intervals (noisier); depth>=24 doubles cost with no accuracy gain.",
     "conclusion": "With fixed sigma=0.1 the Gaussian chi is proportional to width: 1.28 at 256 and 5.12 at 1024. The single E1 probe at depth 16 measured chi_fwd=5.0631 (relative error 1.11%) and chi_bwd=5.0458 (1.45%), both <=20%. He initialization would NOT change chi with width, because its variance is sigma^2=2/fan_in and rescales with fan-in automatically.",
+    "grid_note": "This depth=16 run is a counterfactual supplementary probe outside the Profile's formal E1 depths [8, 24, 48, 96]; it must not be presented as part of the original E1 grid experiment.",
     "limitations": "One seed of the preliminary probe; no training with the enlarged width was performed."
   },
   "Q3": {
     "question_ru": "В E1 при неудачной инициализации градиент по выходам слоёв delta(l) затухает. Почему при этом величины g_l почти одинаковы во всех скрытых слоях, кроме первого? Найдите это на своих графиках и объясните, сопоставив формулы (1.4) и (1.8).",
-    "example_run": {
-      "init": "gaussian",
-      "sigma": 0.1,
-      "width": 256,
-      "depth": 96,
-      "run_id": "98e24e596f5199e830b62ddbf04a15cc2202ac001473dfe82b6d600e020778bc_20261109T155718Z_a9418177"
+    "data_source": {
+      "e1_runs": {
+        "xavier_d96": "334cae8794ddf90939dca41bd02c67fd94df9d280854b1767d77ece7331bb9a1_20261109T155714Z_c4628e03",
+        "gaussian_d96": "98e24e596f5199e830b62ddbf04a15cc2202ac001473dfe82b6d600e020778bc_20261109T155718Z_a9418177"
+      },
+      "diagnostic": "Q3_gradient_diagnostic.json (no-training deterministic reconstruction, same seed/batch)",
+      "diagnostic_script": "src/q3_gradient_diagnostic.py"
     },
-    "measured_layer_data": {
-      "layers": 96,
-      "q_first": 4.45418055929654,
-      "q_last": 49158348707.59279,
-      "q_last_over_first": 11036451722.863361,
-      "delta_first": 6600.157281684784,
-      "delta_last": 2.3841857973762315e-07,
-      "delta_first_over_last": 27683066013.34585,
-      "g_l_first": 874.6379398546026,
-      "g_l_min_hidden_l2_96": 1944.3181438393167,
-      "g_l_max_hidden_l2_96": 13589.002965097407,
-      "g_l_max_over_min_hidden_l2_96": 6.989084069474401,
-      "sqrt_delta2_times_q_prev_examples": {
-        "layer2": 153.1089199130334,
-        "layer48": 119.47115117008467,
-        "layer96": 92.50454181564847
-      }
+    "theory": "Formula (1.8): grad_W(l) = delta(l) (x) h(l-1). If q(l)=chi^l q0 and, for uniform hidden width, delta(l)^2 is proportional to chi^(L-l), then E[delta(l)^2] * q(l-1) approximately equals chi^(L-1) * delta(L)^2 * q0, independent of l. This is the idealized explanation for nearly equal g_l across hidden layers, with the first layer as the exception (its fan-in equals the input dimension and h(0) is the raw input, not a chi-scaled hidden activation).",
+    "case_vanishing_xavier": {
+      "role": "true vanishing-gradient case under our profile",
+      "summary": {
+        "delta_first": 1.086548021280609e-35,
+        "delta_last": 2.3841857973762315e-07,
+        "delta_first_over_last": 4.5573126996912e-29,
+        "delta_decays_from_output_to_input": true,
+        "g_l_total_first": 3.550023484825626e-17,
+        "g_l_total_min_hidden2": 5.5481682025735545e-17,
+        "g_l_total_max_hidden2": 0.002758032697951489,
+        "g_l_total_hidden_ratio": 49710690037698.516,
+        "g_l_weight_only_min_hidden2": 5.5398201003198877e-17,
+        "g_l_weight_only_max_hidden2": 3.8803792007444477e-16,
+        "bias_share_last": 1.0,
+        "bias_share_layer48": 0.9999999999985439
+      },
+      "sample_layers": [
+        {
+          "layer": 1,
+          "q_in": 1.013866659782871,
+          "delta_msq": 1.086548021280609e-35,
+          "w_grad_norm": 1.589916972882132e-14,
+          "b_grad_norm": 6.925263877366493e-16,
+          "g_l_total": 3.550023484825626e-17,
+          "g_l_weight_only": 3.5489218144690446e-17,
+          "bias_share_of_grad_sq": 0.0018936537760432177
+        },
+        {
+          "layer": 2,
+          "q_in": 0.8565730608909481,
+          "delta_msq": 2.2167047649781676e-35,
+          "w_grad_norm": 1.4181939456818912e-14,
+          "b_grad_norm": 1.1809524822943932e-15,
+          "g_l_total": 5.5481682025735545e-17,
+          "g_l_weight_only": 5.5398201003198877e-17,
+          "bias_share_of_grad_sq": 0.0068864043565053734
+        },
+        {
+          "layer": 24,
+          "q_in": 1.8813999793239794e-07,
+          "delta_msq": 9.708226463732213e-29,
+          "w_grad_norm": 3.9201439484107295e-14,
+          "b_grad_norm": 5.93624940547712e-12,
+          "g_l_total": 2.3143821133613984e-14,
+          "g_l_weight_only": 1.5313062298479412e-16,
+          "bias_share_of_grad_sq": 0.9999563925378718
+        },
+        {
+          "layer": 48,
+          "q_in": 6.1461946005666685e-15,
+          "delta_msq": 1.885696561652225e-21,
+          "w_grad_norm": 5.293035092631885e-14,
+          "b_grad_norm": 4.386434039568233e-08,
+          "g_l_total": 1.7101139857575685e-10,
+          "g_l_weight_only": 2.0675918330593302e-16,
+          "bias_share_of_grad_sq": 0.9999999999985439
+        },
+        {
+          "layer": 96,
+          "q_in": 2.913564441367572e-29,
+          "delta_msq": 2.3841857973762315e-07,
+          "w_grad_norm": 5.922941985202828e-14,
+          "b_grad_norm": 0.7074340429527646,
+          "g_l_total": 0.002758032697951489,
+          "g_l_weight_only": 2.3136492129698547e-16,
+          "bias_share_of_grad_sq": 1.0
+        }
+      ],
+      "observation": "Backward propagation from layer 96 to layer 1: delta^2 drops from 2.384e-07 (layer 96) to 1.087e-35 (layer 1), about 28 orders of magnitude - the activation gradient vanishes. The weight-gradient norm stays at ~1e-14 across layers, but the bias-gradient norm grows with delta(l) (up to 0.707 at layer 96); the bias term accounts for essentially 100% of the gradient energy at deep layers. Consequently the measured g_l (formula 1.15, all layer parameters) is NOT nearly constant: it spans from ~3.5e-17 (layer 1) to ~2.8e-03 (layer 96), about 14 orders of magnitude. This is an empirical counterexample to the idealized claim in our setup, and it is reported as such.",
+      "difference_from_ideal": "The idealized constant-g_l argument uses the weight gradient delta(l) (x) h(l-1). In our measured network the weight-gradient term is tiny and roughly flat while the bias-gradient term, which depends only on delta(l), dominates as activations vanish. Therefore g_l follows delta(l) at deep layers instead of staying flat."
     },
-    "interpretation": "This is the failure regime of the Gaussian initialization: the forward signal grows by 1.104e+10 from layer 1 to layer 96, and delta(l) changes by 2.768e+10 in the opposite direction (backward propagation), i.e. activation-gradient magnitudes vary over ~10 orders of magnitude. Measured g_l, however, stays within a factor ~7.0 across hidden layers 2..96; the first layer is lower because its fan-in (784) and input scale differ. Formula (1.8) explains this: grad_W(l) = delta(l) (x) h(l-1), so g_l^2 ~ E[delta(l)^2] * q(l-1); with q(l)=chi^l q0 and delta(l)^2 proportional to chi^(L-l), their product is approximately chi^(L-1) * delta(L)^2 * q0, independent of l. The measured sqrt(delta^2*q_prev) is nearly constant (1.531e+02, 1.195e+02, 9.250e+01 at layers 2/48/96).",
-    "metric_distinction": "delta(l) is the gradient with respect to layer activations; g_l is a parameter-gradient norm divided by sqrt(number of parameters). They are different metrics: a reversed-looking delta curve must not be read as the same-direction growth of g_l. The first hidden layer is the exception because its fan-in equals the input dimension and h(0) is the raw input, not a chi-scaled hidden activation.",
-    "limitations": "Statement is specific to the selected Gaussian run; no isolated correlation experiment was performed."
+    "case_exploding_gaussian": {
+      "role": "exploding-gradient case (Gaussian sigma=0.1, chi≈1.28)",
+      "summary": {
+        "delta_first": 6600.157281684784,
+        "delta_last": 2.3841857973762315e-07,
+        "delta_first_over_last": 27683066013.34585,
+        "delta_decays_from_output_to_input": false,
+        "g_l_total_first": 874.6379398546185,
+        "g_l_total_min_hidden2": 1944.3181438393262,
+        "g_l_total_max_hidden2": 13589.002965097416,
+        "g_l_total_hidden_ratio": 6.989084069474372,
+        "g_l_weight_only_min_hidden2": 1946.8160448339593,
+        "g_l_weight_only_max_hidden2": 13615.518117892792,
+        "bias_share_last": 1.1581042799377462e-13,
+        "bias_share_layer48": 2.1964235898112233e-08
+      },
+      "sample_layers": [
+        {
+          "layer": 1,
+          "q_in": 1.013866659782871,
+          "delta_msq": 6600.157281684784,
+          "w_grad_norm": 391716.3378455492,
+          "b_grad_norm": 17058.947690218083,
+          "g_l_total": 874.6379398546185,
+          "g_l_weight_only": 874.3668255481009,
+          "bias_share_of_grad_sq": 0.001892946015499286
+        },
+        {
+          "layer": 2,
+          "q_in": 4.45418055929654,
+          "delta_msq": 5262.9975468794155,
+          "w_grad_norm": 498384.9074774936,
+          "b_grad_norm": 18187.56003280704,
+          "g_l_total": 1944.3181438393262,
+          "g_l_weight_only": 1946.8160448339593,
+          "bias_share_of_grad_sq": 0.001329967821037466
+        },
+        {
+          "layer": 24,
+          "q_in": 937.0528927658498,
+          "delta_msq": 24.046576041934877,
+          "w_grad_norm": 1374435.6035368182,
+          "b_grad_norm": 2949.9822580769624,
+          "g_l_total": 5358.445928541666,
+          "g_l_weight_only": 5368.889076315696,
+          "bias_share_of_grad_sq": 4.606679668946749e-06
+        },
+        {
+          "layer": 48,
+          "q_in": 192153.65383862835,
+          "delta_msq": 0.07428095004580065,
+          "w_grad_norm": 1857647.5665675183,
+          "b_grad_norm": 275.30961397695813,
+          "g_l_total": 7242.304547212308,
+          "g_l_weight_only": 7256.435806904368,
+          "bias_share_of_grad_sq": 2.1964235898112233e-08
+        },
+        {
+          "layer": 96,
+          "q_in": 35891037795.544426,
+          "delta_msq": 2.3841857973762315e-07,
+          "w_grad_norm": 2078996.8821939265,
+          "b_grad_norm": 0.7075019991179086,
+          "g_l_total": 8105.266402076775,
+          "g_l_weight_only": 8121.081571070025,
+          "bias_share_of_grad_sq": 1.1581042799377462e-13
+        }
+      ],
+      "observation": "Backward propagation from layer 96 to layer 1: delta^2 grows from 2.384e-07 to 6.600e+03 (about 2.8e10 times) - gradients explode toward the input. Nevertheless the weight-gradient-dominated total g_l over hidden layers 2..96 stays within a factor ~7.0 (1.94e+03 to 1.36e+04); the bias share is ~0. This demonstrates that nearly flat g_l can coexist with huge delta(l) variation in the exploding regime, which is the regime the idealized (1.4)/(1.8) product argument describes."
+    },
+    "metric_distinction": "delta(l) is the gradient with respect to layer activations; g_l is the parameter-gradient norm divided by sqrt(number of parameters) over the layer's parameter set (weights and biases, formula 1.15). They are different metrics: a reversed-looking delta curve must not be read as the same-direction growth of g_l.",
+    "conclusion": "The PDF premise (delta(l) decays while g_l stays almost equal except the first layer) is only partially reproduced. In the true vanishing case (Xavier) delta^2 decays by ~28 orders of magnitude from the last to the first layer, but measured g_l is not flat: it spans ~14 orders of magnitude because the bias-gradient term dominates once activations vanish. In the exploding case (Gaussian sigma=0.1) g_l is nearly flat (factor ~7) while delta^2 grows by ~2.8e10 toward the input. Both facts are reported; no theoretical curve was fabricated, and no old RUN_ID or threshold was modified.",
+    "limitations": "Diagnostic on one seed and one fixed batch, depth 96, width 256; weight/bias separation exists only in this diagnostic, not in the formal E1 metrics. The conclusion about bias dominance is empirical for this setup, not a general law."
   },
   "Q4": {
     "question_ru": "Сопоставьте измеренный рост q(L)/q(0) при alpha = 1 из E2 с предсказанием (1.13) для своих глубин. Почему остаточная сеть с alpha = 1 может стать неустойчивой при большой глубине, хотя у градиента есть прямой путь?",
