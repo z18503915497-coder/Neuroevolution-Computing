@@ -125,7 +125,17 @@ def _layer_series(run: dict):
 
 
 def plot_depth(runs_for_depth: list[dict], depth: int, path: Path) -> None:
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+    plt.rcParams.update(
+        {
+            "font.size": 13,
+            "axes.titlesize": 14,
+            "axes.labelsize": 13,
+            "xtick.labelsize": 12,
+            "ytick.labelsize": 12,
+            "legend.fontsize": 10,
+        }
+    )
+    fig, axes = plt.subplots(1, 3, figsize=(9.5, 4.4))
     for run in sorted(runs_for_depth, key=_init_sort_key):
         names, q_values, delta_values, g_values = _layer_series(run)
         layers = list(range(1, len(names) + 1))
@@ -155,7 +165,7 @@ def plot_depth(runs_for_depth: list[dict], depth: int, path: Path) -> None:
         axis.set_title(title)
         axis.grid(True, which="both", alpha=0.3)
         axis.legend(fontsize=8)
-    fig.suptitle(f"Lab 1 E1: depth L = {depth}, width 256, ReLU, no normalization")
+    fig.suptitle(f"Lab 1 E1: depth L = {depth}, width 256, ReLU, no normalization", fontsize=14)
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(path, dpi=150)

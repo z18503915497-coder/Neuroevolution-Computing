@@ -307,6 +307,17 @@ def main() -> None:
         for run in cover_title.runs[1:]:
             run.text = ""
 
+    props = doc.core_properties
+    props.author = "Чжи Жуйпэн"
+    props.last_modified_by = "Чжи Жуйпэн"
+    props.title = (
+        "Лабораторная работа № 1. Почему глубокая сеть обучается или не обучается: "
+        "инициализация, нормализация и остаточные связи"
+    )
+    props.subject = "Лабораторная работа № 1 по курсу «Нейронные сети»"
+    props.comments = ""
+    props.category = ""
+
     # --- drop the Lab 0 body, keep sectPr ---
     body_el = doc.element.body
     started = False
@@ -348,10 +359,31 @@ def main() -> None:
         "Использован FashionMNIST (70 000 изображений 28×28, 10 классов). Разбиение создано "
         "механизмом Lab 0: train / val / cal / test = 53000 / 5000 / 2000 / 10000; роли не "
         "пересекаются, test при обучении не загружается, cal не используется. "
-        "data fingerprint = f9dbe33394abe5cf17a7c6f73e8c3e7c4ccf6283f83e237b223ab586ab26c980, "
-        "split fingerprint = ce744d8fb9da57a1390e31a0b6200facb221e3b49df95d339247eac4822d8273. "
+        "Полные 64-символьные значения отпечатков приведены ниже (Courier New, 10 pt). "
         "Подчеркнём: это проектное разбиение, а не официальный протокол данных курса "
         "«Протокол данных курса», который отсутствует; доли 5000/2000 выбраны проектом.",
+    )
+    def fingerprint_paragraph(label: str, value: str):
+        p = doc.add_paragraph()
+        pf = p.paragraph_format
+        pf.alignment = WD_ALIGN_PARAGRAPH.LEFT
+        pf.line_spacing_rule = WD_LINE_SPACING.SINGLE
+        pf.line_spacing = 1.0
+        pf.first_line_indent = None
+        pf.space_before = Pt(2)
+        pf.space_after = Pt(2)
+        pf.keep_together = True
+        r1 = p.add_run(label)
+        set_run_font(r1, 10.5)
+        r1.add_break()
+        r2 = p.add_run(value)
+        set_run_font(r2, 10, name=MONO_FONT)
+
+    fingerprint_paragraph(
+        "data fingerprint:", "f9dbe33394abe5cf17a7c6f73e8c3e7c4ccf6283f83e237b223ab586ab26c980"
+    )
+    fingerprint_paragraph(
+        "split fingerprint:", "ce744d8fb9da57a1390e31a0b6200facb221e3b49df95d339247eac4822d8273"
     )
     heading2(doc, "1.3 Модели и инициализация")
     body(
@@ -508,6 +540,7 @@ def main() -> None:
     )
     figure(doc, fig_files["E1_layers_d8.png"], "Рисунок 1 – E1, глубина 8: q(l), средний квадрат δ(l) и g_l по слоям (лог. шкала)")
     figure(doc, fig_files["E1_layers_d24.png"], "Рисунок 2 – E1, глубина 24: q(l), средний квадрат δ(l) и g_l по слоям")
+    doc.add_page_break()
     figure(doc, fig_files["E1_layers_d48.png"], "Рисунок 3 – E1, глубина 48: q(l), средний квадрат δ(l) и g_l по слоям")
     figure(doc, fig_files["E1_layers_d96.png"], "Рисунок 4 – E1, глубина 96: q(l), средний квадрат δ(l) и g_l по слоям")
     body(
@@ -518,7 +551,8 @@ def main() -> None:
         "слоя к первому, для Gaussian — растёт к первому слою. Это не то же самое, что "
         "поведение g_l; соответствующий разбор дан в разделе 6 (вопрос Q3).",
     )
-    heading2(doc, "2.3 Граница применимости: обучение Gaussian в течение одной эпохи")
+    h23 = heading2(doc, "2.3 Граница применимости: обучение Gaussian в течение одной эпохи")
+    h23.paragraph_format.page_break_before = True
     b = e1_boundary
     table(
         doc,
@@ -621,7 +655,7 @@ def main() -> None:
         doc,
         ["Арх.", "L", "q0", "qL", "qL/q0", "c", "1+c / порог", "отн. ош.", "приёмка", "RUN_ID"],
         growth_rows,
-        [1.9, 0.7, 1.4, 1.5, 1.5, 1.1, 1.7, 1.4, 1.3, 2.1],
+        [1.9, 0.7, 1.4, 1.4, 1.4, 1.3, 1.5, 1.3, 1.7, 2.3],
         mono_cols=(9,),
         size=9,
     )
