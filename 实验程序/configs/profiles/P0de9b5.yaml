@@ -22,3 +22,6 @@ profile:
   - occlusion
   - translation
   lab2_strong_aug: trivialaugment+mixup
+  lab3_task: needle
+  lab3_train_max: 256
+  lab3_depth: 4

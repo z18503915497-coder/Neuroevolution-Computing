@@ -25,6 +25,10 @@ LAB1_DEPTHS = [[4, 16, 32, 64], [8, 24, 48, 96]]
 LAB1_BAD_SIGMAS = [0.02, 0.05, 0.10]
 LAB1_OPTIMIZERS = ["sgd_momentum", "adamw"]
 
+LAB3_TASKS = ["copy", "retrieval", "needle"]
+LAB3_TRAIN_MAX = [64, 128, 256]
+LAB3_DEPTHS = [2, 4]
+
 
 def generate_profile(student_id: str) -> dict:
     student_id = student_id.strip()
@@ -87,6 +91,18 @@ def generate_lab1_profile(student_id: str) -> dict:
         }
     }
     return profile
+
+
+def generate_lab3_fields(student_id: str) -> dict:
+    """Lab 3 profile fields from the PDF section 7 (no student_id is stored)."""
+    student_id = student_id.strip()
+    if not student_id:
+        raise ValueError("student_id must not be empty")
+    return {
+        "lab3_task": lab_pick(student_id, 3, 0, 2, LAB3_TASKS),
+        "lab3_train_max": lab_pick(student_id, 3, 2, 4, LAB3_TRAIN_MAX),
+        "lab3_depth": lab_pick(student_id, 3, 4, 6, LAB3_DEPTHS),
+    }
 
 
 def _read_student_id_interactive() -> str:
