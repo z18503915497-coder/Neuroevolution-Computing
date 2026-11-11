@@ -1,0 +1,54 @@
+experiment:
+  name: lab4_e1_ssl
+  seed: 1
+  deterministic: true
+  deterministic_strict: false
+  num_threads: 4
+  device: cpu
+  output_root: 实验结果/实验4
+
+data:
+  name: cifar10
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
+  split_seed: 1729
+  mean: [0.4914, 0.4822, 0.4465]
+  std: [0.2023, 0.1994, 0.2010]
+  num_workers: 0
+
+model:
+  name: ssl_resnet18
+  width: 32
+  projection_hidden: 512
+  projection_dim: 128
+
+train:
+  epochs: 20
+  batch_size: 256
+  eval_every_epochs: 4
+  diagnostics_count: 5000
+  diagnostic_batch_size: 256
+  feature_batch_size: 256
+  log_every_steps: 50
+
+optimizer:
+  name: sgd_momentum
+  lr: 0.03
+  momentum: 0.9
+  weight_decay: 0.0001
+
+scheduler:
+  name: cosine
+
+probe:
+  epochs: 100
+  batch_size: 512
+  lr: 0.1
+  weight_decay_grid: [1e-4, 1e-3, 1e-2]
+
+knn:
+  k: 20
+  tau: 0.07
+
+profile:
+  path: configs/profiles/P0de9b5.yaml

@@ -1,0 +1,27 @@
+experiment:
+  name: lab4_e3_label_efficiency
+  seed: 1
+  output_root: 实验结果/实验4
+
+data:
+  name: cifar10
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
+  split_seed: 1729
+  mean: [0.4914, 0.4822, 0.4465]
+  std: [0.2023, 0.1994, 0.2010]
+  num_workers: 0
+
+probe:
+  epochs: 100
+  batch_size: 512
+  lr: 0.1
+  weight_decay_grid: [1e-4, 1e-3, 1e-2]
+
+e3:
+  seeds: [1, 2, 3]
+  encoder_a: simclr
+  encoder_b: b0
+
+profile:
+  path: configs/profiles/P0de9b5.yaml

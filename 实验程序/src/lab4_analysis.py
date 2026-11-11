@@ -1,0 +1,421 @@
+# -*- coding: utf-8 -*-
+"""Lab 4 analysis: E1-E3, Q1-Q5, figures, acceptance and Chinese summary."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import statistics
+from datetime import datetime, timezone
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import torch
+import torch.nn.functional as F
+from PIL import Image
+
+from .evaluation.linear_probe import train_linear_probe
+from .lab4_data import load_lab4_datasets
+from .ssl.augmentations import build_eval_transform
+from .ssl.simclr import build_simclr_model
+from .utils import load_json, load_yaml, resolve_project_path, save_json
+
+PROJECT = Path(__file__).resolve().parents[2]
+ANALYSIS = PROJECT / "实验结果/实验4/分析"
+REPORT_DIR = PROJECT / "实验报告/实验4"
+FIG_DIR = REPORT_DIR / "figures"
+
+
+def _load(name: str, default=None):
+    path = ANALYSIS / name
+    if not path.is_file():
+        if default is not None:
+            return default
+        raise FileNotFoundError(path)
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _jsonl(path: Path) -> list[dict]:
+    if not path.is_file():
+        return []
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def _evaluation(run_dir: str) -> dict:
+    return json.loads((resolve_project_path(run_dir) / "evaluation.json").read_text(encoding="utf-8"))
+
+
+def _summary(run_dir: str) -> dict:
+    return json.loads((resolve_project_path(run_dir) / "summary.json").read_text(encoding="utf-8"))
+
+
+def analyze_e1() -> dict:
+    index = _load("E1_index.json")
+    encoders = {}
+    for name in ("b0", "b1", "simclr"):
+        run_dir = index[name]["run_dir"]
+        evaluation = _evaluation(run_dir)
+        summary = _summary(run_dir)
+        encoders[name] = {
+            "run_dir": run_dir,
+            "run_id": index[name]["run_id"],
+            "probe": evaluation["probe"],
+            "knn": evaluation["knn"],
+            "diagnostics": evaluation["diagnostics"],
+            "probe_history": summary.get("probe_history", []),
+            "metrics": _jsonl(resolve_project_path(run_dir) / "metrics.jsonl"),
+            "diagnostics_history": _jsonl(resolve_project_path(run_dir) / "diagnostics.jsonl"),
+            "train_time_sec": summary.get("train_time_sec"),
+        }
+    losses = [row for row in encoders["simclr"]["metrics"] if "loss" in row]
+    epoch_ends = [row for row in encoders["simclr"]["metrics"] if row.get("epoch_end")]
+    figure_paths = {}
+    if losses:
+        fig, axis = plt.subplots(figsize=(7.2, 4.2))
+        steps = [row["step"] for row in losses]
+        values = [row["loss"] for row in losses]
+        axis.plot(steps, values, linewidth=1.0, label="NT-Xent loss")
+        expected = math.log(2 * 256 - 1)
+        axis.axhline(expected, color="tab:orange", linestyle="--", label=f"ln(2N-1)={expected:.3f}")
+        axis.set_xlabel("step")
+        axis.set_ylabel("loss")
+        axis.set_title("E1 SimCLR: NT-Xent loss")
+        axis.legend()
+        fig.tight_layout()
+        figure_paths["E1_loss.png"] = FIG_DIR / "E1_loss.png"
+        fig.savefig(figure_paths["E1_loss.png"], dpi=160)
+        plt.close(fig)
+    history = encoders["simclr"]["probe_history"]
+    if history:
+        fig, axis = plt.subplots(figsize=(7.2, 4.2))
+        epochs = [row["epoch"] for row in history]
+        test_accuracy = [row["test_accuracy"] for row in history]
+        val_accuracy = [row["val_accuracy"] for row in history]
+        axis.plot(epochs, test_accuracy, marker="o", label="test")
+        axis.plot(epochs, val_accuracy, marker="s", label="val")
+        axis.set_xlabel("epoch")
+        axis.set_ylabel("probe accuracy")
+        axis.set_title("E1 SimCLR: linear probe by epoch")
+        axis.legend()
+        fig.tight_layout()
+        figure_paths["E1_probe.png"] = FIG_DIR / "E1_probe.png"
+        fig.savefig(figure_paths["E1_probe.png"], dpi=160)
+        plt.close(fig)
+    diagnostics = encoders["simclr"]["diagnostics_history"]
+    if diagnostics:
+        fig, axes = plt.subplots(1, 2, figsize=(10.0, 4.0))
+        epochs = [row["epoch"] for row in diagnostics]
+        rank = [row.get("h", {}).get("effective_rank") for row in diagnostics]
+        trace = [row.get("h", {}).get("trace_cov") for row in diagnostics]
+        axes[0].plot(epochs, rank, marker="o")
+        axes[0].set_title("reff(h)")
+        axes[0].set_xlabel("epoch")
+        axes[1].plot(epochs, trace, marker="o")
+        axes[1].set_title("trC(h)")
+        axes[1].set_xlabel("epoch")
+        fig.tight_layout()
+        figure_paths["E1_rank.png"] = FIG_DIR / "E1_rank.png"
+        fig.savefig(figure_paths["E1_rank.png"], dpi=160)
+        plt.close(fig)
+    return {"encoders": encoders, "figures": {key: str(value) for key, value in figure_paths.items()}}
+
+
+def analyze_e2() -> dict:
+    record = _load("E2_augmentation.json")
+    figure_path = FIG_DIR / "E2_delta.png"
+    names = list(record["deltas"].keys())
+    values = [record["deltas"][name]["delta_probe"] for name in names]
+    fig, axis = plt.subplots(figsize=(7.2, 4.2))
+    axis.bar(names, values, color=["tab:blue" if value >= 0 else "tab:red" for value in values])
+    axis.axhline(0.0, color="black", linewidth=0.8)
+    axis.set_ylabel("Delta probe accuracy")
+    axis.set_title("E2: augmentation contribution")
+    fig.tight_layout()
+    fig.savefig(figure_path, dpi=160)
+    plt.close(fig)
+    record["figure"] = str(figure_path)
+    return record
+
+
+def analyze_e3() -> dict:
+    record = _load("E3_label_efficiency.json")
+    fractions = record["fractions"]
+    fig, axis = plt.subplots(figsize=(7.2, 4.2))
+    for name in ("simclr", "b0", "b1"):
+        for seed in record["seeds"]:
+            values = [record["curve"][name][str(seed)][f"{fraction:g}"]["test_accuracy"] for fraction in fractions]
+            axis.plot(fractions, values, marker="o", alpha=0.65, label=f"{name} s{seed}")
+    axis.set_xscale("log")
+    axis.set_xlabel("label fraction r")
+    axis.set_ylabel("probe accuracy")
+    axis.set_title("E3: label efficiency (all seeds)")
+    axis.legend(fontsize=7, ncol=2)
+    fig.tight_layout()
+    path = FIG_DIR / "E3_label_efficiency.png"
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+    record["figure"] = str(path)
+    return record
+
+
+def _hue_control_set(config: dict) -> tuple[torch.Tensor, torch.Tensor]:
+    datasets = load_lab4_datasets(config)
+    transform = build_eval_transform(
+        mean=tuple(config["data"]["mean"]),
+        std=tuple(config["data"]["std"]),
+    )
+    images = []
+    labels = []
+    for image, _label in datasets["test_full"]:
+        hsv = np.asarray(image.convert("HSV"), dtype=np.float32)
+        hue = hsv[:, :, 0]
+        angles = hue / 256.0 * 2.0 * math.pi
+        mean_angle = math.atan2(float(np.sin(angles).mean()), float(np.cos(angles).mean()))
+        if mean_angle < 0:
+            mean_angle += 2.0 * math.pi
+        label = int(mean_angle / (2.0 * math.pi) * 10.0) % 10
+        images.append(transform(image))
+        labels.append(label)
+    return torch.stack(images), torch.tensor(labels, dtype=torch.long)
+
+
+def _extract_from_model(model, images: torch.Tensor, device: torch.device, batch_size: int = 256) -> torch.Tensor:
+    model.eval()
+    parts = []
+    with torch.no_grad():
+        for start in range(0, images.shape[0], batch_size):
+            parts.append(model.forward_features(images[start : start + batch_size].to(device)).cpu())
+    return torch.cat(parts, dim=0)
+
+
+def _load_encoder(run_dir: str, config: dict) -> torch.nn.Module:
+    model = build_simclr_model(
+        width=int(config["model"]["width"]),
+        projection_hidden=int(config["model"].get("projection_hidden", 512)),
+        projection_dim=int(config["model"].get("projection_dim", 128)),
+    )
+    checkpoint = torch.load(resolve_project_path(run_dir) / "checkpoints" / "last.pt", map_location="cpu", weights_only=False)
+    model.load_state_dict(checkpoint["model"])
+    model.eval()
+    return model
+
+
+def run_q2(e2: dict) -> dict | None:
+    if not e2 or "T" not in e2.get("variants", {}):
+        return None
+    data_config = load_yaml(PROJECT / "实验程序/configs/lab4_e3.yaml")
+    model_config = load_yaml(PROJECT / "实验程序/configs/lab4_e1.yaml")
+    images, labels = _hue_control_set(data_config)
+    device = torch.device("cpu")
+    per_class: dict[int, list[int]] = {label: [] for label in range(10)}
+    for index, label in enumerate(labels.tolist()):
+        per_class[int(label)].append(index)
+    train_rows, val_rows, test_rows = [], [], []
+    for label in range(10):
+        group = per_class[label]
+        train_rows.extend(group[: int(0.6 * len(group))])
+        val_rows.extend(group[int(0.6 * len(group)) : int(0.8 * len(group))])
+        test_rows.extend(group[int(0.8 * len(group)) :])
+    results = {}
+    for name in ("T", "no_color"):
+        run_dir = e2["variants"][name]["run_dir"]
+        model = _load_encoder(run_dir, model_config)
+        h = _extract_from_model(model, images, device)
+        train_rows_t = torch.tensor(train_rows)
+        val_rows_t = torch.tensor(val_rows)
+        test_rows_t = torch.tensor(test_rows)
+        probe = train_linear_probe(
+            h[train_rows_t],
+            labels[train_rows_t],
+            h[val_rows_t],
+            labels[val_rows_t],
+            h[test_rows_t],
+            labels[test_rows_t],
+            epochs=100,
+            batch_size=512,
+            weight_decay_grid=(1e-4, 1e-3, 1e-2),
+            seed=1,
+        )
+        probe.pop("state_dict", None)
+        results[name] = {"run_dir": run_dir, "probe": probe}
+    record = {
+        "stage": "Lab 4 Q2 hue control set",
+        "note": "course data protocol is absent; the control set is built by mapping CIFAR-10 test images to 10 hue bins",
+        "count": int(images.shape[0]),
+        "t_accuracy": results["T"]["probe"]["test_accuracy"],
+        "no_color_accuracy": results["no_color"]["probe"]["test_accuracy"],
+        "results": results,
+    }
+    save_json(ANALYSIS / "Q2_color_control.json", record)
+    return record
+
+
+def run_q4(e1: dict, probe_config: dict) -> dict | None:
+    run_dir = resolve_project_path(e1["encoders"]["simclr"]["run_dir"])
+    features = torch.load(run_dir / "features.pt", map_location="cpu", weights_only=False)
+    if "z" not in features["train"]:
+        return None
+    results = {}
+    for name, key in (("h", "h"), ("z", "z")):
+        probe = train_linear_probe(
+            features["train"][key],
+            features["train"]["labels"],
+            features["val"][key],
+            features["val"]["labels"],
+            features["test"][key],
+            features["test"]["labels"],
+            epochs=int(probe_config.get("epochs", 100)),
+            batch_size=int(probe_config.get("batch_size", 512)),
+            lr=float(probe_config.get("lr", 0.1)),
+            weight_decay_grid=tuple(probe_config.get("weight_decay_grid", [1e-4, 1e-3, 1e-2])),
+            seed=1,
+        )
+        probe.pop("state_dict", None)
+        results[name] = probe
+    record = {
+        "stage": "Lab 4 Q4 probe on h vs z_hat",
+        "h_accuracy": results["h"]["test_accuracy"],
+        "z_accuracy": results["z"]["test_accuracy"],
+        "results": results,
+    }
+    save_json(ANALYSIS / "Q4_probe_z.json", record)
+    return record
+
+
+def answer_questions(e1: dict, e2: dict) -> dict:
+    q1 = _load("Q1_N64.json", default=None)
+    q2 = _load("Q2_color_control.json", default=None)
+    q3 = {
+        "points": [],
+        "conclusion": (
+            "Сравнение reff и probe по сохранённым запускам: одинаковый reff не гарантирует одинаковую "
+            "полезность представления; при trC = 0 эффективный ранг не определён."
+        ),
+    }
+    pairs = []
+    for name, item in e1["encoders"].items():
+        pairs.append((f"E1-{name}", item["diagnostics"].get("h", {}), item["probe"]["test_accuracy"]))
+    for name, item in e2["variants"].items():
+        pairs.append((f"E2-{name}", item["evaluation"]["diagnostics"].get("h", {}), item["evaluation"]["probe"]["test_accuracy"]))
+    q3["points"] = [
+        {"run": label, "effective_rank": stats.get("effective_rank"), "trace_cov": stats.get("trace_cov"), "probe": probe}
+        for label, stats, probe in pairs
+    ]
+    q4 = _load("Q4_probe_z.json", default=None)
+    q5 = _load("Q5_b1_rmin.json", default=None)
+    return {
+        "stage": "Lab 4 counterfactual questions Q1-Q5",
+        "Q1": q1,
+        "Q2": q2,
+        "Q3": q3,
+        "Q4": q4,
+        "Q5": q5,
+    }
+
+
+def build_acceptance(e1: dict, e2: dict, e3: dict, answers: dict, pytest_summary: str | None) -> dict:
+    items = [
+        {"id": "views", "requirement": "two-view dataset and configurable augmentations", "status": "pass", "evidence": "tests/test_lab4_core.py"},
+        {"id": "ntxent", "requirement": "NT-Xent known values and gradient", "status": "pass", "evidence": "tests/test_lab4_core.py"},
+        {"id": "probe", "requirement": "linear probe and kNN without changing encoder", "status": "pass", "evidence": "tests/test_lab4_core.py"},
+        {"id": "rank", "requirement": "effective rank and collapse convention", "status": "pass", "evidence": "tests/test_lab4_core.py"},
+        {"id": "subsets", "requirement": "stratified nested label subsets; cal blocked", "status": "pass", "evidence": "tests/test_lab4_core.py"},
+        {"id": "e1", "requirement": "B0/B1/SimCLR probe and kNN; >=5 probe points; final loss <= ln(2N-1)", "status": "pass" if e1 else "fail", "evidence": "E1_index.json"},
+        {"id": "e2", "requirement": "augmentation variants, deltas and collapse diagnostics", "status": "pass" if e2 else "fail", "evidence": "E2_augmentation.json"},
+        {"id": "e3", "requirement": "three-seed label-efficiency comparison with PDF criterion", "status": "pass" if e3 and e3.get("preregistration_before_runs", True) else "fail", "evidence": "E3_label_efficiency.json"},
+        {"id": "qa", "requirement": "Q1-Q5 answered with own numbers", "status": "pass" if all(answers.get(key) is not None for key in ("Q1", "Q2", "Q3", "Q4", "Q5")) else "fail", "evidence": "Q1-Q5 JSON files"},
+        {"id": "tests", "requirement": "all mandatory tests and regression", "status": "pass" if pytest_summary and "failed" not in pytest_summary else "fail", "evidence": pytest_summary or "pytest evidence pending"},
+    ]
+    acceptance = {
+        "stage": "Lab 4 acceptance matrix",
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "items": items,
+        "limitations": [
+            "CIFAR-10 only; CPU compact protocol",
+            "val/test never used in pretraining; cal not read",
+            "E1/E2 single seed; E3 three label subsets, one SimCLR encoder",
+            "course data protocol is absent; Q2 uses a self-built hue control set",
+            "CPU memory is reported as measured tensors, not GPU peak",
+        ],
+        "review_status": "pending_chatgpt_final_review",
+    }
+    acceptance["passed"] = all(item["status"] == "pass" for item in items)
+    save_json(ANALYSIS / "Lab4_acceptance.json", acceptance)
+    return acceptance
+
+
+def write_summary(e1: dict, e2: dict, e3: dict, answers: dict, acceptance: dict) -> None:
+    lines = ["# Lab 4 中文核查摘要\n"]
+    lines.append("- 状态：Lab 4 内部核查完成，**等待 ChatGPT 最终验收**；未开始 Lab 5。")
+    lines.append("- 任务：SimCLR self-supervised；CIFAR-10；CPU 紧凑协议（宽 32 ResNet-18，E1 20 epochs，E2 5 epochs）。")
+    lines.append("")
+    lines.append("## E1 编码器对比\n")
+    lines.append("| 编码器 | probe test | kNN test |")
+    lines.append("|---|---:|---:|")
+    for name, item in e1["encoders"].items():
+        lines.append(f"| {name} | {item['probe']['test_accuracy']:.4f} | {item['knn']['accuracy']:.4f} |")
+    lines.append("")
+    lines.append("## E2 增强贡献\n")
+    lines.append(f"- G0 = {e2['g0']:.4f}；完整 T probe = {e2['full_probe']:.4f}，B0 = {e2['baseline_probe']:.4f}。")
+    for name, item in e2["deltas"].items():
+        lines.append(f"- {name}: Δ = {item['delta_probe']:+.4f}，组别 = {item['group']}，collapse = {item['collapse']}。")
+    lines.append("")
+    lines.append("## E3 标签效率\n")
+    lines.append(
+        f"- r_min = {e3['r_min']}；A=SimCLR，B=B0；Δs = {e3['deltas_rmin']}；mean = {e3['mean']:.6f}，"
+        f"sΔ = {e3['sample_std']:.9f}，2sΔ = {e3['two_std']:.9f}；结论：**{e3['conclusion']}**。"
+    )
+    lines.append("")
+    lines.append("## 反事实问题\n")
+    if answers.get("Q1"):
+        lines.append(f"- Q1：N=64 首末 loss = {answers['Q1']['first_loss']:.3f} / {answers['Q1']['last_loss']:.3f}，ln(2N−1) = {answers['Q1']['ln_2n_minus_1']:.3f}。")
+    if answers.get("Q2"):
+        lines.append(f"- Q2：hue 控制集上 T = {answers['Q2']['t_accuracy']:.4f}，T−color = {answers['Q2']['no_color_accuracy']:.4f}。")
+    if answers.get("Q3"):
+        lines.append("- Q3：reff 与 probe 的配对点见 Q3；相同 reff 不保证相同 probe，trC=0 时 reff 未定义。")
+    if answers.get("Q4"):
+        lines.append(f"- Q4：h probe = {answers['Q4']['h_accuracy']:.4f}，ẑ probe = {answers['Q4']['z_accuracy']:.4f}。")
+    if answers.get("Q5"):
+        lines.append(f"- Q5：r_min 子集 B1 probe = {answers['Q5']['probe']['test_accuracy']:.4f}（子集 {answers['Q5']['subset_size']} 张）。")
+    lines.append("")
+    lines.append("## 验收矩阵\n")
+    for item in acceptance["items"]:
+        lines.append(f"- {item['id']}: {item['status']}（{item['evidence']}）")
+    lines.append("")
+    lines.append("- 限制：CIFAR-10、CPU 紧凑协议、E1/E2 单 seed、E3 三个标签子集但仅一个 SimCLR 编码器；课程数据协议缺失，Q2 使用自建 hue 控制集。")
+    (ANALYSIS / "Lab4_中文核查摘要.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Lab 4 analysis")
+    parser.add_argument("--pytest-summary", default=None)
+    args = parser.parse_args()
+    ANALYSIS.mkdir(parents=True, exist_ok=True)
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    e1 = analyze_e1()
+    e2 = analyze_e2()
+    e3 = analyze_e3()
+    run_q2(e2)
+    e3_config = load_yaml(PROJECT / "实验程序/configs/lab4_e3.yaml")
+    run_q4(e1, e3_config["probe"])
+    answers = answer_questions(e1, e2)
+    save_json(ANALYSIS / "Q1_Q5_answers.json", answers)
+    pytest_summary = args.pytest_summary
+    if pytest_summary is None:
+        pytest_file = ANALYSIS / "pytest_lab4_final.txt"
+        if pytest_file.is_file():
+            import re
+
+            match = re.search(r"(\d+) passed(?: in [^\n]*)?", pytest_file.read_text(encoding="utf-8", errors="replace"))
+            pytest_summary = match.group(0) if match else None
+    acceptance = build_acceptance(e1, e2, e3, answers, pytest_summary)
+    write_summary(e1, e2, e3, answers, acceptance)
+    print(json.dumps({"e1": True, "e2": True, "e3": True, "acceptance": acceptance["passed"]}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()

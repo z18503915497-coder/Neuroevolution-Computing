@@ -6,7 +6,7 @@ import hashlib
 import sys
 from pathlib import Path
 
-from .utils import PROGRAM_ROOT, save_yaml
+from .utils import PROGRAM_ROOT, load_yaml, save_yaml
 
 
 TRAIN_FRACTIONS = [0.20, 0.25, 0.30, 0.35]
@@ -28,6 +28,14 @@ LAB1_OPTIMIZERS = ["sgd_momentum", "adamw"]
 LAB3_TASKS = ["copy", "retrieval", "needle"]
 LAB3_TRAIN_MAX = [64, 128, 256]
 LAB3_DEPTHS = [2, 4]
+
+LAB4_TAUS = [0.1, 0.2, 0.5]
+LAB4_THIRD_AUGS = ["grayscale", "flip", "blur"]
+LAB4_LABEL_FRACTIONS = [
+    [0.01, 0.05, 0.25, 1.0],
+    [0.01, 0.10, 0.25, 1.0],
+    [0.02, 0.05, 0.25, 1.0],
+]
 
 
 def generate_profile(student_id: str) -> dict:
@@ -105,6 +113,18 @@ def generate_lab3_fields(student_id: str) -> dict:
     }
 
 
+def generate_lab4_fields(student_id: str) -> dict:
+    """Lab 4 profile fields from the PDF section 7 (no student_id is stored)."""
+    student_id = student_id.strip()
+    if not student_id:
+        raise ValueError("student_id must not be empty")
+    return {
+        "lab4_tau": lab_pick(student_id, 4, 0, 2, LAB4_TAUS),
+        "lab4_third_aug": lab_pick(student_id, 4, 2, 4, LAB4_THIRD_AUGS),
+        "lab4_label_fractions": lab_pick(student_id, 4, 4, 6, LAB4_LABEL_FRACTIONS),
+    }
+
+
 def _read_student_id_interactive() -> str:
     if not sys.stdin.isatty():
         raise SystemExit(
@@ -120,9 +140,10 @@ def _read_student_id_interactive() -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate a profile from student_id")
-    parser.add_argument("--lab", type=int, default=0, choices=[0, 1])
+    parser.add_argument("--lab", type=int, default=0, choices=[0, 1, 4])
     parser.add_argument("--interactive", action="store_true")
     parser.add_argument("--student-id", default=None)
+    parser.add_argument("--profile", default=None, help="existing profile YAML for Lab 4 fields")
     parser.add_argument("--out", default=None)
     args = parser.parse_args()
 
@@ -152,6 +173,31 @@ def main() -> None:
         print(f"lab1_depths={meta['lab1_depths']}")
         print(f"lab1_bad_sigma={meta['lab1_bad_sigma']}")
         print(f"lab1_optimizer={meta['lab1_optimizer']}")
+        print(f"written={out}")
+        return
+
+    if args.lab == 4:
+        if args.student_id is not None:
+            raise SystemExit(
+                "Error: Lab 4 profile requires hidden interactive input; "
+                "do not pass student_id on the command line."
+            )
+        if not args.interactive:
+            raise SystemExit(
+                "Error: Lab 4 profile must be generated with --interactive "
+                "in a local terminal."
+            )
+        if not args.profile:
+            raise SystemExit("Error: Lab 4 requires --profile <existing profile YAML>")
+        profile_path = Path(args.profile)
+        profile = load_yaml(profile_path)
+        fields = generate_lab4_fields(_read_student_id_interactive())
+        profile.setdefault("profile", {}).update(fields)
+        out = Path(args.out) if args.out else profile_path
+        save_yaml(out, profile)
+        print(f"lab4_tau={fields['lab4_tau']}")
+        print(f"lab4_third_aug={fields['lab4_third_aug']}")
+        print(f"lab4_label_fractions={fields['lab4_label_fractions']}")
         print(f"written={out}")
         return
 

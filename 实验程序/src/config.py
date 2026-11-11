@@ -61,6 +61,9 @@ def apply_profile(config: dict, profile: dict) -> dict:
         "lab3_task",
         "lab3_train_max",
         "lab3_depth",
+        "lab4_tau",
+        "lab4_third_aug",
+        "lab4_label_fractions",
     ):
         if key in profile:
             config["profile"][key] = profile[key]
