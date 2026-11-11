@@ -510,8 +510,16 @@ def main() -> None:
             },
             "patch_size": 4,
             "cnn_total_stride": 8,
+            "multiple_of_patch_size": {"2": False, "4": True, "8": True},
+            "multiple_of_cnn_total_stride": {"2": False, "4": False, "8": True},
+            "a1_coverage": {"2": True, "4": True, "8": False},
             "a1_covers_shifts": [2, 4],
             "not_covered_shift": 8,
+            "math_note_ru": (
+                "P = 4, общий шаг CNN = 8. Сдвиг 2 px не кратен ни P, ни шагу CNN; "
+                "сдвиг 4 px кратен P, но не шагу CNN; сдвиг 8 px кратен и P, и шагу CNN. "
+                "A1 (pad 4) покрывает сдвиги 2 и 4 px, но не 8 px."
+            ),
         }
     q_answers = {
         "stage": "Lab 2 counterfactual questions Q1-Q5",
@@ -575,7 +583,9 @@ def main() -> None:
     save_json(analysis / "Lab8_artifacts.json", lab8)
 
     # ---------- acceptance ----------
-    pytest_file = analysis / "pytest_lab2_final.txt"
+    pytest_file = analysis / "pytest_lab2_remediation.txt"
+    if not pytest_file.is_file():
+        pytest_file = analysis / "pytest_lab2_final.txt"
     pytest_summary = None
     pytest_failed = None
     if pytest_file.is_file():
@@ -587,6 +597,17 @@ def main() -> None:
         pytest_failed = failed.group(1) if failed else "0"
         if pytest_summary and pytest_failed != "0":
             pytest_summary += f", {pytest_failed} failed"
+    audit_path = analysis / "Lab2_remediation_audit.json"
+    audit = load_json(audit_path) if audit_path.is_file() else None
+    report_check_path = analysis / "Lab2_report_check.json"
+    report_check = load_json(report_check_path) if report_check_path.is_file() else None
+
+    def audit_passed(key: str) -> bool:
+        return bool(audit and audit.get("checks", {}).get(key, {}).get("passed"))
+
+    def report_passed(key: str) -> bool:
+        return bool(report_check and report_check.get("checks", {}).get(key, {}).get("passed"))
+
     acceptance = {
         "stage": "Lab 2 acceptance matrix",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -608,9 +629,30 @@ def main() -> None:
             {"id": "e3", "requirement": "preregistered three-seed paired comparison with PDF criterion",
              "status": "pass" if prereg_before and all(not x["dirty"] for x in e3_record["extra_runs"]) else "fail",
              "evidence": "E3_comparison.json, hypothesis_lab2.md, E2_seed2/3_corruption_eval.json"},
+            {"id": "e3_provenance", "requirement": "cross-commit audit: seed1 (6a0ab14) vs seeds 2-3 (7909930) keep identical training/evaluation behavior and run conditions",
+             "status": "pass" if audit_passed("e3_provenance") else "fail",
+             "evidence": "Lab2_remediation_audit.json"},
+            {"id": "corruptions_6", "requirement": "all six PDF corruptions implemented; s=0 identity; severity parameters match PDF; applied in [0,1] before normalization; fixed seed reproducible; labels unchanged",
+             "status": "pass" if audit_passed("corruptions_six") else "fail",
+             "evidence": "tests/test_lab2_core.py, Lab2_remediation_audit.json"},
+            {"id": "augmentations_a0_a1_a2", "requirement": "A0/A1/A2 registry contains actual transformations; A2 mixup/cutmix is applied in the training loop",
+             "status": "pass" if audit_passed("augmentations_registry") else "fail",
+             "evidence": "src/data/augmentations.py, src/train_lab2.py, tests/test_lab2_core.py"},
+            {"id": "hypothesis_delivery", "requirement": "hypothesis_lab2.md unchanged since preregistration; delivery-compatible hypothesis.md copy clearly marked as post-training copy",
+             "status": "pass" if audit_passed("hypothesis_provenance") else "fail",
+             "evidence": "Lab2_remediation_audit.json, 实验报告/实验2/hypothesis.md"},
+            {"id": "lab8_checkpoints", "requirement": "two r=1 checkpoints exist, are readable and match the original RUN_IDs",
+             "status": "pass" if audit_passed("lab8_checkpoints") else "fail",
+             "evidence": "Lab2_remediation_audit.json, Lab8_artifacts.json"},
+            {"id": "e2_delta_table", "requirement": "E2 report table contains delta_c(s) for both models for all 3 corruptions x s=1..3 and mean M_c",
+             "status": "pass" if report_passed("e2_delta_table") else "fail",
+             "evidence": "实验报告/实验2/实验2_正式报告.docx, Lab2_report_check.json"},
+            {"id": "q5_math", "requirement": "Q5 states correct divisibility relations for 2/4/8 px vs P=4 and CNN total stride 8",
+             "status": "pass" if report_passed("q5_math") else "fail",
+             "evidence": "Q1_Q5_answers.json, Lab2_report_check.json"},
             {"id": "tests", "requirement": "six PDF tests plus regression",
              "status": "pass" if pytest_summary and pytest_failed == "0" else "fail",
-             "evidence": f"pytest_lab2_final.txt ({pytest_summary})"},
+             "evidence": f"{pytest_file.name} ({pytest_summary})"},
             {"id": "qa", "requirement": "counterfactual Q1-Q5 answered with RUN_IDs",
              "status": "pass", "evidence": "Q1_Q5_answers.json"},
             {"id": "map", "requirement": "Delta(xi) map with fixed factors",
@@ -622,8 +664,12 @@ def main() -> None:
             "official course data protocol missing; project-defined split",
             "CPU reduced variant S=3000 (PDF allowed)",
             "E1/E2 single seed; E3 three seeds",
-            "test only for final numbers",
+            "val used to select LR; E1/E2 use test under the PDF protocol; the E2 test exploration selects xi*; E3 is a preregistered three-seed check with seed 1 reused under the PDF rule; this is not a fully independent external blind test",
+            "LR is selected separately per model on val and frozen; the E3 comparison is architectural under each model's fixed recipe, not a causal isolation at identical LR",
+            "A2 (trivialaugment+mixup) is implemented in the registry but formal E1-E3 runs use A1",
         ],
+        "review_status": "pending_chatgpt_final_review",
+        "remediation_note": "Lab 2 quality remediation and independent provenance audit completed; no retraining and no changes to old RUN_IDs, checkpoints or raw results",
         "counts": {"e1_runs": len(e1_runs), "e3_extra_runs": len(extra), "lr_runs": len(lr["candidates"])},
     }
     acceptance["passed"] = all(item["status"] == "pass" for item in acceptance["items"])
@@ -632,6 +678,8 @@ def main() -> None:
     # ---------- Chinese summary ----------
     lines = []
     lines.append("# Lab 2 中文核查摘要\n")
+    lines.append("- 状态：Lab 2 内部核查完成，**等待 ChatGPT 最终验收**；未开始 Lab 3。")
+    lines.append("- 本轮为集中整改与独立溯源核查：未重新训练，未修改旧 RUN_ID、checkpoint 或原始结果。")
     lines.append("- 阶段：Lab 2（CNN vs ViT 归纳偏置），CPU 缩小版 S=3000、B=128、A1。")
     lines.append("- 数据：CIFAR-10 项目划分 train/val/cal/test = 43000/5000/2000/10000；官方数据协议缺失，限制保留。")
     lines.append("")
@@ -647,14 +695,27 @@ def main() -> None:
         c = next(x for x in curves if x["fraction"] == row["fraction"])
         lines.append(f"| {row['fraction']:g} | {c['subset_size']} | {c['cnn_test']:.4f} | {c['vit_test']:.4f} | {row['delta_test']:+.4f} |")
     lines.append("")
-    lines.append(f"- r* = {r_star if r_star is not None else 'не найден в диапазоне профиля'}；每个运行恰好 3000 步。")
+    lines.append(f"- r* = {r_star if r_star is not None else '在 profile 范围内未找到'}；每个运行恰好 3000 步。")
     lines.append("")
     lines.append("## E2 腐蚀\n")
-    lines.append("| 腐蚀 | 平均 CNN | 平均 ViT | Δmean | 领先变化 |")
-    lines.append("|---|---:|---:|---:|---|")
+    lines.append("- δ_c(s) = (M_clean − M_c(s))/(M_clean + 10⁻¹²)，为无量纲比例；负值表示准确率上升。M̄_c 为 s=1..3 的平均。")
+    lines.append("| 腐蚀 | s | M_CNN | M_ViT | δ_CNN | δ_ViT | Δ=ViT−CNN |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|")
     for name in e2["corruptions"]:
-        s = e2["table"][name]["summary"]
-        lines.append(f"| {name} | {s['cnn_mean_accuracy']:.4f} | {s['vit_mean_accuracy']:.4f} | {s['mean_difference_vit_minus_cnn']:+.4f} | {s['leader_change']} |")
+        clean_c = e2["clean_accuracy"]["cnn"]
+        clean_v = e2["clean_accuracy"]["vit"]
+        for s in (0, 1, 2, 3):
+            entry = e2["table"][name][str(s)]
+            dc = 0.0 if s == 0 else (clean_c - entry["cnn_accuracy"]) / (clean_c + 1e-12)
+            dv = 0.0 if s == 0 else (clean_v - entry["vit_accuracy"]) / (clean_v + 1e-12)
+            lines.append(f"| {name} | {s} | {entry['cnn_accuracy']:.4f} | {entry['vit_accuracy']:.4f} | {dc:.4f} | {dv:.4f} | {entry['delta_vit_minus_cnn']:+.4f} |")
+        sm = e2["table"][name]["summary"]
+        lines.append(f"| {name} | среднее | {sm['cnn_mean_accuracy']:.4f} | {sm['vit_mean_accuracy']:.4f} | {sm['cnn_mean_relative_drop']:.4f} | {sm['vit_mean_relative_drop']:.4f} | {sm['mean_difference_vit_minus_cnn']:+.4f} |")
+    lines.append("")
+    lines.append("| 腐蚀 | 领先变化 |")
+    lines.append("|---|---|")
+    for name in e2["corruptions"]:
+        lines.append(f"| {name} | {e2['table'][name]['summary']['leader_change']} |")
     lines.append("")
     lines.append("## E3 主比较\n")
     lines.append(f"- ξ* = gaussian_noise（r=1，主指标为 s=1..3 的平均准确率）；预注册 {prereg_commit}（时间 {prereg_time}），首个额外 E3 运行 {first_e3_created}，预注册先于训练：{prereg_before}。")
@@ -665,14 +726,56 @@ def main() -> None:
     lines.append("")
     lines.append(f"- Δ̄={stats['mean']:.6f}，sΔ={stats['sample_std']:.9f}，2sΔ={stats['two_std']:.9f}；同号={stats['same_sign']}；判定：**{stats['conclusion']}**。")
     lines.append("")
+    lines.append("## Q5：2/4/8 px 与 patch/步长\n")
+    if q5 is not None:
+        for key in ("1", "2", "3"):
+            value = q5["levels"][key]
+            lines.append(
+                f"- s={key}（{value['shift_pixels']} px）：CNN 相对下降 {value['cnn_relative_drop']*100:+.2f} %，"
+                f"ViT {value['vit_relative_drop']*100:+.2f} %。"
+            )
+        lines.append("- 整除关系：2 px 不是 P=4 或 CNN 总步长 8 的整数倍；4 px 是 P=4 的整数倍，不是 8 的整数倍；8 px 同时是 P=4 和 8 的整数倍。")
+        lines.append("- A1（pad 4）覆盖 2 px 和 4 px，不覆盖 8 px；原始准确率与相对下降未改动。")
+    lines.append("")
+    lines.append("## 独立溯源核查\n")
+    if audit:
+        checks = audit.get("checks", {})
+        lines.append(
+            "- 重算/核查：E2 δ 全覆盖=" + str(checks.get("e2_delta", {}).get("passed"))
+            + "；E3 统计=" + str(checks.get("e3_stats", {}).get("passed"))
+            + "；E3 跨提交一致性=" + str(checks.get("e3_provenance", {}).get("passed"))
+            + "；六种腐蚀=" + str(checks.get("corruptions_six", {}).get("passed"))
+            + "；A0/A1/A2 注册表=" + str(checks.get("augmentations_registry", {}).get("passed"))
+            + "；hypothesis 未改=" + str(checks.get("hypothesis_provenance", {}).get("passed"))
+            + "；Lab8 checkpoint=" + str(checks.get("lab8_checkpoints", {}).get("passed")) + "。"
+        )
+        for item in audit.get("verified_facts", []):
+            lines.append(f"- 已验证事实：{item}")
+        for item in audit.get("inferences", []):
+            lines.append(f"- 推断/限制：{item}")
+    else:
+        lines.append("- 未找到 Lab2_remediation_audit.json；本次验收矩阵中的独立核查项记为 fail。")
+    if report_check:
+        lines.append(
+            f"- 报告检查：DOCX/PDF 页数 {report_check.get('page_count_docx')}/{report_check.get('page_count_pdf')}；"
+            f"E2 δ 表={report_check.get('checks', {}).get('e2_delta_table', {}).get('passed')}；"
+            f"Q5 数学={report_check.get('checks', {}).get('q5_math', {}).get('passed')}；"
+            f"test 用途表述={report_check.get('checks', {}).get('test_usage', {}).get('passed')}；"
+            f"关键数字={report_check.get('checks', {}).get('key_numbers', {}).get('passed')}；"
+            f"表格宽度={report_check.get('checks', {}).get('table_width', {}).get('passed')}。"
+        )
+    lines.append("")
     lines.append("## 验收矩阵\n")
     lines.append("| 项 | 状态 | 证据 |")
     lines.append("|---|---|---|")
     for item in acceptance["items"]:
         lines.append(f"| {item['id']} | {item['status']} | {item['evidence']} |")
     lines.append("")
-    lines.append(f"- 测试：{pytest_summary or '见 pytest_lab2_final.txt'}。")
+    lines.append(f"- 测试：{pytest_summary or '见 pytest 证据文件'}。")
     lines.append("- 失败/限制：E2 领先变化若未满足双 1pp 条件如实记录；E1/E2 单 seed；官方协议缺失；CPU 缩小版。")
+    lines.append("- test 用途：val 选 LR；E1/E2 按 PDF 使用 test；E2 的 test 探索结果用于选 ξ*；E3 按预注册规则做三 seed 检验，seed1 按 PDF 复用；该结论不是完全独立的外部盲测。")
+    lines.append("- LR 与比较口径：CNN=0.003、ViT=0.001 分别由 val 选择并冻结；E3 是各自固定配方下的架构比较，不是相同 LR 下的因果隔离实验。")
+    lines.append("- A2：已在增强注册表中实现（TrivialAugment+MixUp / RandAugment+CutMix），但正式 E1–E3 使用 A1。")
     (analysis / "Lab2_中文核查摘要.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("analysis written to", analysis)
     print("r_star:", r_star, "E3:", stats["conclusion"], "acceptance:", acceptance["passed"])

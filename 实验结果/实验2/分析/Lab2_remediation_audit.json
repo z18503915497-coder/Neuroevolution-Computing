@@ -1,0 +1,531 @@
+{
+  "stage": "Lab 2 independent provenance audit (remediation)",
+  "generated_at": "2026-11-11T05:16:10+00:00",
+  "training_performed": false,
+  "checks": {
+    "e2_delta": {
+      "passed": true,
+      "max_abs_delta_difference": 0.0,
+      "max_abs_mean_difference": 0.0,
+      "missing": [],
+      "seeds_checked": [
+        1,
+        2,
+        3
+      ],
+      "formula": "delta_c(s) = (M_clean - M_c(s)) / (M_clean + 1e-12)"
+    },
+    "e3_stats": {
+      "passed": true,
+      "per_seed_differences": [
+        0.08136666666666664,
+        0.06169999999999998,
+        0.06936666666666663
+      ],
+      "clean_differences_aux": [
+        -0.16400000000000003,
+        -0.1673,
+        -0.16949999999999998
+      ],
+      "mean": 0.07081111111111109,
+      "sample_std": 0.00991258085764042,
+      "two_std": 0.01982516171528084,
+      "same_sign": true,
+      "established": true,
+      "max_abs_difference_vs_stored": 0.0,
+      "criterion": "all three paired differences have the same sign and |mean| >= 2*sample_std (n-1=2)"
+    },
+    "e3_provenance": {
+      "passed": true,
+      "runs": [
+        {
+          "label": "E3-C-s1",
+          "run_id": "8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960",
+          "model": "resnet8",
+          "patch_size": 4,
+          "hidden_dim": 192,
+          "num_layers": 3,
+          "num_heads": 3,
+          "mlp_dim": 768,
+          "augmentation": "A1",
+          "steps": 3000,
+          "batch_size": 128,
+          "evaluate_test": true,
+          "optimizer": "adamw",
+          "lr": 0.003,
+          "weight_decay": 0.05,
+          "scheduler": "cosine",
+          "warmup_fraction": 0.05,
+          "fraction": 1,
+          "seed": 1,
+          "experiment_name": "lab2_e1_data_efficiency",
+          "num_workers": 0,
+          "base_seed": 1071358815,
+          "subset_seed": 1729,
+          "split_seed": 1729,
+          "subset_fingerprint": "fa0adcb6b2ea04cfe478c05b3a012890bf64d547ef98a0e15420ecef45bfe5ed",
+          "summary_seed": 1,
+          "summary_lr": 0.003,
+          "summary_steps": 3000,
+          "summary_batch_size": 128,
+          "summary_augmentation": "A1",
+          "commit": "6a0ab148fee7d7cc0ae0f3481b8c9a4876171d1d",
+          "dirty": false,
+          "final_test_accuracy": 0.8476,
+          "final_val_accuracy": 0.8612,
+          "created_at": "2026-11-10T20:07:42+00:00"
+        },
+        {
+          "label": "E3-V-s1",
+          "run_id": "856008abd1c38e5277ef8361927de5bb21840e9584d778a38d6a8ccabb34e29e_20261110T221602Z_3db450a4",
+          "model": "vit_tiny",
+          "patch_size": 4,
+          "hidden_dim": 192,
+          "num_layers": 3,
+          "num_heads": 3,
+          "mlp_dim": 768,
+          "augmentation": "A1",
+          "steps": 3000,
+          "batch_size": 128,
+          "evaluate_test": true,
+          "optimizer": "adamw",
+          "lr": 0.001,
+          "weight_decay": 0.05,
+          "scheduler": "cosine",
+          "warmup_fraction": 0.05,
+          "fraction": 1,
+          "seed": 1,
+          "experiment_name": "lab2_e1_data_efficiency",
+          "num_workers": 0,
+          "base_seed": 1071358815,
+          "subset_seed": 1729,
+          "split_seed": 1729,
+          "subset_fingerprint": "fa0adcb6b2ea04cfe478c05b3a012890bf64d547ef98a0e15420ecef45bfe5ed",
+          "summary_seed": 1,
+          "summary_lr": 0.001,
+          "summary_steps": 3000,
+          "summary_batch_size": 128,
+          "summary_augmentation": "A1",
+          "commit": "6a0ab148fee7d7cc0ae0f3481b8c9a4876171d1d",
+          "dirty": false,
+          "final_test_accuracy": 0.6836,
+          "final_val_accuracy": 0.7032,
+          "created_at": "2026-11-10T22:16:02+00:00"
+        },
+        {
+          "label": "E3-V-s3",
+          "run_id": "34f9cbdbc97b06db39d7d5f6b5af1ad4035b20f2e315b3b0e1a9bc9d45fe501a_20261111T025020Z_1f65901f",
+          "model": "vit_tiny",
+          "patch_size": 4,
+          "hidden_dim": 192,
+          "num_layers": 3,
+          "num_heads": 3,
+          "mlp_dim": 768,
+          "augmentation": "A1",
+          "steps": 3000,
+          "batch_size": 128,
+          "evaluate_test": true,
+          "optimizer": "adamw",
+          "lr": 0.001,
+          "weight_decay": 0.05,
+          "scheduler": "cosine",
+          "warmup_fraction": 0.05,
+          "fraction": 1,
+          "seed": 3,
+          "experiment_name": "lab2_e3_main_comparison",
+          "num_workers": 0,
+          "base_seed": 1071358815,
+          "subset_seed": 1729,
+          "split_seed": 1729,
+          "subset_fingerprint": "fa0adcb6b2ea04cfe478c05b3a012890bf64d547ef98a0e15420ecef45bfe5ed",
+          "summary_seed": 3,
+          "summary_lr": 0.001,
+          "summary_steps": 3000,
+          "summary_batch_size": 128,
+          "summary_augmentation": "A1",
+          "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+          "dirty": false,
+          "final_test_accuracy": 0.6786,
+          "final_val_accuracy": 0.6912,
+          "created_at": "2026-11-11T02:50:20+00:00"
+        },
+        {
+          "label": "E3-C-s2",
+          "run_id": "50b5f1a6f5061a0c190fe9afe8140dfeeed0c80e27ce4444a8a86c5a7706bd41_20261111T011420Z_1472265d",
+          "model": "resnet8",
+          "patch_size": 4,
+          "hidden_dim": 192,
+          "num_layers": 3,
+          "num_heads": 3,
+          "mlp_dim": 768,
+          "augmentation": "A1",
+          "steps": 3000,
+          "batch_size": 128,
+          "evaluate_test": true,
+          "optimizer": "adamw",
+          "lr": 0.003,
+          "weight_decay": 0.05,
+          "scheduler": "cosine",
+          "warmup_fraction": 0.05,
+          "fraction": 1,
+          "seed": 2,
+          "experiment_name": "lab2_e3_main_comparison",
+          "num_workers": 0,
+          "base_seed": 1071358815,
+          "subset_seed": 1729,
+          "split_seed": 1729,
+          "subset_fingerprint": "fa0adcb6b2ea04cfe478c05b3a012890bf64d547ef98a0e15420ecef45bfe5ed",
+          "summary_seed": 2,
+          "summary_lr": 0.003,
+          "summary_steps": 3000,
+          "summary_batch_size": 128,
+          "summary_augmentation": "A1",
+          "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+          "dirty": false,
+          "final_test_accuracy": 0.8521,
+          "final_val_accuracy": 0.8552,
+          "created_at": "2026-11-11T01:14:20+00:00"
+        },
+        {
+          "label": "E3-V-s2",
+          "run_id": "6b9252475ba6e5b756b0a2f8c606650787568f40d7fc363ff21fc972bacbfb13_20261111T015017Z_ba3604ce",
+          "model": "vit_tiny",
+          "patch_size": 4,
+          "hidden_dim": 192,
+          "num_layers": 3,
+          "num_heads": 3,
+          "mlp_dim": 768,
+          "augmentation": "A1",
+          "steps": 3000,
+          "batch_size": 128,
+          "evaluate_test": true,
+          "optimizer": "adamw",
+          "lr": 0.001,
+          "weight_decay": 0.05,
+          "scheduler": "cosine",
+          "warmup_fraction": 0.05,
+          "fraction": 1,
+          "seed": 2,
+          "experiment_name": "lab2_e3_main_comparison",
+          "num_workers": 0,
+          "base_seed": 1071358815,
+          "subset_seed": 1729,
+          "split_seed": 1729,
+          "subset_fingerprint": "fa0adcb6b2ea04cfe478c05b3a012890bf64d547ef98a0e15420ecef45bfe5ed",
+          "summary_seed": 2,
+          "summary_lr": 0.001,
+          "summary_steps": 3000,
+          "summary_batch_size": 128,
+          "summary_augmentation": "A1",
+          "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+          "dirty": false,
+          "final_test_accuracy": 0.6848,
+          "final_val_accuracy": 0.7006,
+          "created_at": "2026-11-11T01:50:17+00:00"
+        },
+        {
+          "label": "E3-C-s3",
+          "run_id": "e138094790c9f2016f7584272ea6f0fc7533698bbeab0ab71cd89e8ee9b2cb6b_20261111T021350Z_1aa472f8",
+          "model": "resnet8",
+          "patch_size": 4,
+          "hidden_dim": 192,
+          "num_layers": 3,
+          "num_heads": 3,
+          "mlp_dim": 768,
+          "augmentation": "A1",
+          "steps": 3000,
+          "batch_size": 128,
+          "evaluate_test": true,
+          "optimizer": "adamw",
+          "lr": 0.003,
+          "weight_decay": 0.05,
+          "scheduler": "cosine",
+          "warmup_fraction": 0.05,
+          "fraction": 1,
+          "seed": 3,
+          "experiment_name": "lab2_e3_main_comparison",
+          "num_workers": 0,
+          "base_seed": 1071358815,
+          "subset_seed": 1729,
+          "split_seed": 1729,
+          "subset_fingerprint": "fa0adcb6b2ea04cfe478c05b3a012890bf64d547ef98a0e15420ecef45bfe5ed",
+          "summary_seed": 3,
+          "summary_lr": 0.003,
+          "summary_steps": 3000,
+          "summary_batch_size": 128,
+          "summary_augmentation": "A1",
+          "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+          "dirty": false,
+          "final_test_accuracy": 0.8481,
+          "final_val_accuracy": 0.8562,
+          "created_at": "2026-11-11T02:13:50+00:00"
+        }
+      ],
+      "mismatches": [],
+      "training_paths_diff_6a0ab14_7909930": "",
+      "training_paths_diff_7909930_HEAD": "",
+      "lab2_e1_config_diff": "",
+      "evaluation_script_diff_6a0ab14_7909930": "diff --git a/实验程序/src/lab2_e2_eval.py b/实验程序/src/lab2_e2_eval.py\nindex 8d86298..c834dd9 100644\n--- a/实验程序/src/lab2_e2_eval.py\n+++ b/实验程序/src/lab2_e2_eval.py\n@@ -16,7 +16,7 @@ from .data.cifar10 import make_loader\n from .diagnostics.corruptions import apply_corruption, corruption_spec\n from .engine.manifest import find_run_dir_any, load_manifest\n from .models.vision import ResNet8, ViTTiny\n-from .utils import load_json, load_yaml, relative_path, resolve_data_path, resolve_project_path, save_json, seed_everything\n+from .utils import load_json, load_yaml, relative_path, resolve_data_path, resolve_program_path, resolve_project_path, save_json, seed_everything\n \n \n class CorruptionSubset(Dataset):\n@@ -91,15 +91,8 @@ def main() -> None:\n     parser.add_argument(\"--out\", default=\"实验结果/实验2/分析/E2_corruption_eval.json\")\n     args = parser.parse_args()\n \n-    config = load_yaml(resolve_project_path(args.config) if Path(args.config).is_absolute() else resolve_project_path(args.config))\n-    # config path may be relative to 实验程序\n-    if not Path(args.config).is_absolute():\n-        candidate = resolve_project_path(Path(\"实验程序\") / args.config)\n-        if candidate.is_file():\n-            config = load_yaml(candidate)\n-        else:\n-            config = load_yaml(resolve_project_path(args.config))\n-    profile = load_yaml(resolve_project_path(\"实验程序\") / \"configs/profiles/P0de9b5.yaml\")[\"profile\"]\n+    config = load_yaml(Path(args.config) if Path(args.config).is_absolute() else resolve_program_path(args.config))\n+    profile = load_yaml(resolve_program_path(\"configs/profiles/P0de9b5.yaml\"))[\"profile\"]\n     corruptions = list(profile[\"lab2_corruptions\"])\n     severities = [0, 1, 2, 3]",
+      "evaluation_script_diff_7909930_HEAD": "diff --git a/实验程序/src/lab2_e2_eval.py b/实验程序/src/lab2_e2_eval.py\nindex c834dd9..100c64b 100644\n--- a/实验程序/src/lab2_e2_eval.py\n+++ b/实验程序/src/lab2_e2_eval.py\n@@ -89,6 +89,7 @@ def main() -> None:\n     parser.add_argument(\"--vit-run\", required=True)\n     parser.add_argument(\"--seed\", type=int, default=20261110)\n     parser.add_argument(\"--out\", default=\"实验结果/实验2/分析/E2_corruption_eval.json\")\n+    parser.add_argument(\"--allow-non-seed1\", action=\"store_true\")\n     args = parser.parse_args()\n \n     config = load_yaml(Path(args.config) if Path(args.config).is_absolute() else resolve_program_path(args.config))\n@@ -100,8 +101,10 @@ def main() -> None:\n     device = torch.device(\"cpu\")\n     cnn_dir, cnn_summary, cnn_config, cnn = load_run(args.cnn_run)\n     vit_dir, vit_summary, vit_config, vit = load_run(args.vit_run)\n-    if cnn_summary[\"seed\"] != vit_summary[\"seed\"] or cnn_summary[\"seed\"] != 1:\n-        raise SystemExit(\"E2 must use the r=1, seed=1 E1 pair\")\n+    if cnn_summary[\"seed\"] != vit_summary[\"seed\"]:\n+        raise SystemExit(\"E2 pair must share the same seed\")\n+    if not args.allow_non_seed1 and cnn_summary[\"seed\"] != 1:\n+        raise SystemExit(\"E2 must use the r=1, seed=1 E1 pair (or pass --allow-non-seed1)\")\n     if abs(cnn_summary[\"fraction\"] - 1.0) > 1e-12 or abs(vit_summary[\"fraction\"] - 1.0) > 1e-12:\n         raise SystemExit(\"E2 must use r=1 checkpoints\")\n     mean = cnn_summary[\"data\"][\"train_stats\"][\"mean\"]",
+      "evaluation_numeric_changes": [],
+      "lab2_e3_yaml_at_prereg_warmup_fraction": 1.0,
+      "actual_run_warmup_fractions": [
+        0.05
+      ],
+      "lab2_e3_yaml_note": "At the prereg commit lab2_e3.yaml had warmup_fraction=1.0, but phase_e3_extra consumed only lab2.fraction from that file; all six E3 runs were launched from lab2_e1.yaml with warmup 0.05. The config file was corrected during remediation; the historical value remains in Git.",
+      "commits": {
+        "seed1": "6a0ab148fee7d7cc0ae0f3481b8c9a4876171d1d",
+        "seeds2_3": "79099302fac30d4cfa2a81968047589913b31ab1"
+      }
+    },
+    "corruptions_six": {
+      "passed": true,
+      "implemented": [
+        "gaussian_noise",
+        "blur",
+        "contrast",
+        "occlusion",
+        "translation",
+        "patch_shuffle"
+      ],
+      "parameters": {
+        "gaussian_noise": {
+          "1": 0.04,
+          "2": 0.08,
+          "3": 0.12
+        },
+        "blur": {
+          "1": 0.5,
+          "2": 1.0,
+          "3": 1.5
+        },
+        "contrast": {
+          "1": 0.6,
+          "2": 0.4,
+          "3": 0.2
+        },
+        "occlusion": {
+          "1": 6,
+          "2": 10,
+          "3": 14
+        },
+        "translation": {
+          "1": 2,
+          "2": 4,
+          "3": 8
+        },
+        "patch_shuffle": {
+          "1": 16,
+          "2": 8,
+          "3": 4
+        }
+      },
+      "parameters_match_pdf": true,
+      "runtime": {
+        "gaussian_noise": {
+          "s0_identity": true,
+          "levels": {
+            "1": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "2": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "3": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            }
+          }
+        },
+        "blur": {
+          "s0_identity": true,
+          "levels": {
+            "1": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "2": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "3": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            }
+          }
+        },
+        "contrast": {
+          "s0_identity": true,
+          "levels": {
+            "1": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "2": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "3": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            }
+          }
+        },
+        "occlusion": {
+          "s0_identity": true,
+          "levels": {
+            "1": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "2": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "3": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            }
+          }
+        },
+        "translation": {
+          "s0_identity": true,
+          "levels": {
+            "1": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "2": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "3": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            }
+          }
+        },
+        "patch_shuffle": {
+          "s0_identity": true,
+          "levels": {
+            "1": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "2": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            },
+            "3": {
+              "reproducible": true,
+              "shape_ok": true,
+              "in_unit_interval": true
+            }
+          }
+        }
+      },
+      "label_invariance": "apply_corruption returns only the image tensor; CorruptionSubset returns the original target; covered by the pytest label test",
+      "normalization_note": "Lab 2 E2 applies corruptions to float [0,1] tensors before ToTensor/Normalize",
+      "note": "patch_shuffle uses one fixed permutation per (seed, severity), so both models see the same corrupted images"
+    },
+    "augmentations_registry": {
+      "passed": true,
+      "A0_ops": [
+        "ToTensor",
+        "Normalize"
+      ],
+      "A1_ops": [
+        "RandomCrop",
+        "RandomHorizontalFlip",
+        "ToTensor",
+        "Normalize"
+      ],
+      "A2_trivialaugment_mixup_ops": [
+        "TrivialAugmentWide",
+        "ToTensor",
+        "Normalize"
+      ],
+      "A2_randaugment_cutmix_ops": [
+        "RandAugment",
+        "ToTensor",
+        "Normalize"
+      ],
+      "mixup_applied_in_training_loop": true,
+      "cutmix_applied_in_training_loop": true
+    },
+    "hypothesis_provenance": {
+      "passed": true,
+      "blob_at_prereg": "2bc9660fd2b0c57be3229527c68254b7834629e9",
+      "blob_current": "2bc9660fd2b0c57be3229527c68254b7834629e9",
+      "unchanged_since_prereg": true,
+      "first_commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+      "first_commit_time": "2026-11-11T08:13:58+07:00",
+      "preregistration_before_runs": true,
+      "compatibility_copy": "实验报告\\实验2\\hypothesis.md",
+      "compatibility_copy_marked": true
+    },
+    "lab8_checkpoints": {
+      "passed": true,
+      "checkpoints": {
+        "cnn_r1_seed1": {
+          "path": "实验结果/实验2/8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960/checkpoints/last.pt",
+          "exists": true,
+          "size_bytes": 14789343,
+          "sha256": "e21454a18b5383c3c71d9062879f30b961eacce251a7fcfc908904fc21ed7e66",
+          "run_id_matches": true,
+          "test_accuracy_matches": true,
+          "keys_present": true
+        },
+        "vit_r1_seed1": {
+          "path": "实验结果/实验2/856008abd1c38e5277ef8361927de5bb21840e9584d778a38d6a8ccabb34e29e_20261110T221602Z_3db450a4/checkpoints/last.pt",
+          "exists": true,
+          "size_bytes": 16361897,
+          "sha256": "9f0ca5fae4e75c710e1d81dc484be4b4e7f708c544ea204140cbb42dc9f9fb3d",
+          "run_id_matches": true,
+          "test_accuracy_matches": true,
+          "keys_present": true
+        }
+      },
+      "lab8_artifact": "实验结果\\实验2\\分析\\Lab8_artifacts.json"
+    }
+  },
+  "verified_facts": [
+    "E2 的 δ_c(s) 已按 PDF 式 (2.11) 从保存的准确率重算，覆盖 3 种 profile 腐蚀、s=1..3、双方模型及平均 M̄_c；与保存数组逐值一致（最大绝对差 0.0）。",
+    "E3 的三个配对差、均值、样本标准差、2s 及 PDF 判定已从三份保存的腐蚀评估重算，与 E3_comparison.json 逐值一致。",
+    "六个 E3 run 的 subset fingerprint、S=3000、B=128、A1、AdamW wd=0.05、cosine warmup 0.05、按模型冻结的 LR 和 seeds 1/2/3 一致；seed1 即 E1 的 r=1 run。",
+    "seed1 的 E3 run 使用提交 6a0ab14，seed2/3 使用提交 7909930；两个提交之间训练/评估代码、模型、增强、数据管线、优化器、调度和 lab2_e1.yaml 均未改变。",
+    "预注册提交中的 lab2_e3.yaml 曾把 warmup_fraction 写为 1.0，但 E3 driver 只读取该文件的 fraction；六个实际 E3 run 的 resolved config 均为 warmup 0.05，训练使用 lab2_e1.yaml。该配置文件已在整改中修正，历史值保留在 Git。",
+    "hypothesis_lab2.md 在 7909930 与 HEAD 的 Git blob hash 相同，预注册后未修改。",
+    "PDF 要求的六种腐蚀均已实现，严重度参数与 PDF 一致；s=0 恒等；固定 seed 重跑结果一致；归一化前保持在 [0,1]；标签不变。",
+    "A0/A1/A2 均为实际变换注册表；A2 的 mixup/cutmix 在训练循环中真实生效，不只是保存策略名称。",
+    "Lab 8 的两个 r=1 checkpoint 存在、可读，包含 model/optimizer/scheduler/step，并带有原始 RUN_ID 与 test accuracy。"
+  ],
+  "inferences": [
+    "E3 结论仅适用于项目自定义 CIFAR-10 划分、当前 CPU 缩小配方、该腐蚀和这三个 seed。",
+    "E3 是预注册三 seed 检验，但 seed1 复用 E1，ξ* 由 E2 的 test 探索选出；因此不是完全独立的外部盲测。",
+    "LR 按模型分别由 val 选择并冻结；E3 是各自固定配方下的架构比较，不是相同 LR 下的因果隔离。",
+    "跨提交审计验证的是代码/配置一致性，不是在 seed1 提交上对 seed2/3 做逐位重训。",
+    "A2 已实现并测试，但正式 E1–E3 使用 A1，未使用 A2。",
+    "非 profile 的 blur、contrast、patch_shuffle 已实现并测试，但因个人 profile 只选三种腐蚀，未在训练模型上正式评估。",
+    "交付兼容的 hypothesis.md 副本是整改阶段在训练后创建的；历史原件仍为 7909930 提交中的 hypothesis_lab2.md。"
+  ]
+}

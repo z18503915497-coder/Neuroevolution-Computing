@@ -10,9 +10,18 @@ import torch
 from PIL import Image
 from torch import nn
 
-from src.data.augmentations import A0, A1, build_train_transform, compute_train_stats
+from src.data.augmentations import (
+    A0,
+    A1,
+    A2,
+    build_train_transform,
+    compute_train_stats,
+    cutmix_batch,
+    mixup_batch,
+)
 from src.data.regimes import build_nested_subsets
-from src.diagnostics.corruptions import CORRUPTIONS, apply_corruption
+from src.diagnostics.corruptions import CORRUPTIONS, PARAMETERS, apply_corruption
+from src.lab2_e2_eval import CorruptionSubset
 from src.models.vision import ResNet8, ViTTiny
 from src.profiling.model_profiler import _conv_macs, profile_model
 
@@ -139,6 +148,80 @@ def test_corruptions_identity_labels_and_determinism():
     different_seed = apply_corruption(image, "gaussian_noise", 2, seed=12, index=3)
     same_seed = apply_corruption(image, "gaussian_noise", 2, seed=11, index=3)
     assert not torch.equal(different_seed, same_seed)
+
+
+def test_corruption_parameters_match_pdf_table():
+    expected = {
+        "gaussian_noise": {1: 0.04, 2: 0.08, 3: 0.12},
+        "blur": {1: 0.5, 2: 1.0, 3: 1.5},
+        "contrast": {1: 0.6, 2: 0.4, 3: 0.2},
+        "occlusion": {1: 6, 2: 10, 3: 14},
+        "translation": {1: 2, 2: 4, 3: 8},
+        "patch_shuffle": {1: 16, 2: 8, 3: 4},
+    }
+    assert set(CORRUPTIONS) == set(expected)
+    assert PARAMETERS == expected
+
+
+def test_all_corruptions_all_levels_identity_range_determinism_and_labels():
+    image = torch.rand(3, 32, 32)
+    for name in CORRUPTIONS:
+        identity = apply_corruption(image, name, 0, seed=11, index=3)
+        assert torch.equal(identity, image)
+        for severity in (1, 2, 3):
+            first = apply_corruption(image, name, severity, seed=11, index=3)
+            second = apply_corruption(image, name, severity, seed=11, index=3)
+            assert torch.equal(first, second)
+            assert first.shape == image.shape
+            assert float(first.min()) >= 0.0 and float(first.max()) <= 1.0
+
+    class _TinyImageDataset:
+        def __init__(self):
+            self.images = [
+                Image.fromarray((torch.rand(32, 32, 3).numpy() * 255).astype("uint8")),
+                Image.fromarray((torch.rand(32, 32, 3).numpy() * 255).astype("uint8")),
+            ]
+            self.labels = [3, 7]
+
+        def __len__(self):
+            return len(self.images)
+
+        def __getitem__(self, index):
+            return self.images[index], self.labels[index]
+
+    base = _TinyImageDataset()
+    mean, std = [0.5, 0.5, 0.5], [0.25, 0.25, 0.25]
+    for name in CORRUPTIONS:
+        for severity in (0, 1, 2, 3):
+            dataset = CorruptionSubset(base, [0, 1], name, severity, seed=11, mean=mean, std=std)
+            for position in (0, 1):
+                tensor, label = dataset[position]
+                assert label == base.labels[position]
+                assert tensor.shape == (3, 32, 32)
+
+
+def test_augmentation_registry_actual_operations():
+    image = Image.fromarray((torch.rand(32, 32, 3).numpy() * 255).astype("uint8"))
+    mean, std = [0.5, 0.5, 0.5], [0.25, 0.25, 0.25]
+    a0 = build_train_transform(A0, mean, std)
+    a1 = build_train_transform(A1, mean, std)
+    a2_mixup = build_train_transform(A2, mean, std, "trivialaugment+mixup")
+    a2_cutmix = build_train_transform(A2, mean, std, "randaugment+cutmix")
+    assert any(type(t).__name__ == "TrivialAugmentWide" for t in a2_mixup.transforms)
+    assert any(type(t).__name__ == "RandAugment" for t in a2_cutmix.transforms)
+    for transform in (a0, a1, a2_mixup, a2_cutmix):
+        assert transform(image).shape == (3, 32, 32)
+
+    inputs = torch.rand(8, 3, 32, 32)
+    targets = torch.arange(8)
+    mixed, targets_a, targets_b, lam, mix_name = mixup_batch(inputs, targets, torch.Generator().manual_seed(0))
+    assert mix_name == "mixup"
+    assert mixed.shape == inputs.shape and 0.0 <= lam <= 1.0
+    assert not torch.equal(mixed, inputs)
+    mixed, targets_a, targets_b, lam, mix_name = cutmix_batch(inputs, targets, torch.Generator().manual_seed(0))
+    assert mix_name == "cutmix"
+    assert mixed.shape == inputs.shape and 0.0 <= lam <= 1.0
+    assert not torch.equal(mixed, inputs)
 
 
 # ---------- Extra leakage/consistency tests ----------

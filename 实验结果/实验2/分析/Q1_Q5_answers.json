@@ -85,10 +85,26 @@
     },
     "patch_size": 4,
     "cnn_total_stride": 8,
+    "multiple_of_patch_size": {
+      "2": false,
+      "4": true,
+      "8": true
+    },
+    "multiple_of_cnn_total_stride": {
+      "2": false,
+      "4": false,
+      "8": true
+    },
+    "a1_coverage": {
+      "2": true,
+      "4": true,
+      "8": false
+    },
     "a1_covers_shifts": [
       2,
       4
     ],
-    "not_covered_shift": 8
+    "not_covered_shift": 8,
+    "math_note_ru": "P = 4, общий шаг CNN = 8. Сдвиг 2 px не кратен ни P, ни шагу CNN; сдвиг 4 px кратен P, но не шагу CNN; сдвиг 8 px кратен и P, и шагу CNN. A1 (pad 4) покрывает сдвиги 2 и 4 px, но не 8 px."
   }
 }

@@ -113,6 +113,10 @@ def figure(doc, path, caption_text, width_cm=16.0):
 
 def _cell(cell, text, size=10.5, mono=False, bold=False, align=WD_ALIGN_PARAGRAPH.CENTER):
     cell.text = ""
+    tc_pr = cell._tc.get_or_add_tcPr()
+    v_align = OxmlElement("w:vAlign")
+    v_align.set(qn("w:val"), "top")
+    tc_pr.append(v_align)
     p = cell.paragraphs[0]
     p.paragraph_format.alignment = align
     p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
@@ -292,9 +296,19 @@ def main():
         doc,
         "Данные — CIFAR-10 с проектным разбиением Лабораторной 0: train 43000, val 5000, cal 2000, "
         "test 10000. Официальный «Протокол данных курса» отсутствует; используется проектное "
-        "разбиение, что является ограничением работы. test применяется только для итоговых чисел, "
-        "cal не читается. Скорость обучения выбрана по val при r = 1 для каждой модели независимо "
-        "из сетки {3·10−4, 10−3, 3·10−3} и далее не менялась.",
+        "разбиение, что является ограничением работы. cal не читается. Роли val и test различаются: "
+        "val используется для выбора скорости обучения; в соответствии с протоколом PDF E1 и E2 "
+        "используют test для кривых эффективности по данным и анализа искажений; результаты E2 на "
+        "test служат для выбора ξ* в E3; E3 проверяет ξ* по предрегистрированному правилу на трёх "
+        "seeds, причём seed j = 1 повторно использует запуски E1 согласно PDF. Поэтому E3 не является "
+        "полностью независимой внешней слепой проверкой.",
+    )
+    body(
+        doc,
+        "Скорость обучения выбрана по val при r = 1 для каждой модели независимо из сетки "
+        "{3·10−4, 10−3, 3·10−3} и далее не менялась: CNN 0.003, ViT 0.001. Это соответствует PDF, "
+        "но означает, что сравнение архитектур проводится при фиксированном для каждой модели "
+        "рецепте, а не при одинаковом LR.",
     )
     body(
         doc,
@@ -322,7 +336,7 @@ def main():
             ["Протокол", "AdamW wd=0.05, warmup 5 %, cosine; S=3000, B=128; A1"],
             ["Скорости обучения", f"CNN {lr['selected']['cnn']['lr']:g}; ViT {lr['selected']['vit']['lr']:g}"],
             ["Режим сравнения", "param_matched (10.7 % по параметрам)"],
-            ["Данные", "проектное разбиение 43000/5000/2000/10000; test только для итогов"],
+            ["Данные", "проектное разбиение 43000/5000/2000/10000; val — выбор LR, test — протокол E1/E2 и ξ*, E3 — три seed"],
         ],
         [4.9, 11.5],
         first_left=True,
@@ -398,7 +412,7 @@ def main():
     )
 
     # ---- Part 3: E1 ----
-    heading1(doc, "3 E1: эффективность по объёму данных")
+    heading1(doc, "3 E1: эффективность по объёму данных", page_break=False)
     body(
         doc,
         "Обе модели обучены на каждой доле профиля при одинаковом S = 3000 и B = 128; на графики "
@@ -438,20 +452,48 @@ def main():
         doc,
         "Использованы модели E1 при r = 1; новое обучение не выполнялось. Для трёх искажений профиля "
         "и уровней s = 0..3 измерены M_c(s), относительное падение δ_c(s) и среднее M_c. При s = 0 "
-        "точность совпадает с чистой точностю test. Искажения применяются к изображениям в [0,1] до "
+        "точность совпадает с чистой точностью test. Искажения применяются к изображениям в [0,1] до "
         "нормализации; метки не меняются; один фиксированный seed задаёт шум, положение серого "
         "квадрата, направление сдвига и перестановку блоков. Обе модели видят одни и те же "
-        "искажённые изображения (совпадение контрольных сумм).",
+        "искажённые изображения (совпадение контрольных сумм). Относительное падение вычислено по "
+        "формуле (2.11): δ_c(s) = (M_clean − M_c(s))/(M_clean + 10⁻¹²); отрицательное значение δ "
+        "означает рост точности. Среднее M̄_c — среднее по s = 1, 2, 3; Δ = M_ViT − M_CNN.",
     )
     e2_rows = []
+    clean_cnn = float(e2["clean_accuracy"]["cnn"])
+    clean_vit = float(e2["clean_accuracy"]["vit"])
     for name in e2["corruptions"]:
         for s in (0, 1, 2, 3):
             entry = e2["table"][name][str(s)]
-            e2_rows.append([name, s, f(entry["cnn_accuracy"]), f(entry["vit_accuracy"]), f"{entry['delta_vit_minus_cnn']:+.4f}"])
+            delta_cnn = 0.0 if s == 0 else (clean_cnn - entry["cnn_accuracy"]) / (clean_cnn + 1e-12)
+            delta_vit = 0.0 if s == 0 else (clean_vit - entry["vit_accuracy"]) / (clean_vit + 1e-12)
+            e2_rows.append([
+                name,
+                s,
+                f(entry["cnn_accuracy"]),
+                f(entry["vit_accuracy"]),
+                f(delta_cnn),
+                f(delta_vit),
+                f"{entry['delta_vit_minus_cnn']:+.4f}",
+            ])
         summary = e2["table"][name]["summary"]
-        e2_rows.append([name, "mean", f(summary["cnn_mean_accuracy"]), f(summary["vit_mean_accuracy"]), f"{summary['mean_difference_vit_minus_cnn']:+.4f}"])
-    table(doc, ["Искажение", "s", "M_CNN", "M_ViT", "Δ"], e2_rows, [3.4, 1.6, 2.7, 2.7, 2.6], size=10)
-    caption(doc, "Таблица 5 – E2: точность на искажённом test")
+        e2_rows.append([
+            name,
+            "среднее",
+            f(summary["cnn_mean_accuracy"]),
+            f(summary["vit_mean_accuracy"]),
+            f(summary["cnn_mean_relative_drop"]),
+            f(summary["vit_mean_relative_drop"]),
+            f"{summary['mean_difference_vit_minus_cnn']:+.4f}",
+        ])
+    table(
+        doc,
+        ["Искажение", "s", "M_CNN", "M_ViT", "δ_CNN", "δ_ViT", "Δ"],
+        e2_rows,
+        [2.7, 2.0, 2.0, 2.0, 2.1, 2.1, 2.2],
+        size=10,
+    )
+    caption(doc, "Таблица 5 – E2: M_c(s), δ_c(s) и среднее M̄_c на искажённом test")
     figure(doc, figs["E2_corruption_curves.png"], "Рисунок 3 – E2: M_c(s) для трёх искажений профиля")
     leader = e2["leader_changes"]
     body(
@@ -472,9 +514,21 @@ def main():
         f"{e3['preregistration_commit_time']}); первый дополнительный запуск E3 создан "
         f"{e3['first_e3_run_created_at']}; предрегистрация раньше запусков: "
         f"{e3['preregistration_before_runs']}. Запуски E1 с j = 1 входят в E3, как разрешает PDF. "
-        "Сравниваются те же две архитектуры при одном Dr, S = 3000, выбранных LR, политике A1 и одном "
+        "Сравниваются те же две архитектуры при одном Dr, S = 3000, политике A1 и одном "
         "наборе искажённых изображений (seed = "
-        f"{e3['corruption_seed']}); единственный исследуемый фактор — архитектура.",
+        f"{e3['corruption_seed']}). Сравнение является архитектурным при фиксированном для каждой "
+        "модели рецепте: LR выбраны по val отдельно (CNN 0.003, ViT 0.001) и заморожены, поэтому это "
+        "не изоляция причинного эффекта архитектуры при одинаковом LR. Запуски seed 1 выполнены на "
+        "коммите 6a0ab14, seed 2–3 — на коммите 7909930; аудит показывает, что код обучения и оценки, "
+        "модели, аугментации, данные, оптимизатор, расписание и lab2_e1.yaml между этими коммитами не "
+        "менялись, а все шесть запусков имеют одинаковые Dr, S, B, A1 и параметры обучения.",
+    )
+    body(
+        doc,
+        "Файл предрегистрации хранится как hypothesis_lab2.md, чтобы не перезаписать hypothesis.md "
+        "Лабораторной 1; его blob-хеш не изменился после коммита 7909930. Для совместимости с "
+        "требованием PDF в каталоге отчёта добавлена явно помеченная копия hypothesis.md, созданная "
+        "после обучения; она не выдаётся за файл, существовавший до запусков.",
     )
     e3_run_rows = []
     for seed in e3["seeds"]:
@@ -495,7 +549,8 @@ def main():
         doc,
         "Зафиксированные факторы карты: проектное разбиение CIFAR-10; ResNet-8 и ViT-tiny из PDF; "
         "S = 3000, B = 128; AdamW wd = 0.05, warmup 5 %, cosine; A1; LR из таблицы 2; seed j = 1 для "
-        "E1/E2; три seed для E3; test только для итоговых чисел.",
+        "E1/E2; три seed для E3; test — по протоколу PDF (E1/E2 и выбор ξ*), E3 — предрегистрированная "
+        "проверка, а не независимый внешний blind test.",
     )
 
     # ---- Part 6: counterfactuals ----
@@ -551,20 +606,34 @@ def main():
                 f"s={s} (сдвиг {v['shift_pixels']} px): CNN {v['cnn_relative_drop']*100:.2f} %, ViT {v['vit_relative_drop']*100:.2f} %"
                 for s, v in q5["levels"].items()
             )
-            + ". Сдвиги 2 и 4 пикселя кратны P = 4; сдвиг 8 пикселей кратен общему шагу CNN (8), но не "
-            "покрыт политикой A1 (2 и 4 пикселя). Наблюдаемые числа скорее согласуются с ролью "
-            "аугментации и общего шага CNN, чем с одной формулой (2.2); это объяснение, а не доказанная причина.",
+            + ". Связь со структурой моделей: P = 4, общий шаг CNN = 8. Сдвиг 2 px не кратен ни "
+            "P = 4, ни шагу 8; сдвиг 4 px кратен P = 4, но не кратен 8; сдвиг 8 px кратен и P = 4, и "
+            "шагу 8. Политика A1 (pad 4) покрывает сдвиги 2 и 4 px, но не 8 px.",
+        )
+        body(
+            doc,
+            "Формула (2.2) описывает эквивариантность свёртки к сдвигу в идеализированных условиях; "
+            "в нашей сети нулевое дополнение и общий шаг 8 нарушают точную эквивариантность, а A1 "
+            "делает сдвиги 2 и 4 px частью распределения обучения. Наблюдаемые числа — CNN почти не "
+            "падает при 2 и 4 px и падает при 8 px, ViT сильнее деградирует при 8 px — лучше "
+            "согласуются с покрытием A1 и общим шагом CNN, чем с одной формулой (2.2). Это "
+            "объяснение, а не доказанная причина.",
         )
     body(
         doc,
         "Ограничения: официальный протокол данных курса отсутствует; используется проектное "
         "разбиение CIFAR-10. E1 и E2 — один seed, E3 — три общих seed; вывод E3 относится только к "
-        "текущим данным и рецепту. CPU-вариант S = 3000 разрешён PDF. test использован только для "
-        "итоговых чисел. Режим сравнения — param_matched; по вычислениям модели не сопоставимы.",
+        "текущим данным и рецепту. CPU-вариант S = 3000 разрешён PDF. E1/E2 используют test по "
+        "протоколу PDF; ξ* выбран по E2 test; E3 проверяет его на трёх seeds с повторным "
+        "использованием seed 1; это не независимая внешняя слепая проверка. LR выбраны по val "
+        "отдельно для каждой модели и заморожены, поэтому сравнение архитектурное, а не причинная "
+        "изоляция при одинаковом LR. Политики A0/A1/A2 реализованы; в E1–E3 применяется A1, A2 "
+        "(trivialaugment+mixup) зарегистрирована и доступна через конфигурацию. Режим сравнения — "
+        "param_matched; по вычислениям модели не сопоставимы.",
     )
 
     # ---- references ----
-    heading1(doc, "Список использованных источников")
+    heading1(doc, "Список использованных источников", page_break=False)
     refs = [
         "Лабораторная работа 2. Архитектурные inductive biases в компьютерном зрении: CNN vs Vision "
         "Transformer. Курс «Нейронные сети», редакция 4 от 8 октября 2026 г. (файл lab2_cnn_vs_vit_1010.pdf).",
@@ -627,6 +696,10 @@ def main():
             _cell(tbl.rows[i].cells[0], label, size=10.5, align=WD_ALIGN_PARAGRAPH.LEFT)
             cell = tbl.rows[i].cells[1]
             cell.text = ""
+            tc_pr = cell._tc.get_or_add_tcPr()
+            v_align = OxmlElement("w:vAlign")
+            v_align.set(qn("w:val"), "top")
+            tc_pr.append(v_align)
             paragraph = cell.paragraphs[0]
             paragraph.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
             paragraph.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
@@ -645,16 +718,6 @@ def main():
                 hdr = OxmlElement("w:tblHeader")
                 hdr.set(qn("w:val"), "true")
                 tr_pr.append(hdr)
-
-    # keep Table 1 on one page: caption starts a new page
-    for child in list(doc.element.body):
-        if child.tag != qn("w:p"):
-            continue
-        text_value = "".join(node.text or "" for node in child.iter(qn("w:t")))
-        if text_value.strip().startswith("Таблица 1 –"):
-            paragraph = docx.text.paragraph.Paragraph(child, doc)
-            paragraph.paragraph_format.page_break_before = True
-            break
 
     # move table captions above tables
     body_children = list(doc.element.body)

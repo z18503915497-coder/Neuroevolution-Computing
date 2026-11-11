@@ -1,0 +1,110 @@
+{
+  "stage": "Lab 2 report verification",
+  "generated_at": "2026-11-11T05:17:48+00:00",
+  "docx": "实验报告\\实验2\\实验2_正式报告.docx",
+  "pdf": "实验报告\\实验2\\实验2_正式报告.pdf",
+  "page_count_docx": 12,
+  "page_count_pdf": 12,
+  "checks": {
+    "e2_delta_table": {
+      "passed": true,
+      "issues": [],
+      "headers": [
+        "Искажение",
+        "s",
+        "M_CNN",
+        "M_ViT",
+        "δ_CNN",
+        "δ_ViT",
+        "Δ"
+      ],
+      "rows": 16,
+      "columns": 7,
+      "grid_twips": [
+        1531,
+        1134,
+        1134,
+        1134,
+        1191,
+        1191,
+        1247
+      ],
+      "grid_cm": 15.1
+    },
+    "q5_math": {
+      "passed": true,
+      "missing": [],
+      "forbidden_present": []
+    },
+    "test_usage": {
+      "passed": true,
+      "missing": [],
+      "forbidden_present": []
+    },
+    "key_numbers": {
+      "passed": true,
+      "missing": []
+    },
+    "table_width": {
+      "passed": true,
+      "text_width_twips": 9355,
+      "tables": [
+        {
+          "table": 0,
+          "twips": 9298,
+          "cm": 16.4
+        },
+        {
+          "table": 1,
+          "twips": 8844,
+          "cm": 15.6
+        },
+        {
+          "table": 2,
+          "twips": 9071,
+          "cm": 16.0
+        },
+        {
+          "table": 3,
+          "twips": 9297,
+          "cm": 16.4
+        },
+        {
+          "table": 4,
+          "twips": 8562,
+          "cm": 15.1
+        },
+        {
+          "table": 5,
+          "twips": 7823,
+          "cm": 13.8
+        },
+        {
+          "table": 6,
+          "twips": 9298,
+          "cm": 16.4
+        },
+        {
+          "table": 7,
+          "twips": 9298,
+          "cm": 16.4
+        }
+      ]
+    },
+    "page_count": {
+      "passed": true,
+      "docx": 12,
+      "pdf": 12,
+      "docx_error": null,
+      "pdf_error": null
+    },
+    "no_template_leaks": {
+      "passed": true,
+      "detail": {
+        "double_brace": 0,
+        "row_access": 0,
+        "none_literal": 0
+      }
+    }
+  }
+}

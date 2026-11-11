@@ -1,6 +1,6 @@
 {
   "stage": "Lab 2 acceptance matrix",
-  "generated_at": "2026-11-11T04:16:37+00:00",
+  "generated_at": "2026-11-11T05:17:44+00:00",
   "items": [
     {
       "id": "models",
@@ -39,10 +39,52 @@
       "evidence": "E3_comparison.json, hypothesis_lab2.md, E2_seed2/3_corruption_eval.json"
     },
     {
+      "id": "e3_provenance",
+      "requirement": "cross-commit audit: seed1 (6a0ab14) vs seeds 2-3 (7909930) keep identical training/evaluation behavior and run conditions",
+      "status": "pass",
+      "evidence": "Lab2_remediation_audit.json"
+    },
+    {
+      "id": "corruptions_6",
+      "requirement": "all six PDF corruptions implemented; s=0 identity; severity parameters match PDF; applied in [0,1] before normalization; fixed seed reproducible; labels unchanged",
+      "status": "pass",
+      "evidence": "tests/test_lab2_core.py, Lab2_remediation_audit.json"
+    },
+    {
+      "id": "augmentations_a0_a1_a2",
+      "requirement": "A0/A1/A2 registry contains actual transformations; A2 mixup/cutmix is applied in the training loop",
+      "status": "pass",
+      "evidence": "src/data/augmentations.py, src/train_lab2.py, tests/test_lab2_core.py"
+    },
+    {
+      "id": "hypothesis_delivery",
+      "requirement": "hypothesis_lab2.md unchanged since preregistration; delivery-compatible hypothesis.md copy clearly marked as post-training copy",
+      "status": "pass",
+      "evidence": "Lab2_remediation_audit.json, 实验报告/实验2/hypothesis.md"
+    },
+    {
+      "id": "lab8_checkpoints",
+      "requirement": "two r=1 checkpoints exist, are readable and match the original RUN_IDs",
+      "status": "pass",
+      "evidence": "Lab2_remediation_audit.json, Lab8_artifacts.json"
+    },
+    {
+      "id": "e2_delta_table",
+      "requirement": "E2 report table contains delta_c(s) for both models for all 3 corruptions x s=1..3 and mean M_c",
+      "status": "pass",
+      "evidence": "实验报告/实验2/实验2_正式报告.docx, Lab2_report_check.json"
+    },
+    {
+      "id": "q5_math",
+      "requirement": "Q5 states correct divisibility relations for 2/4/8 px vs P=4 and CNN total stride 8",
+      "status": "pass",
+      "evidence": "Q1_Q5_answers.json, Lab2_report_check.json"
+    },
+    {
       "id": "tests",
       "requirement": "six PDF tests plus regression",
       "status": "pass",
-      "evidence": "pytest_lab2_final.txt (83 passed)"
+      "evidence": "pytest_lab2_remediation.txt (86 passed)"
     },
     {
       "id": "qa",
@@ -67,8 +109,12 @@
     "official course data protocol missing; project-defined split",
     "CPU reduced variant S=3000 (PDF allowed)",
     "E1/E2 single seed; E3 three seeds",
-    "test only for final numbers"
+    "val used to select LR; E1/E2 use test under the PDF protocol; the E2 test exploration selects xi*; E3 is a preregistered three-seed check with seed 1 reused under the PDF rule; this is not a fully independent external blind test",
+    "LR is selected separately per model on val and frozen; the E3 comparison is architectural under each model's fixed recipe, not a causal isolation at identical LR",
+    "A2 (trivialaugment+mixup) is implemented in the registry but formal E1-E3 runs use A1"
   ],
+  "review_status": "pending_chatgpt_final_review",
+  "remediation_note": "Lab 2 quality remediation and independent provenance audit completed; no retraining and no changes to old RUN_IDs, checkpoints or raw results",
   "counts": {
     "e1_runs": 10,
     "e3_extra_runs": 4,
