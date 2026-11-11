@@ -89,6 +89,7 @@ def main() -> None:
     parser.add_argument("--vit-run", required=True)
     parser.add_argument("--seed", type=int, default=20261110)
     parser.add_argument("--out", default="实验结果/实验2/分析/E2_corruption_eval.json")
+    parser.add_argument("--allow-non-seed1", action="store_true")
     args = parser.parse_args()
 
     config = load_yaml(Path(args.config) if Path(args.config).is_absolute() else resolve_program_path(args.config))
@@ -100,8 +101,10 @@ def main() -> None:
     device = torch.device("cpu")
     cnn_dir, cnn_summary, cnn_config, cnn = load_run(args.cnn_run)
     vit_dir, vit_summary, vit_config, vit = load_run(args.vit_run)
-    if cnn_summary["seed"] != vit_summary["seed"] or cnn_summary["seed"] != 1:
-        raise SystemExit("E2 must use the r=1, seed=1 E1 pair")
+    if cnn_summary["seed"] != vit_summary["seed"]:
+        raise SystemExit("E2 pair must share the same seed")
+    if not args.allow_non_seed1 and cnn_summary["seed"] != 1:
+        raise SystemExit("E2 must use the r=1, seed=1 E1 pair (or pass --allow-non-seed1)")
     if abs(cnn_summary["fraction"] - 1.0) > 1e-12 or abs(vit_summary["fraction"] - 1.0) > 1e-12:
         raise SystemExit("E2 must use r=1 checkpoints")
     mean = cnn_summary["data"]["train_stats"]["mean"]

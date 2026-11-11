@@ -1,0 +1,94 @@
+{
+  "stage": "Lab 2 counterfactual questions Q1-Q5",
+  "Q1": {
+    "delta_by_fraction": {
+      "0.05": -0.19210000000000005,
+      "0.1": -0.17000000000000004,
+      "0.25": -0.1461,
+      "0.5": -0.1533,
+      "1": -0.16400000000000003
+    },
+    "delta_change_min_to_r1": 0.028100000000000014,
+    "r_star": null,
+    "conclusion": "Delta(r) changes with r as measured; extrapolation beyond r=1 is impossible because no new CIFAR-10 train images exist. Factors besides data size (augmentation, training recipe, compute) may preserve a CNN advantage.",
+    "extrapolation": false
+  },
+  "Q2": {
+    "epochs_at_r1": 8.928571428571429,
+    "batches_per_epoch_at_fraction": 17,
+    "q2_steps": 152,
+    "e1_steps": 3000,
+    "e1_test_accuracy": 0.6599,
+    "q2_test_accuracy": 0.4632,
+    "delta_test_pp": -19.670000000000005,
+    "q2_run_id": "122aa126ab5855896aca9a65d7c1d01f25513e8052eaec22463ffedbdc35c6e4_20261111T031726Z_216d50f2",
+    "e1_run_id": "b8df5af6eeb389873b676899f6836f3725df5ecf7536c086eec8a0e90d45b89b_20261110T171922Z_026eefec"
+  },
+  "Q3": {
+    "parameters": {
+      "cnn": 1227594,
+      "vit": 1358986,
+      "ratio_vit_over_cnn": 1.1070321295151329
+    },
+    "cm": {
+      "cnn": 194710016,
+      "vit": 27909120,
+      "ratio_vit_over_cnn": 0.14333684816707118
+    },
+    "train_time_sec_r1": {
+      "cnn": 2132.6586176000055,
+      "vit": 1365.119830699994
+    },
+    "param_matched": true,
+    "compute_matched": false,
+    "comparison_mode": "param_matched"
+  },
+  "Q4": {
+    "patch_size_original": 4,
+    "patch_size_new": 2,
+    "tokens_original": 64,
+    "tokens_new": 256,
+    "sequence_original": 65,
+    "sequence_new": 257,
+    "attention_term_ratio": 15.632899408284024,
+    "cm_original": 27909120,
+    "cm_new_measured": 162831360,
+    "cm_new_formula": 162831360,
+    "parameters_original": 1358986,
+    "parameters_new": 1388938,
+    "parameters_relative_change": 0.022039962148248767,
+    "note": "profiler measurement only; no training"
+  },
+  "Q5": {
+    "levels": {
+      "1": {
+        "shift_pixels": 2,
+        "cnn_accuracy": 0.8513,
+        "vit_accuracy": 0.6843,
+        "cnn_relative_drop": -0.0043652666352000475,
+        "vit_relative_drop": -0.0010239906377984347
+      },
+      "2": {
+        "shift_pixels": 4,
+        "cnn_accuracy": 0.848,
+        "vit_accuracy": 0.6724,
+        "cnn_relative_drop": -0.00047192071731888156,
+        "vit_relative_drop": 0.016383850204774144
+      },
+      "3": {
+        "shift_pixels": 8,
+        "cnn_accuracy": 0.8079,
+        "vit_accuracy": 0.614,
+        "cnn_relative_drop": 0.04683813119390424,
+        "vit_relative_drop": 0.10181392627252514
+      }
+    },
+    "patch_size": 4,
+    "cnn_total_stride": 8,
+    "a1_covers_shifts": [
+      2,
+      4
+    ],
+    "not_covered_shift": 8
+  }
+}

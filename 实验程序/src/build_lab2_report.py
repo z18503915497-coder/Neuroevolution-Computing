@@ -14,7 +14,7 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
-PROJECT = Path(__file__).resolve().parents[3]
+PROJECT = Path(__file__).resolve().parents[2]
 ANALYSIS = PROJECT / "实验结果/实验2/分析"
 REPORT_DIR = PROJECT / "实验报告/实验2"
 FIG_DIR = REPORT_DIR / "figures"
@@ -227,7 +227,6 @@ def main():
         "E2_corruption_curves.png",
         "Lab2_delta_map.png",
         "E3_paired_differences.png",
-        "E2_corruption_preview.png",
     ]:
         shutil.copy2(ANALYSIS / name, FIG_DIR / name)
         figs[name] = FIG_DIR / name
@@ -346,7 +345,7 @@ def main():
     )
 
     # ---- Part 2: resources ----
-    heading1(doc, "2 Ресурсы моделей")
+    heading1(doc, "2 Ресурсы моделей", page_break=False)
     cnn_r1 = next(c for c in e1["curves"] if c["fraction"] == 1.0)
     vit_r1 = cnn_r1
     cnn_summary = None
@@ -434,7 +433,7 @@ def main():
     )
 
     # ---- Part 4: E2 ----
-    heading1(doc, "4 E2: сдвиг распределения")
+    heading1(doc, "4 E2: сдвиг распределения", page_break=False)
     body(
         doc,
         "Использованы модели E1 при r = 1; новое обучение не выполнялось. Для трёх искажений профиля "
@@ -454,7 +453,6 @@ def main():
     table(doc, ["Искажение", "s", "M_CNN", "M_ViT", "Δ"], e2_rows, [3.4, 1.6, 2.7, 2.7, 2.6], size=10)
     caption(doc, "Таблица 5 – E2: точность на искажённом test")
     figure(doc, figs["E2_corruption_curves.png"], "Рисунок 3 – E2: M_c(s) для трёх искажений профиля")
-    figure(doc, figs["E2_corruption_preview.png"], "Рисунок 4 – E2: примеры искажений (строки — искажения, столбцы — s = 0..3)")
     leader = e2["leader_changes"]
     body(
         doc,
@@ -465,7 +463,7 @@ def main():
     )
 
     # ---- Part 5: E3 and map ----
-    heading1(doc, "5 E3 и карта относительного преимущества")
+    heading1(doc, "5 E3 и карта относительного преимущества", page_break=False)
     body(
         doc,
         "Режим главного вывода ξ* — r = 1 при искажении gaussian_noise; основная метрика — средняя "
@@ -483,7 +481,7 @@ def main():
         e3_run_rows.append([seed["seed"], f(seed["cnn_metric"]), f(seed["vit_metric"]), f"{seed['delta']:+.4f}", f"{seed['delta_clean_aux']:+.4f}"])
     table(doc, ["seed j", "M_c CNN", "M_c ViT", "Δj", "clean Δ (вспом.)"], e3_run_rows, [1.8, 3.0, 3.0, 2.8, 3.2], size=10.5)
     caption(doc, "Таблица 6 – E3: парные разности средней точности при gaussian_noise (r = 1)")
-    figure(doc, figs["E3_paired_differences.png"], "Рисунок 5 – E3: Δj средней точности на gaussian_noise, среднее и полоса ±2sΔ")
+    figure(doc, figs["E3_paired_differences.png"], "Рисунок 4 – E3: Δj средней точности на gaussian_noise, среднее и полоса ±2sΔ")
     body(
         doc,
         f"Δ̄ = {e3['mean']:.6f}; sΔ = {e3['sample_std']:.9f} (n−1 = 2); 2sΔ = {e3['two_std']:.9f}. "
@@ -492,7 +490,7 @@ def main():
         "Три seed описывают разброс начальных весов и порядка batch; разброс из-за выбора Dr и "
         "рецепта обучения они не охватывают.",
     )
-    figure(doc, figs["Lab2_delta_map.png"], "Рисунок 6 – Карта Δ(ξ): по долям r и по чистому/искажённому test (среднее по s = 1..3)")
+    figure(doc, figs["Lab2_delta_map.png"], "Рисунок 5 – Карта Δ(ξ): по долям r и по чистому/искажённому test (среднее по s = 1..3)")
     body(
         doc,
         "Зафиксированные факторы карты: проектное разбиение CIFAR-10; ResNet-8 и ViT-tiny из PDF; "
@@ -501,7 +499,7 @@ def main():
     )
 
     # ---- Part 6: counterfactuals ----
-    heading1(doc, "6 Контрфактические вопросы и ограничения")
+    heading1(doc, "6 Контрфактические вопросы и ограничения", page_break=False)
     heading2(doc, "Q1. Изменение Δ(r)")
     q1 = q["Q1"]
     body(
@@ -591,42 +589,72 @@ def main():
         doc,
         "Короткие метки основного текста сопоставлены полным RUN_ID. Включены запуски выбора LR (6), "
         "E1 (10), E3 (6) и дополнительный Q2 (1); E2 использует модели E1 при r = 1 и отдельных "
-        "обучающих RUN_ID не создаёт.",
+        "обучающих RUN_ID не создаёт. Каждый RUN_ID связан с manifest.json, config.resolved.yaml, "
+        "summary.json, metrics.jsonl и train_steps.jsonl в каталоге «实验结果/实验2».",
     )
     order = [f"LR-{r}-{lr:g}" for r in ["C", "V"] for lr in [0.0003, 0.001, 0.003]]
     order += [f"E1-{r}-r{fr:g}" for fr in [0.05, 0.1, 0.25, 0.5, 1] for r in ["C", "V"]]
     order += [f"E3-{r}-s{s}" for s in [1, 2, 3] for r in ["C", "V"]]
     order += ["Q2-C"]
+    seed1_map = {
+        "E3-C-s1": e3["runs_seed1"][0]["run_id"],
+        "E3-V-s1": e3["runs_seed1"][1]["run_id"],
+    }
     rows = []
     for label in order:
-        if label not in registry:
+        rid = seed1_map.get(label) or registry.get(label)
+        if rid is None:
             continue
-        rid = registry[label]
-        rows.append([label, rid[:64] + "\n" + rid[64:]])
-    tbl = doc.add_table(rows=len(rows) + 1, cols=2)
-    tbl.style = "Table Grid"
-    tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-    widths = [Cm(3.0), Cm(13.4)]
-    for row in tbl.rows:
-        for cell, width in zip(row.cells, widths):
-            cell.width = width
-    for j, header in enumerate(["Метка", "Полный RUN_ID"]):
-        _cell(tbl.rows[0].cells[j], header, size=10.5, bold=True)
-    for i, (label, rid) in enumerate(rows, 1):
-        _cell(tbl.rows[i].cells[0], label, size=10.5, align=WD_ALIGN_PARAGRAPH.LEFT)
-        _cell(tbl.rows[i].cells[1], rid, size=10, mono=True, align=WD_ALIGN_PARAGRAPH.LEFT)
-    for r_index, row in enumerate(tbl.rows):
-        tr_pr = row._tr.get_or_add_trPr()
-        tr_pr.append(OxmlElement("w:cantSplit"))
-        if r_index == 0:
-            hdr = OxmlElement("w:tblHeader")
-            hdr.set(qn("w:val"), "true")
-            tr_pr.append(hdr)
-    body(
-        doc,
-        "Каждый RUN_ID связан с manifest.json, config.resolved.yaml, summary.json, metrics.jsonl и "
-        "train_steps.jsonl в каталоге «实验结果/实验2».",
-    )
+        rows.append([label, rid])
+    groups = [rows[:16], rows[16:]]
+    for group_index, group_rows in enumerate(groups):
+        if group_index == 1:
+            doc.add_page_break()
+            body(doc, "Продолжение приложения A: запуски E3 и Q2.")
+        tbl = doc.add_table(rows=len(group_rows) + 1, cols=2)
+        tbl.style = "Table Grid"
+        tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+        tbl.autofit = False
+        widths = [Cm(2.4), Cm(14.0)]
+        for row in tbl.rows:
+            for cell, width in zip(row.cells, widths):
+                cell.width = width
+        for col, width in zip(tbl.columns, widths):
+            col.width = width
+        for j, header in enumerate(["Метка", "Полный RUN_ID"]):
+            _cell(tbl.rows[0].cells[j], header, size=10.5, bold=True)
+        for i, (label, rid) in enumerate(group_rows, 1):
+            _cell(tbl.rows[i].cells[0], label, size=10.5, align=WD_ALIGN_PARAGRAPH.LEFT)
+            cell = tbl.rows[i].cells[1]
+            cell.text = ""
+            paragraph = cell.paragraphs[0]
+            paragraph.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            paragraph.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+            paragraph.paragraph_format.line_spacing = 1.0
+            paragraph.paragraph_format.space_before = Pt(1)
+            paragraph.paragraph_format.space_after = Pt(1)
+            first = paragraph.add_run(rid[:64])
+            set_run_font(first, 10, name=MONO_FONT)
+            first.add_break()
+            second = paragraph.add_run(rid[64:])
+            set_run_font(second, 10, name=MONO_FONT)
+        for r_index, row in enumerate(tbl.rows):
+            tr_pr = row._tr.get_or_add_trPr()
+            tr_pr.append(OxmlElement("w:cantSplit"))
+            if r_index == 0:
+                hdr = OxmlElement("w:tblHeader")
+                hdr.set(qn("w:val"), "true")
+                tr_pr.append(hdr)
+
+    # keep Table 1 on one page: caption starts a new page
+    for child in list(doc.element.body):
+        if child.tag != qn("w:p"):
+            continue
+        text_value = "".join(node.text or "" for node in child.iter(qn("w:t")))
+        if text_value.strip().startswith("Таблица 1 –"):
+            paragraph = docx.text.paragraph.Paragraph(child, doc)
+            paragraph.paragraph_format.page_break_before = True
+            break
 
     # move table captions above tables
     body_children = list(doc.element.body)

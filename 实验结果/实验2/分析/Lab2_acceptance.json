@@ -1,0 +1,78 @@
+{
+  "stage": "Lab 2 acceptance matrix",
+  "generated_at": "2026-11-11T04:16:37+00:00",
+  "items": [
+    {
+      "id": "models",
+      "requirement": "CPU reduced ResNet-8 and ViT-tiny implemented with unified interface",
+      "status": "pass",
+      "evidence": "src/models/vision, tests/test_lab2_core.py::test_model_interfaces_and_profiler_preserves_parameters"
+    },
+    {
+      "id": "param_mode",
+      "requirement": "|params| difference <= 20% (param-matched mode)",
+      "status": "pass",
+      "evidence": "E1_summary.json, Q1_Q5_answers.json Q3"
+    },
+    {
+      "id": "cm_check",
+      "requirement": "measured Cm vs formula (2.6)/(2.7) <= 1%",
+      "status": "pass",
+      "evidence": "resources in summaries"
+    },
+    {
+      "id": "e1",
+      "requirement": "all profile fractions, both models, exactly S steps, Delta(r) and r*",
+      "status": "pass",
+      "evidence": "E1_summary.json, E1_table_ru.csv"
+    },
+    {
+      "id": "e2",
+      "requirement": "3 profile corruptions x severities 0..3 with Mc, delta, mean; s=0 exact",
+      "status": "pass",
+      "evidence": "E2_corruption_eval.json, E2_table_ru.csv"
+    },
+    {
+      "id": "e3",
+      "requirement": "preregistered three-seed paired comparison with PDF criterion",
+      "status": "pass",
+      "evidence": "E3_comparison.json, hypothesis_lab2.md, E2_seed2/3_corruption_eval.json"
+    },
+    {
+      "id": "tests",
+      "requirement": "six PDF tests plus regression",
+      "status": "pass",
+      "evidence": "pytest_lab2_final.txt (83 passed)"
+    },
+    {
+      "id": "qa",
+      "requirement": "counterfactual Q1-Q5 answered with RUN_IDs",
+      "status": "pass",
+      "evidence": "Q1_Q5_answers.json"
+    },
+    {
+      "id": "map",
+      "requirement": "Delta(xi) map with fixed factors",
+      "status": "pass",
+      "evidence": "Lab2_delta_map.png"
+    },
+    {
+      "id": "lab8",
+      "requirement": "r=1 checkpoints and corruption spec saved for Lab 8",
+      "status": "pass",
+      "evidence": "Lab8_artifacts.json"
+    }
+  ],
+  "limitations": [
+    "official course data protocol missing; project-defined split",
+    "CPU reduced variant S=3000 (PDF allowed)",
+    "E1/E2 single seed; E3 three seeds",
+    "test only for final numbers"
+  ],
+  "counts": {
+    "e1_runs": 10,
+    "e3_extra_runs": 4,
+    "lr_runs": 6
+  },
+  "passed": true
+}

@@ -129,7 +129,8 @@ def plot_e1(curves, delta_rows, path_root: Path) -> None:
 
 def plot_e2(e2: dict, path_root: Path) -> None:
     corruptions = e2["corruptions"]
-    fig, axes = plt.subplots(1, len(corruptions), figsize=(5 * len(corruptions), 3.8), squeeze=False)
+    plt.rcParams.update({"font.size": 13, "axes.titlesize": 14, "axes.labelsize": 13, "legend.fontsize": 10})
+    fig, axes = plt.subplots(1, len(corruptions), figsize=(11, 3.6), squeeze=False)
     for axis, name in zip(axes[0], corruptions):
         levels = [0, 1, 2, 3]
         cnn = [e2["clean_accuracy"]["cnn"]] + [e2["table"][name][str(s)]["cnn_accuracy"] for s in (1, 2, 3)]
@@ -452,7 +453,7 @@ def main() -> None:
         ["seed", "M_c_CNN", "M_c_ViT", "Delta", "clean_CNN", "clean_ViT", "clean_Delta_aux"],
         analysis / "E3_table_ru.csv",
     )
-    fig, axis = plt.subplots(figsize=(6.4, 4.0))
+    fig, axis = plt.subplots(figsize=(7.4, 4.3))
     seeds = [x["seed"] for x in stats["seeds"]]
     values = [x["delta"] for x in stats["seeds"]]
     axis.plot(seeds, values, marker="o", label="Delta_j = M_c(ViT) - M_c(CNN)")
@@ -461,7 +462,8 @@ def main() -> None:
     axis.axhline(stats["mean"] + stats["two_std"], color="tab:orange", linestyle=":")
     axis.axhline(stats["mean"] - stats["two_std"], color="tab:orange", linestyle=":")
     axis.set_xlabel("seed j")
-    axis.set_ylabel("paired difference of mean corrupted accuracy")
+    axis.set_xticks([1, 2, 3])
+    axis.set_ylabel("Delta of mean corrupted accuracy")
     axis.set_title("E3 paired differences at xi* (gaussian_noise, r=1)")
     axis.grid(True, alpha=0.3)
     axis.legend(fontsize=8)
@@ -534,7 +536,8 @@ def main() -> None:
         "Q5": q5,
     }
     if q2_record is not None:
-        e1_cnn_min = e1_by[("cnn", xi_fraction)]
+        q2_fraction = float(q2_record["fraction"])
+        e1_cnn_min = e1_by[("cnn", q2_fraction)]
         q2_summary = q2_record["summary"]
         q_answers["Q2"] = {
             "epochs_at_r1": q2_record["epochs_at_r1"],

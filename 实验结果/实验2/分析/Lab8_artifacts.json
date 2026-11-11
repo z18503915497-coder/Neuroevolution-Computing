@@ -1,0 +1,72 @@
+{
+  "stage": "Lab 2 artifacts for Lab 8",
+  "checkpoints": {
+    "cnn_r1_seed1": {
+      "run_id": "8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960",
+      "path": "实验结果/实验2/8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960/checkpoints/last.pt",
+      "test_accuracy": 0.8476
+    },
+    "vit_r1_seed1": {
+      "run_id": "856008abd1c38e5277ef8361927de5bb21840e9584d778a38d6a8ccabb34e29e_20261110T221602Z_3db450a4",
+      "path": "实验结果/实验2/856008abd1c38e5277ef8361927de5bb21840e9584d778a38d6a8ccabb34e29e_20261110T221602Z_3db450a4/checkpoints/last.pt",
+      "test_accuracy": 0.6836
+    }
+  },
+  "corruptions": {
+    "profile": [
+      "gaussian_noise",
+      "occlusion",
+      "translation"
+    ],
+    "severity_levels": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "seed": 20261110,
+    "parameters": {
+      "gaussian_noise": {
+        "0": 0,
+        "1": 0.04,
+        "2": 0.08,
+        "3": 0.12
+      },
+      "occlusion": {
+        "0": 0,
+        "1": 6,
+        "2": 10,
+        "3": 14
+      },
+      "translation": {
+        "0": 0,
+        "1": 2,
+        "2": 4,
+        "3": 8
+      }
+    },
+    "checksums": {
+      "gaussian_noise": {
+        "0": "b855b5ac38c53e822bc39ccdb88e2c73bb861901b75c190abdcc69cff025d36e",
+        "1": "03305bffd47a2df5c4ab47dc274e183c2937b0082ca0c4d5d81087452481507b",
+        "2": "a83d8e04e2ab113dc1e8d818c73a67cf132df671674d12dacda8c32b936494c6",
+        "3": "26902f9a78544a053dc7be04d48417be5e09b9da1b8d161f79374110161594f6"
+      },
+      "occlusion": {
+        "0": "b855b5ac38c53e822bc39ccdb88e2c73bb861901b75c190abdcc69cff025d36e",
+        "1": "7914d33a51fe888aa775c7e5177180e6ac8c04a6ebe4dd38405113e2d9b634fd",
+        "2": "ae44eb125f23d632c7031270c3f65493507176bfb3151b790d3ae5f8aa4aa86d",
+        "3": "f3a65654c1ef85f33832b6f058c6f8eb68cbbaf9600345d0cba3f4b4dd5a0d69"
+      },
+      "translation": {
+        "0": "b855b5ac38c53e822bc39ccdb88e2c73bb861901b75c190abdcc69cff025d36e",
+        "1": "36738ba28bea06c65f431a7bf4c63a279d93acf036cdf84ad30d2dd97ee31b45",
+        "2": "1d549223a8625fcf56165595453407c8dd5c2d66d53f1d862bc120545c16f2a9",
+        "3": "cb94c805c191011dfd0c9778710aa63dc399ca5c1388e66f8dc40c3e0ae2b7e2"
+      }
+    },
+    "generator": "实验程序/src/diagnostics/corruptions.py",
+    "note": "regenerate with the saved seed and parameters; labels unchanged"
+  },
+  "lab9_note": "ResNet-8/ViT-tiny visual encoders are available through forward_features; no separate checkpoint copy is required."
+}

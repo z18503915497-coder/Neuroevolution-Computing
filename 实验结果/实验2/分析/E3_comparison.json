@@ -1,0 +1,130 @@
+{
+  "stage": "Lab 2 E3 main comparison",
+  "xi_star": {
+    "mode": "corruption",
+    "corruption": "gaussian_noise",
+    "fraction": 1.0,
+    "metric": "mean test accuracy over severity s=1..3"
+  },
+  "main_metric": "mean accuracy M_c on gaussian_noise (s=1..3)",
+  "auxiliary_metric": "clean test accuracy",
+  "hypothesis_path": "实验程序/hypothesis_lab2.md",
+  "preregistration_commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+  "preregistration_commit_time": "2026-11-11T08:13:58+07:00",
+  "first_e3_run_created_at": "2026-11-11T01:14:20+00:00",
+  "preregistration_before_runs": true,
+  "runs_seed1": [
+    {
+      "model": "cnn",
+      "run_id": "8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960",
+      "accuracy": 0.8476,
+      "lr": 0.003,
+      "fraction": 1.0,
+      "commit": "6a0ab148fee7d7cc0ae0f3481b8c9a4876171d1d"
+    },
+    {
+      "model": "vit",
+      "run_id": "856008abd1c38e5277ef8361927de5bb21840e9584d778a38d6a8ccabb34e29e_20261110T221602Z_3db450a4",
+      "accuracy": 0.6836,
+      "lr": 0.001,
+      "fraction": 1.0,
+      "commit": "6a0ab148fee7d7cc0ae0f3481b8c9a4876171d1d"
+    }
+  ],
+  "extra_runs": [
+    {
+      "model": "vit_tiny",
+      "seed": 3,
+      "run_id": "34f9cbdbc97b06db39d7d5f6b5af1ad4035b20f2e315b3b0e1a9bc9d45fe501a_20261111T025020Z_1f65901f",
+      "accuracy": 0.6786,
+      "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+      "dirty": false
+    },
+    {
+      "model": "resnet8",
+      "seed": 2,
+      "run_id": "50b5f1a6f5061a0c190fe9afe8140dfeeed0c80e27ce4444a8a86c5a7706bd41_20261111T011420Z_1472265d",
+      "accuracy": 0.8521,
+      "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+      "dirty": false
+    },
+    {
+      "model": "vit_tiny",
+      "seed": 2,
+      "run_id": "6b9252475ba6e5b756b0a2f8c606650787568f40d7fc363ff21fc972bacbfb13_20261111T015017Z_ba3604ce",
+      "accuracy": 0.6848,
+      "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+      "dirty": false
+    },
+    {
+      "model": "resnet8",
+      "seed": 3,
+      "run_id": "e138094790c9f2016f7584272ea6f0fc7533698bbeab0ab71cd89e8ee9b2cb6b_20261111T021350Z_1aa472f8",
+      "accuracy": 0.8481,
+      "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+      "dirty": false
+    }
+  ],
+  "seeds": [
+    {
+      "seed": 1,
+      "cnn_metric": 0.4406666666666667,
+      "vit_metric": 0.5220333333333333,
+      "delta": 0.08136666666666664,
+      "cnn_clean": 0.8476,
+      "vit_clean": 0.6836,
+      "delta_clean_aux": -0.16400000000000003,
+      "cnn_run_id": "8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960",
+      "vit_run_id": "856008abd1c38e5277ef8361927de5bb21840e9584d778a38d6a8ccabb34e29e_20261110T221602Z_3db450a4",
+      "cnn_commit": "6a0ab148fee7d7cc0ae0f3481b8c9a4876171d1d",
+      "vit_commit": "6a0ab148fee7d7cc0ae0f3481b8c9a4876171d1d"
+    },
+    {
+      "seed": 2,
+      "cnn_metric": 0.4676666666666667,
+      "vit_metric": 0.5293666666666667,
+      "delta": 0.06169999999999998,
+      "cnn_clean": 0.8521,
+      "vit_clean": 0.6848,
+      "delta_clean_aux": -0.1673,
+      "cnn_run_id": "50b5f1a6f5061a0c190fe9afe8140dfeeed0c80e27ce4444a8a86c5a7706bd41_20261111T011420Z_1472265d",
+      "vit_run_id": "6b9252475ba6e5b756b0a2f8c606650787568f40d7fc363ff21fc972bacbfb13_20261111T015017Z_ba3604ce",
+      "cnn_commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+      "vit_commit": "79099302fac30d4cfa2a81968047589913b31ab1"
+    },
+    {
+      "seed": 3,
+      "cnn_metric": 0.46303333333333335,
+      "vit_metric": 0.5324,
+      "delta": 0.06936666666666663,
+      "cnn_clean": 0.8481,
+      "vit_clean": 0.6786,
+      "delta_clean_aux": -0.16949999999999998,
+      "cnn_run_id": "e138094790c9f2016f7584272ea6f0fc7533698bbeab0ab71cd89e8ee9b2cb6b_20261111T021350Z_1aa472f8",
+      "vit_run_id": "34f9cbdbc97b06db39d7d5f6b5af1ad4035b20f2e315b3b0e1a9bc9d45fe501a_20261111T025020Z_1f65901f",
+      "cnn_commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+      "vit_commit": "79099302fac30d4cfa2a81968047589913b31ab1"
+    }
+  ],
+  "per_seed_differences": [
+    0.08136666666666664,
+    0.06169999999999998,
+    0.06936666666666663
+  ],
+  "mean": 0.07081111111111109,
+  "sample_std": 0.00991258085764042,
+  "two_std": 0.01982516171528084,
+  "same_sign": true,
+  "established": true,
+  "conclusion": "архитектуры различаются в режиме xi*",
+  "comparison_mode": "param_matched",
+  "condition_consistency": "extra E3 runs match fraction=1, selected LR, A1, S=3000, subset fingerprint and clean git",
+  "corruption_seed": 20261110,
+  "corruption_parameters": {
+    "name": "gaussian_noise",
+    "severity": 1,
+    "parameter": 0.04,
+    "seed": 20261110,
+    "note": "applied to [0,1] tensors before normalization; labels unchanged"
+  }
+}
