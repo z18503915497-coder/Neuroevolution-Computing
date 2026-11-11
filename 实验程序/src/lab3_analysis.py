@@ -210,10 +210,16 @@ def analyze_e2() -> dict | None:
     summary = {
         "stage": "Lab 3 E2 complexity",
         "run_id": profile["run_id"],
+        "git": profile.get("git"),
         "batch_size": profile["batch_size"],
         "lengths": profile["lengths"],
         "backends": {},
         "width_probe": profile.get("width_probe"),
+        "memory_note": profile.get(
+            "note",
+            "max_forward_tensor_bytes is a measured largest output tensor (proxy), "
+            "not the full process peak; tracemalloc only tracks Python allocations",
+        ),
     }
     for backend, record in profile["backends"].items():
         alpha = record["alpha"]
@@ -358,6 +364,17 @@ def answer_questions(e1: dict, e2: dict | None, e3: dict | None) -> dict:
     q1 = {
         "length": largest,
         "er": largest_er.get("value") if isinstance(largest_er, dict) else None,
+        "random_level": e1["thresholds"]["random"],
+        "m_l0_test": (
+            sinusoidal["test"].get("256", {}).get("accuracy")
+            if sinusoidal["test"].get("256", {}).get("status") == "evaluated"
+            else None
+        ),
+        "note": (
+            "ER измерен при точности около случайного уровня (1/64); отношение 2.20 определяется "
+            "выборочным шумом 512 последовательностей и не является свидетельством реальной "
+            "экстраполяции по длине."
+        ),
         "conclusion": (
             "Формула (3.7) определена при любом m, но модель обучалась только на L <= L0; "
             "относительные смещения и позиционные представления за обучающим диапазоном не тренировались, "
@@ -391,7 +408,8 @@ def answer_questions(e1: dict, e2: dict | None, e3: dict | None) -> dict:
                 "у sdpa явная матрица A не хранится, поэтому рост ближе к линейному."
             ),
         }
-        q5 = e2.get("width_probe")
+        q5 = dict(e2.get("width_probe") or {})
+        q5["source_run_id"] = e2.get("run_id")
     learned = e1["modes"]["learned"]
     p2 = learned["test"].get("512", {})
     p1 = learned.get("p1") or {}
@@ -405,7 +423,9 @@ def answer_questions(e1: dict, e2: dict | None, e3: dict | None) -> dict:
         ),
         "conclusion": (
             "P1 добавляет случайные необучаемые строки за Lmax, P2 интерполирует обученную таблицу. "
-            "Разница M(2L0) показывает, насколько важен способ продолжения таблицы, а не только её размер."
+            "При одинаковой измеренной точности 0.015625 разница не наблюдается; это означает только "
+            "отсутствие различия в данном эксперименте и не позволяет заключить, какой способ "
+            "продолжения таблицы эффективнее."
         ),
     }
     q4 = None

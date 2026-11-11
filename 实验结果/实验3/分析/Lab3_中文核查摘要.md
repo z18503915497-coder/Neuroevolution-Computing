@@ -49,6 +49,6 @@
 | diagnostics | pass | E1 diagnostics in run directories |
 | e3 | pass | E3_comparison.json, hypothesis.md |
 | qa | pass | Q1_Q5_answers.json |
-| tests | pass | 97 passed in 75.58s (0:01:15) |
+| tests | pass | 97 passed in 76.52s (0:01:16) |
 
 - 限制：合成 needle 任务；无自然文本迁移；CPU 内存代理为最大张量而非 GPU 峰值；E1/E2 单 seed，E3 三 seed。

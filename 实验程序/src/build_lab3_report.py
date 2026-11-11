@@ -168,7 +168,7 @@ def collect_run_ids():
             continue
         summary = json.loads(sp.read_text(encoding="utf-8"))
         kind = summary.get("kind")
-        if kind == "lab3_profile":
+        if kind == "lab3_profile" or (kind is None and (run_dir / "profile.json").is_file()):
             registry["E2-profile"] = summary["run_id"]
             continue
         if kind != "lab3_train":
@@ -312,7 +312,7 @@ def main():
     body(doc, f"Выбран LR = {lr['selected']['lr']:g} по правилу: максимальная val accuracy; при равенстве — меньший val loss, затем меньший LR.")
 
     # ---- Part 2: E1 ----
-    heading1(doc, "2 E1: позиция и экстраполяция по длине")
+    heading1(doc, "2 E1: позиция и экстраполяция по длине", page_break=False)
     body(
         doc,
         "Обучены четыре режима: без позиции, обучаемая таблица с правилом P2, синусоида и поворот "
@@ -357,8 +357,10 @@ def main():
         "100% train accuracy за 50 шагов при том же LR и той же архитектуре, то есть ёмкость модели, "
         "градиенты и обновление параметров работают. При обучении на лету все четыре режима сходятся к "
         "почти равномерному выходу (энтропия 4.155 при ln 64 = 4.159), а режим без позиции также не даёт "
-        "сигнала — утечки порядка нет. Вывод: задача не выучивается за 8000 шагов при данном бюджете "
-        "(32 обучающие позиции на шаг), а не ошибка реализации; отрицательный результат E1 сохранён как есть.",
+        "сигнала — утечки порядка нет. Фиксированный batch доказывает только способность запомнить "
+        "эти 32 последовательности и не исключает всех возможных проблем режима on-the-fly, поэтому "
+        "вывод ограничен: задача не выучивается за 8000 шагов при бюджете 32 обучающие последовательности "
+        "на шаг, а не является ошибкой реализации; отрицательный результат E1 сохранён как есть.",
     )
 
     # ---- Part 3: E2 ----
@@ -366,11 +368,16 @@ def main():
     if e2 is not None:
         body(
             doc,
-            "Обучение не выполнялось: веса случайны, пакет профилирования 4 последовательности, "
+            f"Источник профиля: RUN_ID {e2['run_id']}"
+            + (f" (git {e2['git']['commit'][:8]})" if e2.get("git") else "")
+            + ". Обучение не выполнялось: веса случайны, пакет профилирования 4 последовательности, "
             "длины 64, 128, 256, 512 и 1024. Для каждой длины измерены медиана времени прямого "
-            "прохода, медиана времени шага обучения и наибольший выходной тензор (явная мера памяти; "
-            "на CPU tracemalloc не учитывает C++-аллокации PyTorch). Наклон α — линейная регрессия "
-            "в логарифмических координатах; отдельно приведён наклон по двум наибольшим длинам.",
+            "прохода, медиана времени шага обучения и наибольший выходной тензор. Здесь важно "
+            "различать три величины: максимальный тензор — измеренный прокси памяти; tracemalloc "
+            "учитывает только Python-аллокации и не равен пику RSS процесса; фактический пик памяти "
+            "процесса в этом профиле не измерялся. Поэтому ниже речь идёт о прокси памяти, а не о "
+            "полном фактическом пике. Наклон α — линейная регрессия в логарифмических координатах; "
+            "отдельно приведён наклон по двум наибольшим длинам.",
         )
         e2_rows = []
         for backend, row in e2["backends"].items():
@@ -392,17 +399,21 @@ def main():
             doc,
             "Для math-реализации явная матрица A даёт квадратичный рост памяти; для sdpa матрица A "
             "не хранится, поэтому память сравнивается с линейной. Если память на CPU почти не растёт "
-            "из-за кэша распределителя, в отчёте используется измеренный наибольший тензор, а не "
-            "подстановка 4hL2. Для math наибольшее удвоение времени 512→1024 составляет 3.278 ≥ 3.03, поэтому "
-            "сравнение с двойкой корректно, и α по двум наибольшим длинам попадает в 1.6–2.4; для sdpa "
-            "doubling 3.018 чуть меньше 3.03, поэтому время sdpa помечено как не прошедшее порог, а "
-            "память сравнивается с единицей.",
+            "из-за кэша распределителя, в отчёте используется измеренный наибольший тензор (прокси), а "
+            "не подстановка 4hL2; tracemalloc-пик не используется как оценка фактического пика процесса. "
+            "Для math наибольшее удвоение времени 512→1024 составляет 3.278 ≥ 3.03, поэтому сравнение с "
+            "двойкой корректно, и α по двум наибольшим длинам попадает в 1.6–2.4; для sdpa удвоение "
+            "3.018 чуть меньше 3.03, поэтому время sdpa помечено как не прошедшее порог, а память "
+            "сравнивается с единицей. Вклад двух слагаемых при L = 1024 и d = 128 оценивается как "
+            "L2d : Ld2 = 1024 : 128 = 8 : 1, то есть примерно 89% против 11%; поэтому наклон времени "
+            "sdpa немного ниже двойки, и это объясняется смешением квадратичного и линейного членов, "
+            "а не ошибкой реализации.",
         )
     else:
         body(doc, "E2 не выполнен.")
 
     # ---- Part 4: diagnostics ----
-    heading1(doc, "4 Диагностика внимания")
+    heading1(doc, "4 Диагностика внимания", page_break=False)
     body(
         doc,
         "Для одной обученной модели на L0 и 2L0 по каждому блоку и голове посчитаны энтропия Hi, "
@@ -469,6 +480,9 @@ def main():
     body(
         doc,
         f"На L = {q1['length']} измеренное ER синусоиды равно {f(q1['er'], 4)}. "
+        f"При этом M(L0) на test около {f(q1.get('m_l0_test'))}, то есть в режиме случайного угадывания "
+        f"(1/64 = {f(q1.get('random_level'))}); отношение ER сильно зависит от выборочного шума 512 "
+        "последовательностей и не должно интерпретироваться как реальная экстраполяция по длине. "
         "Формула (3.7) определена при любом m, но модель обучалась только на L ≤ L0; относительные "
         "смещения за обучающим диапазоном не тренировались, поэтому ER не гарантирует сохранение M(L0).",
     )
@@ -487,8 +501,9 @@ def main():
     body(
         doc,
         f"M(2L0) для P1 = {f(q3['P1_accuracy'])}; для P2 = {f(q3['P2_accuracy'])}; разность {f(q3['difference'], 4)}. "
-        "P1 добавляет случайные необучаемые строки, P2 интерполирует обученную таблицу; разница "
-        "показывает, насколько важен способ продолжения таблицы, а не только её размер.",
+        "P1 добавляет случайные необучаемые строки, P2 интерполирует обученную таблицу. Одинаковые "
+        "значения означают лишь отсутствие наблюдённой разницы в этом эксперименте; по ним нельзя "
+        "заключить, какой способ продолжения таблицы эффективнее.",
     )
     if q["Q4"] is not None:
         q4 = q["Q4"]
@@ -509,7 +524,8 @@ def main():
             f"прохода {f(q5.get('measured_ratio'), 3)}; ожидаемое отношение для суммы L2d + Ld2 "
             f"{f(q5.get('combined_expected_ratio'), 3)}; вклад L2d должен вырасти в 2 раза, вклад Ld2 — в 4 раза. "
             "Измеренное отношение ближе к комбинированному значению; это согласуется с тем, что при L = 256 "
-            "оба слагаемых сравнимы.",
+            "оба слагаемых сравнимы. Источник замера — тот же профиль E2 (RUN_ID "
+            f"{q5.get('source_run_id')}).",
         )
     body(
         doc,
@@ -559,50 +575,20 @@ def main():
         seen.add(label)
         rid = registry.get(label)
         if rid:
-            rows.append([label, rid])
-    for start in range(0, len(rows), 12):
-        chunk = rows[start : start + 12]
-        if start:
-            doc.add_page_break()
-            body(doc, "Продолжение приложения A.")
-        tbl = doc.add_table(rows=len(chunk) + 1, cols=2)
-        tbl.style = "Table Grid"
-        tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
-        tbl.autofit = False
-        widths = [Cm(3.2), Cm(13.2)]
-        for row in tbl.rows:
-            for cell, width in zip(row.cells, widths):
-                cell.width = width
-        for col, width in zip(tbl.columns, widths):
-            col.width = width
-        for j, header in enumerate(["Метка", "Полный RUN_ID"]):
-            _cell(tbl.rows[0].cells[j], header, size=10, bold=True)
-        for i, (label, rid) in enumerate(chunk, 1):
-            _cell(tbl.rows[i].cells[0], label, size=9.5, align=WD_ALIGN_PARAGRAPH.LEFT)
-            cell = tbl.rows[i].cells[1]
-            cell.text = ""
-            tc_pr = cell._tc.get_or_add_tcPr()
-            v_align = OxmlElement("w:vAlign")
-            v_align.set(qn("w:val"), "top")
-            tc_pr.append(v_align)
-            paragraph = cell.paragraphs[0]
-            paragraph.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            paragraph.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
-            paragraph.paragraph_format.line_spacing = 1.0
-            paragraph.paragraph_format.space_before = Pt(1)
-            paragraph.paragraph_format.space_after = Pt(1)
-            first = paragraph.add_run(rid[:64])
-            set_run_font(first, 9.5, name="Courier New")
-            first.add_break()
-            second = paragraph.add_run(rid[64:])
-            set_run_font(second, 9.5, name="Courier New")
-        for r_index, row in enumerate(tbl.rows):
-            tr_pr = row._tr.get_or_add_trPr()
-            tr_pr.append(OxmlElement("w:cantSplit"))
-            if r_index == 0:
-                hdr = OxmlElement("w:tblHeader")
-                hdr.set(qn("w:val"), "true")
-                tr_pr.append(hdr)
+            rows.append((label, rid))
+    for label, rid in rows:
+        label_paragraph = doc.add_paragraph()
+        label_paragraph.paragraph_format.space_before = Pt(2)
+        label_paragraph.paragraph_format.space_after = Pt(0)
+        label_run = label_paragraph.add_run(label)
+        set_run_font(label_run, 9, bold=True)
+        id_paragraph = doc.add_paragraph()
+        id_paragraph.paragraph_format.space_before = Pt(0)
+        id_paragraph.paragraph_format.space_after = Pt(4)
+        id_paragraph.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
+        id_paragraph.paragraph_format.line_spacing = 1.0
+        id_run = id_paragraph.add_run(rid)
+        set_run_font(id_run, 8, name="Courier New")
 
     # move table captions above tables
     for child in list(doc.element.body):

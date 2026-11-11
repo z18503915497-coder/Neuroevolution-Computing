@@ -1,6 +1,10 @@
 {
   "stage": "Lab 3 E2 complexity",
   "run_id": "2ff8ac4f2d472228573c0b43e92a0a06a30d762060b215585d77495cd43690d4_20261111T105827Z_0a49bee6",
+  "git": {
+    "commit": "1f26b507d258a4309b162fb9d7e128fc85782e3b",
+    "dirty": false
+  },
   "batch_size": 4,
   "lengths": [
     64,
@@ -163,5 +167,6 @@
     "attention_term_expected_ratio": 2.0,
     "projection_term_expected_ratio": 4.0,
     "combined_expected_ratio": 2.6666666666666665
-  }
+  },
+  "memory_note": "max_forward_tensor_bytes is a measured largest output tensor (not 4hL^2); tracemalloc tracks Python allocations and may miss PyTorch C++ allocations"
 }
