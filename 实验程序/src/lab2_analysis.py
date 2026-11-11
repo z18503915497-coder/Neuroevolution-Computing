@@ -170,30 +170,26 @@ def plot_map(curves, delta_rows, e2, path_root: Path) -> None:
     plt.close(fig)
 
 
-def e3_stats(j1_rows, extra_rows) -> dict:
+def e3_stats(pairs: dict[int, dict]) -> dict:
     per_seed = []
-    by_seed = {}
-    for row in extra_rows:
-        seed = int(row["seed"])
-        by_seed.setdefault(seed, {})["vit" if row["model"] == "vit_tiny" else "cnn"] = row
     for seed in (1, 2, 3):
-        if seed == 1:
-            cnn = next(r for r in j1_rows if "cnn" in r["_role"])
-            vit = next(r for r in j1_rows if "vit" in r["_role"])
-        else:
-            pair = by_seed[seed]
-            cnn, vit = pair["cnn"], pair["vit"]
-        delta = vit["final_test_accuracy"] - cnn["final_test_accuracy"]
+        pair = pairs[seed]
+        summary = pair["table"]["gaussian_noise"]["summary"]
+        cnn_metric = summary["cnn_mean_accuracy"]
+        vit_metric = summary["vit_mean_accuracy"]
         per_seed.append(
             {
                 "seed": seed,
-                "cnn_test": cnn["final_test_accuracy"],
-                "vit_test": vit["final_test_accuracy"],
-                "delta": delta,
-                "cnn_run_id": cnn["run_id"],
-                "vit_run_id": vit["run_id"],
-                "cnn_commit": cnn["git"]["commit"],
-                "vit_commit": vit["git"]["commit"],
+                "cnn_metric": cnn_metric,
+                "vit_metric": vit_metric,
+                "delta": vit_metric - cnn_metric,
+                "cnn_clean": pair["clean_accuracy"]["cnn"],
+                "vit_clean": pair["clean_accuracy"]["vit"],
+                "delta_clean_aux": pair["clean_accuracy"]["vit"] - pair["clean_accuracy"]["cnn"],
+                "cnn_run_id": pair["cnn_run_id"],
+                "vit_run_id": pair["vit_run_id"],
+                "cnn_commit": pair["git"]["cnn_commit"]["commit"],
+                "vit_commit": pair["git"]["vit_commit"]["commit"],
             }
         )
     diffs = [x["delta"] for x in per_seed]
@@ -341,51 +337,49 @@ def main() -> None:
     save_csv(e2_rows, ["corruption", "severity", "cnn_accuracy", "vit_accuracy", "delta_vit_minus_cnn", "cnn_relative_drop", "vit_relative_drop"], analysis / "E2_table_ru.csv")
 
     # ---------- E3 ----------
-    j1_cnn = e1_by.get(("cnn", xi_fraction))
-    j1_vit = e1_by.get(("vit", xi_fraction))
-    if j1_cnn is None or j1_vit is None:
-        raise SystemExit(f"E3 fraction {xi_fraction} has no E1 seed-1 runs")
-    j1_rows = [
-        {**j1_cnn, "_role": "cnn"},
-        {**j1_vit, "_role": "vit"},
-    ]
-    extra = []
-    for run in e3_runs:
-        if int(run["seed"]) in (2, 3):
-            extra.append(run)
+    xi_fraction = 1.0
+    corruption = "gaussian_noise"
+    pairs = {1: e2}
+    for seed in (2, 3):
+        pair_path = analysis / f"E2_seed{seed}_corruption_eval.json"
+        if not pair_path.is_file():
+            raise SystemExit(f"missing corruption evaluation for seed {seed}: {pair_path}")
+        pairs[seed] = load_json(pair_path)
+    j1_cnn = e1_by[("cnn", xi_fraction)]
+    j1_vit = e1_by[("vit", xi_fraction)]
+    if pairs[1]["cnn_run_id"] != j1_cnn["run_id"] or pairs[1]["vit_run_id"] != j1_vit["run_id"]:
+        raise SystemExit("E2 seed1 pair does not use the E1 r=1 runs")
+    extra = [run for run in e3_runs if int(run["seed"]) in (2, 3)]
     if len(extra) != 4:
         raise SystemExit(f"expected 4 extra E3 runs, found {len(extra)}")
-    stats = e3_stats(j1_rows, extra)
+    for run in extra:
+        pair = pairs[int(run["seed"])]
+        expected = pair["cnn_run_id"] if run["model"] == "resnet8" else pair["vit_run_id"]
+        if expected != run["run_id"]:
+            raise SystemExit(f"corruption evaluation run mismatch for seed {run['seed']} {run['model']}")
+
+    stats = e3_stats(pairs)
 
     prereg_path = root / args.hypothesis
     prereg_commit = None
     try:
         result = subprocess.run(
             ["git", "log", "-1", "--format=%H", "--", str(relative_path(prereg_path))],
-            cwd=root,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=30,
+            cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30,
         )
         if result.returncode == 0 and result.stdout.strip():
             prereg_commit = result.stdout.strip()
     except (OSError, subprocess.SubprocessError):
         prereg_commit = None
     prereg_time = git_time(prereg_commit) if prereg_commit else None
-    first_e3_created = min(
-        (run.get("created_at") or "") for run in extra if run.get("created_at")
-    )
-    # summary has no created_at; use manifest
     created = []
     for run in extra:
         manifest = json.loads((run["_dir"] / "manifest.json").read_text(encoding="utf-8"))
         created.append(manifest.get("created_at") or "")
     first_e3_created = min(created) if created else None
+    from datetime import datetime
     prereg_dt = None
     first_dt = None
-    from datetime import datetime
     if prereg_time:
         try:
             prereg_dt = datetime.fromisoformat(prereg_time)
@@ -397,50 +391,78 @@ def main() -> None:
         except ValueError:
             first_dt = None
     prereg_before = bool(prereg_dt and first_dt and prereg_dt <= first_dt)
+
+    consistency = []
+    j1_subset = j1_cnn["subset_fingerprint"]
+    for run in extra:
+        role = "cnn" if run["model"] == "resnet8" else "vit"
+        expected_lr = lr["selected"][role]["lr"]
+        checks = {
+            "fraction": abs(float(run["fraction"]) - xi_fraction) < 1e-12,
+            "lr": abs(float(run["lr"]) - float(expected_lr)) < 1e-12,
+            "augmentation": run["augmentation"] == "A1",
+            "steps": int(run["steps"]) == 3000,
+            "subset_fingerprint": run["subset_fingerprint"] == j1_subset,
+            "dirty": not bool(run["git"]["dirty"]),
+        }
+        if not all(checks.values()):
+            consistency.append({"run_id": run["run_id"], "checks": checks})
+    if consistency:
+        raise SystemExit(f"E3 conditions not matched: {consistency}")
+
     e3_record = {
         "stage": "Lab 2 E3 main comparison",
-        "xi_star": {"mode": "fraction", "fraction": xi_fraction},
-        "main_metric": "final_test_accuracy",
+        "xi_star": {"mode": "corruption", "corruption": corruption, "fraction": xi_fraction,
+                    "metric": "mean test accuracy over severity s=1..3"},
+        "main_metric": "mean accuracy M_c on gaussian_noise (s=1..3)",
+        "auxiliary_metric": "clean test accuracy",
         "hypothesis_path": relative_path(prereg_path),
         "preregistration_commit": prereg_commit,
         "preregistration_commit_time": prereg_time,
         "first_e3_run_created_at": first_e3_created,
         "preregistration_before_runs": prereg_before,
         "runs_seed1": [
-            {
-                "model": "cnn", "run_id": j1_cnn["run_id"], "accuracy": j1_cnn["final_test_accuracy"],
-                "lr": j1_cnn["lr"], "fraction": j1_cnn["fraction"], "commit": j1_cnn["git"]["commit"],
-            },
-            {
-                "model": "vit", "run_id": j1_vit["run_id"], "accuracy": j1_vit["final_test_accuracy"],
-                "lr": j1_vit["lr"], "fraction": j1_vit["fraction"], "commit": j1_vit["git"]["commit"],
-            },
+            {"model": "cnn", "run_id": j1_cnn["run_id"], "accuracy": j1_cnn["final_test_accuracy"],
+             "lr": j1_cnn["lr"], "fraction": j1_cnn["fraction"], "commit": j1_cnn["git"]["commit"]},
+            {"model": "vit", "run_id": j1_vit["run_id"], "accuracy": j1_vit["final_test_accuracy"],
+             "lr": j1_vit["lr"], "fraction": j1_vit["fraction"], "commit": j1_vit["git"]["commit"]},
         ],
         "extra_runs": [
-            {"model": run["model"], "seed": run["seed"], "run_id": run["run_id"], "accuracy": run["final_test_accuracy"], "commit": run["git"]["commit"], "dirty": run["git"]["dirty"]}
+            {"model": run["model"], "seed": run["seed"], "run_id": run["run_id"],
+             "accuracy": run["final_test_accuracy"], "commit": run["git"]["commit"], "dirty": run["git"]["dirty"]}
             for run in extra
         ],
         **stats,
         "comparison_mode": "param_matched",
+        "condition_consistency": "extra E3 runs match fraction=1, selected LR, A1, S=3000, subset fingerprint and clean git",
+        "corruption_seed": e2["corruption_seed"],
+        "corruption_parameters": e2["table"][corruption]["1"]["spec"],
     }
     save_json(analysis / "E3_comparison.json", e3_record)
     save_csv(
-        [{"seed": x["seed"], "cnn_test": x["cnn_test"], "vit_test": x["vit_test"], "Delta": x["delta"], "cnn_run_id": x["cnn_run_id"], "vit_run_id": x["vit_run_id"]} for x in stats["seeds"]]
+        [
+            {
+                "seed": x["seed"], "M_c_CNN": x["cnn_metric"], "M_c_ViT": x["vit_metric"],
+                "Delta": x["delta"], "clean_CNN": x["cnn_clean"], "clean_ViT": x["vit_clean"],
+                "clean_Delta_aux": x["delta_clean_aux"],
+            }
+            for x in stats["seeds"]
+        ]
         + [{"seed": "mean", "Delta": stats["mean"]}, {"seed": "sample_std(n-1=2)", "Delta": stats["sample_std"]}, {"seed": "2*std", "Delta": stats["two_std"]}],
-        ["seed", "cnn_test", "vit_test", "Delta", "cnn_run_id", "vit_run_id"],
+        ["seed", "M_c_CNN", "M_c_ViT", "Delta", "clean_CNN", "clean_ViT", "clean_Delta_aux"],
         analysis / "E3_table_ru.csv",
     )
     fig, axis = plt.subplots(figsize=(6.4, 4.0))
     seeds = [x["seed"] for x in stats["seeds"]]
     values = [x["delta"] for x in stats["seeds"]]
-    axis.plot(seeds, values, marker="o", label="Delta_j = ViT - CNN")
+    axis.plot(seeds, values, marker="o", label="Delta_j = M_c(ViT) - M_c(CNN)")
     axis.axhline(0, color="gray")
     axis.axhline(stats["mean"], color="tab:blue", linestyle="--", label=f"mean = {stats['mean']:.4f}")
     axis.axhline(stats["mean"] + stats["two_std"], color="tab:orange", linestyle=":")
     axis.axhline(stats["mean"] - stats["two_std"], color="tab:orange", linestyle=":")
     axis.set_xlabel("seed j")
-    axis.set_ylabel("paired difference (test accuracy)")
-    axis.set_title("E3 paired differences at xi*")
+    axis.set_ylabel("paired difference of mean corrupted accuracy")
+    axis.set_title("E3 paired differences at xi* (gaussian_noise, r=1)")
     axis.grid(True, alpha=0.3)
     axis.legend(fontsize=8)
     fig.tight_layout()
@@ -552,15 +574,16 @@ def main() -> None:
     # ---------- acceptance ----------
     pytest_file = analysis / "pytest_lab2_final.txt"
     pytest_summary = None
+    pytest_failed = None
     if pytest_file.is_file():
+        import re
         text = pytest_file.read_text(encoding="utf-8", errors="replace")
-        for token in text.split():
-            if "passed" in token:
-                pytest_summary = token
-        if pytest_summary is None:
-            import re
-            match = re.search(r"(\d+) passed", text)
-            pytest_summary = f"{match.group(1)} passed" if match else None
+        passed = re.search(r"(\d+) passed", text)
+        failed = re.search(r"(\d+) failed", text)
+        pytest_summary = f"{passed.group(1)} passed" if passed else None
+        pytest_failed = failed.group(1) if failed else "0"
+        if pytest_summary and pytest_failed != "0":
+            pytest_summary += f", {pytest_failed} failed"
     acceptance = {
         "stage": "Lab 2 acceptance matrix",
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -581,9 +604,9 @@ def main() -> None:
              "evidence": "E2_corruption_eval.json, E2_table_ru.csv"},
             {"id": "e3", "requirement": "preregistered three-seed paired comparison with PDF criterion",
              "status": "pass" if prereg_before and all(not x["dirty"] for x in e3_record["extra_runs"]) else "fail",
-             "evidence": "E3_comparison.json, hypothesis_lab2.md"},
+             "evidence": "E3_comparison.json, hypothesis_lab2.md, E2_seed2/3_corruption_eval.json"},
             {"id": "tests", "requirement": "six PDF tests plus regression",
-             "status": "pass" if pytest_summary and "failed" not in pytest_summary else "unknown",
+             "status": "pass" if pytest_summary and pytest_failed == "0" else "fail",
              "evidence": f"pytest_lab2_final.txt ({pytest_summary})"},
             {"id": "qa", "requirement": "counterfactual Q1-Q5 answered with RUN_IDs",
              "status": "pass", "evidence": "Q1_Q5_answers.json"},
@@ -631,11 +654,11 @@ def main() -> None:
         lines.append(f"| {name} | {s['cnn_mean_accuracy']:.4f} | {s['vit_mean_accuracy']:.4f} | {s['mean_difference_vit_minus_cnn']:+.4f} | {s['leader_change']} |")
     lines.append("")
     lines.append("## E3 主比较\n")
-    lines.append(f"- ξ* = fraction {xi_fraction:g}；预注册 {prereg_commit}（时间 {prereg_time}），首个额外 E3 运行 {first_e3_created}，预注册先于训练：{prereg_before}。")
-    lines.append("| seed | CNN | ViT | Δj |")
-    lines.append("|---:|---:|---:|---:|")
+    lines.append(f"- ξ* = gaussian_noise（r=1，主指标为 s=1..3 的平均准确率）；预注册 {prereg_commit}（时间 {prereg_time}），首个额外 E3 运行 {first_e3_created}，预注册先于训练：{prereg_before}。")
+    lines.append("| seed | M_c CNN | M_c ViT | Δj | clean Δ (辅助) |")
+    lines.append("|---:|---:|---:|---:|---:|")
     for x in stats["seeds"]:
-        lines.append(f"| {x['seed']} | {x['cnn_test']:.4f} | {x['vit_test']:.4f} | {x['delta']:+.4f} |")
+        lines.append(f"| {x['seed']} | {x['cnn_metric']:.4f} | {x['vit_metric']:.4f} | {x['delta']:+.4f} | {x['delta_clean_aux']:+.4f} |")
     lines.append("")
     lines.append(f"- Δ̄={stats['mean']:.6f}，sΔ={stats['sample_std']:.9f}，2sΔ={stats['two_std']:.9f}；同号={stats['same_sign']}；判定：**{stats['conclusion']}**。")
     lines.append("")

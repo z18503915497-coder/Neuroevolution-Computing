@@ -198,6 +198,25 @@ def main():
     lab8 = load("Lab8_artifacts.json")
     acceptance = load("Lab2_acceptance.json")
     registry = collect_run_ids()
+    cnn_summary = None
+    vit_summary = None
+    for run_dir in (PROJECT / "实验结果/实验2").iterdir():
+        sp = run_dir / "summary.json"
+        if not sp.is_file():
+            continue
+        s = json.loads(sp.read_text(encoding="utf-8"))
+        if s.get("kind") != "lab2_train" or s["fraction"] != 1.0 or s["seed"] != 1:
+            continue
+        cfg = yaml.safe_load((run_dir / "config.resolved.yaml").read_text(encoding="utf-8"))
+        if cfg["experiment"]["name"] != "lab2_e1_data_efficiency":
+            continue
+        if s["model"] == "resnet8":
+            cnn_summary = s
+        elif s["model"] == "vit_tiny":
+            vit_summary = s
+    if cnn_summary is None or vit_summary is None:
+        raise SystemExit("missing r=1 E1 summaries")
+    cm_ratio = cnn_summary["resources"]["cm_measured"] / vit_summary["resources"]["cm_measured"]
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -289,7 +308,7 @@ def main():
     body(
         doc,
         "Режим сравнения: param_matched. Параметры различаются на 10.7 %, что не превышает 20 %; "
-        "по вычислениям модели не сопоставимы (Cm различается более чем в 8 раз), поэтому режим "
+        f"по вычислениям модели не сопоставимы (Cm различается в {cm_ratio:.2f} раза), поэтому режим "
         "compute_matched не заявляется. Это ограничение явно учитывается при выводах.",
     )
     table(
@@ -449,21 +468,22 @@ def main():
     heading1(doc, "5 E3 и карта относительного преимущества")
     body(
         doc,
-        "Режим главного вывода ξ* — доля r = "
-        f"{e3['xi_star']['fraction']:g} (по результатам E1). Гипотеза зафиксирована в "
-        f"hypothesis_lab2.md (коммит {e3['preregistration_commit']}, время "
+        "Режим главного вывода ξ* — r = 1 при искажении gaussian_noise; основная метрика — средняя "
+        "точность M_c по уровням s = 1,2,3 (PDF 2.11), чистая точность test приводится как вспомогательная. "
+        f"Гипотеза зафиксирована в hypothesis_lab2.md (коммит {e3['preregistration_commit']}, время "
         f"{e3['preregistration_commit_time']}); первый дополнительный запуск E3 создан "
         f"{e3['first_e3_run_created_at']}; предрегистрация раньше запусков: "
         f"{e3['preregistration_before_runs']}. Запуски E1 с j = 1 входят в E3, как разрешает PDF. "
-        "Сравниваются те же две архитектуры при одном Dr, S = 3000, выбранных LR и политике A1; "
-        "единственный исследуемый фактор — архитектура.",
+        "Сравниваются те же две архитектуры при одном Dr, S = 3000, выбранных LR, политике A1 и одном "
+        "наборе искажённых изображений (seed = "
+        f"{e3['corruption_seed']}); единственный исследуемый фактор — архитектура.",
     )
     e3_run_rows = []
     for seed in e3["seeds"]:
-        e3_run_rows.append([seed, f(seed["cnn_test"]), f(seed["vit_test"]), f"{seed['delta']:+.4f}"])
-    table(doc, ["seed j", "M_CNN", "M_ViT", "Δj"], e3_run_rows, [2.0, 3.2, 3.2, 3.2], size=10.5)
-    caption(doc, "Таблица 6 – E3: парные разности при ξ*")
-    figure(doc, figs["E3_paired_differences.png"], "Рисунок 5 – E3: Δj, среднее и полоса ±2sΔ")
+        e3_run_rows.append([seed["seed"], f(seed["cnn_metric"]), f(seed["vit_metric"]), f"{seed['delta']:+.4f}", f"{seed['delta_clean_aux']:+.4f}"])
+    table(doc, ["seed j", "M_c CNN", "M_c ViT", "Δj", "clean Δ (вспом.)"], e3_run_rows, [1.8, 3.0, 3.0, 2.8, 3.2], size=10.5)
+    caption(doc, "Таблица 6 – E3: парные разности средней точности при gaussian_noise (r = 1)")
+    figure(doc, figs["E3_paired_differences.png"], "Рисунок 5 – E3: Δj средней точности на gaussian_noise, среднее и полоса ±2sΔ")
     body(
         doc,
         f"Δ̄ = {e3['mean']:.6f}; sΔ = {e3['sample_std']:.9f} (n−1 = 2); 2sΔ = {e3['two_std']:.9f}. "

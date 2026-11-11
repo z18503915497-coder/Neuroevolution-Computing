@@ -16,7 +16,7 @@ from .data.cifar10 import make_loader
 from .diagnostics.corruptions import apply_corruption, corruption_spec
 from .engine.manifest import find_run_dir_any, load_manifest
 from .models.vision import ResNet8, ViTTiny
-from .utils import load_json, load_yaml, relative_path, resolve_data_path, resolve_project_path, save_json, seed_everything
+from .utils import load_json, load_yaml, relative_path, resolve_data_path, resolve_program_path, resolve_project_path, save_json, seed_everything
 
 
 class CorruptionSubset(Dataset):
@@ -91,15 +91,8 @@ def main() -> None:
     parser.add_argument("--out", default="实验结果/实验2/分析/E2_corruption_eval.json")
     args = parser.parse_args()
 
-    config = load_yaml(resolve_project_path(args.config) if Path(args.config).is_absolute() else resolve_project_path(args.config))
-    # config path may be relative to 实验程序
-    if not Path(args.config).is_absolute():
-        candidate = resolve_project_path(Path("实验程序") / args.config)
-        if candidate.is_file():
-            config = load_yaml(candidate)
-        else:
-            config = load_yaml(resolve_project_path(args.config))
-    profile = load_yaml(resolve_project_path("实验程序") / "configs/profiles/P0de9b5.yaml")["profile"]
+    config = load_yaml(Path(args.config) if Path(args.config).is_absolute() else resolve_program_path(args.config))
+    profile = load_yaml(resolve_program_path("configs/profiles/P0de9b5.yaml"))["profile"]
     corruptions = list(profile["lab2_corruptions"])
     severities = [0, 1, 2, 3]
 

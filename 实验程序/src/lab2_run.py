@@ -262,8 +262,8 @@ def phase_e3_extra() -> None:
 def phase_q2() -> None:
     import yaml
 
-    cfg = yaml.safe_load((PROGRAM_ROOT / "configs/lab2_e3.yaml").read_text(encoding="utf-8"))
-    fraction = float(cfg["lab2"]["fraction"])
+    profile = yaml.safe_load((PROGRAM_ROOT / "configs/profiles/P0de9b5.yaml").read_text(encoding="utf-8"))["profile"]
+    fraction = min(float(x) for x in profile["lab2_fractions"])
     lrs = load_json(PROJECT_ROOT / OUTPUT_ROOT / "分析/LR_selection.json")["selected"]
     steps_r1 = 3000
     batches_r1 = -(-43000 // 128)
