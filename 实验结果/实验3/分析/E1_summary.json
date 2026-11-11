@@ -1,0 +1,364 @@
+{
+  "stage": "Lab 3 E1 positional encoding and length extrapolation",
+  "task": "needle",
+  "train_max": 256,
+  "seed": 1,
+  "steps": 8000,
+  "lr": 0.003,
+  "modes": {
+    "none": {
+      "run_id": "e062244a6fdee48925f2a2223ddf6d20b4830b904a1c65a5829f30450d6fc851_20261111T074728Z_fbc0277a",
+      "run_dir": "实验结果/实验3/e062244a6fdee48925f2a2223ddf6d20b4830b904a1c65a5829f30450d6fc851_20261111T074728Z_fbc0277a",
+      "position": "none",
+      "position_rule": "P2",
+      "attention_backend": "math",
+      "steps": 8000,
+      "val_L0": 0.013671875,
+      "test": {
+        "256": {
+          "status": "evaluated",
+          "accuracy": 0.009765625,
+          "loss": 4.159391701221466,
+          "count": 512
+        },
+        "512": {
+          "status": "evaluated",
+          "accuracy": 0.015625,
+          "loss": 4.166909694671631,
+          "count": 512
+        },
+        "1024": {
+          "status": "evaluated",
+          "accuracy": 0.013671875,
+          "loss": 4.164315730333328,
+          "count": 512
+        },
+        "2048": {
+          "status": "evaluated",
+          "accuracy": 0.021484375,
+          "loss": 4.161669671535492,
+          "count": 512
+        }
+      },
+      "er": {
+        "512": {
+          "value": 1.5999983616016777,
+          "valid": false
+        },
+        "1024": {
+          "value": 1.399998566401468,
+          "valid": false
+        },
+        "2048": {
+          "value": 2.199997747202307,
+          "valid": false
+        }
+      },
+      "boundary": 512,
+      "boundary_status": "drop",
+      "p1": null
+    },
+    "learned": {
+      "run_id": "d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae",
+      "run_dir": "实验结果/实验3/d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae",
+      "position": "learned",
+      "position_rule": "P2",
+      "attention_backend": "math",
+      "steps": 8000,
+      "val_L0": 0.013671875,
+      "test": {
+        "256": {
+          "status": "evaluated",
+          "accuracy": 0.009765625,
+          "loss": 4.158795565366745,
+          "count": 512
+        },
+        "512": {
+          "status": "evaluated",
+          "accuracy": 0.015625,
+          "loss": 4.168116956949234,
+          "count": 512
+        },
+        "1024": {
+          "status": "evaluated",
+          "accuracy": 0.013671875,
+          "loss": 4.16430526971817,
+          "count": 512
+        },
+        "2048": {
+          "status": "evaluated",
+          "accuracy": 0.021484375,
+          "loss": 4.163161218166351,
+          "count": 512
+        }
+      },
+      "er": {
+        "512": {
+          "value": 1.5999983616016777,
+          "valid": true
+        },
+        "1024": {
+          "value": 1.399998566401468,
+          "valid": true
+        },
+        "2048": {
+          "value": 2.199997747202307,
+          "valid": true
+        }
+      },
+      "boundary": 512,
+      "boundary_status": "drop",
+      "p1": {
+        "length": 512,
+        "rule": "P1",
+        "status": "evaluated",
+        "accuracy": 0.015625,
+        "loss": 4.168034255504608,
+        "count": 512
+      }
+    },
+    "sinusoidal": {
+      "run_id": "32f8b7e3bd2ab5d044bd5f3942abe07dd4a856394168344834882cea30f11328_20261111T082815Z_a0ae8b3c",
+      "run_dir": "实验结果/实验3/32f8b7e3bd2ab5d044bd5f3942abe07dd4a856394168344834882cea30f11328_20261111T082815Z_a0ae8b3c",
+      "position": "sinusoidal",
+      "position_rule": "P2",
+      "attention_backend": "math",
+      "steps": 8000,
+      "val_L0": 0.013671875,
+      "test": {
+        "256": {
+          "status": "evaluated",
+          "accuracy": 0.009765625,
+          "loss": 4.159363240003586,
+          "count": 512
+        },
+        "512": {
+          "status": "evaluated",
+          "accuracy": 0.015625,
+          "loss": 4.168899804353714,
+          "count": 512
+        },
+        "1024": {
+          "status": "evaluated",
+          "accuracy": 0.013671875,
+          "loss": 4.164820224046707,
+          "count": 512
+        },
+        "2048": {
+          "status": "evaluated",
+          "accuracy": 0.021484375,
+          "loss": 4.162234663963318,
+          "count": 512
+        }
+      },
+      "er": {
+        "512": {
+          "value": 1.5999983616016777,
+          "valid": true
+        },
+        "1024": {
+          "value": 1.399998566401468,
+          "valid": true
+        },
+        "2048": {
+          "value": 2.199997747202307,
+          "valid": true
+        }
+      },
+      "boundary": 512,
+      "boundary_status": "drop",
+      "p1": null
+    },
+    "rope": {
+      "run_id": "9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1",
+      "run_dir": "实验结果/实验3/9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1",
+      "position": "rope",
+      "position_rule": "P2",
+      "attention_backend": "math",
+      "steps": 8000,
+      "val_L0": 0.01953125,
+      "test": {
+        "256": {
+          "status": "evaluated",
+          "accuracy": 0.01171875,
+          "loss": 4.158373683691025,
+          "count": 512
+        },
+        "512": {
+          "status": "evaluated",
+          "accuracy": 0.015625,
+          "loss": 4.1667643785476685,
+          "count": 512
+        },
+        "1024": {
+          "status": "evaluated",
+          "accuracy": 0.015625,
+          "loss": 4.165464520454407,
+          "count": 512
+        },
+        "2048": {
+          "status": "evaluated",
+          "accuracy": 0.015625,
+          "loss": 4.162949949502945,
+          "count": 512
+        }
+      },
+      "er": {
+        "512": {
+          "value": 1.3333321955565265,
+          "valid": true
+        },
+        "1024": {
+          "value": 1.3333321955565265,
+          "valid": true
+        },
+        "2048": {
+          "value": 1.3333321955565265,
+          "valid": true
+        }
+      },
+      "boundary": 512,
+      "boundary_status": "drop",
+      "p1": null
+    }
+  },
+  "thresholds": {
+    "random": 0.015625,
+    "random_plus_005": 0.065625,
+    "none_val_ok": true,
+    "best_code": "rope",
+    "best_code_val": 0.01953125,
+    "gap": 0.005859375,
+    "code_gap_ok": false
+  },
+  "step_selection": {
+    "stage": "Lab 3 E1 step-count selection",
+    "threshold": 0.2,
+    "step_levels": [
+      2000,
+      4000,
+      8000
+    ],
+    "final_steps": 8000,
+    "selection": [
+      {
+        "steps": 2000,
+        "val_at_L0": {
+          "none": 0.02734375,
+          "learned": 0.02734375,
+          "sinusoidal": 0.02734375,
+          "rope": 0.02734375
+        },
+        "none": 0.02734375,
+        "best_code": "learned",
+        "best_code_accuracy": 0.02734375,
+        "gap": 0.0,
+        "threshold": 0.2,
+        "gap_reached": false,
+        "runs": {
+          "none": {
+            "run_id": "746db126f7c6655d1facb546e30f435e352429aeb10dc27c91f30c7de61c6714_20261111T063756Z_5118a848",
+            "run_dir": "实验结果/实验3/746db126f7c6655d1facb546e30f435e352429aeb10dc27c91f30c7de61c6714_20261111T063756Z_5118a848"
+          },
+          "learned": {
+            "run_id": "f29e52600c4d0af1529cc7af7b2f176568de35646ec12b5716b2cc634c5fddb7_20261111T064508Z_5ae78550",
+            "run_dir": "实验结果/实验3/f29e52600c4d0af1529cc7af7b2f176568de35646ec12b5716b2cc634c5fddb7_20261111T064508Z_5ae78550"
+          },
+          "sinusoidal": {
+            "run_id": "18d5dd4284cfe2106471351556f5d58e42eaf1bd1b0e325944d2feeb4f7846c6_20261111T065220Z_51c3f894",
+            "run_dir": "实验结果/实验3/18d5dd4284cfe2106471351556f5d58e42eaf1bd1b0e325944d2feeb4f7846c6_20261111T065220Z_51c3f894"
+          },
+          "rope": {
+            "run_id": "db2cfda38c241c86b5cbd1680257c02c5fa1e28d73f2daf8bcadc09c5e7ce324_20261111T065924Z_59621dc7",
+            "run_dir": "实验结果/实验3/db2cfda38c241c86b5cbd1680257c02c5fa1e28d73f2daf8bcadc09c5e7ce324_20261111T065924Z_59621dc7"
+          }
+        }
+      },
+      {
+        "steps": 4000,
+        "val_at_L0": {
+          "none": 0.021484375,
+          "learned": 0.021484375,
+          "sinusoidal": 0.021484375,
+          "rope": 0.017578125
+        },
+        "none": 0.021484375,
+        "best_code": "learned",
+        "best_code_accuracy": 0.021484375,
+        "gap": 0.0,
+        "threshold": 0.2,
+        "gap_reached": false,
+        "runs": {
+          "none": {
+            "run_id": "c9a01881eb6398486cd19cc6ad9de48a84ec8e84258005f4d0df3779c7646165_20261111T071138Z_48ad737f",
+            "run_dir": "实验结果/实验3/c9a01881eb6398486cd19cc6ad9de48a84ec8e84258005f4d0df3779c7646165_20261111T071138Z_48ad737f"
+          },
+          "learned": {
+            "run_id": "f81efb0aa81dfba1fc4a19d7387a80ecc4106092e51c67e461aba5885a16fd8f_20261111T071930Z_aafb5b50",
+            "run_dir": "实验结果/实验3/f81efb0aa81dfba1fc4a19d7387a80ecc4106092e51c67e461aba5885a16fd8f_20261111T071930Z_aafb5b50"
+          },
+          "sinusoidal": {
+            "run_id": "63da16256b3a657bc2c2551025f9cae72f831efc7c2955f9e98cf9999f2c22bc_20261111T072851Z_bf16fabf",
+            "run_dir": "实验结果/实验3/63da16256b3a657bc2c2551025f9cae72f831efc7c2955f9e98cf9999f2c22bc_20261111T072851Z_bf16fabf"
+          },
+          "rope": {
+            "run_id": "8850b0fa60e852b7ef3ed3904fc35a0d41a2b88639175be06ce74ff8618278d8_20261111T073621Z_81102103",
+            "run_dir": "实验结果/实验3/8850b0fa60e852b7ef3ed3904fc35a0d41a2b88639175be06ce74ff8618278d8_20261111T073621Z_81102103"
+          }
+        }
+      },
+      {
+        "steps": 8000,
+        "val_at_L0": {
+          "none": 0.013671875,
+          "learned": 0.013671875,
+          "sinusoidal": 0.013671875,
+          "rope": 0.01953125
+        },
+        "none": 0.013671875,
+        "best_code": "rope",
+        "best_code_accuracy": 0.01953125,
+        "gap": 0.005859375,
+        "threshold": 0.2,
+        "gap_reached": false,
+        "runs": {
+          "none": {
+            "run_id": "e062244a6fdee48925f2a2223ddf6d20b4830b904a1c65a5829f30450d6fc851_20261111T074728Z_fbc0277a",
+            "run_dir": "实验结果/实验3/e062244a6fdee48925f2a2223ddf6d20b4830b904a1c65a5829f30450d6fc851_20261111T074728Z_fbc0277a"
+          },
+          "learned": {
+            "run_id": "d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae",
+            "run_dir": "实验结果/实验3/d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae"
+          },
+          "sinusoidal": {
+            "run_id": "32f8b7e3bd2ab5d044bd5f3942abe07dd4a856394168344834882cea30f11328_20261111T082815Z_a0ae8b3c",
+            "run_dir": "实验结果/实验3/32f8b7e3bd2ab5d044bd5f3942abe07dd4a856394168344834882cea30f11328_20261111T082815Z_a0ae8b3c"
+          },
+          "rope": {
+            "run_id": "9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1",
+            "run_dir": "实验结果/实验3/9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1"
+          }
+        }
+      }
+    ],
+    "final_runs": {
+      "none": {
+        "run_id": "e062244a6fdee48925f2a2223ddf6d20b4830b904a1c65a5829f30450d6fc851_20261111T074728Z_fbc0277a",
+        "run_dir": "实验结果/实验3/e062244a6fdee48925f2a2223ddf6d20b4830b904a1c65a5829f30450d6fc851_20261111T074728Z_fbc0277a"
+      },
+      "learned": {
+        "run_id": "d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae",
+        "run_dir": "实验结果/实验3/d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae"
+      },
+      "sinusoidal": {
+        "run_id": "32f8b7e3bd2ab5d044bd5f3942abe07dd4a856394168344834882cea30f11328_20261111T082815Z_a0ae8b3c",
+        "run_dir": "实验结果/实验3/32f8b7e3bd2ab5d044bd5f3942abe07dd4a856394168344834882cea30f11328_20261111T082815Z_a0ae8b3c"
+      },
+      "rope": {
+        "run_id": "9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1",
+        "run_dir": "实验结果/实验3/9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1"
+      }
+    },
+    "note": "all four position modes use the same step count and the same seed 1"
+  }
+}

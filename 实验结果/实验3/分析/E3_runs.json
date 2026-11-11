@@ -1,0 +1,40 @@
+{
+  "stage": "Lab 3 E3 three-seed runs",
+  "main_length": 1024,
+  "position_a": "rope",
+  "position_b": "learned",
+  "steps": 8000,
+  "lr": 0.003,
+  "runs": {
+    "seed1": {
+      "rope": {
+        "run_id": "9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1",
+        "run_dir": "实验结果/实验3/9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1"
+      },
+      "learned": {
+        "run_id": "d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae",
+        "run_dir": "实验结果/实验3/d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae"
+      }
+    },
+    "seed2": {
+      "rope": {
+        "run_id": "8fc16ed5abc1abddd16dc00eaefb14dedb23ff7799ec9ff260d8787f921e13a4_20261111T113830Z_e01029b5",
+        "run_dir": "实验结果/实验3/8fc16ed5abc1abddd16dc00eaefb14dedb23ff7799ec9ff260d8787f921e13a4_20261111T113830Z_e01029b5"
+      },
+      "learned": {
+        "run_id": "bfdb43daeb6844639d8edd687942ba1ff974814b46c2a22f8ce0c4a2df017db5_20261111T124407Z_bba83f6d",
+        "run_dir": "实验结果/实验3/bfdb43daeb6844639d8edd687942ba1ff974814b46c2a22f8ce0c4a2df017db5_20261111T124407Z_bba83f6d"
+      }
+    },
+    "seed3": {
+      "rope": {
+        "run_id": "6e911de1fa3a60258064d9848eb089a021a1b2104b80d13132bb6d517e812c5f_20261111T132746Z_bf07b4b7",
+        "run_dir": "实验结果/实验3/6e911de1fa3a60258064d9848eb089a021a1b2104b80d13132bb6d517e812c5f_20261111T132746Z_bf07b4b7"
+      },
+      "learned": {
+        "run_id": "82bd004b858278f946d91b790aa4a22b257be01ccaa87e68a7975a85ec4a09b9_20261111T152115Z_0c3859fe",
+        "run_dir": "实验结果/实验3/82bd004b858278f946d91b790aa4a22b257be01ccaa87e68a7975a85ec4a09b9_20261111T152115Z_0c3859fe"
+      }
+    }
+  }
+}

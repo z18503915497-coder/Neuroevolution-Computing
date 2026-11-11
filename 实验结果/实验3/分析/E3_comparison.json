@@ -1,0 +1,56 @@
+{
+  "stage": "Lab 3 E3 main comparison",
+  "main_length": 1024,
+  "position_a": "rope",
+  "position_b": "learned",
+  "steps": 8000,
+  "lr": 0.003,
+  "hypothesis_path": "实验报告/实验3/hypothesis.md",
+  "preregistration_commit": "ad92dcd5f42bd599fdfd5e9ff33f43e4a16aaece",
+  "preregistration_commit_time": "2026-11-11T18:38:13+07:00",
+  "first_extra_run_created_at": "2026-11-11T11:38:31+00:00",
+  "preregistration_before_runs": true,
+  "per_seed": [
+    {
+      "seed": 1,
+      "a_metric": 0.015625,
+      "b_metric": 0.013671875,
+      "delta": 0.001953125,
+      "a_run_id": "9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1",
+      "b_run_id": "d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae",
+      "a_run_dir": "实验结果/实验3/9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1",
+      "b_run_dir": "实验结果/实验3/d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae"
+    },
+    {
+      "seed": 2,
+      "a_metric": 0.01953125,
+      "b_metric": 0.01953125,
+      "delta": 0.0,
+      "a_run_id": "8fc16ed5abc1abddd16dc00eaefb14dedb23ff7799ec9ff260d8787f921e13a4_20261111T113830Z_e01029b5",
+      "b_run_id": "bfdb43daeb6844639d8edd687942ba1ff974814b46c2a22f8ce0c4a2df017db5_20261111T124407Z_bba83f6d",
+      "a_run_dir": "实验结果/实验3/8fc16ed5abc1abddd16dc00eaefb14dedb23ff7799ec9ff260d8787f921e13a4_20261111T113830Z_e01029b5",
+      "b_run_dir": "实验结果/实验3/bfdb43daeb6844639d8edd687942ba1ff974814b46c2a22f8ce0c4a2df017db5_20261111T124407Z_bba83f6d"
+    },
+    {
+      "seed": 3,
+      "a_metric": 0.021484375,
+      "b_metric": 0.021484375,
+      "delta": 0.0,
+      "a_run_id": "6e911de1fa3a60258064d9848eb089a021a1b2104b80d13132bb6d517e812c5f_20261111T132746Z_bf07b4b7",
+      "b_run_id": "82bd004b858278f946d91b790aa4a22b257be01ccaa87e68a7975a85ec4a09b9_20261111T152115Z_0c3859fe",
+      "a_run_dir": "实验结果/实验3/6e911de1fa3a60258064d9848eb089a021a1b2104b80d13132bb6d517e812c5f_20261111T132746Z_bf07b4b7",
+      "b_run_dir": "实验结果/实验3/82bd004b858278f946d91b790aa4a22b257be01ccaa87e68a7975a85ec4a09b9_20261111T152115Z_0c3859fe"
+    }
+  ],
+  "per_seed_differences": [
+    0.001953125,
+    0.0,
+    0.0
+  ],
+  "mean": 0.0006510416666666666,
+  "sample_std": 0.0011276372445109878,
+  "two_std": 0.0022552744890219755,
+  "same_sign": false,
+  "established": false,
+  "conclusion": "различие не установлено"
+}

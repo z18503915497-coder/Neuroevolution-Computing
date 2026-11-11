@@ -1,0 +1,167 @@
+{
+  "stage": "Lab 3 E2 complexity",
+  "run_id": "2ff8ac4f2d472228573c0b43e92a0a06a30d762060b215585d77495cd43690d4_20261111T105827Z_0a49bee6",
+  "batch_size": 4,
+  "lengths": [
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "backends": {
+    "math": {
+      "time_alpha": 1.7129992595731192,
+      "time_alpha_loglog": 1.2439026764640733,
+      "time_alpha_two_largest": 1.7129992595731192,
+      "time_last_doubling_ratio": 3.278416747984842,
+      "time_ok": true,
+      "memory_alpha": 2.0,
+      "memory_alpha_loglog": 1.8830074998557682,
+      "memory_alpha_two_largest": 2.0,
+      "memory_last_doubling_ratio": 4.0,
+      "memory_ok": true,
+      "memory_reference": 2.0,
+      "tracemalloc_alpha": 0.0065702743671639165,
+      "by_length": {
+        "64": {
+          "forward_median_sec": 0.005939000002399553,
+          "forward_mean_sec": 0.0059784933313494545,
+          "forward_p95_sec": 0.0069524999998975545,
+          "train_step_median_sec": 0.023393449999275617,
+          "train_step_mean_sec": 0.022582469999421543,
+          "max_forward_tensor_bytes": 393216,
+          "tracemalloc_forward_peak_bytes": 4184,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "128": {
+          "forward_median_sec": 0.009841300008702092,
+          "forward_mean_sec": 0.00970215000124881,
+          "forward_p95_sec": 0.013387300001340918,
+          "train_step_median_sec": 0.03521704999729991,
+          "train_step_mean_sec": 0.0330677166673316,
+          "max_forward_tensor_bytes": 1048576,
+          "tracemalloc_forward_peak_bytes": 4184,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "256": {
+          "forward_median_sec": 0.019474949993309565,
+          "forward_mean_sec": 0.017988463334525782,
+          "forward_p95_sec": 0.02077350000035949,
+          "train_step_median_sec": 0.061354000004939735,
+          "train_step_mean_sec": 0.06236418666618799,
+          "max_forward_tensor_bytes": 4194304,
+          "tracemalloc_forward_peak_bytes": 4184,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "512": {
+          "forward_median_sec": 0.05639280000468716,
+          "forward_mean_sec": 0.056375373333867176,
+          "forward_p95_sec": 0.06161589999101125,
+          "train_step_median_sec": 0.1613361999989138,
+          "train_step_mean_sec": 0.16174304666831935,
+          "max_forward_tensor_bytes": 16777216,
+          "tracemalloc_forward_peak_bytes": 4248,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "1024": {
+          "forward_median_sec": 0.18487910000112606,
+          "forward_mean_sec": 0.18450150999900264,
+          "forward_p95_sec": 0.19255669999984093,
+          "train_step_median_sec": 0.4944055000014487,
+          "train_step_mean_sec": 0.49589739666504706,
+          "max_forward_tensor_bytes": 67108864,
+          "tracemalloc_forward_peak_bytes": 4248,
+          "measurements": 30,
+          "warmup": 10
+        }
+      }
+    },
+    "sdpa": {
+      "time_alpha": 1.5936500927484818,
+      "time_alpha_loglog": 1.2450551901990305,
+      "time_alpha_two_largest": 1.5936500927484818,
+      "time_last_doubling_ratio": 3.0181198418538417,
+      "time_ok": false,
+      "memory_alpha": 1.0,
+      "memory_alpha_loglog": 1.0,
+      "memory_alpha_two_largest": 1.0,
+      "memory_last_doubling_ratio": 2.0,
+      "memory_ok": true,
+      "memory_reference": 1.0,
+      "tracemalloc_alpha": 0.006925083933912279,
+      "by_length": {
+        "64": {
+          "forward_median_sec": 0.0038910500006750226,
+          "forward_mean_sec": 0.004084203333574502,
+          "forward_p95_sec": 0.005264299994450994,
+          "train_step_median_sec": 0.017125450001913123,
+          "train_step_mean_sec": 0.018954913333194174,
+          "max_forward_tensor_bytes": 393216,
+          "tracemalloc_forward_peak_bytes": 3968,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "128": {
+          "forward_median_sec": 0.008806649995676707,
+          "forward_mean_sec": 0.008639249998668674,
+          "forward_p95_sec": 0.00936830000136979,
+          "train_step_median_sec": 0.03410920000169426,
+          "train_step_mean_sec": 0.03231265666739394,
+          "max_forward_tensor_bytes": 786432,
+          "tracemalloc_forward_peak_bytes": 3968,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "256": {
+          "forward_median_sec": 0.017305550005403347,
+          "forward_mean_sec": 0.016813423331768718,
+          "forward_p95_sec": 0.018217300006654114,
+          "train_step_median_sec": 0.061909449999802746,
+          "train_step_mean_sec": 0.062472653333679774,
+          "max_forward_tensor_bytes": 1572864,
+          "tracemalloc_forward_peak_bytes": 3968,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "512": {
+          "forward_median_sec": 0.04343304999929387,
+          "forward_mean_sec": 0.04257974666543305,
+          "forward_p95_sec": 0.044846899996628053,
+          "train_step_median_sec": 0.15437790000578389,
+          "train_step_mean_sec": 0.14699514333333355,
+          "max_forward_tensor_bytes": 3145728,
+          "tracemalloc_forward_peak_bytes": 4032,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "1024": {
+          "forward_median_sec": 0.13108614999509882,
+          "forward_mean_sec": 0.1262302966671996,
+          "forward_p95_sec": 0.1357955999992555,
+          "train_step_median_sec": 0.4088673000005656,
+          "train_step_mean_sec": 0.41004161666545164,
+          "max_forward_tensor_bytes": 6291456,
+          "tracemalloc_forward_peak_bytes": 4032,
+          "measurements": 30,
+          "warmup": 10
+        }
+      }
+    }
+  },
+  "width_probe": {
+    "length": 256,
+    "d_base": 128,
+    "d_wide": 256,
+    "forward_median_base_sec": 0.019474949993309565,
+    "forward_median_wide_sec": 0.04601484999875538,
+    "measured_ratio": 2.3627711503528044,
+    "attention_term_expected_ratio": 2.0,
+    "projection_term_expected_ratio": 4.0,
+    "combined_expected_ratio": 2.6666666666666665
+  }
+}

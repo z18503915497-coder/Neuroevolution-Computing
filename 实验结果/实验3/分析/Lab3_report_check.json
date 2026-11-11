@@ -1,0 +1,100 @@
+{
+  "stage": "Lab 3 report verification",
+  "generated_at": "2026-11-11T16:26:59+00:00",
+  "docx": "实验报告\\实验3\\实验3_正式报告.docx",
+  "pdf": "实验报告\\实验3\\实验3_正式报告.pdf",
+  "page_count_docx": 13,
+  "page_count_pdf": 13,
+  "checks": {
+    "e1_table": {
+      "passed": true,
+      "issues": [],
+      "headers": [
+        "Режим",
+        "val L0",
+        "M(256)",
+        "M(512)",
+        "M(1024)",
+        "M(2048)",
+        "Граница"
+      ],
+      "rows": 5
+    },
+    "e2_table": {
+      "passed": true,
+      "issues": [],
+      "headers": [
+        "Реализация",
+        "α времени (loglog)",
+        "α времени (2 L)",
+        "α памяти (loglog)",
+        "α памяти (2 L)",
+        "время ok",
+        "память ok"
+      ],
+      "rows": 3
+    },
+    "e3_table": {
+      "passed": true,
+      "issues": [],
+      "headers": [
+        "seed",
+        "M(rope)",
+        "M(learned)",
+        "Δs"
+      ],
+      "rows": 4
+    },
+    "text": {
+      "passed": true,
+      "issues": []
+    },
+    "table_width": {
+      "passed": true,
+      "tables": [
+        {
+          "table": 0,
+          "twips": 9241,
+          "cm": 16.3
+        },
+        {
+          "table": 1,
+          "twips": 8333,
+          "cm": 14.7
+        },
+        {
+          "table": 2,
+          "twips": 8165,
+          "cm": 14.4
+        },
+        {
+          "table": 3,
+          "twips": 6747,
+          "cm": 11.9
+        },
+        {
+          "table": 4,
+          "twips": 6235,
+          "cm": 11.0
+        },
+        {
+          "table": 5,
+          "twips": 6803,
+          "cm": 12.0
+        },
+        {
+          "table": 6,
+          "twips": 9297,
+          "cm": 16.4
+        }
+      ]
+    },
+    "page_count": {
+      "passed": true,
+      "docx": 13,
+      "pdf": 13,
+      "docx_error": null,
+      "pdf_error": null
+    }
+  }
+}

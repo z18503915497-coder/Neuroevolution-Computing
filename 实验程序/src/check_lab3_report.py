@@ -78,10 +78,10 @@ def check_e2(document, e2):
     for backend, row in e2["backends"].items():
         expected = [
             backend,
+            f(row["time_alpha_loglog"], 3),
             f(row["time_alpha"], 3),
-            f(row["time_alpha_two_largest"], 3),
+            f(row["memory_alpha_loglog"], 3),
             f(row["memory_alpha"], 3),
-            f(row["memory_alpha_two_largest"], 3),
             str(row["time_ok"]),
             str(row["memory_ok"]),
         ]

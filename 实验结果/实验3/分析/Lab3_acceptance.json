@@ -1,0 +1,102 @@
+{
+  "stage": "Lab 3 acceptance matrix",
+  "generated_at": "2026-11-11T16:25:08+00:00",
+  "items": [
+    {
+      "id": "positions",
+      "requirement": "four position modes and P1/P2/P3 rules implemented",
+      "status": "pass",
+      "evidence": "src/models/sequence/positional.py, tests/test_lab3_sequence.py"
+    },
+    {
+      "id": "attention",
+      "requirement": "row sums 1 and forbidden weights 0",
+      "status": "pass",
+      "evidence": "tests/test_lab3_sequence.py::test_attention_rows_sum_to_one_and_forbidden_weights_are_zero"
+    },
+    {
+      "id": "permutation",
+      "requirement": "permutation equivariance without position or mask",
+      "status": "pass",
+      "evidence": "tests/test_lab3_sequence.py::test_no_position_permutation_equivariance"
+    },
+    {
+      "id": "sinusoidal",
+      "requirement": "sinusoidal formula beyond L0",
+      "status": "pass",
+      "evidence": "tests/test_lab3_sequence.py::test_sinusoidal_matches_formula_beyond_train_max"
+    },
+    {
+      "id": "rope",
+      "requirement": "RoPE shapes and relative dot product",
+      "status": "pass",
+      "evidence": "tests/test_lab3_sequence.py::test_rope_preserves_shapes_and_depends_on_position_difference"
+    },
+    {
+      "id": "p2",
+      "requirement": "P2 identity at L=Lmax",
+      "status": "pass",
+      "evidence": "tests/test_lab3_sequence.py::test_p2_identity_at_train_max"
+    },
+    {
+      "id": "generator",
+      "requirement": "generator reproducible; one query key; one needle marker; test length does not change train",
+      "status": "pass",
+      "evidence": "tests/test_lab3_sequence.py"
+    },
+    {
+      "id": "data_roles",
+      "requirement": "train/val/cal/test seeds, cal not read, >=200 test sequences per length",
+      "status": "pass",
+      "evidence": "dataset_manifest.json, src/data/synthetic_sequence.py"
+    },
+    {
+      "id": "e1",
+      "requirement": "four modes, exact steps, M(L), ER(L), P1 point, threshold and boundary",
+      "status": "pass_with_analysis",
+      "evidence": "E1_summary.json, E1_realism_check.json, E1_fixed_batch_probe.json"
+    },
+    {
+      "id": "e2",
+      "requirement": "at least five lengths, alpha slopes, implementation names",
+      "status": "pass",
+      "evidence": "E2_summary.json"
+    },
+    {
+      "id": "diagnostics",
+      "requirement": "per-head entropy, distance, target mass at L0 and 2L0",
+      "status": "pass",
+      "evidence": "E1 diagnostics in run directories"
+    },
+    {
+      "id": "e3",
+      "requirement": "preregistered three-seed comparison with PDF criterion",
+      "status": "pass",
+      "evidence": "E3_comparison.json, hypothesis.md"
+    },
+    {
+      "id": "qa",
+      "requirement": "Q1-Q5 answered with own numbers",
+      "status": "pass",
+      "evidence": "Q1_Q5_answers.json"
+    },
+    {
+      "id": "tests",
+      "requirement": "all mandatory tests and regression",
+      "status": "pass",
+      "evidence": "97 passed in 75.58s (0:01:15)"
+    }
+  ],
+  "limitations": [
+    "synthetic needle task only; no natural-text transfer",
+    "project generator and fixed L0 from profile; no official course data protocol",
+    "CPU-only experiment; memory proxy is the largest measured tensor, not GPU peak",
+    "E1/E2 single seed; E3 three seeds"
+  ],
+  "review_status": "pending_chatgpt_final_review",
+  "counts": {
+    "e1_modes": 4,
+    "test_lengths": 4
+  },
+  "passed": true
+}
