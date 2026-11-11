@@ -138,6 +138,26 @@ def test_generator_reproducibility_retrieval_and_needle():
 
 
 # ---------- Extra: test length does not change saved training sequences ----------
+def test_on_the_fly_manifest_does_not_require_saved_train_files(tmp_path):
+    manifest = prepare_dataset(
+        tmp_path / "data",
+        task="needle",
+        train_max=8,
+        base_seed=7,
+        train_seeds=[1],
+        save_train=False,
+        train_per_length=2,
+        val_count=4,
+        cal_count=2,
+        test_count=4,
+        test_lengths=[8, 16],
+    )
+    assert manifest["train_generation"] == "on_the_fly"
+    assert manifest["train_seeds"] == [1]
+    assert "train_s1" not in manifest["files"]
+    assert "val" in manifest["files"] and "test_8" in manifest["files"]
+
+
 def test_test_length_does_not_change_train_sequences(tmp_path):
     common = dict(task="needle", train_max=16, base_seed=999, train_seeds=[1], train_per_length=2, val_count=4, cal_count=2, test_count=4)
     first_dir = tmp_path / "first"

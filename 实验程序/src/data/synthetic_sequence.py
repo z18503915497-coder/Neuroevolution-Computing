@@ -205,6 +205,7 @@ def dataset_manifest(
     train_max: int,
     base_seed: int,
     train_seeds: list[int],
+    train_generation: str,
     train_per_length: int,
     val_count: int,
     cal_count: int,
@@ -217,6 +218,7 @@ def dataset_manifest(
         "train_max": int(train_max),
         "base_seed": int(base_seed),
         "train_seeds": [int(x) for x in train_seeds],
+        "train_generation": str(train_generation),
         "content_size": CONTENT_SIZE,
         "special_tokens": {
             "empty": EMPTY,
@@ -251,6 +253,7 @@ def prepare_dataset(
     train_max: int,
     base_seed: int,
     train_seeds: list[int] | None = None,
+    save_train: bool = True,
     train_per_length: int = 64,
     val_count: int = 512,
     cal_count: int = 256,
@@ -302,7 +305,8 @@ def prepare_dataset(
             "count": int(train_tokens.shape[0]),
             "seed": seed,
         }
-        files[f"train_s{seed}"] = save_sequence_dataset(data_root / f"train_s{seed}.pt", train_record)
+        if save_train:
+            files[f"train_s{seed}"] = save_sequence_dataset(data_root / f"train_s{seed}.pt", train_record)
 
     val = generate_sequences(task, train_max, val_count, role_seed(base_seed, "val", train_max))
     files["val"] = save_sequence_dataset(data_root / "val.pt", val)
@@ -319,6 +323,7 @@ def prepare_dataset(
         train_max=train_max,
         base_seed=base_seed,
         train_seeds=train_seeds,
+        train_generation="saved" if save_train else "on_the_fly",
         train_per_length=train_per_length,
         val_count=val_count,
         cal_count=cal_count,

@@ -151,9 +151,10 @@ def load_split(config: dict, name: str) -> dict:
 def build_data_info(config: dict, manifest: dict) -> dict:
     seed = int(config["experiment"]["seed"])
     train_key = f"train_s{seed}"
-    if train_key not in manifest["files"]:
+    generation = str(manifest.get("train_generation", "saved"))
+    train_meta = manifest["files"].get(train_key)
+    if generation == "saved" and train_meta is None:
         raise KeyError(f"dataset manifest has no {train_key}; available: {sorted(manifest['files'])}")
-    train_meta = manifest["files"][train_key]
     data_fingerprint = sha256_json(manifest)
     return {
         "dataset": f"lab3_{config['lab3']['task']}",
@@ -163,12 +164,14 @@ def build_data_info(config: dict, manifest: dict) -> dict:
         "train_max": int(config["lab3"]["train_max"]),
         "dataset_manifest": str(dataset_dir(config) / "dataset_manifest.json"),
         "dataset_manifest_fingerprint": sha256_json(manifest),
+        "train_generation": generation,
         "train_seed": seed,
-        "train_file": train_key,
-        "train_file_sha256": train_meta["sha256"],
-        "train_array_fingerprint": train_meta["fingerprint"],
+        "train_seeds": [int(x) for x in manifest.get("train_seeds", [])],
+        "train_file": train_key if train_meta is not None else None,
+        "train_file_sha256": train_meta["sha256"] if train_meta is not None else None,
+        "train_array_fingerprint": train_meta["fingerprint"] if train_meta is not None else None,
         "train_fraction": 1.0,
-        "train_subset_size": int(train_meta["tokens_shape"][0]),
+        "train_subset_size": int(train_meta["tokens_shape"][0]) if train_meta is not None else None,
         "test_lengths": [int(x) for x in manifest["test_lengths"]],
         "test_count_per_length": int(manifest["test_count"]),
         "cal_loaded": False,

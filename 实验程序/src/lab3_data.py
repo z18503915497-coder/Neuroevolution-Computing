@@ -30,6 +30,7 @@ def main() -> None:
         train_max=int(config["lab3"]["train_max"]),
         base_seed=int(config["profile"]["base_seed"]),
         train_seeds=[1, 2, 3],
+        save_train=False,
         train_per_length=64,
         val_count=512,
         cal_count=256,

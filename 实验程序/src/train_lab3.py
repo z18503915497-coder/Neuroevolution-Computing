@@ -12,6 +12,7 @@ import torch
 import torch.nn.functional as F
 
 from .config import config_hash, experiment_conditions_hash
+from .data.synthetic_sequence import generate_batch
 from .engine.checkpoint import load_checkpoint, save_checkpoint
 from .engine.manifest import (
     build_exp_id,
@@ -77,15 +78,11 @@ def main() -> None:
     device = torch.device(config["experiment"].get("device", "cpu"))
 
     manifest = load_dataset_manifest(config)
-    train_name = f"train_s{seed}"
-    train = load_split(config, train_name)
     val = load_split(config, "val")
-    tokens = train["tokens"]
-    targets = train["targets"]
-    lengths = train["lengths"]
-    by_length = _indices_by_length(lengths)
-    length_values = sorted(by_length)
     batch_size = int(config["train"]["batch_size"])
+    task = str(config["lab3"]["task"])
+    train_max = int(config["lab3"]["train_max"])
+    train_min = max(2, train_max // 2)
     steps_target = int(config["train"]["steps"])
     eval_batch_size = int(config["train"].get("eval_batch_size", 32))
 
@@ -167,7 +164,8 @@ def main() -> None:
         "weight_decay": float(config["optimizer"].get("weight_decay", 0.01)),
         "start_step": start_step,
         "resume_from": resume_from,
-        "train_file": train_name,
+        "train_generation": data_info["train_generation"],
+        "train_seed": seed,
     }
     write_manifest(run_dir, manifest_record)
     write_environment(run_dir, device)
@@ -188,13 +186,11 @@ def main() -> None:
     interval_count = 0
     last_metrics = None
     for step in range(start_step, stop_at):
-        length = length_values[int(torch.randint(0, len(length_values), (1,), generator=data_generator).item())]
-        pool = by_length[length]
-        take = min(batch_size, len(pool))
-        order = torch.randperm(len(pool), generator=data_generator)[:take]
-        batch_indices = pool[order]
-        x = tokens[batch_indices, :length].to(device)
-        y = targets[batch_indices, :length].to(device)
+        length = int(torch.randint(train_min, train_max + 1, (1,), generator=data_generator).item())
+        batch = generate_batch(task, batch_size, length, data_generator)
+        length = int(batch.length)
+        x = batch.tokens.to(device)
+        y = batch.targets.to(device)
         optimizer.zero_grad(set_to_none=True)
         logits = model(x)
         flat_logits = logits.reshape(-1, logits.shape[-1])
