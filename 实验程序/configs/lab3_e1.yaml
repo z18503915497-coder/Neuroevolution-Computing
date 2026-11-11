@@ -29,7 +29,8 @@ optimizer:
   weight_decay: 0.01
 
 scheduler:
-  name: constant
+  name: warmup_constant
+  warmup_steps: 100
 
 train:
   steps: 2000

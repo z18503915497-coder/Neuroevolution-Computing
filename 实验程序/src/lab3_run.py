@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import subprocess
 import sys
 import time
@@ -130,17 +131,21 @@ def phase_lr() -> dict:
     candidates = []
     selected_lr = None
     for lr in LR_GRID:
-        record = _run_training(
-            f"lr_sinusoidal_{lr:g}",
-            [
-                "experiment.name=lab3_lr_selection",
-                "experiment.seed=1",
-                "model.position_mode=sinusoidal",
-                f"optimizer.lr={lr:g}",
-                "train.steps=2000",
-                f"experiment.output_root={OUTPUT_ROOT}",
-            ],
-        )
+        try:
+            record = _run_training(
+                f"lr_sinusoidal_{lr:g}",
+                [
+                    "experiment.name=lab3_lr_selection",
+                    "experiment.seed=1",
+                    "model.position_mode=sinusoidal",
+                    f"optimizer.lr={lr:g}",
+                    "train.steps=2000",
+                    f"experiment.output_root={OUTPUT_ROOT}",
+                ],
+            )
+        except Exception as error:  # noqa: BLE001
+            candidates.append({"lr": float(lr), "status": "failed", "error": str(error)})
+            continue
         summary = record["summary"]
         candidates.append(
             {
@@ -154,7 +159,15 @@ def phase_lr() -> dict:
                 "git": summary["git"],
             }
         )
-    eligible = [item for item in candidates if item["status"] == "completed"]
+    eligible = [
+        item
+        for item in candidates
+        if item["status"] == "completed"
+        and math.isfinite(float(item["final_val_accuracy"]))
+        and math.isfinite(float(item["final_val_loss"]))
+    ]
+    if not eligible:
+        raise RuntimeError(f"all LR candidates failed or are non-finite: {candidates}")
     best = sorted(eligible, key=lambda item: (-item["final_val_accuracy"], item["final_val_loss"], item["lr"]))[0]
     selected_lr = float(best["lr"])
     record = {

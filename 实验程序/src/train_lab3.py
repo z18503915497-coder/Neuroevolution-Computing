@@ -97,7 +97,29 @@ def main() -> None:
         lr=float(config["optimizer"]["lr"]),
         weight_decay=float(config["optimizer"].get("weight_decay", 0.01)),
     )
-    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda _step: 1.0)
+    scheduler_name = str(config.get("scheduler", {}).get("name", "constant")).lower()
+    if scheduler_name in {"warmup_constant", "constant_warmup"}:
+        warmup_steps = max(1, int(config.get("scheduler", {}).get("warmup_steps", 100)))
+
+        def lr_lambda(step: int) -> float:
+            if step < warmup_steps:
+                return (step + 1) / warmup_steps
+            return 1.0
+
+        scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+    elif scheduler_name == "cosine":
+        warmup_fraction = float(config.get("scheduler", {}).get("warmup_fraction", 0.05))
+
+        def lr_lambda(step: int) -> float:
+            warmup = max(1, int(warmup_fraction * steps_target))
+            if step < warmup:
+                return (step + 1) / warmup
+            progress = (step - warmup) / max(1, steps_target - warmup)
+            return 0.5 * (1.0 + math.cos(math.pi * progress))
+
+        scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lr_lambda)
+    else:
+        scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, lambda _step: 1.0)
 
     start_step = 0
     data_generator = torch.Generator()
@@ -184,6 +206,8 @@ def main() -> None:
         scheduler.step()
         step_number = step + 1
         loss_value = float(loss.item())
+        if not math.isfinite(loss_value):
+            raise RuntimeError(f"non-finite training loss at step {step_number}")
         correct = int((flat_logits[mask].argmax(-1) == flat_targets[mask]).sum().item())
         count = int(mask.sum().item())
         running_loss += loss_value * count
