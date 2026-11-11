@@ -19,13 +19,13 @@ model:
   depth: null  # profile.lab3_depth
   mlp_ratio: 2
   max_len: null  # profile.lab3_train_max
-  position_mode: sinusoidal  # placeholder; the E3 driver overrides A/B and fills the config
+  position_mode: rope  # A; the E3 driver overrides A/B per run
   position_rule: P2
   attention_backend: math
 
 optimizer:
   name: adamw
-  lr: 0.001  # frozen after the E1 LR selection
+  lr: 0.003  # frozen after the E1 LR selection
   weight_decay: 0.01
 
 scheduler:
@@ -33,7 +33,7 @@ scheduler:
   warmup_steps: 100
 
 train:
-  steps: 2000  # frozen after the E1 step-count selection
+  steps: 8000  # frozen after the E1 step-count selection
   batch_size: 32
   eval_batch_size: 32
   log_every_steps: 100
@@ -43,9 +43,9 @@ train:
 lab3:
   task: null  # profile.lab3_task
   train_max: null  # profile.lab3_train_max
-  main_length: null  # filled after E1; must be > train_max
-  position_a: null  # filled after E1
-  position_b: null  # filled after E1
+  main_length: 1024  # L* = 4*L0, frozen after E1/E2
+  position_a: rope  # frozen after E1/E2
+  position_b: learned  # frozen after E1/E2
   test_lengths: [256, 512, 1024, 2048]
 
 profile:

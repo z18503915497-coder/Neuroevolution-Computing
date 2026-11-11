@@ -1,0 +1,176 @@
+{
+  "stage": "Lab 3 fixed-batch overfit probe",
+  "note": "same architecture, optimizer and LR as E1; one fixed batch repeated",
+  "task": "needle",
+  "train_max": 256,
+  "batch_size": 32,
+  "steps": 1000,
+  "position_mode": "sinusoidal",
+  "lr": 0.003,
+  "uniform_loss": 4.1588830833596715,
+  "history": [
+    {
+      "step": 1,
+      "loss": 4.344912528991699,
+      "accuracy": 0.0,
+      "unique_predicted_classes": 1,
+      "top_predicted_class_share": 1.0
+    },
+    {
+      "step": 50,
+      "loss": 0.07278680801391602,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 100,
+      "loss": 0.003651631297543645,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 150,
+      "loss": 0.0020545574370771646,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 200,
+      "loss": 0.001432955963537097,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 250,
+      "loss": 0.001074381871148944,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 300,
+      "loss": 0.0008435519994236529,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 350,
+      "loss": 0.000684459984768182,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 400,
+      "loss": 0.0005694276187568903,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 450,
+      "loss": 0.0004830632242374122,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 500,
+      "loss": 0.00041635226807557046,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 550,
+      "loss": 0.00036357896169647574,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 600,
+      "loss": 0.0003209656570106745,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 650,
+      "loss": 0.0002859813394024968,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 700,
+      "loss": 0.0002568765194155276,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 750,
+      "loss": 0.0002323330845683813,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 800,
+      "loss": 0.0002114464878104627,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 850,
+      "loss": 0.00019345713371876627,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 900,
+      "loss": 0.00017784375813789666,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 950,
+      "loss": 0.0001641967101022601,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    },
+    {
+      "step": 1000,
+      "loss": 0.00015216601605061442,
+      "accuracy": 1.0,
+      "unique_predicted_classes": 23,
+      "top_predicted_class_share": 0.09375
+    }
+  ],
+  "final": {
+    "step": 1000,
+    "loss": 0.00015216601605061442,
+    "accuracy": 1.0,
+    "unique_predicted_classes": 23,
+    "top_predicted_class_share": 0.09375
+  },
+  "elapsed_sec": 391.50306469999487,
+  "git": {
+    "commit": "1f26b507d258a4309b162fb9d7e128fc85782e3b",
+    "dirty": true,
+    "status": "?? 实验程序/src/lab3_e1_realism_check.py\n?? 实验程序/src/lab3_fixed_batch_probe.py",
+    "diff": "",
+    "code_fingerprint": "b4a9e44551f5213ce75cd274c7916df5b660317b83177fc9b671bd11279b751c",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  }
+}

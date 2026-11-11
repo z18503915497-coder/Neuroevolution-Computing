@@ -1,0 +1,21 @@
+{
+  "evaluations": {
+    "none": {
+      "run_id": "e062244a6fdee48925f2a2223ddf6d20b4830b904a1c65a5829f30450d6fc851_20261111T074728Z_fbc0277a",
+      "run_dir": "实验结果/实验3/e062244a6fdee48925f2a2223ddf6d20b4830b904a1c65a5829f30450d6fc851_20261111T074728Z_fbc0277a"
+    },
+    "learned": {
+      "run_id": "d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae",
+      "run_dir": "实验结果/实验3/d67554f0c1bfb9f5af9b9f3276ea0372516c67c2b26db1ab0cfe705154f203f8_20261111T080501Z_a07039ae"
+    },
+    "sinusoidal": {
+      "run_id": "32f8b7e3bd2ab5d044bd5f3942abe07dd4a856394168344834882cea30f11328_20261111T082815Z_a0ae8b3c",
+      "run_dir": "实验结果/实验3/32f8b7e3bd2ab5d044bd5f3942abe07dd4a856394168344834882cea30f11328_20261111T082815Z_a0ae8b3c"
+    },
+    "rope": {
+      "run_id": "9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1",
+      "run_dir": "实验结果/实验3/9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1"
+    }
+  },
+  "diagnostic_mode": "rope"
+}

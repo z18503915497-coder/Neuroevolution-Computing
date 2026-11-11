@@ -1,0 +1,58 @@
+{
+  "stage": "Lab 3 LR selection on sinusoidal encoding (val at L0, lengths > L0 not used)",
+  "rule": "highest final val accuracy; ties -> lower val loss; then smaller LR",
+  "grid": [
+    0.0003,
+    0.001,
+    0.003
+  ],
+  "candidates": [
+    {
+      "lr": 0.0003,
+      "run_id": "fde89072f4296b3009a1454ef3913667e8d630bc406f1fb05fceef0c7b500236_20261111T061511Z_2cd90347",
+      "run_dir": "实验结果/实验3/fde89072f4296b3009a1454ef3913667e8d630bc406f1fb05fceef0c7b500236_20261111T061511Z_2cd90347",
+      "status": "completed",
+      "final_val_accuracy": 0.02734375,
+      "final_val_loss": 4.166565269231796,
+      "train_time_sec": 494.06223159999354,
+      "git": {
+        "commit": "1f26b507d258a4309b162fb9d7e128fc85782e3b",
+        "dirty": false,
+        "code_fingerprint": "3e55b11db68a963f1482c13ecf94eaeb58fb8499121a10d728fcf8f513443836"
+      }
+    },
+    {
+      "lr": 0.001,
+      "run_id": "782c9975a07d1d6fb5ff027e21b4ffb0a990b4cc108052c2a9b1ed837d4b9875_20261111T062330Z_1f369937",
+      "run_dir": "实验结果/实验3/782c9975a07d1d6fb5ff027e21b4ffb0a990b4cc108052c2a9b1ed837d4b9875_20261111T062330Z_1f369937",
+      "status": "completed",
+      "final_val_accuracy": 0.02734375,
+      "final_val_loss": 4.169683456420898,
+      "train_time_sec": 426.9114253000007,
+      "git": {
+        "commit": "1f26b507d258a4309b162fb9d7e128fc85782e3b",
+        "dirty": false,
+        "code_fingerprint": "3e55b11db68a963f1482c13ecf94eaeb58fb8499121a10d728fcf8f513443836"
+      }
+    },
+    {
+      "lr": 0.003,
+      "run_id": "8fd5e56c13e8c7c26922a96033cdeeb10f7a85987420c098865980f769963ca4_20261111T063042Z_35360983",
+      "run_dir": "实验结果/实验3/8fd5e56c13e8c7c26922a96033cdeeb10f7a85987420c098865980f769963ca4_20261111T063042Z_35360983",
+      "status": "completed",
+      "final_val_accuracy": 0.02734375,
+      "final_val_loss": 4.15857395529747,
+      "train_time_sec": 429.3332697000005,
+      "git": {
+        "commit": "1f26b507d258a4309b162fb9d7e128fc85782e3b",
+        "dirty": false,
+        "code_fingerprint": "3e55b11db68a963f1482c13ecf94eaeb58fb8499121a10d728fcf8f513443836"
+      }
+    }
+  ],
+  "selected": {
+    "lr": 0.003,
+    "run_id": "8fd5e56c13e8c7c26922a96033cdeeb10f7a85987420c098865980f769963ca4_20261111T063042Z_35360983",
+    "final_val_accuracy": 0.02734375
+  }
+}
