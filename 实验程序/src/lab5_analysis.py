@@ -58,7 +58,7 @@ def answer_q2(e1: dict, extras: dict) -> dict:
     base = e1["gcn"]["summary"]["data"]["base_stats"]
     q2 = extras["Q2_gcn_add"]
     stats = q2["summary"]["graph"]["stats"]
-    info = q2["summary"]["graph"]["info"]
+    info = q2["summary"]["graph"]
     m = float(base["num_edges"])
     k = float(info["num_edges_added"])
     h_edge = float(base["h_edge"])

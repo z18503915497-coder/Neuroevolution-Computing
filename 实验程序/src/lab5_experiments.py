@@ -279,7 +279,7 @@ def phase_e1(plan: str, force: bool = False) -> dict:
                 "test_accuracy": row["summary"]["final_test"]["accuracy"],
                 "best_val_accuracy": row["summary"]["best_val_accuracy"],
                 "isolated_total": row["summary"]["graph"]["stats"]["num_isolated"],
-                "isolated_expected": row["summary"]["graph"]["info"].get("expected_isolated"),
+                "isolated_expected": row["summary"]["graph"].get("expected_isolated"),
                 "h_edge": row["summary"]["graph"]["stats"]["h_edge"],
                 "num_edges": row["summary"]["graph"]["stats"]["num_edges"],
             }
@@ -344,7 +344,7 @@ def phase_e2(plan: str, force: bool = False) -> dict:
                 "gcn_null": {"run_id": gcn_null["run_id"], "test_accuracy": gcn_null["final_test"]["accuracy"], "val_accuracy": gcn_null["best_val_accuracy"]},
                 "mlp": {"run_id": mlp["run_id"], "test_accuracy": mlp["final_test"]["accuracy"], "val_accuracy": mlp["best_val_accuracy"]},
                 "null_stats": gcn_null["graph"]["stats"],
-                "null_info": gcn_null["graph"]["info"],
+                "null_info": gcn_null["graph"],
                 "delta": _difference(gcn_g["final_test"]["accuracy"], gcn_null["final_test"]["accuracy"]),
             }
         )
@@ -383,7 +383,7 @@ def phase_e2(plan: str, force: bool = False) -> dict:
             "run_id": erdos["run_id"],
             "test_accuracy": erdos["final_test"]["accuracy"],
             "stats": erdos["graph"]["stats"],
-            "info": erdos["graph"]["info"],
+            "info": erdos["graph"],
         },
     }
     save_json(ANALYSIS / "E2_null_model.json", result)

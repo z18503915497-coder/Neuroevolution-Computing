@@ -68,7 +68,7 @@ GCN на исходном графе G должен быть точнее GCN н
 ## Ссылка на формулы
 
 Δ_s и s_Δ — формула (5.13); h_E, h_0, h_deg — формулы (5.7)–(5.8); перемешивание —
-(5.11); GCN — (5.4). Контекст E1: Gtop(GCN) = {e1['Gtop_gcn']}, Gtop({e1['second']['model']}) = {e1['Gtop_second']}.
+(5.11); GCN — (5.4). Контекст E1: Gtop(GCN) = {e1['Gtop_gcn']:+.4f}, Gtop({e1['second']['model']}) = {e1['Gtop_second']:+.4f}.
 """
 
 
