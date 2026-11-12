@@ -49,6 +49,6 @@
 - figures: pass（实验报告/实验4/figures）
 - visual: pass（Lab4_report_check.json）
 - consistency: pass（Lab4_consistency_check.json）
-- tests: pass（105 passed in 57.89s）
+- tests: pass（106 passed in 57.72s）
 
 - 限制：CIFAR-10、CPU 紧凑协议、E1/E2 单 seed、E3 三个标签子集但仅一个 SimCLR 编码器；课程数据协议缺失，Q2 使用自建 hue 控制集。

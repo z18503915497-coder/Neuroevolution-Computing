@@ -78,7 +78,7 @@
       "id": "tests",
       "requirement": "all mandatory tests and regression",
       "status": "pass",
-      "evidence": "105 passed in 57.89s"
+      "evidence": "106 passed in 57.72s"
     }
   ],
   "limitations": [
