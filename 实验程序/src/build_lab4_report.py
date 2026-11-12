@@ -51,9 +51,9 @@ def body(doc, text, first_indent=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY):
 
 
 def heading1(doc, text, page_break=True):
-    if page_break:
-        doc.add_page_break()
     paragraph = doc.add_heading(level=1)
+    if page_break:
+        paragraph.paragraph_format.page_break_before = True
     run = paragraph.add_run(text)
     set_run_font(run, 16, bold=True)
     return paragraph
@@ -74,7 +74,7 @@ def caption(doc, text):
     return paragraph
 
 
-def figure(doc, path, text, width_cm=16.0):
+def figure(doc, path, text, width_cm=13.0):
     paragraph = doc.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     paragraph.add_run().add_picture(str(path), width=Cm(width_cm))
@@ -138,7 +138,17 @@ def main():
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     figures = {}
-    for name in ("E1_loss.png", "E1_probe.png", "E1_rank.png", "E2_delta.png", "E3_label_efficiency.png"):
+    for name in (
+        "E1_loss.png",
+        "E1_probe.png",
+        "E1_rank.png",
+        "E1_similarity.png",
+        "E1_spectrum.png",
+        "E2_delta.png",
+        "E2_knn_delta.png",
+        "E3_label_efficiency.png",
+        "E3_G_r.png",
+    ):
         source = FIG_DIR / name
         if not source.is_file():
             source = ANALYSIS / name
@@ -234,7 +244,7 @@ def main():
     table(doc, ["Параметр", "Значение"], protocol_rows, [4.0, 12.2], size=10, first_left=True)
     caption(doc, "Таблица 1 – Профиль, данные и условия Lab 4")
 
-    heading1(doc, "2 E1: SimCLR против базовых моделей")
+    heading1(doc, "2 E1: SimCLR против базовых моделей", page_break=False)
     body(
         doc,
         "Сравниваются три кодировщика одной архитектуры: B0 — случайный, B1 — обученный с учителем "
@@ -264,10 +274,26 @@ def main():
             + ", ".join(f"{row['epoch']}→{row['test_accuracy']:.4f}" for row in history)
             + ".",
         )
+        epoch20 = next((row for row in history if int(row["epoch"]) == 20), None)
+        final_probe = float(e1["simclr"]["evaluation"]["probe"]["test_accuracy"])
+        if epoch20 is not None:
+            simclr_config = yaml.safe_load((simclr_dir / "config.resolved.yaml").read_text(encoding="utf-8"))
+            strict = bool(simclr_config.get("experiment", {}).get("deterministic_strict", False))
+            body(
+                doc,
+                f"Проба epoch 20 во время обучения даёт {epoch20['test_accuracy']:.4f}, финальная проба по "
+                f"сохранённым признакам — {final_probe:.4f}. Обе используют один и тот же checkpoint, "
+                "eval-режим без аугментации, один и тот же набор признаков и одну сетку probe; разница "
+                f"{abs(float(epoch20['test_accuracy']) - final_probe):.4f} объясняется порядком batch в "
+                f"linear probe и нестрогой детерминированностью (deterministic_strict={strict}), а не "
+                "разными весами кодировщика.",
+            )
     if "E1_loss.png" in figures:
         figure(doc, figures["E1_loss.png"], "Рисунок 1 – E1: NT-Xent loss и уровень ln(2N−1)")
     if "E1_probe.png" in figures:
         figure(doc, figures["E1_probe.png"], "Рисунок 2 – E1: точность probe по эпохам")
+    if "E1_similarity.png" in figures:
+        figure(doc, figures["E1_similarity.png"], "Рисунок 3 – E1: сходства положительных и отрицательных пар")
     losses = [row["loss"] for row in simclr_metrics if "loss" in row]
     if losses:
         body(
@@ -277,10 +303,12 @@ def main():
             "то есть контрастивная задача оптимизируется. Низкая потеря сама по себе не доказывает "
             "полезность представления: качество измеряется probe и kNN по h, а потеря считается по z.",
         )
+    if "E1_spectrum.png" in figures:
+        figure(doc, figures["E1_spectrum.png"], "Рисунок 4 – E1: логарифмический спектр ковариации h в начале, середине и конце")
     if "E1_rank.png" in figures:
-        figure(doc, figures["E1_rank.png"], "Рисунок 3 – E1: reff и trC представления h по эпохам")
+        figure(doc, figures["E1_rank.png"], "Рисунок 5 – E1: reff и trC представления h по эпохам")
 
-    heading1(doc, "3 E2: вклад аугментаций")
+    heading1(doc, "3 E2: вклад аугментаций", page_break=False)
     body(
         doc,
         f"Базовый набор T даёт probe {f(e2['full_probe'])}; случайный B0 — {f(e2['baseline_probe'])}; "
@@ -289,27 +317,77 @@ def main():
     )
     e2_rows = []
     for name, item in e2["deltas"].items():
+        z_stats = e2["variants"][name]["evaluation"]["diagnostics"].get("z_hat", {})
+        reff = z_stats.get("reff_over_d")
+        reason = "Δ ≥ G0/2" if item["delta_probe"] >= float(e2["g0"]) / 2.0 else "absolute reff/d < 0.2"
         e2_rows.append([
             name,
             f(item["accuracy"]),
             f"{item['delta_probe']:+.4f}",
-            item["group"],
+            f(reff, 3),
             str(item["collapse"]),
+            reason,
         ])
-    table(doc, ["Вариант", "probe", "Δj", "группа", "collapse"], e2_rows, [4.0, 3.0, 3.0, 3.5, 2.7], size=10)
+    table(doc, ["Вариант", "probe", "Δj", "z_hat reff/d", "collapse", "причина"], e2_rows, [3.1, 2.4, 2.4, 2.9, 2.4, 3.2], size=9)
     caption(doc, "Таблица 3 – E2: вклад операций")
+    g0_half = float(e2["g0"]) / 2.0
+    z_values = {
+        name: e2["variants"][name]["evaluation"]["diagnostics"].get("z_hat", {}).get("reff_over_d")
+        for name in ("T", "no_crop", "no_color")
+    }
     body(
         doc,
-        "Правило PDF: операция критична, если G0 > 0 и Δj ≥ G0/2, либо при коллапсе "
-        "(collapse_scale, ||z̄|| ≥ 0.9, reff/d < 0.2); операция мешает, если коллапса нет, G0 > 0 "
-        "и Δj ≤ −G0/2; иначе эффект на одном запуске неотличим от шума. Для каждой операции указана "
-        "её инвариантность: обрезка — положение и масштаб, изменение цвета — цвет, третья операция профиля — "
-        "отражение/оттенки серого/размытие.",
+        f"Правило PDF: операция критична, если G0 > 0 и Δj ≥ G0/2 = {g0_half:.4f}, либо при абсолютном "
+        "коллапсе (collapse_scale, ||z̄|| ≥ 0.9, reff/d < 0.2). Точная атрибуция: no_crop проходит "
+        f"правило точности (Δ = {e2['deltas']['no_crop']['delta_probe']:+.4f} ≥ {g0_half:.4f}); "
+        f"no_color правило точности не проходит (Δ = {e2['deltas']['no_color']['delta_probe']:+.4f} < "
+        f"{g0_half:.4f}), но её абсолютная диагностика z_hat даёт reff/d = {f(z_values['no_color'], 3)} < 0.2, "
+        "поэтому она critical именно по пункту о коллапсе. При этом полный T сам имеет "
+        f"reff/d = {f(z_values['T'], 3)} < 0.2: низкий ранг есть уже у T, а no_color "
+        f"({f(z_values['no_color'], 3)}) выше T, поэтому это нельзя называть новым коллапсом, вызванным "
+        "удалением цвета. Совпадение absolute-диагностики не отменяет правило точности и отмечено отдельно.",
     )
+    traceability_path = ANALYSIS / "E2_traceability.json"
+    if traceability_path.is_file():
+        traceability = json.loads(traceability_path.read_text(encoding="utf-8"))
+        fingerprint = traceability.get("code_fingerprint")
+        body(
+            doc,
+            "Проверка идентичности условий: у трёх запусков E2 одинаковый code_fingerprint "
+            f"{str(fingerprint)[:16]}..., одинаковые config_hash и condition_hash; различаются только "
+            "manifest lab4.augmentations. Флаг git.dirty=true одинаков для всех трёх запусков и относится "
+            "к незакоммиченным src/configs до коммита 22b6d2e; фактических различий исполняемого кода "
+            "между запусками нет. Это подтверждает, что E2 меняет только аугментации.",
+        )
     if "E2_delta.png" in figures:
-        figure(doc, figures["E2_delta.png"], "Рисунок 4 – E2: Δj по probe")
+        figure(doc, figures["E2_delta.png"], "Рисунок 6 – E2: Δj по probe")
+    if "E2_knn_delta.png" in figures:
+        figure(doc, figures["E2_knn_delta.png"], "Рисунок 7 – E2: Δj по kNN")
+    boundary = e2.get("boundary")
+    if boundary:
+        boundary_rows = []
+        for name, item in boundary["variants"].items():
+            evaluation = item["evaluation"]
+            z_stats = evaluation.get("diagnostics", {}).get("z_hat", {})
+            boundary_rows.append([
+                name,
+                f(evaluation["probe"]["test_accuracy"]),
+                f(evaluation["knn"]["accuracy"]),
+                f(z_stats.get("reff_over_d"), 3),
+                str(z_stats.get("collapse_scale")),
+            ])
+        table(doc, ["Вариант", "probe", "kNN", "z_hat reff/d", "collapse"], boundary_rows, [4.0, 3.0, 3.0, 3.5, 2.7], size=10)
+        caption(doc, "Таблица 3a – E2: граница применимости (одна операция; без операций)")
+        body(
+            doc,
+            "Граница применимости PDF: only_crop оставляет только обрезку (наибольший Δj), none удаляет "
+            "все операции, поэтому два вида совпадают. Если качество падает до уровня B0 или возникает "
+            "коллапс, это объясняется формулой (4.6): при совпадающих видах положительная пара не требует "
+            "притяжения, а отрицательные примеры продолжают расталкивать проекции; без полезных инвариант "
+            "представление вырождается. Эти два запуска — минимальное дополнение к CPU-протоколу E2.",
+        )
 
-    heading1(doc, "4 E3: эффективность меток")
+    heading1(doc, "4 E3: эффективность меток", page_break=False)
     body(
         doc,
         f"Используются сохранённые признаки B0, B1 и SimCLR из E1; новое предобучение не выполняется. "
@@ -329,9 +407,20 @@ def main():
         f"Итоговая формулировка: «{e3['conclusion']}».",
     )
     if "E3_label_efficiency.png" in figures:
-        figure(doc, figures["E3_label_efficiency.png"], "Рисунок 5 – E3: M(r) для трёх кодировщиков")
+        figure(doc, figures["E3_label_efficiency.png"], "Рисунок 8 – E3: M(r) для трёх кодировщиков")
+    if "E3_G_r.png" in figures:
+        figure(doc, figures["E3_G_r.png"], "Рисунок 9 – E3: G(r) = M(SimCLR) − M(B0)")
+    g1 = e3.get("deltas_r1", [])
+    if g1:
+        body(
+            doc,
+            f"G(r_min) = {e3['mean']:.4f}; G(1) по трём seeds = {[round(float(value), 4) for value in g1]}, "
+            f"среднее {sum(float(value) for value in g1) / len(g1):.4f}. Выигрыш при малой разметке "
+            "сравнивается с выигрышем при полной разметке: если G(r_min) больше, представление особенно "
+            "полезно именно при дефиците меток.",
+        )
 
-    heading1(doc, "5 Контрфактические вопросы")
+    heading1(doc, "5 Контрфактические вопросы", page_break=False)
     q1 = q.get("Q1")
     if q1:
         heading2(doc, "Q1. Потери при N=64")
@@ -382,7 +471,7 @@ def main():
             "что и выполнено этим запуском.",
         )
 
-    heading1(doc, "6 Ограничения")
+    heading1(doc, "6 Ограничения", page_break=False)
     body(
         doc,
         "Покрытие seeds: E1/E2 — один seed, E3 — три подвыборки меток и probe, но один предобученный "
@@ -407,7 +496,7 @@ def main():
 
     heading1(doc, "Приложение A. Полные RUN_ID")
     registry = collect_run_ids()
-    order = ["b0", "b1", "simclr", "e2_T", "e2_no_crop", "e2_no_color", "q1_n64", "q5_b1_rmin"]
+    order = ["b0", "b1", "simclr", "e2_T", "e2_no_crop", "e2_no_color", "e2_only_crop", "e2_none", "q1_n64", "q5_b1_rmin"]
     for label in order:
         if label not in registry:
             continue

@@ -1,6 +1,6 @@
 {
   "stage": "Lab 4 acceptance matrix",
-  "generated_at": "2026-11-12T03:14:26+00:00",
+  "generated_at": "2026-11-12T06:20:27+00:00",
   "items": [
     {
       "id": "views",
@@ -57,10 +57,22 @@
       "evidence": "Q1-Q5 JSON files"
     },
     {
+      "id": "figures",
+      "requirement": "E1 similarity/spectrum, E2 probe/kNN, E3 M(r)/G(r) figures",
+      "status": "pass",
+      "evidence": "实验报告/实验4/figures"
+    },
+    {
+      "id": "visual",
+      "requirement": "no blank pages; DOCX and PDF page counts match; report checks pass",
+      "status": "pass",
+      "evidence": "Lab4_report_check.json"
+    },
+    {
       "id": "tests",
       "requirement": "all mandatory tests and regression",
       "status": "pass",
-      "evidence": "105 passed in 58.92s"
+      "evidence": "105 passed in 80.04s (0:01:20)"
     }
   ],
   "limitations": [

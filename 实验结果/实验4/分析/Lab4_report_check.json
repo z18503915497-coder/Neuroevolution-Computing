@@ -1,6 +1,6 @@
 {
   "stage": "Lab 4 report verification",
-  "generated_at": "2026-11-12T03:18:33+00:00",
+  "generated_at": "2026-11-12T06:11:47+00:00",
   "docx": "实验报告\\实验4\\实验4_正式报告.docx",
   "pdf": "实验报告\\实验4\\实验4_正式报告.pdf",
   "page_count_docx": 10,
@@ -37,8 +37,8 @@
         },
         {
           "table": 2,
-          "twips": 9185,
-          "cm": 16.2
+          "twips": 9298,
+          "cm": 16.4
         },
         {
           "table": 3,

@@ -13,14 +13,14 @@
     "stage": "Lab 4 Q2 hue control set",
     "note": "course data protocol is absent; the control set is built by mapping CIFAR-10 test images to 10 hue bins",
     "count": 10000,
-    "t_accuracy": 0.4428927680798005,
-    "no_color_accuracy": 0.7556109725685786,
+    "t_accuracy": 0.43840399002493763,
+    "no_color_accuracy": 0.715211970074813,
     "results": {
       "T": {
         "run_dir": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T214051Z_9ca394a0",
         "probe": {
-          "test_accuracy": 0.4428927680798005,
-          "val_accuracy": 0.428,
+          "test_accuracy": 0.43840399002493763,
+          "val_accuracy": 0.4335,
           "weight_decay": 0.01,
           "epochs": 100,
           "lr": 0.1,
@@ -32,8 +32,8 @@
       "no_color": {
         "run_dir": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T233801Z_ea023130",
         "probe": {
-          "test_accuracy": 0.7556109725685786,
-          "val_accuracy": 0.7485,
+          "test_accuracy": 0.715211970074813,
+          "val_accuracy": 0.7185,
           "weight_decay": 0.001,
           "epochs": 100,
           "lr": 0.1,
@@ -87,13 +87,13 @@
   },
   "Q4": {
     "stage": "Lab 4 Q4 probe on h vs z_hat",
-    "h_accuracy": 0.4557,
-    "z_accuracy": 0.3047,
+    "h_accuracy": 0.4984,
+    "z_accuracy": 0.3358,
     "results": {
       "h": {
-        "test_accuracy": 0.4557,
-        "val_accuracy": 0.4646,
-        "weight_decay": 0.01,
+        "test_accuracy": 0.4984,
+        "val_accuracy": 0.512,
+        "weight_decay": 0.001,
         "epochs": 100,
         "lr": 0.1,
         "batch_size": 512,
@@ -101,8 +101,8 @@
         "feature_dim": 256
       },
       "z": {
-        "test_accuracy": 0.3047,
-        "val_accuracy": 0.3182,
+        "test_accuracy": 0.3358,
+        "val_accuracy": 0.3368,
         "weight_decay": 0.0001,
         "epochs": 100,
         "lr": 0.1,

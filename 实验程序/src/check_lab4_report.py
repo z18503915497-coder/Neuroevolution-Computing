@@ -54,7 +54,10 @@ def check_e2(document, e2):
         return {"passed": False, "reason": "E2 table not found"}
     issues = []
     for index, (name, item) in enumerate(e2["deltas"].items(), 1):
-        expected = [name, f(item["accuracy"]), f"{item['delta_probe']:+.4f}", item["group"], str(item["collapse"])]
+        z_stats = e2["variants"][name]["evaluation"]["diagnostics"].get("z_hat", {})
+        z_value = z_stats.get("reff_over_d")
+        reason = "Δ ≥ G0/2" if item["delta_probe"] >= float(e2["g0"]) / 2.0 else "absolute reff/d < 0.2"
+        expected = [name, f(item["accuracy"]), f"{item['delta_probe']:+.4f}", f(z_value, 3), str(item["collapse"]), reason]
         actual = [cell.text.strip() for cell in table.rows[index].cells]
         if actual != expected:
             issues.append(f"{name}: {actual} != {expected}")

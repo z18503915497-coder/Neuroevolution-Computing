@@ -1,12 +1,12 @@
 {
   "stage": "Lab 4 Q4 probe on h vs z_hat",
-  "h_accuracy": 0.4557,
-  "z_accuracy": 0.3047,
+  "h_accuracy": 0.4984,
+  "z_accuracy": 0.3358,
   "results": {
     "h": {
-      "test_accuracy": 0.4557,
-      "val_accuracy": 0.4646,
-      "weight_decay": 0.01,
+      "test_accuracy": 0.4984,
+      "val_accuracy": 0.512,
+      "weight_decay": 0.001,
       "epochs": 100,
       "lr": 0.1,
       "batch_size": 512,
@@ -14,8 +14,8 @@
       "feature_dim": 256
     },
     "z": {
-      "test_accuracy": 0.3047,
-      "val_accuracy": 0.3182,
+      "test_accuracy": 0.3358,
+      "val_accuracy": 0.3368,
       "weight_decay": 0.0001,
       "epochs": 100,
       "lr": 0.1,

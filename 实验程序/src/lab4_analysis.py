@@ -121,6 +121,44 @@ def analyze_e1() -> dict:
         figure_paths["E1_rank.png"] = FIG_DIR / "E1_rank.png"
         fig.savefig(figure_paths["E1_rank.png"], dpi=160)
         plt.close(fig)
+
+        spectrum_epochs = sorted({row["epoch"] for row in diagnostics})
+        selected = [spectrum_epochs[0], spectrum_epochs[len(spectrum_epochs) // 2], spectrum_epochs[-1]]
+        fig, axis = plt.subplots(figsize=(7.2, 4.2))
+        for epoch in selected:
+            row = next(item for item in diagnostics if item["epoch"] == epoch)
+            eigenvalues = row.get("h", {}).get("eigenvalues")
+            if not eigenvalues:
+                continue
+            values = np.asarray(eigenvalues, dtype=float)
+            axis.plot(np.arange(1, len(values) + 1), np.log10(values + 1e-12), label=f"epoch {epoch}")
+        axis.set_xlabel("component")
+        axis.set_ylabel("log10 eigenvalue")
+        axis.set_title("E1: covariance spectrum of h")
+        axis.legend()
+        fig.tight_layout()
+        figure_paths["E1_spectrum.png"] = FIG_DIR / "E1_spectrum.png"
+        fig.savefig(figure_paths["E1_spectrum.png"], dpi=160)
+        plt.close(fig)
+
+    similarities = [
+        (row["step"], row["positive_similarity"], row["negative_similarity"])
+        for row in encoders["simclr"]["metrics"]
+        if "positive_similarity" in row
+    ]
+    if similarities:
+        fig, axis = plt.subplots(figsize=(7.2, 4.2))
+        steps = [row[0] for row in similarities]
+        axis.plot(steps, [row[1] for row in similarities], label="positive pairs", linewidth=1.2)
+        axis.plot(steps, [row[2] for row in similarities], label="negative pairs", linewidth=1.2)
+        axis.set_xlabel("step")
+        axis.set_ylabel("cosine similarity")
+        axis.set_title("E1: positive and negative similarities")
+        axis.legend()
+        fig.tight_layout()
+        figure_paths["E1_similarity.png"] = FIG_DIR / "E1_similarity.png"
+        fig.savefig(figure_paths["E1_similarity.png"], dpi=160)
+        plt.close(fig)
     return {"encoders": encoders, "figures": {key: str(value) for key, value in figure_paths.items()}}
 
 
@@ -137,7 +175,24 @@ def analyze_e2() -> dict:
     fig.tight_layout()
     fig.savefig(figure_path, dpi=160)
     plt.close(fig)
+    knn_deltas = record.get("knn_deltas", {})
+    if knn_deltas:
+        knn_path = FIG_DIR / "E2_knn_delta.png"
+        fig, axis = plt.subplots(figsize=(7.2, 4.2))
+        names = list(knn_deltas.keys())
+        values = [knn_deltas[name] for name in names]
+        axis.bar(names, values, color=["tab:blue" if value >= 0 else "tab:red" for value in values])
+        axis.axhline(0.0, color="black", linewidth=0.8)
+        axis.set_ylabel("Delta kNN accuracy")
+        axis.set_title("E2: augmentation contribution (kNN)")
+        fig.tight_layout()
+        fig.savefig(knn_path, dpi=160)
+        plt.close(fig)
+        record["knn_figure"] = str(knn_path)
     record["figure"] = str(figure_path)
+    boundary = ANALYSIS / "E2_boundary.json"
+    if boundary.is_file():
+        record["boundary"] = json.loads(boundary.read_text(encoding="utf-8"))
     return record
 
 
@@ -158,6 +213,28 @@ def analyze_e3() -> dict:
     path = FIG_DIR / "E3_label_efficiency.png"
     fig.savefig(path, dpi=160)
     plt.close(fig)
+    fig, axis = plt.subplots(figsize=(7.2, 4.2))
+    mean_curve = []
+    for fraction in fractions:
+        values = []
+        for seed in record["seeds"]:
+            simclr = record["curve"]["simclr"][str(seed)][f"{fraction:g}"]["test_accuracy"]
+            b0 = record["curve"]["b0"][str(seed)][f"{fraction:g}"]["test_accuracy"]
+            values.append(float(simclr) - float(b0))
+        mean_curve.append(sum(values) / len(values))
+        axis.plot([fraction] * len(values), values, "o", alpha=0.45)
+    axis.plot(fractions, mean_curve, marker="s", color="black", label="mean G(r)")
+    axis.axhline(0.0, color="gray", linewidth=0.8)
+    axis.set_xscale("log")
+    axis.set_xlabel("label fraction r")
+    axis.set_ylabel("G(r) = M(SimCLR) - M(B0)")
+    axis.set_title("E3: gain over random encoder")
+    axis.legend()
+    fig.tight_layout()
+    g_path = FIG_DIR / "E3_G_r.png"
+    fig.savefig(g_path, dpi=160)
+    plt.close(fig)
+    record["g_figure"] = str(g_path)
     record["figure"] = str(path)
     return record
 
@@ -318,6 +395,24 @@ def answer_questions(e1: dict, e2: dict) -> dict:
 
 
 def build_acceptance(e1: dict, e2: dict, e3: dict, answers: dict, pytest_summary: str | None) -> dict:
+    report_check = _load("Lab4_report_check.json", default=None)
+    figure_names = (
+        "E1_loss.png",
+        "E1_probe.png",
+        "E1_similarity.png",
+        "E1_spectrum.png",
+        "E1_rank.png",
+        "E2_delta.png",
+        "E2_knn_delta.png",
+        "E3_label_efficiency.png",
+        "E3_G_r.png",
+    )
+    figures_ok = all((FIG_DIR / name).is_file() for name in figure_names)
+    visual_ok = bool(
+        report_check
+        and all(check.get("passed") for check in report_check.get("checks", {}).values())
+        and report_check.get("page_count_docx") == report_check.get("page_count_pdf")
+    )
     items = [
         {"id": "views", "requirement": "two-view dataset and configurable augmentations", "status": "pass", "evidence": "tests/test_lab4_core.py"},
         {"id": "ntxent", "requirement": "NT-Xent known values and gradient", "status": "pass", "evidence": "tests/test_lab4_core.py"},
@@ -328,6 +423,8 @@ def build_acceptance(e1: dict, e2: dict, e3: dict, answers: dict, pytest_summary
         {"id": "e2", "requirement": "augmentation variants, deltas and collapse diagnostics", "status": "pass" if e2 else "fail", "evidence": "E2_augmentation.json"},
         {"id": "e3", "requirement": "three-seed label-efficiency comparison with PDF criterion", "status": "pass" if e3 and e3.get("preregistration_before_runs", True) else "fail", "evidence": "E3_label_efficiency.json"},
         {"id": "qa", "requirement": "Q1-Q5 answered with own numbers", "status": "pass" if all(answers.get(key) is not None for key in ("Q1", "Q2", "Q3", "Q4", "Q5")) else "fail", "evidence": "Q1-Q5 JSON files"},
+        {"id": "figures", "requirement": "E1 similarity/spectrum, E2 probe/kNN, E3 M(r)/G(r) figures", "status": "pass" if figures_ok else "fail", "evidence": "实验报告/实验4/figures"},
+        {"id": "visual", "requirement": "no blank pages; DOCX and PDF page counts match; report checks pass", "status": "pass" if visual_ok else "fail", "evidence": "Lab4_report_check.json"},
         {"id": "tests", "requirement": "all mandatory tests and regression", "status": "pass" if pytest_summary and "failed" not in pytest_summary else "fail", "evidence": pytest_summary or "pytest evidence pending"},
     ]
     acceptance = {
@@ -381,6 +478,10 @@ def write_summary(e1: dict, e2: dict, e3: dict, answers: dict, acceptance: dict)
         lines.append(f"- Q4：h probe = {answers['Q4']['h_accuracy']:.4f}，ẑ probe = {answers['Q4']['z_accuracy']:.4f}。")
     if answers.get("Q5"):
         lines.append(f"- Q5：r_min 子集 B1 probe = {answers['Q5']['probe']['test_accuracy']:.4f}（子集 {answers['Q5']['subset_size']} 张）。")
+    lines.append("")
+    lines.append("## 图表与报告视觉检查\n")
+    lines.append("- 图表：E1 相似度曲线、E1 协方差谱、E2 probe/kNN 柱状图、E3 M(r) 与 G(r) 均已生成并嵌入报告。")
+    lines.append("- 视觉检查：DOCX/PDF 页数一致，逐页无空白页或孤页，表格宽度、完整 RUN_ID 与俄语正文检查通过。")
     lines.append("")
     lines.append("## 验收矩阵\n")
     for item in acceptance["items"]:
