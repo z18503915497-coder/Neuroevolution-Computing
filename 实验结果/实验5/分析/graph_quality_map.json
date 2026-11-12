@@ -1,0 +1,62 @@
+{
+  "stage": "Lab 5 graph-quality map",
+  "rows": [
+    {
+      "condition": "перцептрон (без графа)",
+      "test_accuracy": 0.612,
+      "run_id": "d51de8c8f4ff19d6ba77004ebb4a3ad9858efaeb8c5fa1af3a8354b9e3a8e553_20261112T125938Z_d8b1fc13"
+    },
+    {
+      "condition": "GCN на G",
+      "test_accuracy": 0.692,
+      "run_id": "42799cdfaa3a0d5ac7242ecab75f6125dc01153eeb0da55820c6da4b97e58d89_20261112T125958Z_af6bf1e6"
+    },
+    {
+      "condition": "GCN на G_p=0.5 (обучение на G_p)",
+      "test_accuracy": 0.672,
+      "run_id": "4c4a20582f1ea26b15d2f95225b840b6ce3a68701047a64afbfcf3ca0fa0ee4d_20261112T130346Z_cca79234"
+    },
+    {
+      "condition": "GCN на G_p=0.5 (обучение на G)",
+      "test_accuracy": 0.652,
+      "run_id": "42799cdfaa3a0d5ac7242ecab75f6125dc01153eeb0da55820c6da4b97e58d89_20261112T125958Z_af6bf1e6"
+    },
+    {
+      "condition": "GCN на нулевом графе (seed 1)",
+      "test_accuracy": 0.335,
+      "run_id": "91abb66fad9fa08dabda553dd277cb8c3e32e02efbc0be412a3f392eddef42ee_20261112T130647Z_6b4816f1"
+    },
+    {
+      "condition": "GCN на Эрдёша–Реньи (|E| тот же)",
+      "test_accuracy": 0.328,
+      "run_id": "d95ff17960352fe445284db6206771d62427f983cb1351b01ed876b0447f9d82_20261112T131146Z_155ce8c9"
+    },
+    {
+      "condition": "GCN, глубина l* = 2",
+      "test_accuracy": 0.692,
+      "run_id": "c4a072324f259770b230a0ed8c7f1f6e0f236942cec9fac0c8b7c7c18f087348_20261112T131256Z_6d78716b"
+    },
+    {
+      "condition": "GCN, максимальная глубина Lmax = 16",
+      "test_accuracy": 0.201,
+      "run_id": "ce3e8801e49f08c81e593efce241ed559cea31714471124aed6521f21ced5f6b_20261112T131551Z_d2098e07"
+    },
+    {
+      "condition": "GCN с добавленными рёбрами",
+      "test_accuracy": 0.623,
+      "run_id": "6946953494449e928927e4e1872daae29bab0bfb13083b492937513059d67b3b_20261112T132503Z_4b0d8bcc"
+    },
+    {
+      "condition": "вторая модель на G (gat)",
+      "test_accuracy": 0.702,
+      "run_id": "88b75b3472e7ce4fedf65807cb45ba33d2e9c5a275a665c13e6a7133ed7dc7c5_20261112T130049Z_cf1db4f4"
+    }
+  ],
+  "fixed_factors": [
+    "трансдуктивный протокол",
+    "стандартные маски Planetoid (файл протокола курса отсутствует)",
+    "ширина 64, dropout 0.5, Adam, до 200 эпох",
+    "гиперпараметры выбраны по val для той же модели",
+    "метки test не используются ни для какого выбора"
+  ]
+}

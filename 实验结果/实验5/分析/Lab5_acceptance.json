@@ -1,0 +1,175 @@
+{
+  "stage": "Lab 5 acceptance matrix",
+  "items": [
+    {
+      "id": "profile",
+      "passed": true,
+      "evidence": {
+        "lab5_dataset": "citeseer",
+        "lab5_second_gnn": "gat",
+        "lab5_depths": [
+          2,
+          4,
+          8,
+          16
+        ]
+      }
+    },
+    {
+      "id": "published_graph_stats",
+      "passed": true,
+      "evidence": {
+        "h_edge": 0.7355008787346221,
+        "num_components": 438,
+        "num_isolated": 48
+      }
+    },
+    {
+      "id": "e1_gtop",
+      "passed": true,
+      "evidence": {
+        "Gtop_gcn": 0.07999999999999996,
+        "Gtop_second": 0.08999999999999997
+      }
+    },
+    {
+      "id": "e1_isolated_formula",
+      "passed": true,
+      "evidence": [
+        {
+          "p": 0.3,
+          "observed": 577.0,
+          "expected": 533.0298590081518,
+          "relative_gap": 0.08249095289646009
+        },
+        {
+          "p": 0.5,
+          "observed": 1040.0,
+          "expected": 988.5711655757332,
+          "relative_gap": 0.052023401263494494
+        },
+        {
+          "p": 0.8,
+          "observed": 2081.0,
+          "expected": 2045.9641196792231,
+          "relative_gap": 0.01712438648546289
+        }
+      ]
+    },
+    {
+      "id": "e1_p1_matches_mlp",
+      "passed": true,
+      "evidence": {
+        "p1_mode2": 0.597,
+        "mlp": 0.612,
+        "gap": 0.015000000000000013
+      }
+    },
+    {
+      "id": "e2_criterion",
+      "passed": true,
+      "evidence": {
+        "deltas": [
+          0.35699999999999993,
+          0.33799999999999997,
+          0.33799999999999997
+        ],
+        "mean": 0.34433333333333327,
+        "std": 0.010969655114602867,
+        "same_sign": true,
+        "established": true,
+        "hdeg_check_passed": true
+      }
+    },
+    {
+      "id": "null_success_rate",
+      "passed": true,
+      "evidence": [
+        0.9897188049209139,
+        0.9897847100175747,
+        0.9902240773286467
+      ]
+    },
+    {
+      "id": "e3_lstar_and_causes",
+      "passed": true,
+      "evidence": [
+        {
+          "depth": 2,
+          "val": 0.72,
+          "drop": 0.0,
+          "cause": "reference_lstar"
+        },
+        {
+          "depth": 4,
+          "val": 0.694,
+          "drop": 0.026000000000000023,
+          "cause": "oversmoothing"
+        },
+        {
+          "depth": 8,
+          "val": 0.632,
+          "drop": 0.08799999999999997,
+          "cause": "oversmoothing"
+        },
+        {
+          "depth": 16,
+          "val": 0.26,
+          "drop": 0.45999999999999996,
+          "cause": "not_trained"
+        }
+      ]
+    },
+    {
+      "id": "counterfactuals",
+      "passed": true,
+      "evidence": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5"
+      ]
+    },
+    {
+      "id": "report",
+      "passed": true,
+      "evidence": {
+        "passed": true,
+        "pdf_pages": 10,
+        "figure_count": 8,
+        "table_count": 5
+      }
+    },
+    {
+      "id": "tests",
+      "passed": true,
+      "evidence": "114 passed in 57.01s"
+    },
+    {
+      "id": "provenance",
+      "passed": true,
+      "evidence": {
+        "missing": [],
+        "dirty": [],
+        "commits": [
+          "2e1724841b1723d20a5baed125489501bb0e6913",
+          "e1f9aef5b9960f56bc2d55575cbd23e0f2f2c6f2",
+          "eccef41e0877dbc30fc845274d44bac7af41cb5f"
+        ],
+        "data_fingerprints": [
+          "dd321b76e4ba789f42bfbcace36d9166b24ed8179647e7dc781e8a770aee2c04"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "one graph (CiteSeer) and one profile",
+    "the course split protocol file is absent; Planetoid standard masks are used",
+    "E1 and E3 are exploratory with one seed; E2 uses three seeds on one split",
+    "native PyTorch GCN/SAGE/GAT implementations; PyG is not installed",
+    "CPU only; no GPU peak memory measurement"
+  ],
+  "review_status": "pending_chatgpt_final_review",
+  "passed": true
+}

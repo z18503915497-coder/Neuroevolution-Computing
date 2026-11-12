@@ -1,0 +1,23 @@
+{
+  "docx_exists": true,
+  "pdf_exists": true,
+  "has_six_sections": true,
+  "table_count": 5,
+  "figure_count": 8,
+  "full_run_ids_embedded": true,
+  "missing_run_ids": [],
+  "e2_mean_delta_present": true,
+  "e3_lstar_present": true,
+  "e1_gtop_present": true,
+  "q1_q5_present": true,
+  "no_chinese": true,
+  "docx_pages": 10,
+  "docx_page_error": null,
+  "pdf_pages": 10,
+  "short_pages": [],
+  "page_counts_match": true,
+  "no_short_pages": true,
+  "min_pages": true,
+  "no_duplicate_template_heading": true,
+  "passed": true
+}

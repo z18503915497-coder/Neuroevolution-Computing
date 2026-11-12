@@ -1,0 +1,36 @@
+{
+  "trained": [
+    {
+      "layer": 0,
+      "S": 0.76265592255082,
+      "E_hat": 0.0,
+      "probe_val_accuracy": 0.578
+    },
+    {
+      "layer": 1,
+      "S": 0.012123719505257263,
+      "E_hat": 0.0,
+      "probe_val_accuracy": 0.578
+    }
+  ],
+  "untrained": [
+    {
+      "layer": 0,
+      "S": 0.04332791477764611,
+      "E_hat": 0.0,
+      "probe_val_accuracy": 0.468
+    },
+    {
+      "layer": 1,
+      "S": 0.04388152527057389,
+      "E_hat": 0.0,
+      "probe_val_accuracy": 0.46
+    },
+    {
+      "layer": 2,
+      "S": 0.04385882457195182,
+      "E_hat": 0.0,
+      "probe_val_accuracy": 0.464
+    }
+  ]
+}

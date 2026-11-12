@@ -1,0 +1,104 @@
+{
+  "base": {
+    "num_nodes": 3327,
+    "num_edges": 4552,
+    "num_directed_records": 9104,
+    "degree_mean": 2.7363991584009617,
+    "degree_median": 2.0,
+    "degree_max": 99,
+    "num_components": 438,
+    "num_isolated": 48,
+    "num_self_loops": 0,
+    "num_duplicate_records": 0,
+    "num_classes": 6,
+    "class_sizes": [
+      264,
+      590,
+      668,
+      701,
+      596,
+      508
+    ],
+    "h_edge": 0.7355008787346221,
+    "h_random": 0.17785830950763168,
+    "h_degree": 0.19688274104972497,
+    "volumes": [
+      532.0,
+      1420.0,
+      2657.0,
+      1647.0,
+      1733.0,
+      1115.0
+    ],
+    "mask_counts": {
+      "train": 120,
+      "val": 500,
+      "test": 1000,
+      "cal": 0,
+      "unlabeled": 1707
+    },
+    "graph_cleanup": {
+      "raw_records": 9464,
+      "removed_self_loops": 248,
+      "removed_duplicate_records": 9328,
+      "undirected_edges": 4552
+    },
+    "structure": {
+      "directed_records": 9104,
+      "symmetric": true,
+      "self_loops": 0,
+      "duplicate_records": 0
+    }
+  },
+  "run_graph": {
+    "operation": "degree_preserving_null",
+    "Q": 10,
+    "seed": 2,
+    "attempts": 45520,
+    "successes": 45055,
+    "success_rate": 0.9897847100175747,
+    "num_edges_before": 4552,
+    "num_edges_after": 4552,
+    "stats": {
+      "num_nodes": 3327,
+      "num_edges": 4552,
+      "num_directed_records": 9104,
+      "degree_mean": 2.7363991584009617,
+      "degree_median": 2.0,
+      "degree_max": 99,
+      "num_components": 168,
+      "num_isolated": 48,
+      "num_self_loops": 0,
+      "num_duplicate_records": 0,
+      "num_classes": 6,
+      "class_sizes": [
+        264,
+        590,
+        668,
+        701,
+        596,
+        508
+      ],
+      "h_edge": 0.20826010544815465,
+      "h_random": 0.17785830950763168,
+      "h_degree": 0.19688274104972497,
+      "volumes": [
+        532.0,
+        1420.0,
+        2657.0,
+        1647.0,
+        1733.0,
+        1115.0
+      ]
+    },
+    "structure": {
+      "directed_records": 9104,
+      "symmetric": true,
+      "self_loops": 0,
+      "duplicate_records": 0
+    },
+    "edge_fingerprint": "84ae621f6bbd57aa76238b73bdb3f0a53f06cf7f33544734c263678816ff8a2a"
+  },
+  "split_source": "planetoid_standard_masks",
+  "course_split_note": "The course split protocol file is absent from the project; standard Planetoid masks from Yang et al. (2016) are used and recorded."
+}

@@ -57,6 +57,7 @@ def heading1(doc, text, page_break=True):
     paragraph = doc.add_heading(level=1)
     if page_break:
         paragraph.paragraph_format.page_break_before = True
+    paragraph.paragraph_format.keep_with_next = True
     run = paragraph.add_run(text)
     set_run_font(run, 16, bold=True)
     return paragraph
@@ -64,6 +65,7 @@ def heading1(doc, text, page_break=True):
 
 def heading2(doc, text):
     paragraph = doc.add_heading(level=2)
+    paragraph.paragraph_format.keep_with_next = True
     run = paragraph.add_run(text)
     set_run_font(run, 14, bold=True)
     return paragraph
@@ -80,6 +82,7 @@ def caption(doc, text):
 def figure(doc, path, text, width_cm=13.0):
     paragraph = doc.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    paragraph.paragraph_format.keep_with_next = True
     paragraph.add_run().add_picture(str(path), width=Cm(width_cm))
     caption(doc, text)
 
@@ -112,6 +115,9 @@ def table(doc, headers, rows, widths, size=9, first_left=False):
     for row in tbl.rows:
         tr_pr = row._tr.get_or_add_trPr()
         tr_pr.append(OxmlElement("w:cantSplit"))
+        for cell in row.cells:
+            for paragraph in cell.paragraphs:
+                paragraph.paragraph_format.keep_with_next = True
     return tbl
 
 
@@ -326,6 +332,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
             text = "".join(node.text or "" for node in child.iter(qn("w:t")))
             if text.strip().startswith("1 Профиль"):
                 started = True
+                body_el.remove(child)
             continue
         if started:
             body_el.remove(child)
@@ -350,28 +357,35 @@ def build(e1, e2, e3, answers, quality_map, figures):
     )
     table(
         doc,
-        ["N", "|E|", "средняя степень", "медиана", "макс.", "компонент", "изолированных", "h_E", "h_0", "h_deg"],
+        ["N", "|E|", "ср. степень", "мед.", "макс.", "комп.", "изол.", "h_E", "h_0", "h_deg"],
         [[
             base["num_nodes"], base["num_edges"], f(base["degree_mean"], 3),
             f(base["degree_median"], 1), base["degree_max"], base["num_components"],
             base["num_isolated"], f(base["h_edge"]), f(base["h_random"]), f(base["h_degree"]),
         ]],
-        [1.3, 1.3, 1.7, 1.4, 1.2, 1.6, 1.8, 1.3, 1.3, 1.3],
+        [1.3, 1.3, 1.8, 1.2, 1.3, 1.4, 1.2, 1.4, 1.4, 1.4],
+        size=9,
     )
     caption(doc, "Таблица 1. Статистики исходного графа (Задание 2).")
+    body(
+        doc,
+        f"Источник статистик таблицы 1 — run e1_gcn, RUN_ID {e1['gcn']['run_id']}.",
+    )
+    second_name = e1["second"]["model"]
     body(
         doc,
         "Гиперпараметры выбраны по одной сетке {0.01; 0.005} × {5·10⁻⁴; 5·10⁻³} "
         "по точности на val для каждой модели. Итог: "
         f"GCN lr={selection['gcn']['lr']}, wd={selection['gcn']['weight_decay']}; "
         f"перцептрон lr={selection['mlp']['lr']}, wd={selection['mlp']['weight_decay']}; "
-        f"{e1['second']['model']} lr={selection[e1['second']['model']]['lr']}, "
-        f"wd={selection[e1['second']['model']]['weight_decay']}. "
-        "Ширина 64, dropout 0.5, Adam, до 200 эпох, эпоха выбирается по val; "
-        f"RUN_ID выбора GCN: {selection['gcn']['run_id']}.",
+        f"{second_name} lr={selection[second_name]['lr']}, "
+        f"wd={selection[second_name]['weight_decay']}. "
+        "Ширина 64, dropout 0.5, Adam, до 200 эпох, эпоха выбирается по val. "
+        f"RUN_ID выбора: {selection['gcn']['tag']}, {selection['mlp']['tag']}, "
+        f"{selection[second_name]['tag']}; полные RUN_ID — в приложении A.",
     )
 
-    heading1(doc, "2 E1. Помогает ли граф")
+    heading1(doc, "2 E1. Помогает ли граф", page_break=True)
     body(
         doc,
         f"Gtop(GCN) = {e1['Gtop_gcn']:+.4f} относительно перцептрона; "
@@ -393,9 +407,14 @@ def build(e1, e2, e3, answers, quality_map, figures):
         doc,
         ["p", "M(p): обучение на G", "M(p): обучение на G_p", "изолировано", "ожидание (5.10)", "h_E(G_p)"],
         rows,
-        [1.4, 3.4, 3.8, 2.2, 2.8, 2.0],
+        [1.2, 3.2, 3.6, 2.0, 2.6, 1.8],
     )
     caption(doc, "Таблица 2. E1: два режима удаления рёбер; GCN, seed 1.")
+    body(
+        doc,
+        "RUN_ID таблицы 2: режим 1 — e1_gcn; режим 2 — e1_gcn_delete_p0.0 … e1_gcn_delete_p1.0; "
+        "полные RUN_ID — в приложении A.",
+    )
     figure(doc, figures["e1_mp"], "Рисунок 1. E1: M(p) в двух режимах и уровень перцептрона.")
     figure(doc, figures["e1_isolated"], "Рисунок 2. E1: изолированные вершины против формулы (5.10).")
     body(
@@ -405,7 +424,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
         "падение качества в основном связано с потерей соседей, а не с изменением гомофилии.",
     )
 
-    heading1(doc, "3 E2. Нулевая модель с сохранением степеней")
+    heading1(doc, "3 E2. Нулевая модель с сохранением степеней", page_break=False)
     body(
         doc,
         "Гипотеза зафиксирована в hypothesis.md до запусков E2. Для каждого seed построен "
@@ -427,6 +446,11 @@ def build(e1, e2, e3, answers, quality_map, figures):
         [1.1, 2.1, 2.5, 2.3, 1.7, 1.9, 1.8, 1.6],
     )
     caption(doc, "Таблица 3. E2: точности и парные разности.")
+    body(
+        doc,
+        "RUN_ID таблицы 3: e2_gcn_g_s1…s3, e2_gcn_null_s1…s3, e2_mlp_s1…s3; "
+        "полные RUN_ID — в приложении A.",
+    )
     figure(doc, figures["e2_accuracies"], "Рисунок 3. E2: точности на исходном и нулевом графах.")
     figure(doc, figures["e2_deltas"], "Рисунок 4. E2: все Δ_s, среднее и полоса ±2 s_Δ.")
     body(
@@ -445,22 +469,36 @@ def build(e1, e2, e3, answers, quality_map, figures):
         "говорит о роли степеней, а не только структуры.",
     )
 
-    heading1(doc, "4 E3. Глубина и чрезмерное сглаживание")
+    heading1(doc, "4 E3. Глубина и чрезмерное сглаживание", page_break=False)
+    cause_labels = {
+        "reference_lstar": "l*",
+        "oversmoothing": "сглаживание",
+        "overfitting": "переобучение",
+        "gradient_attenuation": "градиент",
+        "not_trained": "не обучилась",
+        "mixed": "смешанный",
+    }
     rows = []
     for row in e3["rows"]:
         rows.append([
             row["depth"], pct(row["train_accuracy"]), pct(row["val_accuracy"]), pct(row["test_accuracy"]),
             row["best_epoch"], f(row["median_rho_T"], 3), f(row["median_GI"], 3),
-            f(row["smoothing_last_energy"], 5), pct(row["probe_last"]), row["cause"],
+            f(row["smoothing_last_energy"], 5), pct(row["probe_last"]),
+            cause_labels.get(row["cause"], row["cause"]),
         ])
     table(
         doc,
         ["L", "train", "val", "test", "эпоха", "ρ_T", "GI", "E_hat(L)", "probe(L)", "причина"],
         rows,
-        [0.9, 1.7, 1.7, 1.7, 1.3, 1.3, 1.2, 1.7, 1.7, 2.6],
+        [0.8, 1.6, 1.6, 1.6, 1.2, 1.2, 1.1, 1.5, 1.5, 2.8],
         size=8,
     )
     caption(doc, "Таблица 4. E3: глубина, качество и диагностика; seed 1.")
+    body(
+        doc,
+        "RUN_ID таблицы 4: e3_gcn_d2, e3_gcn_d4, e3_gcn_d8, e3_gcn_d16; "
+        "полные RUN_ID — в приложении A.",
+    )
     figure(doc, figures["e3_accuracy"], "Рисунок 5. E3: train/val/test от глубины; l* по val.")
     figure(doc, figures["e3_energy"], "Рисунок 6. E3: E_hat по слоям и кривая A^l X без обучения.")
     figure(doc, figures["e3_probe"], "Рисунок 7. E3: точность линейного зонда по слоям.")
@@ -473,7 +511,8 @@ def build(e1, e2, e3, answers, quality_map, figures):
         "Причина падения для каждой глубины выбрана по правилу PDF: ρ_T ≥ 0.9 — сеть не "
         "обучилась; большой GI — затухание градиента; ρ_T ≤ 0.5 и E_hat не ниже, чем при l* — "
         "переобучение; ρ_T ≤ 0.5, E_hat и зонд ниже, чем при l* — сглаживание; иначе смешанный "
-        "случай. Порог GI > 1.0 — соглашение анализа, PDF не фиксирует число.",
+        "случай. GI считается большим только при превышении GI(l*) на 0.5 dex: абсолютный порог "
+        "ошибочно относил бы сам l* к затуханию градиента. PDF не фиксирует число.",
     )
     residual = e3.get("residual_d16")
     if residual:
@@ -485,13 +524,13 @@ def build(e1, e2, e3, answers, quality_map, figures):
             "остаток меняет оператор распространения, и предел A^L X уже не описывает слой.",
         )
 
-    heading1(doc, "5 Карта зависимости качества от структуры графа")
+    heading1(doc, "5 Карта зависимости качества от структуры графа", page_break=False)
     rows = [[row["condition"], pct(row["test_accuracy"]), row["run_id"][:16] + "…"] for row in quality_map["rows"]]
-    table(doc, ["условие", "accuracy test", "RUN_ID (начало)"], rows, [8.2, 3.2, 4.2], size=9, first_left=True)
+    table(doc, ["условие", "accuracy test", "RUN_ID (начало)"], rows, [7.8, 3.0, 3.8], size=9, first_left=True)
     caption(doc, "Таблица 5. Карта качества; полные RUN_ID — в приложении A.")
     body(doc, "Зафиксированные факторы: " + "; ".join(quality_map["fixed_factors"]) + ".")
 
-    heading1(doc, "6 Ответы на контрфактические вопросы")
+    heading1(doc, "6 Ответы на контрфактические вопросы", page_break=False)
     q1 = answers["Q1"]
     body(
         doc,
@@ -499,7 +538,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
         "; GCN на G_null: " + ", ".join(pct(value) for value in q1["gcn_on_null_test"]) +
         ". " + q1["explanation"] +
         f" Вес собственного представления вершины степени d_i равен {q1['self_weight_formula']}. "
-        f"Вторая модель ({q1['second_model_on_null']['model']}, RUN_ID {q1['second_model_on_null']['run_id']}) "
+        f"Вторая модель ({q1['second_model_on_null']['model']}, RUN_ID q1_{q1['second_model_on_null']['model']}_null_s1) "
         f"на G_null даёт {pct(q1['second_model_on_null']['test_accuracy'])}.",
     )
     q2 = answers["Q2"]
@@ -538,7 +577,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
         f"совпали: {q5['same']}. " + q5["answer"],
     )
 
-    heading1(doc, "Ограничения")
+    heading1(doc, "Ограничения", page_break=False)
     body(
         doc,
         "Один граф (CiteSeer) и один профиль; выводы не переносятся автоматически на другие "
@@ -566,14 +605,16 @@ def build(e1, e2, e3, answers, quality_map, figures):
     heading1(doc, "Приложение A. Полные RUN_ID")
     registry = collect_run_ids()
     order = [
-        "e1_mlp", "e1_gcn", "e1_gat",
+        selection["mlp"]["tag"], selection["gcn"]["tag"], selection[second_name]["tag"],
+        "e1_mlp", "e1_gcn", f"e1_{second_name}",
         *[f"e1_gcn_delete_p{p:g}" for p in (0.0, 0.1, 0.3, 0.5, 0.8, 1.0)],
         *[f"e2_gcn_g_s{seed}" for seed in (1, 2, 3)],
         *[f"e2_gcn_null_s{seed}" for seed in (1, 2, 3)],
         *[f"e2_mlp_s{seed}" for seed in (1, 2, 3)],
         "e2_gcn_erdos_s1",
-        *[f"e3_gcn_d{depth}" for depth in (2, 4, 8, 16)],
-        "e3_gcn_residual_d16", "q1_gat_null_s1", "q2_gcn_add_s1",
+        *[f"e3_gcn_d{row['depth']}" for row in e3["rows"]],
+        f"e3_gcn_residual_d{max(row['depth'] for row in e3['rows'])}",
+        f"q1_{second_name}_null_s1", "q2_gcn_add_s1",
     ]
     for label in order:
         if label not in registry:

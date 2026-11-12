@@ -1,0 +1,322 @@
+{
+  "stage": "Lab 5 training run",
+  "run_id": "b8fc01e1e21af7451a90b9009bd85fc0f61a0a441cde6d3b3bfe5f5dbc2bb86a_20261112T130304Z_5e3d9d59",
+  "exp_id": "b8fc01e1e21af7451a90b9009bd85fc0f61a0a441cde6d3b3bfe5f5dbc2bb86a",
+  "condition_hash": "88b52b04a90f9f6aee5f5522bc87bb1ba4004ab58a27edf1500d90641eb89085",
+  "config_hash": "3dfcde2fa4da3062b4f62bfe42d025b3cbac9c6301865a80e48f7f0f40637049",
+  "tag": "e1_gcn_delete_p0.3",
+  "seed": 1,
+  "protocol": "transductive",
+  "model": "gcn",
+  "dataset": "citeseer",
+  "depth": 2,
+  "residual": false,
+  "hyperparameters": {
+    "lr": 0.005,
+    "weight_decay": 0.005,
+    "epochs": 200,
+    "width": 64,
+    "dropout": 0.5
+  },
+  "best_epoch": 112,
+  "best_val_accuracy": 0.69,
+  "final_train": {
+    "loss": 0.04832559823989868,
+    "accuracy": 1.0,
+    "count": 120,
+    "rho_T": 0.026971029912133706
+  },
+  "final_val": {
+    "loss": 0.981526255607605,
+    "accuracy": 0.69,
+    "count": 500,
+    "rho_T": 0.5478002334936601
+  },
+  "final_test": {
+    "loss": 0.934291422367096,
+    "accuracy": 0.68,
+    "count": 1000,
+    "rho_T": 0.5214379711187559
+  },
+  "median_GI": 1.273262858390808,
+  "median_rho_T": 0.02801240049302578,
+  "numerical_failure": false,
+  "graph": {
+    "operation": "delete_edges",
+    "p": 0.3,
+    "seed": 1,
+    "num_edges_before": 4552,
+    "num_edges_after": 3132,
+    "expected_isolated": 533.0298590081518,
+    "stats": {
+      "num_nodes": 3327,
+      "num_edges": 3132,
+      "num_directed_records": 6264,
+      "degree_mean": 1.8827772768259694,
+      "degree_median": 1.0,
+      "degree_max": 62,
+      "num_components": 997,
+      "num_isolated": 577,
+      "num_self_loops": 0,
+      "num_duplicate_records": 0,
+      "num_classes": 6,
+      "class_sizes": [
+        264,
+        590,
+        668,
+        701,
+        596,
+        508
+      ],
+      "h_edge": 0.7292464878671775,
+      "h_random": 0.17785830950763168,
+      "h_degree": 0.19818890487351756,
+      "volumes": [
+        349.0,
+        991.0,
+        1841.0,
+        1156.0,
+        1176.0,
+        751.0
+      ]
+    },
+    "structure": {
+      "directed_records": 6264,
+      "symmetric": true,
+      "self_loops": 0,
+      "duplicate_records": 0
+    },
+    "edge_fingerprint": "311e6c8d81dc5db64b9f3a8be2172a074488e4ff0c2646f2e64361606b96a612"
+  },
+  "data": {
+    "name": "citeseer",
+    "root": "实验数据/数据集/Planetoid",
+    "num_nodes": 3327,
+    "num_features": 3703,
+    "num_classes": 6,
+    "split_source": "planetoid_standard_masks",
+    "split_manifest": "..\\实验数据\\数据划分\\citeseer_planetoid_masks.json",
+    "course_split_file": null,
+    "mask_counts": {
+      "train": 120,
+      "val": 500,
+      "test": 1000,
+      "cal": 0,
+      "unlabeled": 1707
+    },
+    "raw_fingerprint": "736d3d7bfd358750386374442ba1bc0d4de90061e401a39e7f342fd6938a3f3e",
+    "processed_sha256": "ebfd6d2208e4b43204e1761ceff1173e30eca0ed0bd4cec624ae1d8ba2acf2bb",
+    "data_fingerprint": "dd321b76e4ba789f42bfbcace36d9166b24ed8179647e7dc781e8a770aee2c04",
+    "base_stats": {
+      "num_nodes": 3327,
+      "num_edges": 4552,
+      "num_directed_records": 9104,
+      "degree_mean": 2.7363991584009617,
+      "degree_median": 2.0,
+      "degree_max": 99,
+      "num_components": 438,
+      "num_isolated": 48,
+      "num_self_loops": 0,
+      "num_duplicate_records": 0,
+      "num_classes": 6,
+      "class_sizes": [
+        264,
+        590,
+        668,
+        701,
+        596,
+        508
+      ],
+      "h_edge": 0.7355008787346221,
+      "h_random": 0.17785830950763168,
+      "h_degree": 0.19688274104972497,
+      "volumes": [
+        532.0,
+        1420.0,
+        2657.0,
+        1647.0,
+        1733.0,
+        1115.0
+      ],
+      "mask_counts": {
+        "train": 120,
+        "val": 500,
+        "test": 1000,
+        "cal": 0,
+        "unlabeled": 1707
+      },
+      "graph_cleanup": {
+        "raw_records": 9464,
+        "removed_self_loops": 248,
+        "removed_duplicate_records": 9328,
+        "undirected_edges": 4552
+      },
+      "structure": {
+        "directed_records": 9104,
+        "symmetric": true,
+        "self_loops": 0,
+        "duplicate_records": 0
+      }
+    },
+    "run_graph_stats": {
+      "num_nodes": 3327,
+      "num_edges": 3132,
+      "num_directed_records": 6264,
+      "degree_mean": 1.8827772768259694,
+      "degree_median": 1.0,
+      "degree_max": 62,
+      "num_components": 997,
+      "num_isolated": 577,
+      "num_self_loops": 0,
+      "num_duplicate_records": 0,
+      "num_classes": 6,
+      "class_sizes": [
+        264,
+        590,
+        668,
+        701,
+        596,
+        508
+      ],
+      "h_edge": 0.7292464878671775,
+      "h_random": 0.17785830950763168,
+      "h_degree": 0.19818890487351756,
+      "volumes": [
+        349.0,
+        991.0,
+        1841.0,
+        1156.0,
+        1176.0,
+        751.0
+      ]
+    },
+    "run_graph": {
+      "operation": "delete_edges",
+      "p": 0.3,
+      "seed": 1,
+      "num_edges_before": 4552,
+      "num_edges_after": 3132,
+      "expected_isolated": 533.0298590081518,
+      "stats": {
+        "num_nodes": 3327,
+        "num_edges": 3132,
+        "num_directed_records": 6264,
+        "degree_mean": 1.8827772768259694,
+        "degree_median": 1.0,
+        "degree_max": 62,
+        "num_components": 997,
+        "num_isolated": 577,
+        "num_self_loops": 0,
+        "num_duplicate_records": 0,
+        "num_classes": 6,
+        "class_sizes": [
+          264,
+          590,
+          668,
+          701,
+          596,
+          508
+        ],
+        "h_edge": 0.7292464878671775,
+        "h_random": 0.17785830950763168,
+        "h_degree": 0.19818890487351756,
+        "volumes": [
+          349.0,
+          991.0,
+          1841.0,
+          1156.0,
+          1176.0,
+          751.0
+        ]
+      },
+      "structure": {
+        "directed_records": 6264,
+        "symmetric": true,
+        "self_loops": 0,
+        "duplicate_records": 0
+      },
+      "edge_fingerprint": "311e6c8d81dc5db64b9f3a8be2172a074488e4ff0c2646f2e64361606b96a612"
+    }
+  },
+  "smoothing": [
+    {
+      "layer": 0,
+      "S": 0.7362285473868851,
+      "E_hat": 0.01763483227190897,
+      "probe_val_accuracy": 0.652
+    },
+    {
+      "layer": 1,
+      "S": 0.02242420358753885,
+      "E_hat": 0.019759730562843372,
+      "probe_val_accuracy": 0.682
+    }
+  ],
+  "smoothing_summary": {
+    "num_layers": 2,
+    "E_hat_first": 0.01763483227190897,
+    "E_hat_last": 0.019759730562843372,
+    "E_hat_monotone_decreasing": false,
+    "S_first": 0.7362285473868851,
+    "S_last": 0.02242420358753885,
+    "probe_first": 0.652,
+    "probe_last": 0.682,
+    "probe_best": 0.682,
+    "probe_best_layer": 1
+  },
+  "smoothing_untrained": [
+    {
+      "layer": 0,
+      "S": 0.04332791477764611,
+      "E_hat": 0.4183545958198319,
+      "probe_val_accuracy": 0.468
+    },
+    {
+      "layer": 1,
+      "S": 0.08383336829835449,
+      "E_hat": 0.08562740680475804,
+      "probe_val_accuracy": 0.516
+    },
+    {
+      "layer": 2,
+      "S": 0.10877494064830824,
+      "E_hat": 0.03400078647448404,
+      "probe_val_accuracy": 0.458
+    }
+  ],
+  "smoothing_untrained_summary": {
+    "num_layers": 3,
+    "E_hat_first": 0.4183545958198319,
+    "E_hat_last": 0.03400078647448404,
+    "E_hat_monotone_decreasing": true,
+    "S_first": 0.04332791477764611,
+    "S_last": 0.10877494064830824,
+    "probe_first": 0.468,
+    "probe_last": 0.458,
+    "probe_best": 0.516,
+    "probe_best_layer": 1
+  },
+  "eval_sweep": [],
+  "runtime_sec": 35.97387433052063,
+  "num_parameters": 237446,
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "git": {
+    "commit": "eccef41e0877dbc30fc845274d44bac7af41cb5f",
+    "dirty": false,
+    "code_fingerprint": "c987315a74577d9edbc7b3aed5e86f8fe1d76f33a361c0bdbf9584dbe28279a5",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "run_dir": "实验结果/实验5/runs/b8fc01e1e21af7451a90b9009bd85fc0f61a0a441cde6d3b3bfe5f5dbc2bb86a_20261112T130304Z_5e3d9d59"
+}

@@ -1,0 +1,826 @@
+{
+  "stage": "Lab 5 E3 depth and oversmoothing",
+  "rows": [
+    {
+      "depth": 2,
+      "run_id": "c4a072324f259770b230a0ed8c7f1f6e0f236942cec9fac0c8b7c7c18f087348_20261112T131256Z_6d78716b",
+      "train_accuracy": 0.95,
+      "val_accuracy": 0.72,
+      "test_accuracy": 0.692,
+      "best_epoch": 4,
+      "median_rho_T": 0.02596975676715374,
+      "median_GI": 1.3065369129180908,
+      "smoothing_last_energy": 0.023830907685175345,
+      "smoothing_last_S": 0.09234745345226844,
+      "probe_last": 0.678,
+      "probe_best": 0.678,
+      "smoothing": [
+        {
+          "layer": 0,
+          "S": 0.754074378075765,
+          "E_hat": 0.025216540052236395,
+          "probe_val_accuracy": 0.652
+        },
+        {
+          "layer": 1,
+          "S": 0.09234745345226844,
+          "E_hat": 0.023830907685175345,
+          "probe_val_accuracy": 0.678
+        }
+      ],
+      "smoothing_untrained": [
+        {
+          "layer": 0,
+          "S": 0.04332791477764611,
+          "E_hat": 0.5181817261489488,
+          "probe_val_accuracy": 0.468
+        },
+        {
+          "layer": 1,
+          "S": 0.09775849121543698,
+          "E_hat": 0.13312133109680635,
+          "probe_val_accuracy": 0.534
+        },
+        {
+          "layer": 2,
+          "S": 0.13463148516825588,
+          "E_hat": 0.05753348018854242,
+          "probe_val_accuracy": 0.486
+        }
+      ],
+      "summary_path": "实验结果/实验5/runs/c4a072324f259770b230a0ed8c7f1f6e0f236942cec9fac0c8b7c7c18f087348_20261112T131256Z_6d78716b",
+      "drop": 0.0,
+      "noticeable": false,
+      "cause": "reference_lstar"
+    },
+    {
+      "depth": 4,
+      "run_id": "89c3f13bd030f6104057f3b3f9ffd41ad77a1ce05bf248b46ec36510dfb5c58a_20261112T131345Z_568ea4bb",
+      "train_accuracy": 0.8916666666666667,
+      "val_accuracy": 0.694,
+      "test_accuracy": 0.693,
+      "best_epoch": 6,
+      "median_rho_T": 0.01912805438041687,
+      "median_GI": 1.0856600999832153,
+      "smoothing_last_energy": 0.009478809422670839,
+      "smoothing_last_S": 0.029506628600354527,
+      "probe_last": 0.652,
+      "probe_best": 0.652,
+      "smoothing": [
+        {
+          "layer": 0,
+          "S": 0.7745594651163843,
+          "E_hat": 0.020788964801835185,
+          "probe_val_accuracy": 0.632
+        },
+        {
+          "layer": 1,
+          "S": 0.7887730663027331,
+          "E_hat": 0.007598098530421194,
+          "probe_val_accuracy": 0.618
+        },
+        {
+          "layer": 2,
+          "S": 0.7466931455685168,
+          "E_hat": 0.005211327354142023,
+          "probe_val_accuracy": 0.596
+        },
+        {
+          "layer": 3,
+          "S": 0.029506628600354527,
+          "E_hat": 0.009478809422670839,
+          "probe_val_accuracy": 0.652
+        }
+      ],
+      "smoothing_untrained": [
+        {
+          "layer": 0,
+          "S": 0.04332791477764611,
+          "E_hat": 0.5181817261489488,
+          "probe_val_accuracy": 0.468
+        },
+        {
+          "layer": 1,
+          "S": 0.09775849121543698,
+          "E_hat": 0.13312133109680635,
+          "probe_val_accuracy": 0.534
+        },
+        {
+          "layer": 2,
+          "S": 0.13463148516825588,
+          "E_hat": 0.05753348018854242,
+          "probe_val_accuracy": 0.486
+        },
+        {
+          "layer": 3,
+          "S": 0.15933460974725677,
+          "E_hat": 0.03367748786437405,
+          "probe_val_accuracy": 0.508
+        },
+        {
+          "layer": 4,
+          "S": 0.17859343686142518,
+          "E_hat": 0.023201543944832575,
+          "probe_val_accuracy": 0.544
+        }
+      ],
+      "summary_path": "实验结果/实验5/runs/89c3f13bd030f6104057f3b3f9ffd41ad77a1ce05bf248b46ec36510dfb5c58a_20261112T131345Z_568ea4bb",
+      "drop": 0.026000000000000023,
+      "noticeable": true,
+      "cause": "oversmoothing"
+    },
+    {
+      "depth": 8,
+      "run_id": "d5dd445212bddf72c5fcfb1c0a7d833c4e6b4c841a6dfe67da822e9fd902dcbf_20261112T131440Z_10d6b770",
+      "train_accuracy": 0.9416666666666667,
+      "val_accuracy": 0.632,
+      "test_accuracy": 0.628,
+      "best_epoch": 98,
+      "median_rho_T": 0.1426900327205658,
+      "median_GI": 1.2723910808563232,
+      "smoothing_last_energy": 0.01132758877521188,
+      "smoothing_last_S": 0.06460891799217354,
+      "probe_last": 0.59,
+      "probe_best": 0.604,
+      "smoothing": [
+        {
+          "layer": 0,
+          "S": 0.4980769320171033,
+          "E_hat": 0.03978827596261139,
+          "probe_val_accuracy": 0.59
+        },
+        {
+          "layer": 1,
+          "S": 0.5581204370878036,
+          "E_hat": 0.019285505315199205,
+          "probe_val_accuracy": 0.578
+        },
+        {
+          "layer": 2,
+          "S": 0.5689838018825489,
+          "E_hat": 0.014355142860934134,
+          "probe_val_accuracy": 0.566
+        },
+        {
+          "layer": 3,
+          "S": 0.54252257577325,
+          "E_hat": 0.012407140557735999,
+          "probe_val_accuracy": 0.6
+        },
+        {
+          "layer": 4,
+          "S": 0.5566643063445215,
+          "E_hat": 0.010517818472603139,
+          "probe_val_accuracy": 0.594
+        },
+        {
+          "layer": 5,
+          "S": 0.5400961047847154,
+          "E_hat": 0.009617218806913878,
+          "probe_val_accuracy": 0.592
+        },
+        {
+          "layer": 6,
+          "S": 0.5315120189951867,
+          "E_hat": 0.008959922285985892,
+          "probe_val_accuracy": 0.604
+        },
+        {
+          "layer": 7,
+          "S": 0.06460891799217354,
+          "E_hat": 0.01132758877521188,
+          "probe_val_accuracy": 0.59
+        }
+      ],
+      "smoothing_untrained": [
+        {
+          "layer": 0,
+          "S": 0.04332791477764611,
+          "E_hat": 0.5181817261489488,
+          "probe_val_accuracy": 0.468
+        },
+        {
+          "layer": 1,
+          "S": 0.09775849121543698,
+          "E_hat": 0.13312133109680635,
+          "probe_val_accuracy": 0.534
+        },
+        {
+          "layer": 2,
+          "S": 0.13463148516825588,
+          "E_hat": 0.05753348018854242,
+          "probe_val_accuracy": 0.486
+        },
+        {
+          "layer": 3,
+          "S": 0.15933460974725677,
+          "E_hat": 0.03367748786437405,
+          "probe_val_accuracy": 0.508
+        },
+        {
+          "layer": 4,
+          "S": 0.17859343686142518,
+          "E_hat": 0.023201543944832575,
+          "probe_val_accuracy": 0.544
+        },
+        {
+          "layer": 5,
+          "S": 0.19225774615762048,
+          "E_hat": 0.017416148184796375,
+          "probe_val_accuracy": 0.508
+        },
+        {
+          "layer": 6,
+          "S": 0.20598402393088167,
+          "E_hat": 0.013734847332068228,
+          "probe_val_accuracy": 0.524
+        },
+        {
+          "layer": 7,
+          "S": 0.2180696024503329,
+          "E_hat": 0.011184922261925663,
+          "probe_val_accuracy": 0.524
+        },
+        {
+          "layer": 8,
+          "S": 0.2305019750051022,
+          "E_hat": 0.00932151352812136,
+          "probe_val_accuracy": 0.536
+        }
+      ],
+      "summary_path": "实验结果/实验5/runs/d5dd445212bddf72c5fcfb1c0a7d833c4e6b4c841a6dfe67da822e9fd902dcbf_20261112T131440Z_10d6b770",
+      "drop": 0.08799999999999997,
+      "noticeable": true,
+      "cause": "oversmoothing"
+    },
+    {
+      "depth": 16,
+      "run_id": "ce3e8801e49f08c81e593efce241ed559cea31714471124aed6521f21ced5f6b_20261112T131551Z_d2098e07",
+      "train_accuracy": 0.225,
+      "val_accuracy": 0.26,
+      "test_accuracy": 0.201,
+      "best_epoch": 184,
+      "median_rho_T": 0.9925850033760071,
+      "median_GI": 8.67139720916748,
+      "smoothing_last_energy": 1.126396271911966,
+      "smoothing_last_S": 0.09058931049857194,
+      "probe_last": 0.244,
+      "probe_best": 0.36,
+      "smoothing": [
+        {
+          "layer": 0,
+          "S": 0.4349600289110712,
+          "E_hat": 0.12898231689676498,
+          "probe_val_accuracy": 0.31
+        },
+        {
+          "layer": 1,
+          "S": 0.9999999878226511,
+          "E_hat": 0.04193616857952823,
+          "probe_val_accuracy": 0.36
+        },
+        {
+          "layer": 2,
+          "S": 0.9999999998611052,
+          "E_hat": 0.041935780535849974,
+          "probe_val_accuracy": 0.208
+        },
+        {
+          "layer": 3,
+          "S": 0.9999999999749799,
+          "E_hat": 0.04193656185854823,
+          "probe_val_accuracy": 0.208
+        },
+        {
+          "layer": 4,
+          "S": 0.99999999992878,
+          "E_hat": 0.04193569135430521,
+          "probe_val_accuracy": 0.208
+        },
+        {
+          "layer": 5,
+          "S": 0.9999999999602935,
+          "E_hat": 0.04193672604276547,
+          "probe_val_accuracy": 0.248
+        },
+        {
+          "layer": 6,
+          "S": 0.9999999997563666,
+          "E_hat": 0.04193662988761615,
+          "probe_val_accuracy": 0.246
+        },
+        {
+          "layer": 7,
+          "S": 0.9999999999376497,
+          "E_hat": 0.04193550616588838,
+          "probe_val_accuracy": 0.206
+        },
+        {
+          "layer": 8,
+          "S": 0.9999999999738141,
+          "E_hat": 0.04193606549632832,
+          "probe_val_accuracy": 0.244
+        },
+        {
+          "layer": 9,
+          "S": 0.9999999999981413,
+          "E_hat": 0.04193614724945987,
+          "probe_val_accuracy": 0.248
+        },
+        {
+          "layer": 10,
+          "S": 0.9999999999915875,
+          "E_hat": 0.04193626730311658,
+          "probe_val_accuracy": 0.252
+        },
+        {
+          "layer": 11,
+          "S": 0.9999999999977598,
+          "E_hat": 0.041936122369533826,
+          "probe_val_accuracy": 0.274
+        },
+        {
+          "layer": 12,
+          "S": 0.9999999999840274,
+          "E_hat": 0.04193531432595728,
+          "probe_val_accuracy": 0.272
+        },
+        {
+          "layer": 13,
+          "S": 0.9999998462891376,
+          "E_hat": 0.041801139402541244,
+          "probe_val_accuracy": 0.252
+        },
+        {
+          "layer": 14,
+          "S": 0.9998715649705283,
+          "E_hat": 0.032202254339058704,
+          "probe_val_accuracy": 0.254
+        },
+        {
+          "layer": 15,
+          "S": 0.09058931049857194,
+          "E_hat": 1.126396271911966,
+          "probe_val_accuracy": 0.244
+        }
+      ],
+      "smoothing_untrained": [
+        {
+          "layer": 0,
+          "S": 0.04332791477764611,
+          "E_hat": 0.5181817261489488,
+          "probe_val_accuracy": 0.468
+        },
+        {
+          "layer": 1,
+          "S": 0.09775849121543698,
+          "E_hat": 0.13312133109680635,
+          "probe_val_accuracy": 0.534
+        },
+        {
+          "layer": 2,
+          "S": 0.13463148516825588,
+          "E_hat": 0.05753348018854242,
+          "probe_val_accuracy": 0.486
+        },
+        {
+          "layer": 3,
+          "S": 0.15933460974725677,
+          "E_hat": 0.03367748786437405,
+          "probe_val_accuracy": 0.508
+        },
+        {
+          "layer": 4,
+          "S": 0.17859343686142518,
+          "E_hat": 0.023201543944832575,
+          "probe_val_accuracy": 0.544
+        },
+        {
+          "layer": 5,
+          "S": 0.19225774615762048,
+          "E_hat": 0.017416148184796375,
+          "probe_val_accuracy": 0.508
+        },
+        {
+          "layer": 6,
+          "S": 0.20598402393088167,
+          "E_hat": 0.013734847332068228,
+          "probe_val_accuracy": 0.524
+        },
+        {
+          "layer": 7,
+          "S": 0.2180696024503329,
+          "E_hat": 0.011184922261925663,
+          "probe_val_accuracy": 0.524
+        },
+        {
+          "layer": 8,
+          "S": 0.2305019750051022,
+          "E_hat": 0.00932151352812136,
+          "probe_val_accuracy": 0.536
+        },
+        {
+          "layer": 9,
+          "S": 0.24175746481343482,
+          "E_hat": 0.007908658098010743,
+          "probe_val_accuracy": 0.53
+        },
+        {
+          "layer": 10,
+          "S": 0.25099639664406653,
+          "E_hat": 0.006807562000278001,
+          "probe_val_accuracy": 0.538
+        },
+        {
+          "layer": 11,
+          "S": 0.2569174387328064,
+          "E_hat": 0.005930601273423257,
+          "probe_val_accuracy": 0.544
+        },
+        {
+          "layer": 12,
+          "S": 0.2656942240492851,
+          "E_hat": 0.0052196081636719256,
+          "probe_val_accuracy": 0.536
+        },
+        {
+          "layer": 13,
+          "S": 0.2716127064742379,
+          "E_hat": 0.004634481362000161,
+          "probe_val_accuracy": 0.552
+        },
+        {
+          "layer": 14,
+          "S": 0.2782419916038752,
+          "E_hat": 0.004146731680832552,
+          "probe_val_accuracy": 0.54
+        },
+        {
+          "layer": 15,
+          "S": 0.285047314602919,
+          "E_hat": 0.0037356104372427887,
+          "probe_val_accuracy": 0.556
+        },
+        {
+          "layer": 16,
+          "S": 0.2904750101018802,
+          "E_hat": 0.003385684104092,
+          "probe_val_accuracy": 0.53
+        }
+      ],
+      "summary_path": "实验结果/实验5/runs/ce3e8801e49f08c81e593efce241ed559cea31714471124aed6521f21ced5f6b_20261112T131551Z_d2098e07",
+      "drop": 0.45999999999999996,
+      "noticeable": true,
+      "cause": "not_trained"
+    }
+  ],
+  "lstar": {
+    "depth": 2,
+    "run_id": "c4a072324f259770b230a0ed8c7f1f6e0f236942cec9fac0c8b7c7c18f087348_20261112T131256Z_6d78716b",
+    "train_accuracy": 0.95,
+    "val_accuracy": 0.72,
+    "test_accuracy": 0.692,
+    "best_epoch": 4,
+    "median_rho_T": 0.02596975676715374,
+    "median_GI": 1.3065369129180908,
+    "smoothing_last_energy": 0.023830907685175345,
+    "smoothing_last_S": 0.09234745345226844,
+    "probe_last": 0.678,
+    "probe_best": 0.678,
+    "smoothing": [
+      {
+        "layer": 0,
+        "S": 0.754074378075765,
+        "E_hat": 0.025216540052236395,
+        "probe_val_accuracy": 0.652
+      },
+      {
+        "layer": 1,
+        "S": 0.09234745345226844,
+        "E_hat": 0.023830907685175345,
+        "probe_val_accuracy": 0.678
+      }
+    ],
+    "smoothing_untrained": [
+      {
+        "layer": 0,
+        "S": 0.04332791477764611,
+        "E_hat": 0.5181817261489488,
+        "probe_val_accuracy": 0.468
+      },
+      {
+        "layer": 1,
+        "S": 0.09775849121543698,
+        "E_hat": 0.13312133109680635,
+        "probe_val_accuracy": 0.534
+      },
+      {
+        "layer": 2,
+        "S": 0.13463148516825588,
+        "E_hat": 0.05753348018854242,
+        "probe_val_accuracy": 0.486
+      }
+    ],
+    "summary_path": "实验结果/实验5/runs/c4a072324f259770b230a0ed8c7f1f6e0f236942cec9fac0c8b7c7c18f087348_20261112T131256Z_6d78716b",
+    "drop": 0.0,
+    "noticeable": false,
+    "cause": "reference_lstar"
+  },
+  "lstar_by_test": {
+    "depth": 4,
+    "run_id": "89c3f13bd030f6104057f3b3f9ffd41ad77a1ce05bf248b46ec36510dfb5c58a_20261112T131345Z_568ea4bb",
+    "train_accuracy": 0.8916666666666667,
+    "val_accuracy": 0.694,
+    "test_accuracy": 0.693,
+    "best_epoch": 6,
+    "median_rho_T": 0.01912805438041687,
+    "median_GI": 1.0856600999832153,
+    "smoothing_last_energy": 0.009478809422670839,
+    "smoothing_last_S": 0.029506628600354527,
+    "probe_last": 0.652,
+    "probe_best": 0.652,
+    "smoothing": [
+      {
+        "layer": 0,
+        "S": 0.7745594651163843,
+        "E_hat": 0.020788964801835185,
+        "probe_val_accuracy": 0.632
+      },
+      {
+        "layer": 1,
+        "S": 0.7887730663027331,
+        "E_hat": 0.007598098530421194,
+        "probe_val_accuracy": 0.618
+      },
+      {
+        "layer": 2,
+        "S": 0.7466931455685168,
+        "E_hat": 0.005211327354142023,
+        "probe_val_accuracy": 0.596
+      },
+      {
+        "layer": 3,
+        "S": 0.029506628600354527,
+        "E_hat": 0.009478809422670839,
+        "probe_val_accuracy": 0.652
+      }
+    ],
+    "smoothing_untrained": [
+      {
+        "layer": 0,
+        "S": 0.04332791477764611,
+        "E_hat": 0.5181817261489488,
+        "probe_val_accuracy": 0.468
+      },
+      {
+        "layer": 1,
+        "S": 0.09775849121543698,
+        "E_hat": 0.13312133109680635,
+        "probe_val_accuracy": 0.534
+      },
+      {
+        "layer": 2,
+        "S": 0.13463148516825588,
+        "E_hat": 0.05753348018854242,
+        "probe_val_accuracy": 0.486
+      },
+      {
+        "layer": 3,
+        "S": 0.15933460974725677,
+        "E_hat": 0.03367748786437405,
+        "probe_val_accuracy": 0.508
+      },
+      {
+        "layer": 4,
+        "S": 0.17859343686142518,
+        "E_hat": 0.023201543944832575,
+        "probe_val_accuracy": 0.544
+      }
+    ],
+    "summary_path": "实验结果/实验5/runs/89c3f13bd030f6104057f3b3f9ffd41ad77a1ce05bf248b46ec36510dfb5c58a_20261112T131345Z_568ea4bb",
+    "drop": 0.026000000000000023,
+    "noticeable": true,
+    "cause": "oversmoothing"
+  },
+  "sm_e2_val_std": 0.005033222956847171,
+  "noticeable_threshold": 0.010066445913694343,
+  "residual_d16": {
+    "depth": 16,
+    "run_id": "7a8b4f19c019499e226be8dee66773d7c357d811604bd082090ccdbcf9f7f488_20261112T131736Z_21952051",
+    "train_accuracy": 0.26666666666666666,
+    "val_accuracy": 0.286,
+    "test_accuracy": 0.221,
+    "best_epoch": 173,
+    "median_rho_T": 0.9991651773452759,
+    "median_GI": 2.784636974334717,
+    "smoothing_last_energy": 0.10434723275253517,
+    "smoothing_last_S": 0.940928394379164,
+    "probe_last": 0.222,
+    "probe_best": 0.282,
+    "smoothing": [
+      {
+        "layer": 0,
+        "S": 0.00022847378836055694,
+        "E_hat": 0.21096132390297884,
+        "probe_val_accuracy": 0.248
+      },
+      {
+        "layer": 1,
+        "S": 2.232398312300805e-05,
+        "E_hat": 0.22838016892596347,
+        "probe_val_accuracy": 0.25
+      },
+      {
+        "layer": 2,
+        "S": 0.9714571019977295,
+        "E_hat": 0.1566585586851863,
+        "probe_val_accuracy": 0.204
+      },
+      {
+        "layer": 3,
+        "S": 0.9830350463899935,
+        "E_hat": 0.11109271865477502,
+        "probe_val_accuracy": 0.28
+      },
+      {
+        "layer": 4,
+        "S": 0.9866012247134359,
+        "E_hat": 0.11221993516715804,
+        "probe_val_accuracy": 0.282
+      },
+      {
+        "layer": 5,
+        "S": 5.001250312578144e-05,
+        "E_hat": 0.5163185590858107,
+        "probe_val_accuracy": 0.22
+      },
+      {
+        "layer": 6,
+        "S": 0.0,
+        "E_hat": 0.6170274103623432,
+        "probe_val_accuracy": 0.236
+      },
+      {
+        "layer": 7,
+        "S": 0.9970607441295795,
+        "E_hat": 0.0871019024653639,
+        "probe_val_accuracy": 0.172
+      },
+      {
+        "layer": 8,
+        "S": 0.998078504235343,
+        "E_hat": 0.0556603387241636,
+        "probe_val_accuracy": 0.27
+      },
+      {
+        "layer": 9,
+        "S": 0.9771881765637219,
+        "E_hat": 0.21355285568786306,
+        "probe_val_accuracy": 0.266
+      },
+      {
+        "layer": 10,
+        "S": 0.9994658345530096,
+        "E_hat": 0.05030898601672418,
+        "probe_val_accuracy": 0.234
+      },
+      {
+        "layer": 11,
+        "S": 0.9993769169631503,
+        "E_hat": 0.043960355220126125,
+        "probe_val_accuracy": 0.216
+      },
+      {
+        "layer": 12,
+        "S": 0.9956130944084758,
+        "E_hat": 0.032493503635789275,
+        "probe_val_accuracy": 0.24
+      },
+      {
+        "layer": 13,
+        "S": 0.9992153419650798,
+        "E_hat": 0.038200439662242666,
+        "probe_val_accuracy": 0.238
+      },
+      {
+        "layer": 14,
+        "S": 0.999237631412768,
+        "E_hat": 0.04295318070801921,
+        "probe_val_accuracy": 0.234
+      },
+      {
+        "layer": 15,
+        "S": 0.940928394379164,
+        "E_hat": 0.10434723275253517,
+        "probe_val_accuracy": 0.222
+      }
+    ],
+    "smoothing_untrained": [
+      {
+        "layer": 0,
+        "S": 0.04332791477764611,
+        "E_hat": 0.5181817261489488,
+        "probe_val_accuracy": 0.468
+      },
+      {
+        "layer": 1,
+        "S": 0.09775849121543698,
+        "E_hat": 0.13312133109680635,
+        "probe_val_accuracy": 0.534
+      },
+      {
+        "layer": 2,
+        "S": 0.13463148516825588,
+        "E_hat": 0.05753348018854242,
+        "probe_val_accuracy": 0.486
+      },
+      {
+        "layer": 3,
+        "S": 0.15933460974725677,
+        "E_hat": 0.03367748786437405,
+        "probe_val_accuracy": 0.508
+      },
+      {
+        "layer": 4,
+        "S": 0.17859343686142518,
+        "E_hat": 0.023201543944832575,
+        "probe_val_accuracy": 0.544
+      },
+      {
+        "layer": 5,
+        "S": 0.19225774615762048,
+        "E_hat": 0.017416148184796375,
+        "probe_val_accuracy": 0.508
+      },
+      {
+        "layer": 6,
+        "S": 0.20598402393088167,
+        "E_hat": 0.013734847332068228,
+        "probe_val_accuracy": 0.524
+      },
+      {
+        "layer": 7,
+        "S": 0.2180696024503329,
+        "E_hat": 0.011184922261925663,
+        "probe_val_accuracy": 0.524
+      },
+      {
+        "layer": 8,
+        "S": 0.2305019750051022,
+        "E_hat": 0.00932151352812136,
+        "probe_val_accuracy": 0.536
+      },
+      {
+        "layer": 9,
+        "S": 0.24175746481343482,
+        "E_hat": 0.007908658098010743,
+        "probe_val_accuracy": 0.53
+      },
+      {
+        "layer": 10,
+        "S": 0.25099639664406653,
+        "E_hat": 0.006807562000278001,
+        "probe_val_accuracy": 0.538
+      },
+      {
+        "layer": 11,
+        "S": 0.2569174387328064,
+        "E_hat": 0.005930601273423257,
+        "probe_val_accuracy": 0.544
+      },
+      {
+        "layer": 12,
+        "S": 0.2656942240492851,
+        "E_hat": 0.0052196081636719256,
+        "probe_val_accuracy": 0.536
+      },
+      {
+        "layer": 13,
+        "S": 0.2716127064742379,
+        "E_hat": 0.004634481362000161,
+        "probe_val_accuracy": 0.552
+      },
+      {
+        "layer": 14,
+        "S": 0.2782419916038752,
+        "E_hat": 0.004146731680832552,
+        "probe_val_accuracy": 0.54
+      },
+      {
+        "layer": 15,
+        "S": 0.285047314602919,
+        "E_hat": 0.0037356104372427887,
+        "probe_val_accuracy": 0.556
+      },
+      {
+        "layer": 16,
+        "S": 0.2904750101018802,
+        "E_hat": 0.003385684104092,
+        "probe_val_accuracy": 0.53
+      }
+    ],
+    "summary_path": "实验结果/实验5/runs/7a8b4f19c019499e226be8dee66773d7c357d811604bd082090ccdbcf9f7f488_20261112T131736Z_21952051"
+  },
+  "gi_margin": 0.5,
+  "gi_threshold_note": "Analysis convention: GI is called large only when it exceeds GI(l*) by 0.5 dex; an absolute threshold would classify l* itself because GI depends on layer role. The PDF does not fix a numeric threshold."
+}

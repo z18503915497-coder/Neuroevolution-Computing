@@ -51,11 +51,15 @@ def docx_page_count(path: Path):
 
 
 def registry() -> dict:
+    selection = json.loads((ANALYSIS / "grid_selection.json").read_text(encoding="utf-8"))
+    selected_grid = {entry["tag"] for entry in selection.values()}
     latest = {}
     for item in (PROJECT / "实验结果/实验5/runs").glob("*/summary.json"):
         summary = json.loads(item.read_text(encoding="utf-8"))
         tag = summary.get("tag")
         if not tag:
+            continue
+        if tag.startswith("grid_") and tag not in selected_grid:
             continue
         stamp = item.stat().st_mtime
         if tag not in latest or stamp > latest[tag][0]:
@@ -93,8 +97,11 @@ def main() -> None:
     if pdf is not None:
         for page_index in range(pdf.page_count):
             page_text = pdf[page_index].get_text("text").strip()
-            if len(page_text) < 40:
-                short_pages.append(page_index + 1)
+            # The cover is deliberately sparse; every other page must carry
+            # substantive text, so a near-blank page is a layout defect.
+            threshold = 40 if page_index == 0 else 200
+            if len(page_text) < threshold:
+                short_pages.append({"page": page_index + 1, "chars": len(page_text)})
         pdf.close()
     checks.update(
         {
@@ -105,6 +112,7 @@ def main() -> None:
             "page_counts_match": docx_pages is not None and pdf_pages is not None and docx_pages == pdf_pages,
             "no_short_pages": len(short_pages) == 0,
             "min_pages": pdf_pages is not None and pdf_pages >= 8,
+            "no_duplicate_template_heading": "1 Профиль и конфигурация" not in text,
         }
     )
     checks["passed"] = all(
@@ -123,6 +131,7 @@ def main() -> None:
             checks["page_counts_match"],
             checks["no_short_pages"],
             checks["min_pages"],
+            checks["no_duplicate_template_heading"],
         ]
     )
     OUT.write_text(json.dumps(checks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

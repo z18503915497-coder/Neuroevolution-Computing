@@ -1,0 +1,105 @@
+experiment:
+  name: lab5_e2
+  seed: 3
+  output_root: 实验结果/实验5/runs
+  deterministic: true
+  device: cpu
+  num_threads: 4
+  tag: e2_mlp_s3
+profile:
+  path: configs/profiles/P0de9b5.yaml
+  id: P0de9b5
+  student_id_hash: 3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278
+  base_seed: 1355489063
+  test_only: false
+  lab: 1
+  lab1_depths:
+  - 8
+  - 24
+  - 48
+  - 96
+  lab1_bad_sigma: 0.1
+  lab1_optimizer: adamw
+  lab2_fractions:
+  - 0.05
+  - 0.1
+  - 0.25
+  - 0.5
+  - 1.0
+  lab2_corruptions:
+  - gaussian_noise
+  - occlusion
+  - translation
+  lab2_strong_aug: trivialaugment+mixup
+  lab3_task: needle
+  lab3_train_max: 256
+  lab3_depth: 4
+  lab4_tau: 0.5
+  lab4_third_aug: blur
+  lab4_label_fractions:
+  - 0.01
+  - 0.05
+  - 0.25
+  - 1.0
+  lab5_dataset: citeseer
+  lab5_second_gnn: gat
+  lab5_depths:
+  - 2
+  - 4
+  - 8
+  - 16
+data:
+  name: citeseer
+  root: 实验数据/数据集/Planetoid
+  train_fraction: 1.0
+  num_workers: 0
+  split_seed: 1729
+model:
+  name: mlp
+  width: 64
+  depth: 2
+  dropout: 0.5
+  residual: false
+  gat_heads: 8
+  gat_head_dim: 8
+optimizer:
+  name: adam
+  lr: 0.01
+  weight_decay: 0.005
+scheduler:
+  name: none
+train:
+  epochs: 200
+  batch_size: 3327
+  amp: false
+graph:
+  protocol: transductive
+  mode: original
+  delete_p: 0.0
+  add_p: 0.0
+  null_Q: 10
+  eval_sweep_p: []
+diagnostics:
+  num_pairs: 20000
+  seed: 1
+  probe_steps: 400
+runtime_conditions:
+  lab: 5
+  protocol: transductive
+  model: mlp
+  dataset: citeseer
+  depth: 2
+  residual: false
+  graph_mode: original
+  graph_seed: 3
+  delete_p: 0.0
+  add_p: 0.0
+  null_Q: 10
+  eval_sweep_p: []
+  optimizer:
+    name: adam
+    lr: 0.01
+    weight_decay: 0.005
+  epochs: 200
+  split_source: planetoid_standard_masks
+  graph_fingerprint: 8714f2752417159ebff120905726f1f966e072b3c25b490bc79d17644d10053c

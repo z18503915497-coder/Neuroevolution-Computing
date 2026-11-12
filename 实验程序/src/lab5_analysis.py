@@ -5,7 +5,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from .utils import load_json, save_json
+import torch
+
+from .graph.datasets import load_planetoid
+from .graph.perturb import delete_edges
+from .utils import load_json, resolve_project_path, save_json
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 ANALYSIS = PROJECT_ROOT / "实验结果/实验5/分析"
@@ -40,10 +44,10 @@ def answer_q1(e2: dict, extras: dict) -> dict:
         ],
         "self_weight_formula": "1 / (d_i + 1)",
         "explanation": (
-            "GCN on the null graph averages each vertex with random neighbors. "
-            "The vertex itself receives weight 1/(d_i+1), so high-degree vertices "
-            "are dominated by unrelated neighbors; a perceptron on the same features "
-            "has no such averaging term."
+            "GCN на нулевом графе усредняет вершину со случайными соседями. "
+            "Собственное представление вершины получает вес 1/(d_i+1), поэтому "
+            "у вершин с большой степенью вклад несвязанных соседей доминирует; "
+            "у перцептрона такого усреднения нет."
         ),
         "second_model_on_null": {
             "model": q1_extra["summary"].get("model", "gat"),
@@ -76,8 +80,29 @@ def answer_q2(e1: dict, extras: dict) -> dict:
         "gcn_deleted_half_test": None if deletion is None else deletion["test_accuracy"],
         "deletion_run_id": None if deletion is None else deletion["run_id"],
         "addition_run_id": q2["run_id"],
-        "answer": "Both perturbations hurt; compare the two test accuracies and the h_E shift above.",
+        "answer": "Обе операции вредят; сравните две точности на test и сдвиг h_E выше.",
     }
+
+
+def _isolated_test_at_p(e1: dict, p: float) -> int | None:
+    summary = e1["gcn"]["summary"]
+    data_info = summary["data"]
+    seed = int(summary["seed"])
+    try:
+        data = load_planetoid(
+            resolve_project_path(data_info["root"]), data_info["name"]
+        )
+    except FileNotFoundError:
+        return None
+    edge_index, _ = delete_edges(
+        data.edge_index, float(p), seed, num_nodes=data.num_nodes, y=data.y
+    )
+    degree = (
+        torch.bincount(edge_index[0], minlength=data.num_nodes)
+        if edge_index.numel()
+        else torch.zeros(data.num_nodes, dtype=torch.long)
+    )
+    return int(((degree == 0) & data.test_mask).sum().item())
 
 
 def answer_q3(e1: dict) -> dict:
@@ -85,52 +110,63 @@ def answer_q3(e1: dict) -> dict:
     eval_row = _find_sweep_row(e1["mode_eval_on_perturbed"], 0.5)
     train_row = _find_sweep_row(e1["mode_train_on_perturbed"], 0.5)
     test_count = e1["gcn"]["summary"]["data"]["mask_counts"]["test"]
+    isolated_train = _isolated_test_at_p(e1, 0.5)
     return {
         "base_test_accuracy": base_acc,
         "p05_eval_on_perturbed": eval_row,
         "p05_train_on_perturbed": train_row,
         "test_nodes": test_count,
+        "isolated_test_eval": None if eval_row is None else eval_row["isolated_test"],
+        "isolated_test_train": isolated_train,
         "isolated_test_fraction_eval": None if eval_row is None else eval_row["isolated_test"] / max(1, test_count),
-        "isolated_test_fraction_train": None if train_row is None else train_row["isolated_test"] / max(1, test_count),
+        "isolated_test_fraction_train": None if isolated_train is None else isolated_train / max(1, test_count),
         "interpretation": (
-            "A small drop does not prove the graph is unused: it can also mean that "
-            "features are redundant or that the model relies on a few strong neighbors. "
-            "Compare the drop with the null-model gap in E2 before drawing that conclusion."
+            "Малое падение само по себе не доказывает, что граф не используется: "
+            "признаки могут быть избыточными, или модель может опираться на несколько "
+            "сильных соседей. Сравните падение с разрывом в E2, прежде чем делать вывод."
         ),
     }
 
 
 def answer_q4(e3: dict) -> dict:
+    all_probes = [
+        item["probe_val_accuracy"]
+        for row in e3["rows"]
+        for item in row.get("smoothing", [])
+        if item.get("probe_val_accuracy") is not None
+    ]
+    global_best = max(all_probes) if all_probes else None
     best = None
-    for row in e3["rows"]:
-        measurements = row.get("smoothing", [])
-        best_probe = max(
-            [item["probe_val_accuracy"] for item in measurements if item.get("probe_val_accuracy") is not None],
-            default=None,
-        )
-        if best_probe is None:
-            continue
-        for item in measurements:
-            similarity = item.get("S")
-            probe = item.get("probe_val_accuracy")
-            if similarity is not None and probe is not None and similarity >= 0.8 and probe >= best_probe - 0.01:
-                candidate = {
-                    "depth": row["depth"],
-                    "layer": item["layer"],
-                    "S": similarity,
-                    "E_hat": item.get("E_hat"),
-                    "probe_val_accuracy": probe,
-                    "best_probe": best_probe,
-                }
-                if best is None or candidate["S"] > best["S"]:
-                    best = candidate
-                break
+    if global_best is not None:
+        for row in e3["rows"]:
+            for item in row.get("smoothing", []):
+                similarity = item.get("S")
+                probe = item.get("probe_val_accuracy")
+                if (
+                    similarity is not None
+                    and probe is not None
+                    and similarity >= 0.8
+                    and probe >= global_best - 0.01
+                ):
+                    candidate = {
+                        "depth": row["depth"],
+                        "layer": item["layer"],
+                        "S": similarity,
+                        "E_hat": item.get("E_hat"),
+                        "probe_val_accuracy": probe,
+                        "best_probe": global_best,
+                    }
+                    if best is None or candidate["S"] > best["S"]:
+                        best = candidate
     return {
         "first_high_S_close_probe": best,
+        "global_best_probe": global_best,
         "answer": (
-            "High S alone only says that directions are similar. E_hat adds whether "
-            "neighbouring vertices still differ after degree normalisation, and the "
-            "linear probe checks whether the remaining directions are class-readable."
+            "Высокая S означает только, что направления похожи. E_hat добавляет, "
+            "различаются ли соседние вершины после нормировки по степеням, а линейный "
+            "зонд проверяет, читаемы ли оставшиеся направления. Если ни один слой не "
+            "имеет S ≥ 0.8 одновременно с зондом около глобального лучшего, значит "
+            "высокая близость появляется уже после потери читаемого сигнала."
         ),
     }
 
@@ -146,10 +182,9 @@ def answer_q5(e3: dict) -> dict:
         "test_accuracy_at_val_choice": lstar_val["test_accuracy"],
         "test_accuracy_at_test_choice": lstar_test["test_accuracy"],
         "answer": (
-            "Test labels must not participate in any choice, including depth selection. "
-            "Choosing the depth by test accuracy would leak the evaluation labels and "
-            "inflate the reported result even though transductive training sees test "
-            "features and edges."
+            "Метки test нельзя использовать ни для какого выбора, включая выбор "
+            "глубины. Выбор глубины по test утёк бы метки оценки и завысил бы результат, "
+            "хотя трансдуктивное обучение видит признаки и рёбра test."
         ),
     }
 
@@ -160,26 +195,26 @@ def build_quality_map(e1: dict, e2: dict, e3: dict, extras: dict) -> dict:
     evaluation = _find_sweep_row(e1["mode_eval_on_perturbed"], 0.5)
     q2 = extras["Q2_gcn_add"]
     rows = [
-        {"condition": "perceptron (no graph)", "test_accuracy": e1["mlp"]["test_accuracy"], "run_id": e1["mlp"]["run_id"]},
-        {"condition": "GCN on G", "test_accuracy": base["test_accuracy"], "run_id": base["run_id"]},
-        {"condition": "GCN on G_p=0.5 (train on G_p)", "test_accuracy": None if deletion is None else deletion["test_accuracy"], "run_id": None if deletion is None else deletion["run_id"]},
-        {"condition": "GCN on G_p=0.5 (train on G)", "test_accuracy": None if evaluation is None else evaluation["test_accuracy"], "run_id": base["run_id"]},
-        {"condition": "GCN on degree-preserving null (seed 1)", "test_accuracy": e2["rows"][0]["gcn_null"]["test_accuracy"] if e2.get("rows") else None, "run_id": e2["rows"][0]["gcn_null"]["run_id"] if e2.get("rows") else None},
-        {"condition": "GCN on Erdos-Renyi (same |E|)", "test_accuracy": e2["erdos_renyi"]["test_accuracy"], "run_id": e2["erdos_renyi"]["run_id"]},
-        {"condition": f"GCN depth l* = {e3['lstar']['depth']}", "test_accuracy": e3["lstar"]["test_accuracy"], "run_id": e3["lstar"]["run_id"]},
-        {"condition": f"GCN max depth Lmax = {max(row['depth'] for row in e3['rows'])}", "test_accuracy": max(e3["rows"], key=lambda row: row["depth"])["test_accuracy"], "run_id": max(e3["rows"], key=lambda row: row["depth"])["run_id"]},
-        {"condition": "GCN with added random edges", "test_accuracy": q2["test_accuracy"], "run_id": q2["run_id"]},
-        {"condition": f"second model on G ({e1['second']['model']})", "test_accuracy": e1["second"]["test_accuracy"], "run_id": e1["second"]["run_id"]},
+        {"condition": "перцептрон (без графа)", "test_accuracy": e1["mlp"]["test_accuracy"], "run_id": e1["mlp"]["run_id"]},
+        {"condition": "GCN на G", "test_accuracy": base["test_accuracy"], "run_id": base["run_id"]},
+        {"condition": "GCN на G_p=0.5 (обучение на G_p)", "test_accuracy": None if deletion is None else deletion["test_accuracy"], "run_id": None if deletion is None else deletion["run_id"]},
+        {"condition": "GCN на G_p=0.5 (обучение на G)", "test_accuracy": None if evaluation is None else evaluation["test_accuracy"], "run_id": base["run_id"]},
+        {"condition": "GCN на нулевом графе (seed 1)", "test_accuracy": e2["rows"][0]["gcn_null"]["test_accuracy"] if e2.get("rows") else None, "run_id": e2["rows"][0]["gcn_null"]["run_id"] if e2.get("rows") else None},
+        {"condition": "GCN на Эрдёша–Реньи (|E| тот же)", "test_accuracy": e2["erdos_renyi"]["test_accuracy"], "run_id": e2["erdos_renyi"]["run_id"]},
+        {"condition": f"GCN, глубина l* = {e3['lstar']['depth']}", "test_accuracy": e3["lstar"]["test_accuracy"], "run_id": e3["lstar"]["run_id"]},
+        {"condition": f"GCN, максимальная глубина Lmax = {max(row['depth'] for row in e3['rows'])}", "test_accuracy": max(e3["rows"], key=lambda row: row["depth"])["test_accuracy"], "run_id": max(e3["rows"], key=lambda row: row["depth"])["run_id"]},
+        {"condition": "GCN с добавленными рёбрами", "test_accuracy": q2["test_accuracy"], "run_id": q2["run_id"]},
+        {"condition": f"вторая модель на G ({e1['second']['model']})", "test_accuracy": e1["second"]["test_accuracy"], "run_id": e1["second"]["run_id"]},
     ]
     return {
         "stage": "Lab 5 graph-quality map",
         "rows": rows,
         "fixed_factors": [
-            "transductive protocol",
-            "Planetoid standard masks (course split file absent)",
-            "width 64, dropout 0.5, Adam, up to 200 epochs",
-            "hyperparameters selected by val accuracy of the same model",
-            "test labels never used for any choice",
+            "трансдуктивный протокол",
+            "стандартные маски Planetoid (файл протокола курса отсутствует)",
+            "ширина 64, dropout 0.5, Adam, до 200 эпох",
+            "гиперпараметры выбраны по val для той же модели",
+            "метки test не используются ни для какого выбора",
         ],
     }
 

@@ -1,0 +1,237 @@
+{
+  "lab": "Lab 5",
+  "output_root": "W:\\研二\\神经进化计算\\实验结果\\实验5",
+  "created_at": "2026-11-12 19:51:35",
+  "completed": [
+    "grid_mlp_lr0.01_wd0.0005",
+    "grid_mlp_lr0.01_wd0.005",
+    "grid_mlp_lr0.005_wd0.0005",
+    "grid_mlp_lr0.005_wd0.005",
+    "grid_gcn_lr0.01_wd0.0005",
+    "grid_gcn_lr0.01_wd0.005",
+    "grid_gcn_lr0.005_wd0.0005",
+    "grid_gcn_lr0.005_wd0.005",
+    "grid_gat_lr0.01_wd0.0005",
+    "grid_gat_lr0.01_wd0.005",
+    "grid_gat_lr0.005_wd0.0005",
+    "grid_gat_lr0.005_wd0.005",
+    "e1_mlp",
+    "e1_gcn",
+    "e1_gat",
+    "e1_gcn_delete_p0",
+    "e1_gcn_delete_p0.1",
+    "e1_gcn_delete_p0.3",
+    "e1_gcn_delete_p0.5",
+    "e1_gcn_delete_p0.8",
+    "e1_gcn_delete_p1",
+    "e2_gcn_g_s1",
+    "e2_gcn_null_s1",
+    "e2_mlp_s1",
+    "e2_gcn_g_s2",
+    "e2_gcn_null_s2",
+    "e2_mlp_s2",
+    "e2_gcn_g_s3",
+    "e2_gcn_null_s3",
+    "e2_mlp_s3",
+    "e2_gcn_erdos_s1",
+    "e3_gcn_d2",
+    "e3_gcn_d4",
+    "e3_gcn_d8",
+    "e3_gcn_d16",
+    "e3_gcn_residual_d16",
+    "q1_gat_null_s1",
+    "q2_gcn_add_s1"
+  ],
+  "runs": [
+    {
+      "name": "grid_mlp_lr0.01_wd0.0005",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "grid_mlp_lr0.01_wd0.005",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "grid_mlp_lr0.005_wd0.0005",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "grid_mlp_lr0.005_wd0.005",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "grid_gcn_lr0.01_wd0.0005",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "grid_gcn_lr0.01_wd0.005",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "grid_gcn_lr0.005_wd0.0005",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "grid_gcn_lr0.005_wd0.005",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "grid_gat_lr0.01_wd0.0005",
+      "steps": 200,
+      "weight": 400.0
+    },
+    {
+      "name": "grid_gat_lr0.01_wd0.005",
+      "steps": 200,
+      "weight": 400.0
+    },
+    {
+      "name": "grid_gat_lr0.005_wd0.0005",
+      "steps": 200,
+      "weight": 400.0
+    },
+    {
+      "name": "grid_gat_lr0.005_wd0.005",
+      "steps": 200,
+      "weight": 400.0
+    },
+    {
+      "name": "e1_mlp",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e1_gcn",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e1_gat",
+      "steps": 200,
+      "weight": 400.0
+    },
+    {
+      "name": "e1_gcn_delete_p0",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e1_gcn_delete_p0.1",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e1_gcn_delete_p0.3",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e1_gcn_delete_p0.5",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e1_gcn_delete_p0.8",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e1_gcn_delete_p1",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e2_gcn_g_s1",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e2_gcn_null_s1",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e2_mlp_s1",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e2_gcn_g_s2",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e2_gcn_null_s2",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e2_mlp_s2",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e2_gcn_g_s3",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e2_gcn_null_s3",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e2_mlp_s3",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e2_gcn_erdos_s1",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e3_gcn_d2",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e3_gcn_d4",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e3_gcn_d8",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e3_gcn_d16",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "e3_gcn_residual_d16",
+      "steps": 200,
+      "weight": 200.0
+    },
+    {
+      "name": "q1_gat_null_s1",
+      "steps": 200,
+      "weight": 400.0
+    },
+    {
+      "name": "q2_gcn_add_s1",
+      "steps": 200,
+      "weight": 200.0
+    }
+  ]
+}

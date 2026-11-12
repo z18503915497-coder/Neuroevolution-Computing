@@ -1,0 +1,165 @@
+{
+  "Q1": {
+    "mlp_on_null_test": [
+      0.612,
+      0.586,
+      0.577
+    ],
+    "gcn_on_null_test": [
+      0.335,
+      0.35,
+      0.357
+    ],
+    "gcn_on_graph_test": [
+      0.692,
+      0.688,
+      0.695
+    ],
+    "gcn_minus_mlp_on_null": [
+      -0.27699999999999997,
+      -0.236,
+      -0.21999999999999997
+    ],
+    "self_weight_formula": "1 / (d_i + 1)",
+    "explanation": "GCN на нулевом графе усредняет вершину со случайными соседями. Собственное представление вершины получает вес 1/(d_i+1), поэтому у вершин с большой степенью вклад несвязанных соседей доминирует; у перцептрона такого усреднения нет.",
+    "second_model_on_null": {
+      "model": "gat",
+      "run_id": "1e5d102435761bd7cc89441ff27af543f5856a2c6e5745f93e954a7ca3957515_20261112T132430Z_a0b8cbfc",
+      "test_accuracy": 0.331,
+      "gcn_null_reference": [
+        0.335,
+        0.35,
+        0.357
+      ]
+    }
+  },
+  "Q2": {
+    "base_h_edge": 0.7355008787346221,
+    "h_random": 0.17785830950763168,
+    "added_edges": 2276,
+    "predicted_h_edge": 0.5496200223256253,
+    "observed_h_edge": 0.5475981253661394,
+    "prediction_gap": 0.002021896959485958,
+    "gcn_added_test": 0.623,
+    "gcn_deleted_half_test": 0.672,
+    "deletion_run_id": "4c4a20582f1ea26b15d2f95225b840b6ce3a68701047a64afbfcf3ca0fa0ee4d_20261112T130346Z_cca79234",
+    "addition_run_id": "6946953494449e928927e4e1872daae29bab0bfb13083b492937513059d67b3b_20261112T132503Z_4b0d8bcc",
+    "answer": "Обе операции вредят; сравните две точности на test и сдвиг h_E выше."
+  },
+  "Q3": {
+    "base_test_accuracy": 0.692,
+    "p05_eval_on_perturbed": {
+      "p": 0.5,
+      "test_accuracy": 0.652,
+      "test_loss": 1.3208500146865845,
+      "isolated_total": 1040,
+      "isolated_expected": 988.5711655757332,
+      "isolated_test": 293,
+      "h_edge": 0.7347492092182558,
+      "num_edges": 2213,
+      "num_components": 1480,
+      "stats": {
+        "num_nodes": 3327,
+        "num_edges": 2213,
+        "num_directed_records": 4426,
+        "degree_mean": 1.3303276224827172,
+        "degree_median": 1.0,
+        "degree_max": 40,
+        "num_components": 1480,
+        "num_isolated": 1040,
+        "num_self_loops": 0,
+        "num_duplicate_records": 0,
+        "num_classes": 6,
+        "class_sizes": [
+          264,
+          590,
+          668,
+          701,
+          596,
+          508
+        ],
+        "h_edge": 0.7347492092182558,
+        "h_random": 0.17785830950763168,
+        "h_degree": 0.19742641406028422,
+        "volumes": [
+          241.0,
+          713.0,
+          1301.0,
+          808.0,
+          797.0,
+          566.0
+        ]
+      },
+      "info": {
+        "operation": "delete_edges",
+        "p": 0.5,
+        "seed": 1,
+        "num_edges_before": 4552,
+        "num_edges_after": 2213,
+        "expected_isolated": 988.5711655757332,
+        "stats": {
+          "num_nodes": 3327,
+          "num_edges": 2213,
+          "num_directed_records": 4426,
+          "degree_mean": 1.3303276224827172,
+          "degree_median": 1.0,
+          "degree_max": 40,
+          "num_components": 1480,
+          "num_isolated": 1040,
+          "num_self_loops": 0,
+          "num_duplicate_records": 0,
+          "num_classes": 6,
+          "class_sizes": [
+            264,
+            590,
+            668,
+            701,
+            596,
+            508
+          ],
+          "h_edge": 0.7347492092182558,
+          "h_random": 0.17785830950763168,
+          "h_degree": 0.19742641406028422,
+          "volumes": [
+            241.0,
+            713.0,
+            1301.0,
+            808.0,
+            797.0,
+            566.0
+          ]
+        }
+      }
+    },
+    "p05_train_on_perturbed": {
+      "p": 0.5,
+      "run_id": "4c4a20582f1ea26b15d2f95225b840b6ce3a68701047a64afbfcf3ca0fa0ee4d_20261112T130346Z_cca79234",
+      "test_accuracy": 0.672,
+      "best_val_accuracy": 0.696,
+      "isolated_total": 1040,
+      "isolated_expected": 988.5711655757332,
+      "h_edge": 0.7347492092182558,
+      "num_edges": 2213
+    },
+    "test_nodes": 1000,
+    "isolated_test_eval": 293,
+    "isolated_test_train": 293,
+    "isolated_test_fraction_eval": 0.293,
+    "isolated_test_fraction_train": 0.293,
+    "interpretation": "Малое падение само по себе не доказывает, что граф не используется: признаки могут быть избыточными, или модель может опираться на несколько сильных соседей. Сравните падение с разрывом в E2, прежде чем делать вывод."
+  },
+  "Q4": {
+    "first_high_S_close_probe": null,
+    "global_best_probe": 0.678,
+    "answer": "Высокая S означает только, что направления похожи. E_hat добавляет, различаются ли соседние вершины после нормировки по степеням, а линейный зонд проверяет, читаемы ли оставшиеся направления. Если ни один слой не имеет S ≥ 0.8 одновременно с зондом около глобального лучшего, значит высокая близость появляется уже после потери читаемого сигнала."
+  },
+  "Q5": {
+    "lstar_by_val": 2,
+    "lstar_by_test": 4,
+    "same": false,
+    "val_accuracy_at_val_choice": 0.72,
+    "test_accuracy_at_val_choice": 0.692,
+    "test_accuracy_at_test_choice": 0.693,
+    "answer": "Метки test нельзя использовать ни для какого выбора, включая выбор глубины. Выбор глубины по test утёк бы метки оценки и завысил бы результат, хотя трансдуктивное обучение видит признаки и рёбра test."
+  }
+}

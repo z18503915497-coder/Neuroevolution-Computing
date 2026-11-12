@@ -1,0 +1,424 @@
+{
+  "stage": "Lab 5 E2 degree-preserving null model",
+  "hypothesis": {
+    "commit": "e1f9aef5b9960f56bc2d55575cbd23e0f2f2c6f2",
+    "path": "实验报告\\实验5\\hypothesis.md"
+  },
+  "rows": [
+    {
+      "seed": 1,
+      "gcn_g": {
+        "run_id": "9e282d1e2cfc154e2889190de99ad3df716bf9494964001abef1533f4b1919b2_20261112T130558Z_c15de1d1",
+        "test_accuracy": 0.692,
+        "val_accuracy": 0.72
+      },
+      "gcn_null": {
+        "run_id": "91abb66fad9fa08dabda553dd277cb8c3e32e02efbc0be412a3f392eddef42ee_20261112T130647Z_6b4816f1",
+        "test_accuracy": 0.335,
+        "val_accuracy": 0.336
+      },
+      "mlp": {
+        "run_id": "14581e436fe0f3b8cb200050821e572367f7e3cb7e3981550b71b82c657b2f52_20261112T130736Z_58c54809",
+        "test_accuracy": 0.612,
+        "val_accuracy": 0.59
+      },
+      "null_stats": {
+        "num_nodes": 3327,
+        "num_edges": 4552,
+        "num_directed_records": 9104,
+        "degree_mean": 2.7363991584009617,
+        "degree_median": 2.0,
+        "degree_max": 99,
+        "num_components": 164,
+        "num_isolated": 48,
+        "num_self_loops": 0,
+        "num_duplicate_records": 0,
+        "num_classes": 6,
+        "class_sizes": [
+          264,
+          590,
+          668,
+          701,
+          596,
+          508
+        ],
+        "h_edge": 0.19178383128295254,
+        "h_random": 0.17785830950763168,
+        "h_degree": 0.19688274104972497,
+        "volumes": [
+          532.0,
+          1420.0,
+          2657.0,
+          1647.0,
+          1733.0,
+          1115.0
+        ]
+      },
+      "null_info": {
+        "operation": "degree_preserving_null",
+        "Q": 10,
+        "seed": 1,
+        "attempts": 45520,
+        "successes": 45052,
+        "success_rate": 0.9897188049209139,
+        "num_edges_before": 4552,
+        "num_edges_after": 4552,
+        "stats": {
+          "num_nodes": 3327,
+          "num_edges": 4552,
+          "num_directed_records": 9104,
+          "degree_mean": 2.7363991584009617,
+          "degree_median": 2.0,
+          "degree_max": 99,
+          "num_components": 164,
+          "num_isolated": 48,
+          "num_self_loops": 0,
+          "num_duplicate_records": 0,
+          "num_classes": 6,
+          "class_sizes": [
+            264,
+            590,
+            668,
+            701,
+            596,
+            508
+          ],
+          "h_edge": 0.19178383128295254,
+          "h_random": 0.17785830950763168,
+          "h_degree": 0.19688274104972497,
+          "volumes": [
+            532.0,
+            1420.0,
+            2657.0,
+            1647.0,
+            1733.0,
+            1115.0
+          ]
+        },
+        "structure": {
+          "directed_records": 9104,
+          "symmetric": true,
+          "self_loops": 0,
+          "duplicate_records": 0
+        },
+        "edge_fingerprint": "87739017f4044330ef8d7e9abe0f267b127a7afd5fc5065008243d73bc14c0c9"
+      },
+      "delta": 0.35699999999999993
+    },
+    {
+      "seed": 2,
+      "gcn_g": {
+        "run_id": "a80313b4787289a798f1e6b7bd2532f0ef1e989bf92888fc76669f5a06956fd9_20261112T130754Z_585ff18e",
+        "test_accuracy": 0.688,
+        "val_accuracy": 0.716
+      },
+      "gcn_null": {
+        "run_id": "8d9c9cccd15e774fe70c9fe742c7947afb4d16de3714cbf1978ed1a6111d4693_20261112T130843Z_d3183b14",
+        "test_accuracy": 0.35,
+        "val_accuracy": 0.4
+      },
+      "mlp": {
+        "run_id": "be2ac27a5f0901a794884c9df892fd4455b1016ee4e7d816389d07683eafba4f_20261112T130932Z_2d6cd4e2",
+        "test_accuracy": 0.586,
+        "val_accuracy": 0.582
+      },
+      "null_stats": {
+        "num_nodes": 3327,
+        "num_edges": 4552,
+        "num_directed_records": 9104,
+        "degree_mean": 2.7363991584009617,
+        "degree_median": 2.0,
+        "degree_max": 99,
+        "num_components": 168,
+        "num_isolated": 48,
+        "num_self_loops": 0,
+        "num_duplicate_records": 0,
+        "num_classes": 6,
+        "class_sizes": [
+          264,
+          590,
+          668,
+          701,
+          596,
+          508
+        ],
+        "h_edge": 0.20826010544815465,
+        "h_random": 0.17785830950763168,
+        "h_degree": 0.19688274104972497,
+        "volumes": [
+          532.0,
+          1420.0,
+          2657.0,
+          1647.0,
+          1733.0,
+          1115.0
+        ]
+      },
+      "null_info": {
+        "operation": "degree_preserving_null",
+        "Q": 10,
+        "seed": 2,
+        "attempts": 45520,
+        "successes": 45055,
+        "success_rate": 0.9897847100175747,
+        "num_edges_before": 4552,
+        "num_edges_after": 4552,
+        "stats": {
+          "num_nodes": 3327,
+          "num_edges": 4552,
+          "num_directed_records": 9104,
+          "degree_mean": 2.7363991584009617,
+          "degree_median": 2.0,
+          "degree_max": 99,
+          "num_components": 168,
+          "num_isolated": 48,
+          "num_self_loops": 0,
+          "num_duplicate_records": 0,
+          "num_classes": 6,
+          "class_sizes": [
+            264,
+            590,
+            668,
+            701,
+            596,
+            508
+          ],
+          "h_edge": 0.20826010544815465,
+          "h_random": 0.17785830950763168,
+          "h_degree": 0.19688274104972497,
+          "volumes": [
+            532.0,
+            1420.0,
+            2657.0,
+            1647.0,
+            1733.0,
+            1115.0
+          ]
+        },
+        "structure": {
+          "directed_records": 9104,
+          "symmetric": true,
+          "self_loops": 0,
+          "duplicate_records": 0
+        },
+        "edge_fingerprint": "84ae621f6bbd57aa76238b73bdb3f0a53f06cf7f33544734c263678816ff8a2a"
+      },
+      "delta": 0.33799999999999997
+    },
+    {
+      "seed": 3,
+      "gcn_g": {
+        "run_id": "4efc81b76f4da3fb40920b3684a5fb17e134a23142e65f161b783181dc934bf9_20261112T130949Z_811134ce",
+        "test_accuracy": 0.695,
+        "val_accuracy": 0.71
+      },
+      "gcn_null": {
+        "run_id": "efc4dc99a6a09c1ca50811915757cf86014b9988872ce3afedb0b507df7f1628_20261112T131039Z_29028cd2",
+        "test_accuracy": 0.357,
+        "val_accuracy": 0.346
+      },
+      "mlp": {
+        "run_id": "e6059b651adafc1e0b0f76cd7253556a2e3488e14cedc7177c324f3d3cab6e00_20261112T131128Z_ed732061",
+        "test_accuracy": 0.577,
+        "val_accuracy": 0.594
+      },
+      "null_stats": {
+        "num_nodes": 3327,
+        "num_edges": 4552,
+        "num_directed_records": 9104,
+        "degree_mean": 2.7363991584009617,
+        "degree_median": 2.0,
+        "degree_max": 99,
+        "num_components": 156,
+        "num_isolated": 48,
+        "num_self_loops": 0,
+        "num_duplicate_records": 0,
+        "num_classes": 6,
+        "class_sizes": [
+          264,
+          590,
+          668,
+          701,
+          596,
+          508
+        ],
+        "h_edge": 0.1999121265377856,
+        "h_random": 0.17785830950763168,
+        "h_degree": 0.19688274104972497,
+        "volumes": [
+          532.0,
+          1420.0,
+          2657.0,
+          1647.0,
+          1733.0,
+          1115.0
+        ]
+      },
+      "null_info": {
+        "operation": "degree_preserving_null",
+        "Q": 10,
+        "seed": 3,
+        "attempts": 45520,
+        "successes": 45075,
+        "success_rate": 0.9902240773286467,
+        "num_edges_before": 4552,
+        "num_edges_after": 4552,
+        "stats": {
+          "num_nodes": 3327,
+          "num_edges": 4552,
+          "num_directed_records": 9104,
+          "degree_mean": 2.7363991584009617,
+          "degree_median": 2.0,
+          "degree_max": 99,
+          "num_components": 156,
+          "num_isolated": 48,
+          "num_self_loops": 0,
+          "num_duplicate_records": 0,
+          "num_classes": 6,
+          "class_sizes": [
+            264,
+            590,
+            668,
+            701,
+            596,
+            508
+          ],
+          "h_edge": 0.1999121265377856,
+          "h_random": 0.17785830950763168,
+          "h_degree": 0.19688274104972497,
+          "volumes": [
+            532.0,
+            1420.0,
+            2657.0,
+            1647.0,
+            1733.0,
+            1115.0
+          ]
+        },
+        "structure": {
+          "directed_records": 9104,
+          "symmetric": true,
+          "self_loops": 0,
+          "duplicate_records": 0
+        },
+        "edge_fingerprint": "79fe8c0a6f174019118b911892a15a275cee864e53421cdf21bb1dbe13a83c67"
+      },
+      "delta": 0.33799999999999997
+    }
+  ],
+  "deltas": [
+    0.35699999999999993,
+    0.33799999999999997,
+    0.33799999999999997
+  ],
+  "mean_delta": 0.34433333333333327,
+  "std_delta": 0.010969655114602867,
+  "same_sign": true,
+  "established": true,
+  "criterion": "all three deltas same sign and |mean| >= 2 * sample std",
+  "hdeg_check": [
+    {
+      "seed": 1,
+      "h_edge": 0.19178383128295254,
+      "h_degree": 0.19688274104972497,
+      "relative_gap": 0.025898205904623443
+    },
+    {
+      "seed": 2,
+      "h_edge": 0.20826010544815465,
+      "h_degree": 0.19688274104972497,
+      "relative_gap": 0.05778751523759107
+    },
+    {
+      "seed": 3,
+      "h_edge": 0.1999121265377856,
+      "h_degree": 0.19688274104972497,
+      "relative_gap": 0.01538674985886909
+    }
+  ],
+  "hdeg_check_passed": true,
+  "erdos_renyi": {
+    "run_id": "d95ff17960352fe445284db6206771d62427f983cb1351b01ed876b0447f9d82_20261112T131146Z_155ce8c9",
+    "test_accuracy": 0.328,
+    "stats": {
+      "num_nodes": 3327,
+      "num_edges": 4552,
+      "num_directed_records": 9104,
+      "degree_mean": 2.7363991584009617,
+      "degree_median": 3.0,
+      "degree_max": 11,
+      "num_components": 242,
+      "num_isolated": 216,
+      "num_self_loops": 0,
+      "num_duplicate_records": 0,
+      "num_classes": 6,
+      "class_sizes": [
+        264,
+        590,
+        668,
+        701,
+        596,
+        508
+      ],
+      "h_edge": 0.17618629173989456,
+      "h_random": 0.17785830950763168,
+      "h_degree": 0.17759283178795468,
+      "volumes": [
+        768.0,
+        1565.0,
+        1807.0,
+        1964.0,
+        1670.0,
+        1330.0
+      ]
+    },
+    "info": {
+      "operation": "erdos_renyi",
+      "seed": 1,
+      "num_nodes": 3327,
+      "num_edges_requested": 4552,
+      "num_edges_after": 4552,
+      "attempts": 4556,
+      "max_possible_edges": 5532801,
+      "stats": {
+        "num_nodes": 3327,
+        "num_edges": 4552,
+        "num_directed_records": 9104,
+        "degree_mean": 2.7363991584009617,
+        "degree_median": 3.0,
+        "degree_max": 11,
+        "num_components": 242,
+        "num_isolated": 216,
+        "num_self_loops": 0,
+        "num_duplicate_records": 0,
+        "num_classes": 6,
+        "class_sizes": [
+          264,
+          590,
+          668,
+          701,
+          596,
+          508
+        ],
+        "h_edge": 0.17618629173989456,
+        "h_random": 0.17785830950763168,
+        "h_degree": 0.17759283178795468,
+        "volumes": [
+          768.0,
+          1565.0,
+          1807.0,
+          1964.0,
+          1670.0,
+          1330.0
+        ]
+      },
+      "structure": {
+        "directed_records": 9104,
+        "symmetric": true,
+        "self_loops": 0,
+        "duplicate_records": 0
+      },
+      "edge_fingerprint": "62c995b2cc1002b0304745cad0368a524257529c415eb13543a9f4c1111a50d8"
+    }
+  }
+}
