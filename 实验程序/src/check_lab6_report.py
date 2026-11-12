@@ -16,6 +16,14 @@ DOCX = REPORT_DIR / "实验6_正式报告.docx"
 PDF = REPORT_DIR / "实验6_正式报告.pdf"
 OUT = ANALYSIS / "Lab6_report_check.json"
 CJK = re.compile(r"[一-鿿]")
+ENGLISH_SENTENCES = [
+    "no eta satisfied",
+    "smallest depth after which",
+    "DK decreases",
+    "With the sigma",
+    "short-run",
+    "the first visible departure",
+]
 
 
 def load(name):
@@ -75,7 +83,11 @@ def style_checks(document) -> dict:
     body_font_ok = 0
     for paragraph in body_paragraphs:
         for run in paragraph.runs:
-            if run.font.name == "Times New Roman" and run.font.size is not None and run.font.size.pt == 14:
+            if (
+                run.font.name == "Times New Roman"
+                and run.font.size is not None
+                and run.font.size.pt == 14
+            ):
                 body_font_ok += 1
                 break
     return {
@@ -88,7 +100,8 @@ def style_checks(document) -> dict:
             round(section.bottom_margin.mm, 1),
         ],
         "body_paragraphs_tnr14": body_font_ok,
-        "a4": abs(section.page_width.pt - 595.3) < 1.0 and abs(section.page_height.pt - 841.9) < 1.0,
+        "a4": abs(section.page_width.pt - 595.3) < 1.0
+        and abs(section.page_height.pt - 841.9) < 1.0,
     }
 
 
@@ -98,6 +111,8 @@ def main() -> None:
     e3 = load("E3_comparison.json")
     answers = load("Q1_Q5_answers.json")
     freeze = load("E3_freeze.json")
+    limits = load("Lab6_energy_limits.json")
+    noise = load("E3_sampling_noise.json")
     document = docx.Document(str(DOCX))
     text = document_text(document)
     runs = registry()
@@ -108,6 +123,8 @@ def main() -> None:
         f"{tag}:{runs[tag]}" for tag in required_tags if tag not in runs or runs[tag] not in text
     ]
     styles = style_checks(document)
+    two_case = next(case for case in limits["cases"] if case["target"] == "two_blobs")
+    four_case = next(case for case in limits["cases"] if case["target"] == "four_corners")
     checks = {
         "docx_exists": DOCX.is_file(),
         "pdf_exists": PDF.is_file(),
@@ -127,8 +144,28 @@ def main() -> None:
         "e3_conclusion_present": e3["difference_mmd2"]["conclusion_ru"] in text,
         "q1_q5_present": all(f"Q{index}." in text for index in range(1, 6)),
         "no_chinese": not bool(CJK.search(text)),
-        "gost_table_captions": all(f"Таблица {index} —" in text for index in range(1, 8))
-        and not re.search(r"Таблица [1-7]\.", text),
+        "gost_table_captions": all(f"Таблица {index} —" in text for index in range(1, 14))
+        and not re.search(r"Таблица (1[0-3]|[1-9])\\.", text),
+        "no_python_booleans": "True" not in text and "False" not in text,
+        "no_negative_zero": "-0.0000" not in text,
+        "near_zero_marker": "≈0" in text,
+        "mmd_unbiased_note": "несмещённ" in text and "отрицательными" in text,
+        "q1_direction": "DK растёт с η" in text,
+        "energy_bound_two_blobs": (
+            f"{two_case['true_log_ratio']:.4f}" in text
+            and f"{two_case['max_energy_contrast']:.4f}" in text
+        ),
+        "energy_bound_four_corners": (
+            f"{four_case['true_log_ratio']:.4f}" in text
+            and f"{four_case['max_energy_contrast']:.4f}" in text
+        ),
+        "expressiveness_vs_sampling": "ограничение представления" in text
+        and "короткой цепи" in text,
+        "sampling_noise_section": "Устойчивость к семени сэмплирования" in text
+        and str(noise["all_cross_deltas"]["count"]) in text
+        and "0.001793" in text,
+        "eta_protocol_note": "test не для выбора" in text and "тот же η = 0.02" in text,
+        "no_english_sentences": not any(phrase in text for phrase in ENGLISH_SENTENCES),
         "style": styles,
         "style_ok": bool(
             styles["a4"]
@@ -160,7 +197,7 @@ def main() -> None:
             and pdf_pages is not None
             and docx_pages == pdf_pages,
             "no_short_pages": len(short_pages) == 0,
-            "min_pages": pdf_pages is not None and pdf_pages >= 8,
+            "min_pages": pdf_pages is not None and pdf_pages >= 10,
             "no_duplicate_template_heading": "1 Профиль и конфигурация" not in text,
         }
     )
@@ -169,7 +206,7 @@ def main() -> None:
             checks["docx_exists"],
             checks["pdf_exists"],
             checks["has_five_sections"],
-            checks["table_count"] >= 6,
+            checks["table_count"] >= 13,
             checks["figure_count"] >= 5,
             checks["full_run_ids_embedded"],
             checks["target_present"],
@@ -182,6 +219,17 @@ def main() -> None:
             checks["q1_q5_present"],
             checks["no_chinese"],
             checks["gost_table_captions"],
+            checks["no_python_booleans"],
+            checks["no_negative_zero"],
+            checks["near_zero_marker"],
+            checks["mmd_unbiased_note"],
+            checks["q1_direction"],
+            checks["energy_bound_two_blobs"],
+            checks["energy_bound_four_corners"],
+            checks["expressiveness_vs_sampling"],
+            checks["sampling_noise_section"],
+            checks["eta_protocol_note"],
+            checks["no_english_sentences"],
             checks["style_ok"],
             checks["page_counts_match"],
             checks["no_short_pages"],

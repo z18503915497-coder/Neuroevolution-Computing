@@ -369,7 +369,7 @@ def _plot_e1(result: dict, data: dict, model, estimator, out_dir: Path) -> None:
     axes[1, 1].set_xscale("log")
     axes[1, 1].set_ylabel("доля смены моды")
     for axis in axes.flat:
-        axis.set_xlabel("eta")
+        axis.set_xlabel("η")
         axis.grid(alpha=0.3)
     _save_figure(fig, figures / "E1_metrics_vs_eta.png")
 
@@ -714,7 +714,7 @@ def _plot_e3(result: dict, ebm_runs: dict, flow_runs: dict, config: dict, data: 
     axis.plot(range(1, len(deltas) + 1), deltas, "o-", label="Δ_s")
     axis.axhline(result["difference_mmd2"]["mean"], color="tab:red", linestyle="--", label="среднее")
     axis.set_xticks(range(1, len(deltas) + 1))
-    axis.set_xlabel("seed")
+    axis.set_xlabel("семя")
     axis.set_ylabel("MMD²(EBM) − MMD²(Flow)")
     axis.legend()
     axis.grid(alpha=0.3)
@@ -757,14 +757,22 @@ def counterfactual_answers(e1: dict, e2: dict, e3: dict) -> dict:
         "flow_log_p_max": float(max(row["flow_log_p"] for row in bridge)),
         "ebm_log_p_hat": float(np.mean([row["ebm_log_p_hat"] for row in bridge])),
     }
+    q1_answer = (
+        "DK растёт с η. При η→0 и сдвиг η∇E, и шум σ=√(2ηT) стремятся к нулю, "
+        "поэтому при фиксированном K цепь почти не уходит от x0 и возвращает "
+        "начальное распределение, а не p_θ; это и есть режим слишком малого шага."
+    )
+    q3_answer = (
+        "При σ второго η, подставленном в наибольший η без пересчёта, цепь сходится "
+        "к стационарному закону дискретной рекурсии (6.6), близкому к N(0,T), но с "
+        "дисперсией σ²/(2η−η²); измеренное значение согласуется с предсказанием."
+    )
     flow_at_bridge_higher = bridge_mean["flow_log_p"] > bridge_mean["ebm_log_p_hat"]
     q2_answer = (
         "Наибольший η не ломает устойчивость: NaN нет, доля точек вне Ω равна нулю. "
-        "Cov равен нулю и при рабочем, и при наибольшем η, поэтому по Cov шаги не "
-        "различить. Первой от квадратичной картины уходит MMD²: "
-        f"{largest['mmd2']:.4f} против {working_row['mmd2']:.4f} при рабочем η. "
-        "Это согласуется с тем, что связь σ² = 2ηT верна, а страдает качество "
-        "короткой цепи, а не численная устойчивость."
+        "Cov равен нулю при обоих шагах, поэтому по Cov шаги не различить; первой "
+        "ухудшается MMD². Это согласуется с тем, что связь σ² = 2ηT верна, а "
+        "страдает качество короткой цепи, а не численная устойчивость."
     )
     q4_answer = (
         "Лучшее правдоподобие и лучшие примеры не совпадают: "
@@ -797,11 +805,7 @@ def counterfactual_answers(e1: dict, e2: dict, e3: dict) -> dict:
                 {"eta": row["eta"], "dk": row["dk"], "mode_switch_fraction": row["mode_switch_fraction"]}
                 for row in two_smallest
             ],
-            "answer": (
-                "DK decreases with eta; as eta -> 0 both the drift eta*grad and the noise "
-                "sigma=sqrt(2*eta*T) vanish, so x_K stays at x_0 and the short chain returns "
-                "the initial distribution instead of p_theta."
-            ),
+            "answer": q1_answer,
             "run_id": e1["run_id"],
         },
         "Q2": {
@@ -826,11 +830,7 @@ def counterfactual_answers(e1: dict, e2: dict, e3: dict) -> dict:
             "effective_temperature": e1["control"]["effective_temperature"],
             "measured_variance": e1["control"]["measured_variance_mean"],
             "predicted_variance": e1["control"]["predicted_variance"],
-            "answer": (
-                "With the sigma of the second eta applied to the largest eta, the effective "
-                "temperature is T = sigma^2/(2*eta). The chain converges to the stationary law "
-                "of the discrete recursion, close to N(0,T) but with variance sigma^2/(2*eta-eta^2)."
-            ),
+            "answer": q3_answer,
             "run_id": e1["run_id"],
         },
         "Q4": {

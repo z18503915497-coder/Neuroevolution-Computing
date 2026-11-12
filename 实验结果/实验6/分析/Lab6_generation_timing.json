@@ -1,0 +1,206 @@
+{
+  "stage": "Lab 6 generation-time re-measurement",
+  "old_protocol": "one timed run during the formal evaluation, no warm-up; for EBM the record_trajectory=False bug still allocated the full trajectory, so the old time includes that overhead",
+  "new_protocol": "one warm-up run, then three timed repeats with fixed sampling seeds; median reported; trajectory recording disabled correctly",
+  "rows": [
+    {
+      "tag": "e1_ebm",
+      "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9",
+      "model_class": "ebm",
+      "target": "two_blobs",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.17741429999296088,
+      "new_median_sec": 0.13421329999982845,
+      "new_mean_sec": 0.13923056666681077,
+      "new_std_sec": 0.009192974780977184,
+      "new_repeats_sec": [
+        0.13421329999982845,
+        0.14984050000202842,
+        0.13363789999857545
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    },
+    {
+      "tag": "e2_flow_kf2",
+      "run_id": "2aa97dc206a2aa5feb0a44469815cd87e96abefbadd76929eb9c911b4f6673b2_20261112T144932Z_4b678d75",
+      "model_class": "flow",
+      "target": "two_blobs",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.0030767999996896833,
+      "new_median_sec": 0.001059500005794689,
+      "new_mean_sec": 0.0012150666686162974,
+      "new_std_sec": 0.00032117307316305435,
+      "new_repeats_sec": [
+        0.0015844000008655712,
+        0.001059500005794689,
+        0.0010012999991886318
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    },
+    {
+      "tag": "e2_flow_kf4",
+      "run_id": "ce16efde99093627296a81c56b75ffdec21b7c9bb256cd85d40d661df9c05432_20261112T144949Z_04e79bdd",
+      "model_class": "flow",
+      "target": "two_blobs",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.005016600000089966,
+      "new_median_sec": 0.0028700000111712143,
+      "new_mean_sec": 0.0028120333396752053,
+      "new_std_sec": 0.0004156923415835221,
+      "new_repeats_sec": [
+        0.002370400005020201,
+        0.003195700002834201,
+        0.0028700000111712143
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    },
+    {
+      "tag": "e2_flow_kf8",
+      "run_id": "0dfe1054cf67f1c1b2d7f20591c8e97950c0961b68c0eff46d89a49f7eb2e468_20261112T145016Z_742281e3",
+      "model_class": "flow",
+      "target": "two_blobs",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.009417500012204982,
+      "new_median_sec": 0.005047200000262819,
+      "new_mean_sec": 0.0051607666731191175,
+      "new_std_sec": 0.0004959008388960762,
+      "new_repeats_sec": [
+        0.005047200000262819,
+        0.00473150001198519,
+        0.005703600007109344
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    },
+    {
+      "tag": "e2_flow_kf16",
+      "run_id": "b3820c5f4739fa787fa9ac8bb4faf63ccc60d6914c7d95781d5e38e01d319502_20261112T145107Z_81a09967",
+      "model_class": "flow",
+      "target": "two_blobs",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.018833200010703877,
+      "new_median_sec": 0.010984099993947893,
+      "new_mean_sec": 0.011147633330741277,
+      "new_std_sec": 0.0005780186225805166,
+      "new_repeats_sec": [
+        0.01178980000258889,
+        0.010668999995687045,
+        0.010984099993947893
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    },
+    {
+      "tag": "e3_ebm_s1",
+      "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "model_class": "ebm",
+      "target": "four_corners",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.1848654999921564,
+      "new_median_sec": 0.14919720000762027,
+      "new_mean_sec": 0.15603513333674832,
+      "new_std_sec": 0.014937013361709078,
+      "new_repeats_sec": [
+        0.14574110000103246,
+        0.14919720000762027,
+        0.1731671000015922
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    },
+    {
+      "tag": "e3_ebm_s2",
+      "run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "model_class": "ebm",
+      "target": "four_corners",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.18602959999407176,
+      "new_median_sec": 0.15794760000426322,
+      "new_mean_sec": 0.16015950000049392,
+      "new_std_sec": 0.01409264458169662,
+      "new_repeats_sec": [
+        0.1752272999874549,
+        0.1473036000097636,
+        0.15794760000426322
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    },
+    {
+      "tag": "e3_ebm_s3",
+      "run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "model_class": "ebm",
+      "target": "four_corners",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.18679159999010153,
+      "new_median_sec": 0.16688479999720585,
+      "new_mean_sec": 0.1615661000008307,
+      "new_std_sec": 0.012424136941377763,
+      "new_repeats_sec": [
+        0.17044549999991432,
+        0.14736800000537187,
+        0.16688479999720585
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    },
+    {
+      "tag": "e3_flow_s1",
+      "run_id": "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+      "model_class": "flow",
+      "target": "four_corners",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.004003499998361804,
+      "new_median_sec": 0.0024465000024065375,
+      "new_mean_sec": 0.002514533329910288,
+      "new_std_sec": 0.0002225893634675124,
+      "new_repeats_sec": [
+        0.00276319999829866,
+        0.0024465000024065375,
+        0.0023338999890256673
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    },
+    {
+      "tag": "e3_flow_s2",
+      "run_id": "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+      "model_class": "flow",
+      "target": "four_corners",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.004832399994484149,
+      "new_median_sec": 0.002426999999443069,
+      "new_mean_sec": 0.0033262666644683727,
+      "new_std_sec": 0.0016479337633616116,
+      "new_repeats_sec": [
+        0.0052281999960541725,
+        0.002426999999443069,
+        0.002323599997907877
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    },
+    {
+      "tag": "e3_flow_s3",
+      "run_id": "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d",
+      "model_class": "flow",
+      "target": "four_corners",
+      "num_samples": 5000,
+      "old_generation_sec_5000": 0.004897600010735914,
+      "new_median_sec": 0.0024868000036804006,
+      "new_mean_sec": 0.00284736667041822,
+      "new_std_sec": 0.0008841285873593824,
+      "new_repeats_sec": [
+        0.0038548000011360273,
+        0.0024868000036804006,
+        0.002200500006438233
+      ],
+      "warmup_runs": 1,
+      "repeats": 3
+    }
+  ],
+  "note": "Original timings remain in the run summaries and are not overwritten; the new values are a performance audit only."
+}

@@ -41,7 +41,7 @@ def langevin_sample(
         raise ValueError("temperature must be positive")
     sigma = math.sqrt(2.0 * eta * temperature)
     x = x0.detach().clone()
-    trajectory: list[Tensor] = [x.detach().clone()]
+    trajectory: list[Tensor] = [x.detach().clone()] if record_trajectory else []
     for _ in range(int(steps)):
         if keep_graph:
             x = x.detach().requires_grad_(True)
@@ -53,7 +53,8 @@ def langevin_sample(
         x = x.detach() - eta * grad.detach() + sigma * noise
         if boundary == "reflect" and domain is not None:
             x = reflect_into_domain(x, domain)
-        trajectory.append(x.detach().clone())
+        if record_trajectory:
+            trajectory.append(x.detach().clone())
     return x.detach(), trajectory
 
 

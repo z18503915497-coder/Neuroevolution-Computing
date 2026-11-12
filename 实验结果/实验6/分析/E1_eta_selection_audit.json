@@ -1,0 +1,74 @@
+{
+  "stage": "Lab 6 E1 working-eta selection audit",
+  "pdf_notes": {
+    "section_10_1": "Для каждого η из lab6_eta при T=1 и K=50 посчитайте MMD2, Cov, DK и долю точек вне Ω. Рабочий шаг — наименьший η с тремя свойствами; если такого η нет, возьмите устойчивый шаг с наименьшим MMD2.",
+    "section_6_4": "Качество примеров измеряют на N=5000 примерах и точках test; MMD2 сравнивает точки цели и точки модели.",
+    "lab0_rule": "Общее правило ЛР0: test не используется для выбора. В ЛР6 метрика MMD2 определена через точки test, и запасное правило 10.1 не называет отдельного val-набора."
+  },
+  "rows": [
+    {
+      "eta": 0.005,
+      "historical_stable": true,
+      "historical_mixes": false,
+      "historical_test_mmd2": 0.05071292548622952,
+      "val_mmd2_mean": 0.05326960816900779,
+      "val_mmd2_std": 0.0007775553308731268,
+      "val_cov_mean": 0.0,
+      "test_mmd2_mean": 0.0528759212559613,
+      "test_mmd2_std": 0.0007783667039773173,
+      "test_cov_mean": 0.0
+    },
+    {
+      "eta": 0.02,
+      "historical_stable": true,
+      "historical_mixes": false,
+      "historical_test_mmd2": 0.03844198327202486,
+      "val_mmd2_mean": 0.03750018664019872,
+      "val_mmd2_std": 0.00030340802948706174,
+      "val_cov_mean": 0.0,
+      "test_mmd2_mean": 0.03733582232483954,
+      "test_mmd2_std": 0.00032244863957746605,
+      "test_cov_mean": 0.0
+    },
+    {
+      "eta": 0.08,
+      "historical_stable": true,
+      "historical_mixes": false,
+      "historical_test_mmd2": 0.1315929205286489,
+      "val_mmd2_mean": 0.13222620287180703,
+      "val_mmd2_std": 0.00314964682642297,
+      "val_cov_mean": 0.0,
+      "test_mmd2_mean": 0.13258210446473018,
+      "test_mmd2_std": 0.003159782930464257,
+      "test_cov_mean": 0.0
+    },
+    {
+      "eta": 0.5,
+      "historical_stable": true,
+      "historical_mixes": false,
+      "historical_test_mmd2": 0.20533212065142514,
+      "val_mmd2_mean": 0.1992166314400124,
+      "val_mmd2_std": 0.006412605253461679,
+      "val_cov_mean": 0.0,
+      "test_mmd2_mean": 0.19969929449670912,
+      "test_mmd2_std": 0.006416472585847551,
+      "test_cov_mean": 0.0
+    }
+  ],
+  "audit_seeds": [
+    52001,
+    52002,
+    52003,
+    52004,
+    52005
+  ],
+  "num_samples": 5000,
+  "historical_working_eta": 0.02,
+  "historical_basis": "test-based MMD2 fallback (recorded in E1_summary.json)",
+  "val_based_fallback_eta": 0.02,
+  "test_based_fallback_eta": 0.02,
+  "val_matches_historical": true,
+  "test_matches_historical": true,
+  "protocol_judgement_ru": "Исторический выбор η=0.02 опирался на MMD2 относительно test, как определено в 6.4; запасное правило 10.1 не задаёт отдельного val. Это соответствует букве ЛР6, но расходится с общим принципом ЛР0 «test не для выбора». Выбор не изменяется задним числом; ограничение фиксируется, а проверка на val показывает, совпал бы выбор или нет.",
+  "protocol_judgement_zh": "历史 η=0.02 使用 test MMD2 回退，符合 Lab 6 PDF 6.4/10.1 的字面定义，但与 Lab 0 的“test 不用于选择”原则冲突；不事后修改选择，记录限制，并用 val MMD2 做对照。"
+}

@@ -14,7 +14,7 @@
         "mode_switch_fraction": 0.01
       }
     ],
-    "answer": "DK decreases with eta; as eta -> 0 both the drift eta*grad and the noise sigma=sqrt(2*eta*T) vanish, so x_K stays at x_0 and the short chain returns the initial distribution instead of p_theta.",
+    "answer": "DK растёт с η. При η→0 и сдвиг η∇E, и шум σ=√(2ηT) стремятся к нулю, поэтому при фиксированном K цепь почти не уходит от x0 и возвращает начальное распределение, а не p_θ; это и есть режим слишком малого шага.",
     "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9"
   },
   "Q2": {
@@ -31,7 +31,7 @@
       "working_cov": 0.0,
       "working_mmd2": 0.03844198327202486
     },
-    "answer": "Наибольший η не ломает устойчивость: NaN нет, доля точек вне Ω равна нулю. Cov равен нулю и при рабочем, и при наибольшем η, поэтому по Cov шаги не различить. Первой от квадратичной картины уходит MMD²: 0.2053 против 0.0384 при рабочем η. Это согласуется с тем, что связь σ² = 2ηT верна, а страдает качество короткой цепи, а не численная устойчивость.",
+    "answer": "Наибольший η не ломает устойчивость: NaN нет, доля точек вне Ω равна нулю. Cov равен нулю при обоих шагах, поэтому по Cov шаги не различить; первой ухудшается MMD². Это согласуется с тем, что связь σ² = 2ηT верна, а страдает качество короткой цепи, а не численная устойчивость.",
     "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9"
   },
   "Q3": {
@@ -39,7 +39,7 @@
     "effective_temperature": 0.04000000000000001,
     "measured_variance": 0.05336960090736335,
     "predicted_variance": 0.053333333333333344,
-    "answer": "With the sigma of the second eta applied to the largest eta, the effective temperature is T = sigma^2/(2*eta). The chain converges to the stationary law of the discrete recursion, close to N(0,T) but with variance sigma^2/(2*eta-eta^2).",
+    "answer": "При σ второго η, подставленном в наибольший η без пересчёта, цепь сходится к стационарному закону дискретной рекурсии (6.6), близкому к N(0,T), но с дисперсией σ²/(2η−η²); измеренное значение согласуется с предсказанием.",
     "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9"
   },
   "Q4": {

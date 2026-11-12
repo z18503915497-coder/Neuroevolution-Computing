@@ -1,0 +1,603 @@
+{
+  "stage": "Lab 6 E3 fixed-checkpoint sampling-noise audit",
+  "protocol": {
+    "target": "four_corners",
+    "num_samples": 5000,
+    "sampling_seeds": [
+      51001,
+      51002,
+      51003,
+      51004,
+      51005
+    ],
+    "training_seeds": [
+      1,
+      2,
+      3
+    ],
+    "bandwidth": 5.010780049136154,
+    "note": "Each fixed checkpoint is sampled with five fixed, distinct seeds; no retraining and no change to the historical main result."
+  },
+  "rows": [
+    {
+      "tag": "e3_ebm_s1",
+      "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "model_class": "ebm",
+      "training_seed": 1,
+      "sampling_seed": 51001,
+      "mmd2": 0.026872564754992556,
+      "cov": 0.0,
+      "dmode": 0.8862,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s1",
+      "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "model_class": "ebm",
+      "training_seed": 1,
+      "sampling_seed": 51002,
+      "mmd2": 0.026558227811527946,
+      "cov": 0.0,
+      "dmode": 0.8859999999999999,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s1",
+      "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "model_class": "ebm",
+      "training_seed": 1,
+      "sampling_seed": 51003,
+      "mmd2": 0.027622768802880504,
+      "cov": 0.0,
+      "dmode": 0.8822,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s1",
+      "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "model_class": "ebm",
+      "training_seed": 1,
+      "sampling_seed": 51004,
+      "mmd2": 0.026206405327519944,
+      "cov": 0.0,
+      "dmode": 0.8752000000000001,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s1",
+      "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "model_class": "ebm",
+      "training_seed": 1,
+      "sampling_seed": 51005,
+      "mmd2": 0.026395489260900185,
+      "cov": 0.0,
+      "dmode": 0.8877999999999999,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s2",
+      "run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "model_class": "ebm",
+      "training_seed": 2,
+      "sampling_seed": 51001,
+      "mmd2": 0.026084294373023065,
+      "cov": 0.0,
+      "dmode": 0.8728,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s2",
+      "run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "model_class": "ebm",
+      "training_seed": 2,
+      "sampling_seed": 51002,
+      "mmd2": 0.026090596527046817,
+      "cov": 0.0,
+      "dmode": 0.8732,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s2",
+      "run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "model_class": "ebm",
+      "training_seed": 2,
+      "sampling_seed": 51003,
+      "mmd2": 0.02692501988549778,
+      "cov": 0.0,
+      "dmode": 0.8722,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s2",
+      "run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "model_class": "ebm",
+      "training_seed": 2,
+      "sampling_seed": 51004,
+      "mmd2": 0.025668134032516665,
+      "cov": 0.0,
+      "dmode": 0.8607999999999999,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s2",
+      "run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "model_class": "ebm",
+      "training_seed": 2,
+      "sampling_seed": 51005,
+      "mmd2": 0.025931176200015615,
+      "cov": 0.0,
+      "dmode": 0.8768,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s3",
+      "run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "model_class": "ebm",
+      "training_seed": 3,
+      "sampling_seed": 51001,
+      "mmd2": 0.026649675507913084,
+      "cov": 0.0,
+      "dmode": 0.8818,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s3",
+      "run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "model_class": "ebm",
+      "training_seed": 3,
+      "sampling_seed": 51002,
+      "mmd2": 0.026736709019973715,
+      "cov": 0.0,
+      "dmode": 0.882,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s3",
+      "run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "model_class": "ebm",
+      "training_seed": 3,
+      "sampling_seed": 51003,
+      "mmd2": 0.027494858663472677,
+      "cov": 0.0,
+      "dmode": 0.8782,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s3",
+      "run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "model_class": "ebm",
+      "training_seed": 3,
+      "sampling_seed": 51004,
+      "mmd2": 0.026107783582580257,
+      "cov": 0.0,
+      "dmode": 0.8718,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s3",
+      "run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "model_class": "ebm",
+      "training_seed": 3,
+      "sampling_seed": 51005,
+      "mmd2": 0.02626366780960554,
+      "cov": 0.0,
+      "dmode": 0.8844000000000001,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s1",
+      "run_id": "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+      "model_class": "flow",
+      "training_seed": 1,
+      "sampling_seed": 51001,
+      "mmd2": 0.00033035322081143015,
+      "cov": 1.0,
+      "dmode": 0.0796,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s1",
+      "run_id": "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+      "model_class": "flow",
+      "training_seed": 1,
+      "sampling_seed": 51002,
+      "mmd2": 0.0003244126852981477,
+      "cov": 1.0,
+      "dmode": 0.08679999999999999,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s1",
+      "run_id": "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+      "model_class": "flow",
+      "training_seed": 1,
+      "sampling_seed": 51003,
+      "mmd2": 0.000526724606127571,
+      "cov": 1.0,
+      "dmode": 0.08059999999999999,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s1",
+      "run_id": "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+      "model_class": "flow",
+      "training_seed": 1,
+      "sampling_seed": 51004,
+      "mmd2": 0.0004582467871319107,
+      "cov": 1.0,
+      "dmode": 0.08299999999999999,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s1",
+      "run_id": "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+      "model_class": "flow",
+      "training_seed": 1,
+      "sampling_seed": 51005,
+      "mmd2": 0.00026593608676694913,
+      "cov": 1.0,
+      "dmode": 0.07919999999999998,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s2",
+      "run_id": "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+      "model_class": "flow",
+      "training_seed": 2,
+      "sampling_seed": 51001,
+      "mmd2": 7.102665026348376e-05,
+      "cov": 1.0,
+      "dmode": 0.06,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s2",
+      "run_id": "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+      "model_class": "flow",
+      "training_seed": 2,
+      "sampling_seed": 51002,
+      "mmd2": -2.5913395837351416e-05,
+      "cov": 1.0,
+      "dmode": 0.06999999999999998,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s2",
+      "run_id": "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+      "model_class": "flow",
+      "training_seed": 2,
+      "sampling_seed": 51003,
+      "mmd2": 4.717653416808076e-06,
+      "cov": 1.0,
+      "dmode": 0.0628,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s2",
+      "run_id": "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+      "model_class": "flow",
+      "training_seed": 2,
+      "sampling_seed": 51004,
+      "mmd2": -4.675016741062521e-05,
+      "cov": 1.0,
+      "dmode": 0.06679999999999998,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s2",
+      "run_id": "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+      "model_class": "flow",
+      "training_seed": 2,
+      "sampling_seed": 51005,
+      "mmd2": 0.00035505470925389915,
+      "cov": 1.0,
+      "dmode": 0.07359999999999997,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s3",
+      "run_id": "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d",
+      "model_class": "flow",
+      "training_seed": 3,
+      "sampling_seed": 51001,
+      "mmd2": -1.8989265401225808e-05,
+      "cov": 1.0,
+      "dmode": 0.07299999999999997,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s3",
+      "run_id": "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d",
+      "model_class": "flow",
+      "training_seed": 3,
+      "sampling_seed": 51002,
+      "mmd2": -1.1292602236645521e-05,
+      "cov": 1.0,
+      "dmode": 0.07399999999999998,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s3",
+      "run_id": "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d",
+      "model_class": "flow",
+      "training_seed": 3,
+      "sampling_seed": 51003,
+      "mmd2": -3.1610484565014474e-05,
+      "cov": 1.0,
+      "dmode": 0.0704,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s3",
+      "run_id": "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d",
+      "model_class": "flow",
+      "training_seed": 3,
+      "sampling_seed": 51004,
+      "mmd2": 0.0001250389272353658,
+      "cov": 1.0,
+      "dmode": 0.06559999999999999,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s3",
+      "run_id": "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d",
+      "model_class": "flow",
+      "training_seed": 3,
+      "sampling_seed": 51005,
+      "mmd2": -2.631261629093551e-05,
+      "cov": 1.0,
+      "dmode": 0.0696,
+      "num_samples": 5000
+    }
+  ],
+  "per_checkpoint": [
+    {
+      "tag": "e3_ebm_s1",
+      "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "model_class": "ebm",
+      "training_seed": 1,
+      "sampling_seeds": [
+        51001,
+        51002,
+        51003,
+        51004,
+        51005
+      ],
+      "mmd2_mean": 0.026731091191564228,
+      "mmd2_std": 0.0005551822654819558,
+      "mmd2_min": 0.026206405327519944,
+      "mmd2_max": 0.027622768802880504,
+      "mmd2_range": 0.0014163634753605603,
+      "cov_mean": 0.0,
+      "cov_min": 0.0,
+      "cov_max": 0.0,
+      "dmode_mean": 0.8834799999999999,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s2",
+      "run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "model_class": "ebm",
+      "training_seed": 2,
+      "sampling_seeds": [
+        51001,
+        51002,
+        51003,
+        51004,
+        51005
+      ],
+      "mmd2_mean": 0.026139844203619988,
+      "mmd2_std": 0.0004711859478990274,
+      "mmd2_min": 0.025668134032516665,
+      "mmd2_max": 0.02692501988549778,
+      "mmd2_range": 0.0012568858529811155,
+      "cov_mean": 0.0,
+      "cov_min": 0.0,
+      "cov_max": 0.0,
+      "dmode_mean": 0.8711599999999999,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_ebm_s3",
+      "run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "model_class": "ebm",
+      "training_seed": 3,
+      "sampling_seeds": [
+        51001,
+        51002,
+        51003,
+        51004,
+        51005
+      ],
+      "mmd2_mean": 0.026650538916709054,
+      "mmd2_std": 0.0005395726255989872,
+      "mmd2_min": 0.026107783582580257,
+      "mmd2_max": 0.027494858663472677,
+      "mmd2_range": 0.0013870750808924193,
+      "cov_mean": 0.0,
+      "cov_min": 0.0,
+      "cov_max": 0.0,
+      "dmode_mean": 0.87964,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s1",
+      "run_id": "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+      "model_class": "flow",
+      "training_seed": 1,
+      "sampling_seeds": [
+        51001,
+        51002,
+        51003,
+        51004,
+        51005
+      ],
+      "mmd2_mean": 0.0003811346772272017,
+      "mmd2_std": 0.00010748204596501928,
+      "mmd2_min": 0.00026593608676694913,
+      "mmd2_max": 0.000526724606127571,
+      "mmd2_range": 0.00026078851936062186,
+      "cov_mean": 1.0,
+      "cov_min": 1.0,
+      "cov_max": 1.0,
+      "dmode_mean": 0.08184,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s2",
+      "run_id": "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+      "model_class": "flow",
+      "training_seed": 2,
+      "sampling_seeds": [
+        51001,
+        51002,
+        51003,
+        51004,
+        51005
+      ],
+      "mmd2_mean": 7.162708993724287e-05,
+      "mmd2_std": 0.00016457199795009064,
+      "mmd2_min": -4.675016741062521e-05,
+      "mmd2_max": 0.00035505470925389915,
+      "mmd2_range": 0.00040180487666452436,
+      "cov_mean": 1.0,
+      "cov_min": 1.0,
+      "cov_max": 1.0,
+      "dmode_mean": 0.06663999999999999,
+      "num_samples": 5000
+    },
+    {
+      "tag": "e3_flow_s3",
+      "run_id": "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d",
+      "model_class": "flow",
+      "training_seed": 3,
+      "sampling_seeds": [
+        51001,
+        51002,
+        51003,
+        51004,
+        51005
+      ],
+      "mmd2_mean": 7.366791748308898e-06,
+      "mmd2_std": 6.622514023601357e-05,
+      "mmd2_min": -3.1610484565014474e-05,
+      "mmd2_max": 0.0001250389272353658,
+      "mmd2_range": 0.00015664941180038028,
+      "cov_mean": 1.0,
+      "cov_min": 1.0,
+      "cov_max": 1.0,
+      "dmode_mean": 0.07051999999999999,
+      "num_samples": 5000
+    }
+  ],
+  "paired_deltas_same_sampling_seed": {
+    "values": [
+      {
+        "training_seed": 1,
+        "sampling_seed": 51001,
+        "delta": 0.026542211534181126
+      },
+      {
+        "training_seed": 1,
+        "sampling_seed": 51002,
+        "delta": 0.026233815126229798
+      },
+      {
+        "training_seed": 1,
+        "sampling_seed": 51003,
+        "delta": 0.027096044196752933
+      },
+      {
+        "training_seed": 1,
+        "sampling_seed": 51004,
+        "delta": 0.025748158540388033
+      },
+      {
+        "training_seed": 1,
+        "sampling_seed": 51005,
+        "delta": 0.026129553174133235
+      },
+      {
+        "training_seed": 2,
+        "sampling_seed": 51001,
+        "delta": 0.02601326772275958
+      },
+      {
+        "training_seed": 2,
+        "sampling_seed": 51002,
+        "delta": 0.026116509922884168
+      },
+      {
+        "training_seed": 2,
+        "sampling_seed": 51003,
+        "delta": 0.026920302232080973
+      },
+      {
+        "training_seed": 2,
+        "sampling_seed": 51004,
+        "delta": 0.02571488419992729
+      },
+      {
+        "training_seed": 2,
+        "sampling_seed": 51005,
+        "delta": 0.025576121490761716
+      },
+      {
+        "training_seed": 3,
+        "sampling_seed": 51001,
+        "delta": 0.02666866477331431
+      },
+      {
+        "training_seed": 3,
+        "sampling_seed": 51002,
+        "delta": 0.02674800162221036
+      },
+      {
+        "training_seed": 3,
+        "sampling_seed": 51003,
+        "delta": 0.02752646914803769
+      },
+      {
+        "training_seed": 3,
+        "sampling_seed": 51004,
+        "delta": 0.02598274465534489
+      },
+      {
+        "training_seed": 3,
+        "sampling_seed": 51005,
+        "delta": 0.026289980425896475
+      }
+    ],
+    "mean": 0.026353781917660173,
+    "std": 0.0005539174430619874,
+    "min": 0.025576121490761716,
+    "max": 0.02752646914803769,
+    "positive_fraction": 1.0
+  },
+  "all_cross_deltas": {
+    "count": 225,
+    "min": 0.025141409426389094,
+    "max": 0.02766951897029113,
+    "positive_fraction": 1.0
+  },
+  "historical": {
+    "deltas": [
+      0.026508868046771328,
+      0.02683902488552392,
+      0.025740520469436534
+    ],
+    "mean": 0.026362804467243928,
+    "sample_std": 0.0005636301224998009,
+    "two_std": 0.0011272602449996017,
+    "established": true
+  },
+  "ebm_seed3_reestimate": {
+    "stored_mmd2": 0.025768830625491734,
+    "recomputed_mmd2": 0.027561994351344987,
+    "difference": 0.001793163725853253,
+    "two_std_training": 0.0011272602449996017,
+    "difference_over_two_std": 1.590727370904388
+  },
+  "conclusion_ru": "Разброс MMD² при фиксированной контрольной точке и разных семенах сэмплирования сравним с 2s_Δ, вычисленной только по трём обучающим семенам. Поэтому 2s_Δ не описывает полную неопределённость. Тем не менее средняя разность EBM−Flow примерно на порядок больше этого разброса, и все парные и все перекрёстные разности положительны; положительный знак различия устойчив к семени сэмплирования. Исторический вывод и предрегистрированное правило не изменяются; аудит является дополнительной проверкой устойчивости.",
+  "conclusion_zh": "固定 checkpoint 的采样种子波动与仅由三个训练种子得到的 2sΔ 同量级，说明 2sΔ 低估了总不确定性；但 EBM−Flow 的平均差约大一个数量级，且所有配对与交叉差均为正，正向差异对采样种子稳健。"
+}

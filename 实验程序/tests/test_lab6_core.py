@@ -23,6 +23,7 @@ from src.generative.distributions import get_target, make_datasets, midpoint_log
 from src.generative.ebm import EnergyModel, energy_loss, tail_bound
 from src.generative.flows import CouplingLayer, NormalizingFlow, Swap
 from src.generative.samplers import ReplayBuffer, langevin_sample, reflect_into_domain
+from src.lab6_energy_limits import analyze_case
 from src.utils import seed_everything
 
 
@@ -248,6 +249,56 @@ def test_paired_difference_and_verdict() -> None:
     assert not verdict(weaker)["established"]
     below_noise = verdict(paired_difference([0.02, 0.02, 0.02], [0.0, 0.0, 0.0]), 0.05)
     assert not below_noise["established"]
+
+
+def test_energy_bound_matches_structure() -> None:
+    two = analyze_case("two_blobs", torch.tensor([-2.0, 0.0]), torch.zeros(2))
+    assert abs(two.true_log_ratio - 21.5291) < 0.01
+    assert abs(two.max_energy_contrast - 1.7778) < 1e-4
+    assert two.deficit_nats > 19.0
+    four = analyze_case(
+        "four_corners", torch.tensor([-2.5, -2.5]), torch.tensor([-2.5, 0.0])
+    )
+    assert abs(four.true_log_ratio - 34.0291) < 0.01
+    assert abs(four.max_energy_contrast - 1.6528) < 1e-4
+    assert four.deficit_nats > 32.0
+
+
+def test_energy_penalty_carries_gradient() -> None:
+    seed_everything(5)
+    model = EnergyModel(width=8, hidden_layers=1)
+    x_pos = torch.randn(16, 2)
+    x_neg = torch.randn(16, 2)
+    model.zero_grad(set_to_none=True)
+    energy_loss(model, x_pos, x_neg).backward()
+    base_grad = [parameter.grad.detach().clone() for parameter in model.parameters()]
+    model.zero_grad(set_to_none=True)
+    penalty = 0.5 * (
+        model(x_pos).pow(2).mean() + model(x_neg.detach()).pow(2).mean()
+    )
+    (energy_loss(model, x_pos, x_neg) + penalty).backward()
+    penalized_grad = [parameter.grad.detach().clone() for parameter in model.parameters()]
+    assert any(
+        not torch.allclose(a, b)
+        for a, b in zip(base_grad, penalized_grad)
+    )
+
+
+def test_record_trajectory_flag() -> None:
+    seed_everything(6)
+    model = EnergyModel(width=8, hidden_layers=1)
+    x0 = torch.randn(8, 2)
+    generator_full = torch.Generator().manual_seed(123)
+    final_full, trajectory_full = langevin_sample(
+        model, x0, 0.05, 1.0, 5, boundary=None, generator=generator_full, record_trajectory=True
+    )
+    generator_short = torch.Generator().manual_seed(123)
+    final_short, trajectory_short = langevin_sample(
+        model, x0, 0.05, 1.0, 5, boundary=None, generator=generator_short, record_trajectory=False
+    )
+    assert torch.equal(final_full, final_short)
+    assert len(trajectory_full) == 6
+    assert trajectory_short == []
 
 
 def test_flow_sampling_shapes_and_parameters() -> None:

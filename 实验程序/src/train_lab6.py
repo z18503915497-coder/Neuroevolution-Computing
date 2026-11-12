@@ -260,9 +260,10 @@ def train_energy(
         loss = energy_loss(energy, x_pos, x_neg)
         penalty = None
         if penalty_coefficient > 0.0:
-            with torch.no_grad():
-                e_pos = energy(x_pos)
-                e_neg = energy(x_neg)
+            # The penalty must carry gradients to the parameters; a no_grad
+            # wrapper here would silently make the configured coefficient inert.
+            e_pos = energy(x_pos)
+            e_neg = energy(x_neg.detach())
             penalty = penalty_coefficient * (e_pos.pow(2).mean() + e_neg.pow(2).mean())
             loss = loss + penalty
         if not torch.isfinite(loss):

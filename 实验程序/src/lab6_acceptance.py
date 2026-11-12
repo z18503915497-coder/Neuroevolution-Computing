@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 import re
+import statistics
 import subprocess
 from datetime import datetime
 from pathlib import Path
 
 import torch
+import yaml
 
 from .analysis.generative_comparison import paired_difference, verdict
 from .diagnostics.density_metrics import flow_nll, median_bandwidth, sample_quality
@@ -68,6 +70,10 @@ def main() -> None:
     e3 = load_json(ANALYSIS / "E3_comparison.json")
     answers = load_json(ANALYSIS / "Q1_Q5_answers.json")
     freeze = load_json(ANALYSIS / "E3_freeze.json")
+    limits = load_json(ANALYSIS / "Lab6_energy_limits.json")
+    sampling_noise = load_json(ANALYSIS / "E3_sampling_noise.json")
+    eta_audit = load_json(ANALYSIS / "E1_eta_selection_audit.json")
+    generation_timing = load_json(ANALYSIS / "Lab6_generation_timing.json")
     runs = registry()
 
     # --- E1 independent recomputation -------------------------------------
@@ -246,6 +252,48 @@ def main() -> None:
     failed_match = re.search(r"(\d+) failed", test_text)
     tests_passed = bool(passed_match and int(passed_match.group(1)) > 0 and not failed_match)
 
+    energy_limits = {
+        "two_blobs": next(case for case in limits["cases"] if case["target"] == "two_blobs"),
+        "four_corners": next(case for case in limits["cases"] if case["target"] == "four_corners"),
+    }
+    models_at_bounds = all(
+        item["center_at_lower_bound"]
+        and item["bridge_at_upper_bound"]
+        and item["zero_at_upper_bound"]
+        for item in limits["trained_models"]
+    )
+    energy_limits_ok = bool(
+        all(case["true_log_ratio"] > case["max_energy_contrast"] for case in energy_limits.values())
+        and models_at_bounds
+        and energy_limits["two_blobs"]["deficit_nats"] > 19.0
+        and energy_limits["four_corners"]["deficit_nats"] > 32.0
+    )
+
+    penalty_values = []
+    for cfg_path in RUNS_ROOT.glob("*/config.resolved.yaml"):
+        cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+        tag = cfg.get("experiment", {}).get("tag", "")
+        if tag.startswith(("e1", "e3")):
+            penalty_values.append(float(cfg.get("lab6", {}).get("energy_penalty", 0.0)))
+    source_train = (PROGRAM_ROOT / "src" / "train_lab6.py").read_text(encoding="utf-8")
+    penalty_block = source_train.split("penalty = None", 1)[1][:400]
+    penalty_gradient_fixed = "with torch.no_grad():" not in penalty_block
+    trajectory_fixed = "if record_trajectory:" in (
+        PROGRAM_ROOT / "src" / "generative" / "samplers.py"
+    ).read_text(encoding="utf-8")
+
+    code_fixes = {
+        "energy_penalty_values_formal_runs": penalty_values,
+        "energy_penalty_zero_in_all_formal_runs": all(value == 0.0 for value in penalty_values),
+        "energy_penalty_gradient_bug_fixed": penalty_gradient_fixed,
+        "record_trajectory_bug_fixed": trajectory_fixed,
+        "historical_impact": (
+            "energy_penalty was 0 in every formal E1/E3 config, so the no_grad "
+            "defect could not affect the historical runs; the trajectory flag only "
+            "affected memory/time, not the sampled values"
+        ),
+    }
+
     checks = {
         "E1": {
             **e1_recompute,
@@ -313,6 +361,68 @@ def main() -> None:
         "tests_passed": tests_passed,
         "review_status": "pending_chatgpt_final_review",
     }
+    checks["energy_limits"] = {
+        "cases": energy_limits,
+        "models_at_bounds": models_at_bounds,
+        "passed": energy_limits_ok,
+    }
+    checks["sampling_noise"] = {
+        "paired_positive_fraction": sampling_noise["paired_deltas_same_sampling_seed"][
+            "positive_fraction"
+        ],
+        "cross_positive_fraction": sampling_noise["all_cross_deltas"]["positive_fraction"],
+        "min_cross_delta": sampling_noise["all_cross_deltas"]["min"],
+        "mean_delta": sampling_noise["paired_deltas_same_sampling_seed"]["mean"],
+        "fixed_checkpoint_std_mean_ebm": statistics.mean(
+            row["mmd2_std"]
+            for row in sampling_noise["per_checkpoint"]
+            if row["model_class"] == "ebm"
+        ),
+        "seed3_reestimate_difference": sampling_noise["ebm_seed3_reestimate"]["difference"],
+        "main_verdict_unchanged": e3["difference_mmd2"]["established"],
+        "passed": bool(
+            sampling_noise["all_cross_deltas"]["positive_fraction"] == 1.0
+            and sampling_noise["paired_deltas_same_sampling_seed"]["min"] > 0.0
+            and e3["difference_mmd2"]["established"]
+        ),
+    }
+    checks["eta_selection"] = {
+        "historical_working_eta": eta_audit["historical_working_eta"],
+        "val_based_fallback_eta": eta_audit["val_based_fallback_eta"],
+        "test_based_fallback_eta": eta_audit["test_based_fallback_eta"],
+        "val_matches_historical": eta_audit["val_matches_historical"],
+        "test_matches_historical": eta_audit["test_matches_historical"],
+        "historical_basis": eta_audit["historical_basis"],
+        "protocol_note": eta_audit["protocol_judgement_ru"],
+        "passed": bool(
+            eta_audit["val_matches_historical"] and eta_audit["test_matches_historical"]
+        ),
+    }
+    checks["code_fixes"] = {**code_fixes, "passed": bool(
+        code_fixes["energy_penalty_zero_in_all_formal_runs"]
+        and code_fixes["energy_penalty_gradient_bug_fixed"]
+        and code_fixes["record_trajectory_bug_fixed"]
+    )}
+    checks["generation_timing"] = {
+        "old_protocol": generation_timing["old_protocol"],
+        "new_protocol": generation_timing["new_protocol"],
+        "rows": generation_timing["rows"],
+        "passed": all(row["new_median_sec"] > 0 for row in generation_timing["rows"]),
+    }
+    checks["scientific_limitations"] = [
+        "energy (6.2) with s=3 and |r|<1 bounds the representable log density ratio by exp(1.7778) for two_blobs and exp(1.6528) for four_corners, while the true contrasts are 21.529 and 34.029 nats",
+        "the trained energies sit on the r=-1/r=+1 bounds, so the EBM's expressiveness is saturated independently of the sampler",
+        "K=50 short-run Langevin sampling gives Cov=0 at every eta in E1",
+        "the historical E1 eta=0.02 fallback used test-based MMD2, consistent with PDF 6.4/10.1 but not with the general Lab 0 test-not-for-selection principle",
+        "fixed-checkpoint sampling noise is comparable to the training-seed 2s_delta, so 2s_delta understates total uncertainty",
+        "the flow bridge log-density is strongly seed-dependent (-59.4 to -16.5 nats)",
+    ]
+    checks["unproven_causal_explanations"] = [
+        "the exact decomposition of the EBM error into expressiveness and sampling components is not identified",
+        "whether a longer chain or longer training would fix the EBM is not tested and is not claimed",
+        "the cause of the flow bridge seed variability is not isolated",
+        "the flow's bridge behaviour is not generalized beyond Kf=4, c=4 and four_corners",
+    ]
     checks["passed"] = all(
         [
             checks["E1"]["passed"],
@@ -322,6 +432,11 @@ def main() -> None:
             checks["artifacts_ok"],
             checks["counterfactuals_complete"],
             checks["tests_passed"],
+            checks["energy_limits"]["passed"],
+            checks["sampling_noise"]["passed"],
+            checks["eta_selection"]["passed"],
+            checks["code_fixes"]["passed"],
+            checks["generation_timing"]["passed"],
         ]
     )
     save_json(ANALYSIS / "Lab6_acceptance.json", checks)

@@ -1,0 +1,230 @@
+{
+  "stage": "Lab 6 energy expressiveness bound",
+  "formula": "E(x)=||x||^2/(2s^2)+r(x), s=3, |r|<1, r_min=-1",
+  "cases": [
+    {
+      "target": "two_blobs",
+      "center": [
+        -2.0,
+        0.0
+      ],
+      "bridge": [
+        0.0,
+        0.0
+      ],
+      "sigma": 0.3,
+      "scale": 3.0,
+      "r_min": -1.0,
+      "r_max": 1.0,
+      "true_logp_center": -0.12307863831741883,
+      "true_logp_bridge": -21.652153679979694,
+      "true_log_ratio": 21.529075041662274,
+      "quadratic_center": 0.2222222222222222,
+      "quadratic_bridge": 0.0,
+      "max_energy_contrast": 1.7777777777777777,
+      "min_energy_contrast": -2.2222222222222223,
+      "max_log_density_ratio": 1.7777777777777777,
+      "deficit_nats": 19.751297263884496,
+      "ratio_shortfall_factor": 378337519.4910459
+    },
+    {
+      "target": "four_corners",
+      "center": [
+        -2.5,
+        -2.5
+      ],
+      "bridge": [
+        -2.5,
+        0.0
+      ],
+      "sigma": 0.3,
+      "scale": 3.0,
+      "r_min": -1.0,
+      "r_max": 1.0,
+      "true_logp_center": -0.8162258188773641,
+      "true_logp_bridge": -34.84530086053964,
+      "true_log_ratio": 34.029075041662274,
+      "quadratic_center": 0.6944444444444444,
+      "quadratic_bridge": 0.3472222222222222,
+      "max_energy_contrast": 1.652777777777778,
+      "min_energy_contrast": -2.3472222222222223,
+      "max_log_density_ratio": 1.652777777777778,
+      "deficit_nats": 32.376297263884496,
+      "ratio_shortfall_factor": 115039569059035.73
+    }
+  ],
+  "target_table": [
+    {
+      "target": "two_blobs",
+      "center": [
+        -2.0,
+        0.0
+      ],
+      "bridge": [
+        0.0,
+        0.0
+      ],
+      "sigma": 0.3,
+      "scale": 3.0,
+      "r_min": -1.0,
+      "r_max": 1.0,
+      "true_logp_center": -0.12307863831741883,
+      "true_logp_bridge": -21.652153679979694,
+      "true_log_ratio": 21.529075041662274,
+      "quadratic_center": 0.2222222222222222,
+      "quadratic_bridge": 0.0,
+      "max_energy_contrast": 1.7777777777777777,
+      "min_energy_contrast": -2.2222222222222223,
+      "max_log_density_ratio": 1.7777777777777777,
+      "deficit_nats": 19.751297263884496,
+      "ratio_shortfall_factor": 378337519.4910459
+    },
+    {
+      "target": "eight_gaussians",
+      "center": [
+        3.0,
+        0.0
+      ],
+      "bridge": [
+        2.5606601717798214,
+        1.0606601717798214
+      ],
+      "sigma": 0.2,
+      "scale": 3.0,
+      "r_min": -1.0,
+      "r_max": 1.0,
+      "true_logp_center": -0.6984427832209805,
+      "true_logp_bridge": -16.480539160917736,
+      "true_log_ratio": 15.782096377696757,
+      "quadratic_center": 0.5,
+      "quadratic_bridge": 0.4267766952966369,
+      "max_energy_contrast": 1.926776695296637,
+      "min_energy_contrast": -2.073223304703363,
+      "max_log_density_ratio": 1.926776695296637,
+      "deficit_nats": 13.85531968240012,
+      "ratio_shortfall_factor": 1040612.1278076603
+    },
+    {
+      "target": "four_corners",
+      "center": [
+        -2.5,
+        -2.5
+      ],
+      "bridge": [
+        -2.5,
+        0.0
+      ],
+      "sigma": 0.3,
+      "scale": 3.0,
+      "r_min": -1.0,
+      "r_max": 1.0,
+      "true_logp_center": -0.8162258188773641,
+      "true_logp_bridge": -34.84530086053964,
+      "true_log_ratio": 34.029075041662274,
+      "quadratic_center": 0.6944444444444444,
+      "quadratic_bridge": 0.3472222222222222,
+      "max_energy_contrast": 1.652777777777778,
+      "min_energy_contrast": -2.3472222222222223,
+      "max_log_density_ratio": 1.652777777777778,
+      "deficit_nats": 32.376297263884496,
+      "ratio_shortfall_factor": 115039569059035.73
+    },
+    {
+      "target": "three_blobs",
+      "center": [
+        0.0,
+        2.5
+      ],
+      "bridge": [
+        -1.1,
+        0.6
+      ],
+      "sigma": 0.25,
+      "scale": 3.0,
+      "r_min": -1.0,
+      "r_max": 1.0,
+      "true_logp_center": -0.16390063283767398,
+      "true_logp_bridge": -38.03075345227773,
+      "true_log_ratio": 37.866852819440055,
+      "quadratic_center": 0.3472222222222222,
+      "quadratic_bridge": 0.08722222222222224,
+      "max_energy_contrast": 1.7400000000000002,
+      "min_energy_contrast": -2.2600000000000002,
+      "max_log_density_ratio": 1.7400000000000002,
+      "deficit_nats": 36.12685281944005,
+      "ratio_shortfall_factor": 4894325263644809.0
+    }
+  ],
+  "trained_models": [
+    {
+      "tag": "e1_ebm",
+      "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9",
+      "energy_center": -0.7777777910232544,
+      "energy_bridge": 1.0,
+      "energy_zero": 1.0,
+      "observed_log_ratio_center_bridge": 1.7777777910232544,
+      "observed_density_ratio_center_bridge": 5.916693669033757,
+      "center_lower_bound": -0.7777777777777778,
+      "center_upper_bound": 1.2222222222222223,
+      "zero_lower_bound": -1.0,
+      "zero_upper_bound": 1.0,
+      "center_at_lower_bound": true,
+      "bridge_at_upper_bound": true,
+      "zero_at_upper_bound": true,
+      "energy_contrast_observed": 1.7777777910232544
+    },
+    {
+      "tag": "e3_ebm_s1",
+      "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "energy_center": -0.3055555820465088,
+      "energy_bridge": 1.3472222089767456,
+      "energy_zero": 1.0,
+      "observed_log_ratio_center_bridge": 1.6527777910232544,
+      "observed_density_ratio_center_bridge": 5.221463836464176,
+      "center_lower_bound": -0.3055555555555556,
+      "center_upper_bound": 1.6944444444444444,
+      "zero_lower_bound": -1.0,
+      "zero_upper_bound": 1.0,
+      "center_at_lower_bound": true,
+      "bridge_at_upper_bound": true,
+      "zero_at_upper_bound": true,
+      "energy_contrast_observed": 1.6527777910232544
+    },
+    {
+      "tag": "e3_ebm_s2",
+      "run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "energy_center": -0.3055555820465088,
+      "energy_bridge": 1.3472222089767456,
+      "energy_zero": 1.0,
+      "observed_log_ratio_center_bridge": 1.6527777910232544,
+      "observed_density_ratio_center_bridge": 5.221463836464176,
+      "center_lower_bound": -0.3055555555555556,
+      "center_upper_bound": 1.6944444444444444,
+      "zero_lower_bound": -1.0,
+      "zero_upper_bound": 1.0,
+      "center_at_lower_bound": true,
+      "bridge_at_upper_bound": true,
+      "zero_at_upper_bound": true,
+      "energy_contrast_observed": 1.6527777910232544
+    },
+    {
+      "tag": "e3_ebm_s3",
+      "run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "energy_center": -0.3055555820465088,
+      "energy_bridge": 1.3472222089767456,
+      "energy_zero": 1.0,
+      "observed_log_ratio_center_bridge": 1.6527777910232544,
+      "observed_density_ratio_center_bridge": 5.221463836464176,
+      "center_lower_bound": -0.3055555555555556,
+      "center_upper_bound": 1.6944444444444444,
+      "zero_lower_bound": -1.0,
+      "zero_upper_bound": 1.0,
+      "center_at_lower_bound": true,
+      "bridge_at_upper_bound": true,
+      "zero_at_upper_bound": true,
+      "energy_contrast_observed": 1.6527777910232544
+    }
+  ],
+  "interpretation_ru": "Отношение плотностей, которое способна представить энергия (6.2), ограничено сверху exp(ΔE_max), где ΔE_max — максимальная разность энергии между точкой и центром при |r|<1. Для two_blobs истинное отношение exp(21.529) на много порядков больше exp(1.778); для four_corners — exp(34.029) против exp(1.653). Наблюдаемые энергии обученных моделей стоят на границах r=-1 и r=+1, то есть модель использовала весь доступный диапазон. Следовательно, недостаток EBM нельзя объяснять только короткой цепью: класс энергии сам по себе не воспроизводит концентрацию цели.",
+  "interpretation_zh": "受限能量最多表示 exp(ΔE_max) 的密度比；two_blobs 真实对比 exp(21.529) 远大于 exp(1.778)，four_corners 为 exp(34.029) 对 exp(1.653)。已训练模型的观察能量位于 r=-1/+1 边界，说明表达能力已饱和。"
+}
