@@ -51,7 +51,8 @@
       "summary_path": "实验结果/实验5/runs/c4a072324f259770b230a0ed8c7f1f6e0f236942cec9fac0c8b7c7c18f087348_20261112T131256Z_6d78716b",
       "drop": 0.0,
       "noticeable": false,
-      "cause": "reference_lstar"
+      "cause": "reference_lstar",
+      "cause_is_heuristic": true
     },
     {
       "depth": 4,
@@ -127,7 +128,8 @@
       "summary_path": "实验结果/实验5/runs/89c3f13bd030f6104057f3b3f9ffd41ad77a1ce05bf248b46ec36510dfb5c58a_20261112T131345Z_568ea4bb",
       "drop": 0.026000000000000023,
       "noticeable": true,
-      "cause": "oversmoothing"
+      "cause": "oversmoothing",
+      "cause_is_heuristic": true
     },
     {
       "depth": 8,
@@ -251,7 +253,8 @@
       "summary_path": "实验结果/实验5/runs/d5dd445212bddf72c5fcfb1c0a7d833c4e6b4c841a6dfe67da822e9fd902dcbf_20261112T131440Z_10d6b770",
       "drop": 0.08799999999999997,
       "noticeable": true,
-      "cause": "oversmoothing"
+      "cause": "oversmoothing",
+      "cause_is_heuristic": true
     },
     {
       "depth": 16,
@@ -471,7 +474,8 @@
       "summary_path": "实验结果/实验5/runs/ce3e8801e49f08c81e593efce241ed559cea31714471124aed6521f21ced5f6b_20261112T131551Z_d2098e07",
       "drop": 0.45999999999999996,
       "noticeable": true,
-      "cause": "not_trained"
+      "cause": "not_trained",
+      "cause_is_heuristic": true
     }
   ],
   "lstar": {
@@ -524,7 +528,8 @@
     "summary_path": "实验结果/实验5/runs/c4a072324f259770b230a0ed8c7f1f6e0f236942cec9fac0c8b7c7c18f087348_20261112T131256Z_6d78716b",
     "drop": 0.0,
     "noticeable": false,
-    "cause": "reference_lstar"
+    "cause": "reference_lstar",
+    "cause_is_heuristic": true
   },
   "lstar_by_test": {
     "depth": 4,
@@ -600,7 +605,8 @@
     "summary_path": "实验结果/实验5/runs/89c3f13bd030f6104057f3b3f9ffd41ad77a1ce05bf248b46ec36510dfb5c58a_20261112T131345Z_568ea4bb",
     "drop": 0.026000000000000023,
     "noticeable": true,
-    "cause": "oversmoothing"
+    "cause": "oversmoothing",
+    "cause_is_heuristic": true
   },
   "sm_e2_val_std": 0.005033222956847171,
   "noticeable_threshold": 0.010066445913694343,
@@ -822,5 +828,51 @@
     "summary_path": "实验结果/实验5/runs/7a8b4f19c019499e226be8dee66773d7c357d811604bd082090ccdbcf9f7f488_20261112T131736Z_21952051"
   },
   "gi_margin": 0.5,
-  "gi_threshold_note": "Analysis convention: GI is called large only when it exceeds GI(l*) by 0.5 dex; an absolute threshold would classify l* itself because GI depends on layer role. The PDF does not fix a numeric threshold."
+  "gi_threshold_note": "Analysis convention: GI is called large only when it exceeds GI(l*) by 0.5 dex; an absolute threshold would classify l* itself because GI depends on layer role. The PDF does not fix a numeric threshold, and this is not a preregistered main criterion.",
+  "cause_interpretation": {
+    "status": "heuristic_diagnostic",
+    "causal_claim": false,
+    "inputs": [
+      "rho_T",
+      "GI",
+      "E_hat",
+      "linear_probe_val_accuracy"
+    ],
+    "note": "The named cause is a heuristic diagnosis from the listed diagnostics, not a causal proof. Other mechanisms are not excluded."
+  },
+  "depth4_vs_depth2_test": {
+    "depth2_test_accuracy": 0.692,
+    "depth4_test_accuracy": 0.693,
+    "absolute_difference": 0.0010000000000000009,
+    "note": "Depth-4 test accuracy is very close to depth-2; the noticeable drop is measured on val, not test."
+  },
+  "last_layer_S": [
+    {
+      "depth": 2,
+      "S": 0.09234745345226844,
+      "probe": 0.678
+    },
+    {
+      "depth": 4,
+      "S": 0.029506628600354527,
+      "probe": 0.652
+    },
+    {
+      "depth": 8,
+      "S": 0.06460891799217354,
+      "probe": 0.59
+    },
+    {
+      "depth": 16,
+      "S": 0.09058931049857194,
+      "probe": 0.244
+    }
+  ],
+  "last_layer_S_monotone_increasing": false,
+  "limitations": [
+    "Depth 4 and depth 8 are called oversmoothing only as a heuristic diagnosis from E_hat, probe and rho_T; this is not a causal identification.",
+    "Depth 4 test accuracy is very close to depth 2; the noticeable drop is a val-based rule.",
+    "Last-layer S is not monotone across depths, so a single S trend cannot establish oversmoothing.",
+    "GI +0.5 dex is an analysis convention, not a PDF fixed number or the preregistered main criterion."
+  ]
 }

@@ -182,7 +182,7 @@ def phase_grid(plan: str, force: bool = False) -> dict:
                     model=model,
                     lr=lr,
                     weight_decay=wd,
-                    extra=["graph.eval_sweep_p=[]"],
+                    extra=["graph.eval_sweep_p=[]", "train.evaluate_test=false"],
                     plan=plan,
                     force=force,
                 )
@@ -194,7 +194,11 @@ def phase_grid(plan: str, force: bool = False) -> dict:
                         "weight_decay": wd,
                         "run_id": summary["run_id"],
                         "val_accuracy": summary["best_val_accuracy"],
-                        "test_accuracy": summary["final_test"]["accuracy"],
+                        "test_accuracy": (
+                            summary["final_test"]["accuracy"]
+                            if summary.get("final_test") is not None
+                            else None
+                        ),
                         "best_epoch": summary["best_epoch"],
                     }
                 )
@@ -453,6 +457,33 @@ def phase_e3(plan: str, force: bool = False) -> dict:
         row["drop"] = float(lstar["val_accuracy"] - row["val_accuracy"]) if lstar["val_accuracy"] is not None and row["val_accuracy"] is not None else None
         row["noticeable"] = bool(row["drop"] is not None and s_m is not None and row["drop"] > 2.0 * s_m)
         row["cause"] = _classify_cause(row, lstar)
+        row["cause_is_heuristic"] = True
+    by_depth = {int(row["depth"]): row for row in rows}
+    depth2 = by_depth.get(2)
+    depth4 = by_depth.get(4)
+    depth4_vs_depth2 = None
+    if depth2 is not None and depth4 is not None:
+        depth4_vs_depth2 = {
+            "depth2_test_accuracy": depth2.get("test_accuracy"),
+            "depth4_test_accuracy": depth4.get("test_accuracy"),
+            "absolute_difference": (
+                abs(float(depth4["test_accuracy"]) - float(depth2["test_accuracy"]))
+                if depth4.get("test_accuracy") is not None and depth2.get("test_accuracy") is not None
+                else None
+            ),
+            "note": (
+                "Depth-4 test accuracy is very close to depth-2; the noticeable "
+                "drop is measured on val, not test."
+            ),
+        }
+    last_layer_s = [
+        {"depth": int(row["depth"]), "S": row.get("smoothing_last_S"), "probe": row.get("probe_last")}
+        for row in rows
+    ]
+    s_values = [item["S"] for item in last_layer_s if item["S"] is not None]
+    last_s_monotone = all(
+        s_values[index] <= s_values[index + 1] + 1e-12 for index in range(len(s_values) - 1)
+    ) if len(s_values) > 1 else None
     result = {
         "stage": "Lab 5 E3 depth and oversmoothing",
         "rows": rows,
@@ -465,8 +496,27 @@ def phase_e3(plan: str, force: bool = False) -> dict:
         "gi_threshold_note": (
             "Analysis convention: GI is called large only when it exceeds GI(l*) "
             "by 0.5 dex; an absolute threshold would classify l* itself because "
-            "GI depends on layer role. The PDF does not fix a numeric threshold."
+            "GI depends on layer role. The PDF does not fix a numeric threshold, "
+            "and this is not a preregistered main criterion."
         ),
+        "cause_interpretation": {
+            "status": "heuristic_diagnostic",
+            "causal_claim": False,
+            "inputs": ["rho_T", "GI", "E_hat", "linear_probe_val_accuracy"],
+            "note": (
+                "The named cause is a heuristic diagnosis from the listed "
+                "diagnostics, not a causal proof. Other mechanisms are not excluded."
+            ),
+        },
+        "depth4_vs_depth2_test": depth4_vs_depth2,
+        "last_layer_S": last_layer_s,
+        "last_layer_S_monotone_increasing": last_s_monotone,
+        "limitations": [
+            "Depth 4 and depth 8 are called oversmoothing only as a heuristic diagnosis from E_hat, probe and rho_T; this is not a causal identification.",
+            "Depth 4 test accuracy is very close to depth 2; the noticeable drop is a val-based rule.",
+            "Last-layer S is not monotone across depths, so a single S trend cannot establish oversmoothing.",
+            "GI +0.5 dex is an analysis convention, not a PDF fixed number or the preregistered main criterion.",
+        ],
     }
     save_json(ANALYSIS / "E3_depth.json", result)
     return result

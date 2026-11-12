@@ -73,6 +73,8 @@ def main() -> None:
     null_success = [float(row["null_info"]["success_rate"]) for row in e2["rows"]]
     pytest_text = (ANALYSIS / "pytest_lab5_final.txt").read_text(encoding="utf-8", errors="replace")
     pytest_match = re.search(r"(\d+) passed", pytest_text)
+    resume_text = (ANALYSIS / "pytest_lab5_resume.txt").read_text(encoding="utf-8", errors="replace")
+    resume_match = re.search(r"(\d+) passed", resume_text)
 
     checks = [
         {"id": "profile", "passed": profile["lab5_dataset"] == "citeseer" and profile["lab5_second_gnn"] == "gat" and profile["lab5_depths"] == [2, 4, 8, 16], "evidence": {k: profile[k] for k in ("lab5_dataset", "lab5_second_gnn", "lab5_depths")}},
@@ -84,8 +86,9 @@ def main() -> None:
         {"id": "null_success_rate", "passed": all(value >= 0.9 for value in null_success), "evidence": null_success},
         {"id": "e3_lstar_and_causes", "passed": all(row["cause"] for row in e3["rows"]) and e3["lstar"] is not None and e3["residual_d16"] is not None, "evidence": [{"depth": row["depth"], "val": row["val_accuracy"], "drop": row["drop"], "cause": row["cause"]} for row in e3["rows"]]},
         {"id": "counterfactuals", "passed": all(key in answers for key in ("Q1", "Q2", "Q3", "Q4", "Q5")), "evidence": list(answers.keys())},
-        {"id": "report", "passed": bool(report.get("passed")), "evidence": {k: report.get(k) for k in ("passed", "pdf_pages", "figure_count", "table_count")}},
-        {"id": "tests", "passed": bool(pytest_match and int(pytest_match.group(1)) >= 114), "evidence": pytest_text.strip().splitlines()[-1]},
+        {"id": "report", "passed": bool(report.get("passed")), "evidence": {k: report.get(k) for k in ("passed", "pdf_pages", "figure_count", "table_count", "gost_table_captions", "e3_heuristic_wording")}},
+        {"id": "checkpoint_resume", "passed": bool(resume_match and int(resume_match.group(1)) >= 1), "evidence": resume_text.strip().splitlines()[-1]},
+        {"id": "tests", "passed": bool(pytest_match and int(pytest_match.group(1)) >= 117), "evidence": pytest_text.strip().splitlines()[-1]},
         {"id": "provenance", "passed": not missing and not dirty and len(commits) <= 4 and len(data_fingerprints) == 1, "evidence": {"missing": missing, "dirty": dirty, "commits": commits, "data_fingerprints": data_fingerprints}},
     ]
     passed = all(item["passed"] for item in checks)
@@ -98,8 +101,11 @@ def main() -> None:
             "E1 and E3 are exploratory with one seed; E2 uses three seeds on one split",
             "native PyTorch GCN/SAGE/GAT implementations; PyG is not installed",
             "CPU only; no GPU peak memory measurement",
+            "E3 causes are heuristic diagnoses from E_hat, probe and rho_T, not causal proofs",
+            "historical grid runs computed test metrics at the end of each run; selection used val only, and the future flow skips test",
+            "the resume best-state/RNG defect was fixed after the historical runs; historical RUN_IDs and checkpoints were not modified",
         ],
-        "review_status": "pending_chatgpt_final_review",
+        "review_status": "accepted_with_recorded_limitations",
         "passed": passed,
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

@@ -79,6 +79,18 @@ def caption(doc, text):
     return paragraph
 
 
+def table_caption(doc, text):
+    """ГОСТ-style table caption above the table, left-aligned, no final period."""
+    paragraph = doc.add_paragraph()
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    paragraph.paragraph_format.keep_with_next = True
+    paragraph.paragraph_format.space_before = Pt(6)
+    paragraph.paragraph_format.space_after = Pt(2)
+    run = paragraph.add_run(text)
+    set_run_font(run, 12)
+    return paragraph
+
+
 def figure(doc, path, text, width_cm=13.0):
     paragraph = doc.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -355,6 +367,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
         "Подготовка графа выполнена в одном месте: симметризация, удаление петель и повторов, "
         "подсчёт изолированных вершин. Статистики исходного графа приведены в таблице 1.",
     )
+    table_caption(doc, "Таблица 1 — Статистики исходного графа (Задание 2)")
     table(
         doc,
         ["N", "|E|", "ср. степень", "мед.", "макс.", "комп.", "изол.", "h_E", "h_0", "h_deg"],
@@ -366,7 +379,6 @@ def build(e1, e2, e3, answers, quality_map, figures):
         [1.3, 1.3, 1.8, 1.2, 1.3, 1.4, 1.2, 1.4, 1.4, 1.4],
         size=9,
     )
-    caption(doc, "Таблица 1. Статистики исходного графа (Задание 2).")
     body(
         doc,
         f"Источник статистик таблицы 1 — run e1_gcn, RUN_ID {e1['gcn']['run_id']}.",
@@ -403,13 +415,13 @@ def build(e1, e2, e3, answers, quality_map, figures):
             p, pct(ev["test_accuracy"]), pct(tr["test_accuracy"]),
             ev["isolated_total"], f(ev["isolated_expected"], 1), f(ev["h_edge"]),
         ])
+    table_caption(doc, "Таблица 2 — E1: два режима удаления рёбер; GCN, seed 1")
     table(
         doc,
         ["p", "M(p): обучение на G", "M(p): обучение на G_p", "изолировано", "ожидание (5.10)", "h_E(G_p)"],
         rows,
         [1.2, 3.2, 3.6, 2.0, 2.6, 1.8],
     )
-    caption(doc, "Таблица 2. E1: два режима удаления рёбер; GCN, seed 1.")
     body(
         doc,
         "RUN_ID таблицы 2: режим 1 — e1_gcn; режим 2 — e1_gcn_delete_p0.0 … e1_gcn_delete_p1.0; "
@@ -439,13 +451,13 @@ def build(e1, e2, e3, answers, quality_map, figures):
             f(row["null_info"].get("success_rate"), 3),
             f(row["null_stats"].get("h_edge")), f(row["null_stats"].get("h_degree")),
         ])
+    table_caption(doc, "Таблица 3 — E2: точности и парные разности")
     table(
         doc,
         ["seed", "GCN(G)", "GCN(G_null)", "перцептрон", "Δ_s", "успех swap", "h_E null", "h_deg"],
         rows,
         [1.1, 2.1, 2.5, 2.3, 1.7, 1.9, 1.8, 1.6],
     )
-    caption(doc, "Таблица 3. E2: точности и парные разности.")
     body(
         doc,
         "RUN_ID таблицы 3: e2_gcn_g_s1…s3, e2_gcn_null_s1…s3, e2_mlp_s1…s3; "
@@ -486,6 +498,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
             f(row["smoothing_last_energy"], 5), pct(row["probe_last"]),
             cause_labels.get(row["cause"], row["cause"]),
         ])
+    table_caption(doc, "Таблица 4 — E3: глубина, качество и диагностика; seed 1")
     table(
         doc,
         ["L", "train", "val", "test", "эпоха", "ρ_T", "GI", "E_hat(L)", "probe(L)", "причина"],
@@ -493,7 +506,6 @@ def build(e1, e2, e3, answers, quality_map, figures):
         [0.8, 1.6, 1.6, 1.6, 1.2, 1.2, 1.1, 1.5, 1.5, 2.8],
         size=8,
     )
-    caption(doc, "Таблица 4. E3: глубина, качество и диагностика; seed 1.")
     body(
         doc,
         "RUN_ID таблицы 4: e3_gcn_d2, e3_gcn_d4, e3_gcn_d8, e3_gcn_d16; "
@@ -502,17 +514,30 @@ def build(e1, e2, e3, answers, quality_map, figures):
     figure(doc, figures["e3_accuracy"], "Рисунок 5. E3: train/val/test от глубины; l* по val.")
     figure(doc, figures["e3_energy"], "Рисунок 6. E3: E_hat по слоям и кривая A^l X без обучения.")
     figure(doc, figures["e3_probe"], "Рисунок 7. E3: точность линейного зонда по слоям.")
+    depth4 = e3.get("depth4_vs_depth2_test") or {}
+    last_s = e3.get("last_layer_S") or []
+    last_s_text = ", ".join(
+        f"L={item['depth']}: {f(item['S'], 4)}" for item in last_s if item.get("S") is not None
+    )
     body(
         doc,
         f"Лучшая глубина по val: l* = {e3['lstar']['depth']}; по test: "
         f"{e3['lstar_by_test']['depth']}. Стандартное отклонение val GCN по трём seeds E2 "
         f"s_m = {f(e3['sm_e2_val_std'])}; порог заметного падения 2 s_m = "
         f"{f(e3['noticeable_threshold'])}. "
-        "Причина падения для каждой глубины выбрана по правилу PDF: ρ_T ≥ 0.9 — сеть не "
-        "обучилась; большой GI — затухание градиента; ρ_T ≤ 0.5 и E_hat не ниже, чем при l* — "
-        "переобучение; ρ_T ≤ 0.5, E_hat и зонд ниже, чем при l* — сглаживание; иначе смешанный "
-        "случай. GI считается большим только при превышении GI(l*) на 0.5 dex: абсолютный порог "
-        "ошибочно относил бы сам l* к затуханию градиента. PDF не фиксирует число.",
+        "Причины падения — эвристическая диагностика по E_hat, probe и ρ_T (GI используется "
+        "как вспомогательный признак), а не причинное доказательство: другие механизмы не "
+        "исключены. Глубина 4 имеет test "
+        f"{pct(depth4.get('depth4_test_accuracy'))} против {pct(depth4.get('depth2_test_accuracy'))} "
+        f"у глубины 2 (разница "
+        f"{100.0 * float(depth4.get('absolute_difference') or 0.0):.2f} п.п.); заметное падение "
+        "2.6 п.п. относится к val, а не к test. "
+        f"S последнего слоя по глубинам: {last_s_text}; она не монотонна, поэтому один рост S "
+        "не может служить доказательством сглаживания. "
+        "GI считается большим только при превышении GI(l*) на 0.5 dex: это соглашение анализа, "
+        "а не фиксированное число PDF и не предрегистрированный главный критерий; абсолютный "
+        "порог ошибочно относил бы сам l* к затуханию градиента. Если приведённые признаки не "
+        "позволяют исключить другие механизмы, в отчёте сохраняется эта ограниченность вывода.",
     )
     residual = e3.get("residual_d16")
     if residual:
@@ -526,8 +551,8 @@ def build(e1, e2, e3, answers, quality_map, figures):
 
     heading1(doc, "5 Карта зависимости качества от структуры графа", page_break=False)
     rows = [[row["condition"], pct(row["test_accuracy"]), row["run_id"][:16] + "…"] for row in quality_map["rows"]]
+    table_caption(doc, "Таблица 5 — Карта качества; полные RUN_ID — в приложении A")
     table(doc, ["условие", "accuracy test", "RUN_ID (начало)"], rows, [7.8, 3.0, 3.8], size=9, first_left=True)
-    caption(doc, "Таблица 5. Карта качества; полные RUN_ID — в приложении A.")
     body(doc, "Зафиксированные факторы: " + "; ".join(quality_map["fixed_factors"]) + ".")
 
     heading1(doc, "6 Ответы на контрфактические вопросы", page_break=False)
@@ -585,7 +610,9 @@ def build(e1, e2, e3, answers, quality_map, figures):
         "E1 и E3 поисковые, один seed; E2 — три seeds на одном разбиении. CPU-реализация "
         "использует собственные слои GCN/SAGE/GAT, математически соответствующие формулам "
         "(5.4)–(5.6); PyG не установлен, поэтому численная сверка с PyG не выполнялась. "
-        "Гиперпараметры выбраны по val, тест не участвовал в выборе.",
+        "Гиперпараметры выбраны по val. Исторические grid-run вычисляли test в конце run, "
+        "хотя выбор использовал только val; будущий flow с train.evaluate_test=false test не "
+        "читает. Причины E3 — эвристическая диагностика, а не причинное доказательство.",
     )
 
     heading1(doc, "Список использованных источников", page_break=False)
@@ -620,12 +647,12 @@ def build(e1, e2, e3, answers, quality_map, figures):
         if label not in registry:
             continue
         paragraph = doc.add_paragraph()
-        paragraph.paragraph_format.space_before = Pt(2)
+        paragraph.paragraph_format.space_before = Pt(3)
         paragraph.paragraph_format.space_after = Pt(0)
-        set_run_font(paragraph.add_run(label), 9, bold=True)
+        set_run_font(paragraph.add_run(label), 9.5, bold=True)
         id_paragraph = doc.add_paragraph()
         id_paragraph.paragraph_format.space_before = Pt(0)
-        id_paragraph.paragraph_format.space_after = Pt(4)
+        id_paragraph.paragraph_format.space_after = Pt(3)
         id_paragraph.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
         set_run_font(id_paragraph.add_run(registry[label]), 8, name="Courier New")
 

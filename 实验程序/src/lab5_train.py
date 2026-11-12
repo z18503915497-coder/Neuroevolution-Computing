@@ -7,9 +7,11 @@ import copy
 import hashlib
 import json
 import math
+import random
 import time
 from pathlib import Path
 
+import numpy as np
 import torch
 import torch.nn.functional as F
 
@@ -246,6 +248,7 @@ def train_graph_model(
     history: list[dict] | None = None,
     checkpoint_dir: Path | None = None,
     resume_payload: dict | None = None,
+    evaluate_test: bool = True,
 ) -> dict:
     optimizer = torch.optim.Adam(model.parameters(), lr=float(lr), weight_decay=float(weight_decay))
     if resume_payload is not None:
@@ -253,10 +256,18 @@ def train_graph_model(
             optimizer.load_state_dict(resume_payload["optimizer"])
     history = list(history or [])
     best = {
-        "best_epoch": int(resume_payload.get("best_epoch", -1)) if resume_payload else -1,
-        "best_val_accuracy": float(resume_payload.get("best_val_accuracy", -1.0)) if resume_payload else -1.0,
-        "best_state": copy.deepcopy(resume_payload["model"]) if resume_payload and resume_payload.get("model") else None,
+        "best_epoch": -1,
+        "best_val_accuracy": -1.0,
+        "best_state": None,
     }
+    if resume_payload is not None:
+        # ``model`` is the last-epoch snapshot, not the historical best.
+        # Only an explicit ``best_state`` can be inherited; old checkpoints
+        # without it restart best-tracking from the resumed epoch.
+        if resume_payload.get("best_state") is not None:
+            best["best_epoch"] = int(resume_payload.get("best_epoch", -1))
+            best["best_val_accuracy"] = float(resume_payload.get("best_val_accuracy", -1.0))
+            best["best_state"] = copy.deepcopy(resume_payload["best_state"])
     finite_failure = False
     for epoch in range(int(start_epoch), int(epochs)):
         model.train()
@@ -302,7 +313,11 @@ def train_graph_model(
             progress.update(epoch + 1)
     if best["best_state"] is not None:
         model.load_state_dict(best["best_state"])
-    final_test = evaluate(model, x, edge_index, y, test_mask, num_classes=num_classes)
+    final_test = (
+        evaluate(model, x, edge_index, y, test_mask, num_classes=num_classes)
+        if evaluate_test
+        else None
+    )
     final_train = evaluate(model, x, edge_index, y, train_mask, num_classes=num_classes)
     final_val = evaluate(model, x, edge_index, y, val_mask, num_classes=num_classes)
     valid_gi = [row["GI"] for row in history if row.get("GI") is not None]
@@ -330,13 +345,26 @@ def save_last_checkpoint(path: Path, model, optimizer, epoch: int, best: dict, *
         "best_epoch": int(best["best_epoch"]),
         "best_val_accuracy": float(best["best_val_accuracy"]),
         "best_state": best["best_state"],
-        "python_rng": __import__("random").getstate(),
-        "numpy_rng": __import__("numpy").random.get_state(),
+        "python_rng": random.getstate(),
+        "numpy_rng": np.random.get_state(),
         "torch_rng": torch.get_rng_state(),
         "cuda_rng": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
     }
     payload.update(extra)
     torch.save(payload, path)
+
+
+def restore_rng_from_checkpoint(payload: dict) -> None:
+    """Restore the RNG states stored by :func:`save_last_checkpoint` (legacy-safe)."""
+    if payload.get("python_rng") is not None:
+        random.setstate(payload["python_rng"])
+    if payload.get("numpy_rng") is not None:
+        np.random.set_state(payload["numpy_rng"])
+    if payload.get("torch_rng") is not None:
+        torch.set_rng_state(payload["torch_rng"])
+    cuda_rng = payload.get("cuda_rng")
+    if cuda_rng is not None and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(cuda_rng)
 
 
 def evaluate_sweep(
@@ -487,6 +515,7 @@ def run(config_path: str, *, args) -> dict:
     if args.resume:
         resume_payload = torch.load(resolve_project_path(args.resume), map_location="cpu", weights_only=False)
         model.load_state_dict(resume_payload["model"])
+        restore_rng_from_checkpoint(resume_payload)
         start_epoch = int(resume_payload.get("epoch", -1)) + 1
         history = list(resume_payload.get("history") or [])
     progress = None
@@ -515,6 +544,7 @@ def run(config_path: str, *, args) -> dict:
         history=history,
         checkpoint_dir=run_dir / "checkpoints",
         resume_payload=resume_payload,
+        evaluate_test=bool(config["train"].get("evaluate_test", True)),
     )
     elapsed = time.time() - started
     if progress is not None:

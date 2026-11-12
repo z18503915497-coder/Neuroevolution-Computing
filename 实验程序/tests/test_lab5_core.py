@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -23,8 +24,9 @@ from src.graph.stats import (
     graph_stats,
     symmetrize_edge_index,
 )
-from src.lab5_train import train_graph_model
+from src.lab5_train import restore_rng_from_checkpoint, train_graph_model
 from src.models.graph import build_graph_model
+from src.utils import seed_everything
 
 
 def ring_graph(num_nodes: int = 10) -> torch.Tensor:
@@ -140,8 +142,6 @@ def test_normalized_propagation_limit_and_energy() -> None:
 
 
 def test_seed_controls_model_initialization() -> None:
-    from src.utils import seed_everything
-
     seed_everything(123)
     first = build_graph_model("gcn", 6, 3, width=8, depth=2, dropout=0.5)
     seed_everything(123)
@@ -190,6 +190,109 @@ def test_test_labels_do_not_change_training() -> None:
     assert first["best_val_accuracy"] == second["best_val_accuracy"]
     for key in first["state"]:
         assert torch.equal(first["state"][key], second["state"][key])
+
+
+def _resume_fixture():
+    torch.manual_seed(21)
+    num_nodes, features, classes = 18, 6, 3
+    x = torch.randn(num_nodes, features)
+    y = torch.arange(num_nodes) % classes
+    train_mask, val_mask, test_mask = synthetic_masks(num_nodes)
+    edge_index = ring_graph(num_nodes)
+    return x, y, train_mask, val_mask, test_mask, edge_index
+
+
+def _train_once(x, y, train_mask, val_mask, test_mask, edge_index, *, epochs, seed, checkpoint_dir=None, start_epoch=0, history=None, resume_payload=None, evaluate_test=True):
+    seed_everything(seed)
+    model = build_graph_model("gcn", 6, 3, width=8, depth=2, dropout=0.5)
+    if resume_payload is not None:
+        model.load_state_dict(resume_payload["model"])
+        restore_rng_from_checkpoint(resume_payload)
+    return train_graph_model(
+        model,
+        x=x,
+        edge_index=edge_index,
+        y=y,
+        train_mask=train_mask,
+        val_mask=val_mask,
+        test_mask=test_mask,
+        epochs=epochs,
+        lr=0.01,
+        weight_decay=5e-4,
+        num_classes=3,
+        checkpoint_dir=checkpoint_dir,
+        start_epoch=start_epoch,
+        history=history,
+        resume_payload=resume_payload,
+        evaluate_test=evaluate_test,
+    )
+
+
+def test_continuous_training_equals_interrupted_resume() -> None:
+    x, y, train_mask, val_mask, test_mask, edge_index = _resume_fixture()
+    continuous = _train_once(
+        x, y, train_mask, val_mask, test_mask, edge_index, epochs=6, seed=17
+    )
+    with tempfile.TemporaryDirectory() as temporary:
+        checkpoint_dir = Path(temporary)
+        first = _train_once(
+            x, y, train_mask, val_mask, test_mask, edge_index,
+            epochs=3, seed=17, checkpoint_dir=checkpoint_dir,
+        )
+        payload = torch.load(checkpoint_dir / "last.pt", map_location="cpu", weights_only=False)
+        # Disturb the process RNG; resume must recover the checkpoint state,
+        # not the ambient state.
+        seed_everything(999)
+        resumed = _train_once(
+            x, y, train_mask, val_mask, test_mask, edge_index,
+            epochs=6, seed=17,
+            checkpoint_dir=checkpoint_dir / "resume",
+            start_epoch=int(payload["epoch"]) + 1,
+            history=payload["history"],
+            resume_payload=payload,
+        )
+    assert first["best_epoch"] >= 0
+    assert continuous["best_epoch"] == resumed["best_epoch"]
+    assert continuous["best_val_accuracy"] == pytest.approx(resumed["best_val_accuracy"], abs=0.0)
+    for key in continuous["best_state"]:
+        assert torch.equal(continuous["best_state"][key], resumed["best_state"][key])
+    assert len(continuous["history"]) == len(resumed["history"]) == 6
+    for expected, actual in zip(continuous["history"], resumed["history"]):
+        assert expected["epoch"] == actual["epoch"]
+        for key in ("train_loss", "val_loss", "rho_T", "GI"):
+            assert expected[key] == pytest.approx(actual[key], abs=1e-12)
+        assert expected["train_accuracy"] == actual["train_accuracy"]
+        assert expected["val_accuracy"] == actual["val_accuracy"]
+
+
+def test_resume_accepts_legacy_checkpoint_without_best_state() -> None:
+    x, y, train_mask, val_mask, test_mask, edge_index = _resume_fixture()
+    with tempfile.TemporaryDirectory() as temporary:
+        checkpoint_dir = Path(temporary)
+        _train_once(
+            x, y, train_mask, val_mask, test_mask, edge_index,
+            epochs=2, seed=23, checkpoint_dir=checkpoint_dir,
+        )
+        payload = torch.load(checkpoint_dir / "last.pt", map_location="cpu", weights_only=False)
+        payload.pop("best_state", None)
+        resumed = _train_once(
+            x, y, train_mask, val_mask, test_mask, edge_index,
+            epochs=4, seed=23,
+            start_epoch=int(payload["epoch"]) + 1,
+            history=payload["history"],
+            resume_payload=payload,
+        )
+    assert resumed["best_epoch"] >= int(payload["epoch"]) + 1
+    assert resumed["best_val_accuracy"] is not None
+
+
+def test_evaluate_test_can_be_disabled() -> None:
+    x, y, train_mask, val_mask, test_mask, edge_index = _resume_fixture()
+    result = _train_once(
+        x, y, train_mask, val_mask, test_mask, edge_index,
+        epochs=2, seed=29, evaluate_test=False,
+    )
+    assert result["final_test"] is None
 
 
 def test_profile_graph_null_success_rate_when_data_present() -> None:

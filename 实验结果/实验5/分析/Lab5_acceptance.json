@@ -138,13 +138,20 @@
         "passed": true,
         "pdf_pages": 10,
         "figure_count": 8,
-        "table_count": 5
+        "table_count": 5,
+        "gost_table_captions": true,
+        "e3_heuristic_wording": true
       }
+    },
+    {
+      "id": "checkpoint_resume",
+      "passed": true,
+      "evidence": "1 passed in 2.16s"
     },
     {
       "id": "tests",
       "passed": true,
-      "evidence": "114 passed in 57.01s"
+      "evidence": "117 passed in 58.85s"
     },
     {
       "id": "provenance",
@@ -168,8 +175,11 @@
     "the course split protocol file is absent; Planetoid standard masks are used",
     "E1 and E3 are exploratory with one seed; E2 uses three seeds on one split",
     "native PyTorch GCN/SAGE/GAT implementations; PyG is not installed",
-    "CPU only; no GPU peak memory measurement"
+    "CPU only; no GPU peak memory measurement",
+    "E3 causes are heuristic diagnoses from E_hat, probe and rho_T, not causal proofs",
+    "historical grid runs computed test metrics at the end of each run; selection used val only, and the future flow skips test",
+    "the resume best-state/RNG defect was fixed after the historical runs; historical RUN_IDs and checkpoints were not modified"
   ],
-  "review_status": "pending_chatgpt_final_review",
+  "review_status": "accepted_with_recorded_limitations",
   "passed": true
 }

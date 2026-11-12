@@ -89,6 +89,11 @@ def main() -> None:
         "e1_gtop_present": f"{e1['Gtop_gcn']:+.4f}" in text,
         "q1_q5_present": all(f"Q{index}." in text for index in range(1, 6)),
         "no_chinese": not bool(CJK.search(text)),
+        "gost_table_captions": all(f"Таблица {index} —" in text for index in range(1, 6))
+        and not re.search(r"Таблица [1-5]\.", text),
+        "e3_heuristic_wording": "эвристическая диагностика" in text
+        and "0.5 dex" in text
+        and "не причинное доказательство" in text,
     }
     docx_pages, docx_error = docx_page_count(DOCX)
     pdf = pymupdf.open(str(PDF)) if PDF.is_file() else None
@@ -128,6 +133,8 @@ def main() -> None:
             checks["e1_gtop_present"],
             checks["q1_q5_present"],
             checks["no_chinese"],
+            checks["gost_table_captions"],
+            checks["e3_heuristic_wording"],
             checks["page_counts_match"],
             checks["no_short_pages"],
             checks["min_pages"],

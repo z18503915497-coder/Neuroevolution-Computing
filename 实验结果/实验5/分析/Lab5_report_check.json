@@ -11,6 +11,8 @@
   "e1_gtop_present": true,
   "q1_q5_present": true,
   "no_chinese": true,
+  "gost_table_captions": true,
+  "e3_heuristic_wording": true,
   "docx_pages": 10,
   "docx_page_error": null,
   "pdf_pages": 10,
