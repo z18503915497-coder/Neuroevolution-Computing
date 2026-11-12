@@ -32,3 +32,10 @@ profile:
   - 0.05
   - 0.25
   - 1.0
+  lab5_dataset: citeseer
+  lab5_second_gnn: gat
+  lab5_depths:
+  - 2
+  - 4
+  - 8
+  - 16

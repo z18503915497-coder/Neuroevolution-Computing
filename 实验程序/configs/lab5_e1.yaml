@@ -1,0 +1,44 @@
+experiment:
+  name: lab5_e1
+  seed: 1
+  output_root: 实验结果/实验5/runs
+  deterministic: true
+  device: cpu
+  num_threads: 4
+profile:
+  path: configs/profiles/P0de9b5.yaml
+data:
+  name: citeseer
+  root: 实验数据/数据集/Planetoid
+  train_fraction: 1.0
+  num_workers: 0
+  split_seed: 1729
+model:
+  name: gcn
+  width: 64
+  depth: 2
+  dropout: 0.5
+  residual: false
+  gat_heads: 8
+  gat_head_dim: 8
+optimizer:
+  name: adam
+  lr: 0.01
+  weight_decay: 0.0005
+scheduler:
+  name: none
+train:
+  epochs: 200
+  batch_size: 3327
+  amp: false
+graph:
+  protocol: transductive
+  mode: original
+  delete_p: 0.0
+  add_p: 0.0
+  null_Q: 10
+  eval_sweep_p: [0.0, 0.1, 0.3, 0.5, 0.8, 1.0]
+diagnostics:
+  num_pairs: 20000
+  seed: 1
+  probe_steps: 400

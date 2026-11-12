@@ -37,6 +37,10 @@ LAB4_LABEL_FRACTIONS = [
     [0.02, 0.05, 0.25, 1.0],
 ]
 
+LAB5_DATASETS = ["cora", "citeseer", "pubmed"]
+LAB5_SECOND_GNNS = ["sage", "gat"]
+LAB5_DEPTHS = [[2, 4, 8, 16], [2, 3, 6, 12, 24]]
+
 
 def generate_profile(student_id: str) -> dict:
     student_id = student_id.strip()
@@ -125,6 +129,18 @@ def generate_lab4_fields(student_id: str) -> dict:
     }
 
 
+def generate_lab5_fields(student_id: str) -> dict:
+    """Lab 5 profile fields from the PDF section 7 (no student_id is stored)."""
+    student_id = student_id.strip()
+    if not student_id:
+        raise ValueError("student_id must not be empty")
+    return {
+        "lab5_dataset": lab_pick(student_id, 5, 0, 2, LAB5_DATASETS),
+        "lab5_second_gnn": lab_pick(student_id, 5, 2, 4, LAB5_SECOND_GNNS),
+        "lab5_depths": lab_pick(student_id, 5, 4, 6, LAB5_DEPTHS),
+    }
+
+
 def _read_student_id_interactive() -> str:
     if not sys.stdin.isatty():
         raise SystemExit(
@@ -140,7 +156,7 @@ def _read_student_id_interactive() -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate a profile from student_id")
-    parser.add_argument("--lab", type=int, default=0, choices=[0, 1, 4])
+    parser.add_argument("--lab", type=int, default=0, choices=[0, 1, 4, 5])
     parser.add_argument("--interactive", action="store_true")
     parser.add_argument("--student-id", default=None)
     parser.add_argument("--profile", default=None, help="existing profile YAML for Lab 4 fields")
@@ -198,6 +214,31 @@ def main() -> None:
         print(f"lab4_tau={fields['lab4_tau']}")
         print(f"lab4_third_aug={fields['lab4_third_aug']}")
         print(f"lab4_label_fractions={fields['lab4_label_fractions']}")
+        print(f"written={out}")
+        return
+
+    if args.lab == 5:
+        if args.student_id is not None:
+            raise SystemExit(
+                "Error: Lab 5 profile requires hidden interactive input; "
+                "do not pass student_id on the command line."
+            )
+        if not args.interactive:
+            raise SystemExit(
+                "Error: Lab 5 profile must be generated with --interactive "
+                "in a local terminal."
+            )
+        if not args.profile:
+            raise SystemExit("Error: Lab 5 requires --profile <existing profile YAML>")
+        profile_path = Path(args.profile)
+        profile = load_yaml(profile_path)
+        fields = generate_lab5_fields(_read_student_id_interactive())
+        profile.setdefault("profile", {}).update(fields)
+        out = Path(args.out) if args.out else profile_path
+        save_yaml(out, profile)
+        print(f"lab5_dataset={fields['lab5_dataset']}")
+        print(f"lab5_second_gnn={fields['lab5_second_gnn']}")
+        print(f"lab5_depths={fields['lab5_depths']}")
         print(f"written={out}")
         return
 
