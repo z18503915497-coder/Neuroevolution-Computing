@@ -342,14 +342,14 @@ def _plot_e1(result: dict, data: dict, model, estimator, out_dir: Path) -> None:
         energy_map, origin="lower", extent=[-15, 15, -15, 15], cmap="viridis"
     )
     axes[0].scatter(test_x[::5, 0], test_x[::5, 1], s=1, c="white", alpha=0.25)
-    axes[0].set_title("E_theta(x)")
+    axes[0].set_title("E_θ(x)")
     fig.colorbar(im0, ax=axes[0], fraction=0.046)
     positive = np.clip(density_map, 1e-20, None)
     im1 = axes[1].imshow(
         np.log10(positive), origin="lower", extent=[-15, 15, -15, 15], cmap="magma"
     )
     axes[1].scatter(test_x[::5, 0], test_x[::5, 1], s=1, c="cyan", alpha=0.25)
-    axes[1].set_title("log10 p_hat_theta (normalized on Omega)")
+    axes[1].set_title("log₁₀ p̂_θ (нормировка на Ω)")
     fig.colorbar(im1, ax=axes[1], fraction=0.046)
     _save_figure(fig, figures / "E1_energy_density_maps.png")
 
@@ -367,7 +367,7 @@ def _plot_e1(result: dict, data: dict, model, estimator, out_dir: Path) -> None:
     axes[1, 0].set_ylabel("DK")
     axes[1, 1].plot(etas, [row["mode_switch_fraction"] for row in rows], "o-")
     axes[1, 1].set_xscale("log")
-    axes[1, 1].set_ylabel("mode switching fraction")
+    axes[1, 1].set_ylabel("доля смены моды")
     for axis in axes.flat:
         axis.set_xlabel("eta")
         axis.grid(alpha=0.3)
@@ -377,11 +377,11 @@ def _plot_e1(result: dict, data: dict, model, estimator, out_dir: Path) -> None:
     measured = [row["measured_variance_mean"] for row in variance_rows]
     predicted = [row["predicted_variance"] for row in variance_rows]
     fig, axis = plt.subplots(figsize=(6.4, 4.6))
-    axis.plot([row["eta"] for row in variance_rows], measured, "o-", label="measured")
+    axis.plot([row["eta"] for row in variance_rows], measured, "o-", label="измеренная")
     axis.plot([row["eta"] for row in variance_rows], predicted, "s--", label="(6.7)")
     axis.set_xscale("log")
-    axis.set_xlabel("eta")
-    axis.set_ylabel("stationary variance")
+    axis.set_xlabel("η")
+    axis.set_ylabel("стационарная дисперсия")
     axis.legend()
     axis.grid(alpha=0.3)
     _save_figure(fig, figures / "E1_variance_vs_eta.png")
@@ -504,10 +504,10 @@ def _plot_e2(result: dict, out_dir: Path) -> None:
     )
     axes[0].set_ylabel("NLL (val)")
     axes[1].plot(depths, [row["mmd2"] for row in rows], "o-")
-    axes[1].set_ylabel("MMD$^2$")
+    axes[1].set_ylabel("MMD²")
     axes[2].semilogy(depths, [row["inv_median_test"] for row in rows], "o-", label="test")
-    axes[2].semilogy(depths, [row["inv_median_norm20"] for row in rows], "s--", label="||x||=20")
-    axes[2].set_ylabel("median eps_inv")
+    axes[2].semilogy(depths, [row["inv_median_norm20"] for row in rows], "s--", label="‖x‖=20")
+    axes[2].set_ylabel("медиана ε_inv")
     axes[2].legend()
     for axis in axes:
         axis.set_xlabel("Kf")
@@ -685,11 +685,11 @@ def _plot_e3(result: dict, ebm_runs: dict, flow_runs: dict, config: dict, data: 
 
     fig, axes = plt.subplots(1, 3, figsize=(16, 4.8))
     for axis, samples, title in (
-        (axes[0], ebm_samples.detach().numpy(), "EBM samples"),
-        (axes[1], flow_samples.detach().numpy(), "Flow samples"),
+        (axes[0], ebm_samples.detach().numpy(), "примеры EBM"),
+        (axes[1], flow_samples.detach().numpy(), "примеры потока"),
     ):
-        axis.scatter(test_x[:2000, 0], test_x[:2000, 1], s=2, c="tab:blue", alpha=0.25, label="data")
-        axis.scatter(samples[:, 0], samples[:, 1], s=2, c="tab:red", alpha=0.35, label="model")
+        axis.scatter(test_x[:2000, 0], test_x[:2000, 1], s=2, c="tab:blue", alpha=0.25, label="данные")
+        axis.scatter(samples[:, 0], samples[:, 1], s=2, c="tab:red", alpha=0.35, label="модель")
         axis.set_title(title)
         axis.set_xlim(-15, 15)
         axis.set_ylim(-15, 15)
@@ -702,20 +702,20 @@ def _plot_e3(result: dict, ebm_runs: dict, flow_runs: dict, config: dict, data: 
         [centers[0, 1], centers[1, 1]],
         "k-",
         linewidth=2,
-        label="segment between centers",
+        label="отрезок между центрами",
     )
-    axes[2].scatter([midpoint[0]], [midpoint[1]], c="black", marker="x", label="midpoint")
-    axes[2].set_title("E3 bridge segment")
+    axes[2].scatter([midpoint[0]], [midpoint[1]], c="black", marker="x", label="середина")
+    axes[2].set_title("E3: отрезок между центрами")
     axes[2].legend(fontsize=8)
     _save_figure(fig, figures / "E3_samples_and_bridge.png")
 
     deltas = result["difference_mmd2"]["deltas"]
     fig, axis = plt.subplots(figsize=(6.4, 4.4))
-    axis.plot(range(1, len(deltas) + 1), deltas, "o-", label="Delta_s")
-    axis.axhline(result["difference_mmd2"]["mean"], color="tab:red", linestyle="--", label="mean")
+    axis.plot(range(1, len(deltas) + 1), deltas, "o-", label="Δ_s")
+    axis.axhline(result["difference_mmd2"]["mean"], color="tab:red", linestyle="--", label="среднее")
     axis.set_xticks(range(1, len(deltas) + 1))
     axis.set_xlabel("seed")
-    axis.set_ylabel("MMD2(EBM) - MMD2(Flow)")
+    axis.set_ylabel("MMD²(EBM) − MMD²(Flow)")
     axis.legend()
     axis.grid(alpha=0.3)
     _save_figure(fig, figures / "E3_paired_differences.png")
@@ -724,6 +724,19 @@ def _plot_e3(result: dict, ebm_runs: dict, flow_runs: dict, config: dict, data: 
 # --------------------------------------------------------------------------- #
 # Counterfactual questions
 # --------------------------------------------------------------------------- #
+def replot_e1_from_saved(run_dir: Path, out_dir: Path) -> None:
+    out_dir = Path(out_dir)
+    summary, config = load_run(Path(run_dir))
+    model, config = load_model(summary, Path(run_dir))
+    data = _data_for_config(config)
+    estimator = GridDensityEstimator(step=float(config["lab6"]["grid_step"]))
+    _plot_e1(load_json(out_dir / "E1_summary.json"), data, model, estimator, out_dir)
+
+
+def replot_e2_from_saved(out_dir: Path) -> None:
+    _plot_e2(load_json(Path(out_dir) / "E2_summary.json"), Path(out_dir))
+
+
 def counterfactual_answers(e1: dict, e2: dict, e3: dict) -> dict:
     rows = e1["eta_rows"]
     two_smallest = sorted(rows, key=lambda row: row["eta"])[:2]

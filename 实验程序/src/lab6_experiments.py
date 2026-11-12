@@ -9,7 +9,14 @@ import sys
 from pathlib import Path
 
 from .engine.progress import ProgressTracker, build_plan, mark_completed
-from .lab6_analysis import counterfactual_answers, e1_analysis, e2_analysis, e3_analysis
+from .lab6_analysis import (
+    counterfactual_answers,
+    e1_analysis,
+    e2_analysis,
+    e3_analysis,
+    replot_e1_from_saved,
+    replot_e2_from_saved,
+)
 from .train_lab6 import build_flow, load_lab6_config
 from .utils import load_json, load_yaml, resolve_project_path, save_json, save_yaml
 
@@ -342,11 +349,30 @@ def phase_counterfactuals() -> dict:
     return result
 
 
+def phase_replot() -> dict:
+    summary = summary_for_tag("e1_ebm")
+    if summary is None:
+        raise RuntimeError("e1_ebm run not found")
+    run_dir = resolve_project_path(summary["run_dir"])
+    replot_e1_from_saved(run_dir, ANALYSIS)
+    replot_e2_from_saved(ANALYSIS)
+    return {"replot": ["E1_energy_density_maps", "E1_metrics_vs_eta", "E1_variance_vs_eta", "E2_depth_summary"]}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lab 6 experiment driver")
     parser.add_argument(
         "phase",
-        choices=["prepare", "e1", "e2", "freeze-e3", "e3", "counterfactuals", "plan-status"],
+        choices=[
+            "prepare",
+            "e1",
+            "e2",
+            "freeze-e3",
+            "e3",
+            "counterfactuals",
+            "replot",
+            "plan-status",
+        ],
     )
     parser.add_argument("--force-plan", action="store_true")
     args = parser.parse_args()
@@ -362,6 +388,8 @@ def main() -> None:
         result = phase_e3()
     elif args.phase == "counterfactuals":
         result = phase_counterfactuals()
+    elif args.phase == "replot":
+        result = phase_replot()
     else:
         path = ensure_plan(force=args.force_plan)
         result = load_json(path)
