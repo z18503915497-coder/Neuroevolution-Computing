@@ -205,6 +205,7 @@ def e1_analysis(linear_dir: Path, cosine_dir: Path, out_dir: Path) -> dict:
                 "generation": summary["generation"],
                 "training_sec": summary["training_sec"],
                 "data_fingerprint": summary["data"]["data_fingerprint"],
+                "bandwidth": float(data["bandwidth"]["h"]),
                 "metrics": metrics_rows,
             }
         )
@@ -332,7 +333,7 @@ def e2_analysis(linear_dir: Path, out_dir: Path) -> dict:
     seed_x = 2027
     generator = torch.Generator().manual_seed(seed_x)
     x_T = torch.randn((n, 2), generator=generator)
-    K_values = [5, 10, 20, 50, 100, schedule.T]
+    K_values = [1, 2, 5, 10, 20, 50, 100, schedule.T]
     rows = []
     timing_rows = []
     for variant_name, eps_fn in (("network", model), ("exact", exact)):
@@ -412,8 +413,24 @@ def e2_analysis(linear_dir: Path, out_dir: Path) -> dict:
         row for row in rows if row["variant"] == "exact" and row["sampler"] == "DDIM" and row["K"] == schedule.T
     )
     exact_ddpm = next(row for row in rows if row["variant"] == "exact" and row["sampler"] == "DDPM")
-    time_per_call = [row["time_median_sec"] / row["NFE"] for row in rows if row["NFE"] >= 10]
-    median_call = float(statistics.median(time_per_call))
+    # Compare the per-call time within each predictor variant: the exact
+    # predictor is analytic and much cheaper than a network call, so pooling
+    # both variants would compare different operations.
+    time_per_variant = {}
+    time_ok = True
+    for variant in ("network", "exact"):
+        values = [
+            row["time_median_sec"] / row["NFE"]
+            for row in rows
+            if row["variant"] == variant and row["NFE"] >= 10
+        ]
+        median_value = float(statistics.median(values))
+        time_per_variant[variant] = {
+            "median_seconds_per_call": median_value,
+            "values": values,
+            "within_20pct": all(abs(value / median_value - 1.0) <= 0.20 for value in values),
+        }
+        time_ok = time_ok and time_per_variant[variant]["within_20pct"]
     acceptance = {
         "nfe_ddim_equals_K": all(
             row["NFE"] == len(ddim_taus(schedule.T, row["K"]))
@@ -421,14 +438,15 @@ def e2_analysis(linear_dir: Path, out_dir: Path) -> dict:
             if row["sampler"] == "DDIM"
         ),
         "nfe_ddpm_equals_T": all(row["NFE"] == schedule.T for row in rows if row["sampler"] == "DDPM"),
-        "time_per_call_within_20pct": all(abs(value / median_call - 1.0) <= 0.20 for value in time_per_call),
+        "time_per_call_within_20pct": time_ok,
+        "time_per_variant": time_per_variant,
         "exact_T_within_noise_plus_3std": bool(
             exact_T["mmd2"] <= noise["mmd2_abs_mean"] + 3.0 * noise["mmd2_std"]
             and exact_ddpm["mmd2"] <= noise["mmd2_abs_mean"] + 3.0 * noise["mmd2_std"]
         ),
         "selected_K": selected,
         "passed": bool(
-            all(abs(value / median_call - 1.0) <= 0.20 for value in time_per_call)
+            time_ok
             and exact_T["mmd2"] <= noise["mmd2_abs_mean"] + 3.0 * noise["mmd2_std"]
             and exact_ddpm["mmd2"] <= noise["mmd2_abs_mean"] + 3.0 * noise["mmd2_std"]
             and selected is not None
