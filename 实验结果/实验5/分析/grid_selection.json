@@ -2,25 +2,25 @@
   "mlp": {
     "lr": 0.01,
     "weight_decay": 0.005,
-    "val_accuracy": 0.584,
-    "test_accuracy": 0.594,
-    "run_id": "b3a4824d46f34c42a4e4f2cb90f609e7a9521fed19d49ded52e0eba0b00b1987_20261112T121704Z_95f0de99",
+    "val_accuracy": 0.59,
+    "test_accuracy": 0.612,
+    "run_id": "733e2236b82fbbe1c706a8d1a9bfbc66f4c1bda99599212bc88f876bf27a99af_20261112T125154Z_88539af5",
     "tag": "grid_mlp_lr0.01_wd0.005"
   },
   "gcn": {
     "lr": 0.005,
     "weight_decay": 0.005,
-    "val_accuracy": 0.724,
-    "test_accuracy": 0.72,
-    "run_id": "64edc6110300c3e472bc0fd40ab4b95afb2b32426ac599e9615f21d60a1b3553_20261112T122024Z_5c2472bf",
+    "val_accuracy": 0.72,
+    "test_accuracy": 0.692,
+    "run_id": "f47895e0b620ec0e75ce1d73ac602ad49544e09e6ef1e873d430bbd5d13e17d0_20261112T125510Z_5738f4f2",
     "tag": "grid_gcn_lr0.005_wd0.005"
   },
   "gat": {
-    "lr": 0.005,
-    "weight_decay": 0.005,
-    "val_accuracy": 0.726,
-    "test_accuracy": 0.711,
-    "run_id": "7f81772ca4f727463d92f50afc59486ff7df09f90068cd99b543add87ab1b883_20261112T122255Z_c4f3b86a",
-    "tag": "grid_gat_lr0.005_wd0.005"
+    "lr": 0.01,
+    "weight_decay": 0.0005,
+    "val_accuracy": 0.716,
+    "test_accuracy": 0.702,
+    "run_id": "340bd7a187ffb2e5baa19e8023bd8e1a3ce27af86c666da4c36d693b50f04025_20261112T125559Z_dde49b52",
+    "tag": "grid_gat_lr0.01_wd0.0005"
   }
 }
