@@ -397,6 +397,9 @@ def run(config_path: str, *, args) -> dict:
     config["experiment"]["tag"] = str(args.tag)
     torch.set_num_threads(int(config["experiment"].get("num_threads", 4)))
     seed = int(config["experiment"]["seed"])
+    # Seed before model construction: otherwise the initial weights are drawn
+    # from a process-dependent RNG state and two runs with the same seed differ.
+    seed_everything(seed)
     data = load_planetoid(resolve_project_path(config["data"]["root"]), config["data"]["name"])
     edge_index, graph_info = build_run_graph(config, data)
     conditions = {
@@ -478,7 +481,6 @@ def run(config_path: str, *, args) -> dict:
         "course_split_note": data.meta.get("course_split_note"),
     })
 
-    seed_everything(seed)
     history = []
     resume_payload = None
     start_epoch = 0

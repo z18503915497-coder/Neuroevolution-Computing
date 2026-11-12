@@ -132,13 +132,19 @@ def collect_run_ids():
     root = PROJECT / "实验结果/实验5/runs"
     if not root.is_dir():
         return registry
-    for run_dir in sorted(root.iterdir()):
+    latest = {}
+    for run_dir in root.iterdir():
         summary_path = run_dir / "summary.json"
-        if summary_path.is_file():
-            summary = json.loads(summary_path.read_text(encoding="utf-8"))
-            if summary.get("tag"):
-                registry[summary["tag"]] = summary["run_id"]
-    return registry
+        if not summary_path.is_file():
+            continue
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        tag = summary.get("tag")
+        if not tag:
+            continue
+        stamp = summary_path.stat().st_mtime
+        if tag not in latest or stamp > latest[tag][0]:
+            latest[tag] = (stamp, summary["run_id"])
+    return {tag: run_id for tag, (_, run_id) in latest.items()}
 
 
 def make_figures(e1, e2, e3):

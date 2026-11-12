@@ -139,6 +139,17 @@ def test_normalized_propagation_limit_and_energy() -> None:
     assert all(energies[index] >= energies[index + 1] - 1e-12 for index in range(len(energies) - 1))
 
 
+def test_seed_controls_model_initialization() -> None:
+    from src.utils import seed_everything
+
+    seed_everything(123)
+    first = build_graph_model("gcn", 6, 3, width=8, depth=2, dropout=0.5)
+    seed_everything(123)
+    second = build_graph_model("gcn", 6, 3, width=8, depth=2, dropout=0.5)
+    for key in first.state_dict():
+        assert torch.equal(first.state_dict()[key], second.state_dict()[key])
+
+
 def test_test_labels_do_not_change_training() -> None:
     torch.manual_seed(6)
     num_nodes = 18

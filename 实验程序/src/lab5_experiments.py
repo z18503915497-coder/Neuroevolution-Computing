@@ -80,14 +80,17 @@ def _run(command: list[str], log_path: Path) -> None:
 
 
 def _summary_for_tag(tag: str) -> dict | None:
-    for path in sorted(RUNS_ROOT.glob("*/summary.json")):
+    matches = []
+    for path in RUNS_ROOT.glob("*/summary.json"):
         try:
             summary = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             continue
         if summary.get("tag") == tag:
-            return summary
-    return None
+            matches.append((path.stat().st_mtime, summary))
+    if not matches:
+        return None
+    return max(matches, key=lambda item: item[0])[1]
 
 
 def _ensure_plan(force: bool = False) -> str:

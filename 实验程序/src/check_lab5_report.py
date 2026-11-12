@@ -51,12 +51,16 @@ def docx_page_count(path: Path):
 
 
 def registry() -> dict:
-    result = {}
-    for item in sorted((PROJECT / "实验结果/实验5/runs").glob("*/summary.json")):
+    latest = {}
+    for item in (PROJECT / "实验结果/实验5/runs").glob("*/summary.json"):
         summary = json.loads(item.read_text(encoding="utf-8"))
-        if summary.get("tag"):
-            result[summary["tag"]] = summary["run_id"]
-    return result
+        tag = summary.get("tag")
+        if not tag:
+            continue
+        stamp = item.stat().st_mtime
+        if tag not in latest or stamp > latest[tag][0]:
+            latest[tag] = (stamp, summary["run_id"])
+    return {tag: run_id for tag, (_, run_id) in latest.items()}
 
 
 def main() -> None:
