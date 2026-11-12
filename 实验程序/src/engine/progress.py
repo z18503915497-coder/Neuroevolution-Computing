@@ -223,6 +223,12 @@ def build_plan(lab: str, output_root: str | Path, runs: list[dict]) -> dict:
         ],
     }
     output_root.mkdir(parents=True, exist_ok=True)
+    # A rebuilt plan starts a new progress window; stale state from superseded
+    # runs must not leak into elapsed time or ETA.
+    for stale in ("训练进度.json", "训练进度.txt"):
+        stale_path = output_root / stale
+        if stale_path.exists():
+            stale_path.unlink()
     path = output_root / "进度计划.json"
     path.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"path": str(path), "plan": plan}

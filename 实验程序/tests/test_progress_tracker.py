@@ -78,3 +78,22 @@ def test_progress_failure_state(tmp_path):
     snapshot = json.loads((output_root / "训练进度.json").read_text(encoding="utf-8"))
     assert snapshot["status"] == "failed"
     assert snapshot["error"] == "boom"
+
+
+def test_rebuilt_plan_resets_elapsed_window(tmp_path):
+    output_root = tmp_path / "实验结果/实验7"
+    info = build_plan("Lab 7", output_root, [{"name": "A", "steps": 10}])
+    tracker = ProgressTracker(
+        info["path"], "A", clock=lambda: 0.0, wall_clock=lambda: 1_700_000_000.0,
+        min_interval_sec=0.0,
+    )
+    tracker.finish()
+    build_plan("Lab 7", output_root, [{"name": "A", "steps": 10}])
+    resumed = ProgressTracker(
+        info["path"], "A", clock=lambda: 0.0, wall_clock=lambda: 1_700_000_100.0,
+        min_interval_sec=0.0,
+    )
+    snapshot = json.loads((output_root / "训练进度.json").read_text(encoding="utf-8"))
+    # The rebuilt plan must not inherit the old elapsed time.
+    assert snapshot["elapsed_sec"] < 5.0
+    resumed.finish()
