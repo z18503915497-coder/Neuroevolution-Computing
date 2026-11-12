@@ -1,0 +1,127 @@
+experiment:
+  name: lab6_e3
+  seed: 2
+  output_root: 实验结果/实验6/runs
+  deterministic: true
+  device: cpu
+  num_threads: 4
+  tag: e3_ebm_s2
+  model_class: ebm
+profile:
+  path: configs/profiles/P0de9b5.yaml
+  id: P0de9b5
+  student_id_hash: 3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278
+  base_seed: 1355489063
+  test_only: false
+  lab: 1
+  lab1_depths:
+  - 8
+  - 24
+  - 48
+  - 96
+  lab1_bad_sigma: 0.1
+  lab1_optimizer: adamw
+  lab2_fractions:
+  - 0.05
+  - 0.1
+  - 0.25
+  - 0.5
+  - 1.0
+  lab2_corruptions:
+  - gaussian_noise
+  - occlusion
+  - translation
+  lab2_strong_aug: trivialaugment+mixup
+  lab3_task: needle
+  lab3_train_max: 256
+  lab3_depth: 4
+  lab4_tau: 0.5
+  lab4_third_aug: blur
+  lab4_label_fractions:
+  - 0.01
+  - 0.05
+  - 0.25
+  - 1.0
+  lab5_dataset: citeseer
+  lab5_second_gnn: gat
+  lab5_depths:
+  - 2
+  - 4
+  - 8
+  - 16
+  lab6_target: four_corners
+  lab6_eta:
+  - 0.005
+  - 0.02
+  - 0.08
+  - 0.5
+  lab6_scale: 4.0
+data:
+  name: four_corners
+  root: 实验数据/数据集/lab6
+  train_fraction: 1.0
+  num_workers: 0
+  split_seed: 1729
+model:
+  name: ebm
+  width: 130
+  depth: 3
+optimizer:
+  name: adam
+  lr: 0.001
+  weight_decay: 0.0
+scheduler:
+  name: none
+train:
+  epochs: 1
+  batch_size: 256
+  amp: false
+  evaluate_test: true
+lab6:
+  model: ebm
+  target: four_corners
+  s: 3.0
+  rmin: -1.0
+  energy_width: 130
+  energy_hidden: 3
+  flow_kf: 4
+  flow_width: 64
+  flow_hidden: 2
+  scale_limit: 4.0
+  eta: 0.02
+  steps: 5000
+  lr: 0.001
+  batch_size: 256
+  langevin_steps: 50
+  temperature: 1.0
+  buffer_capacity: 10000
+  prestart: 0.05
+  grid_step: 0.25
+  n_eval_samples: 5000
+  bandwidth_points: 2000
+  bandwidth_seed: 1729
+  log_every: 50
+  checkpoint_every: 500
+  progress_interval_sec: 30.0
+  energy_penalty: 0.0
+  tail_radius: 14.0
+runtime_conditions:
+  lab: 6
+  model_class: ebm
+  target: four_corners
+  steps: 5000
+  batch_size: 256
+  lr: 0.001
+  optimizer: adam
+  langevin_steps: 50
+  temperature: 1.0
+  eta: 0.02
+  energy_width: 130
+  energy_hidden: 3
+  s: 3.0
+  flow_kf: 4
+  flow_width: 64
+  flow_hidden: 2
+  scale_limit: 4.0
+  buffer_capacity: 10000
+  prestart: 0.05

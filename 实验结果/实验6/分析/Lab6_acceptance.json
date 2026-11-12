@@ -1,0 +1,296 @@
+{
+  "E1": {
+    "variance_max_abs_difference": 0.0,
+    "variance_errors_match": true,
+    "energy_centers_below_zero": true,
+    "tail_bound": 0.0028690129014617765,
+    "tail_ok": true,
+    "eta_rows_complete": true,
+    "regimes_named": true,
+    "acceptance_claimed": true,
+    "passed": true
+  },
+  "E2": {
+    "nll_recomputed": [
+      {
+        "kf": 2,
+        "stored_nll": 2.336524008345604,
+        "recomputed_nll": 2.336524008345604,
+        "difference": 0.0
+      },
+      {
+        "kf": 4,
+        "stored_nll": 1.166253520321846,
+        "recomputed_nll": 1.166253520321846,
+        "difference": 0.0
+      },
+      {
+        "kf": 8,
+        "stored_nll": 1.1552697933077811,
+        "recomputed_nll": 1.1552697933077811,
+        "difference": 0.0
+      },
+      {
+        "kf": 16,
+        "stored_nll": 1.152961097061634,
+        "recomputed_nll": 1.152961097061634,
+        "difference": 0.0
+      }
+    ],
+    "nll_match": true,
+    "all_depths": true,
+    "invertibility_ok": true,
+    "logdet_ok": true,
+    "selected_kf": 4,
+    "acceptance_claimed": true,
+    "passed": true
+  },
+  "E3": {
+    "deltas_match": true,
+    "mean_match": true,
+    "std_match": true,
+    "verdict_match": true,
+    "parameter_ratio_ok": true,
+    "parameter_ratio_max_deviation": 0.006977946243969635,
+    "three_seeds": true,
+    "bridge_rows": true,
+    "sample_metric_reestimate": [
+      {
+        "seed": 1,
+        "model_class": "ebm",
+        "tag": "e3_ebm_s1",
+        "stored_mmd2": 0.026735673222238354,
+        "recomputed_mmd2": 0.026278709088320085,
+        "difference": 0.0004569641339182695,
+        "recomputed_cov": 0.0,
+        "within_tolerance": true
+      },
+      {
+        "seed": 1,
+        "model_class": "flow",
+        "tag": "e3_flow_s1",
+        "stored_mmd2": 0.0002268051754670264,
+        "recomputed_mmd2": 0.00020096137132052938,
+        "difference": 2.5843804146497007e-05,
+        "recomputed_cov": 1.0,
+        "within_tolerance": true
+      },
+      {
+        "seed": 2,
+        "model_class": "ebm",
+        "tag": "e3_ebm_s2",
+        "stored_mmd2": 0.0268116325467056,
+        "recomputed_mmd2": 0.027007069094244995,
+        "difference": 0.000195436547539396,
+        "recomputed_cov": 0.0,
+        "within_tolerance": true
+      },
+      {
+        "seed": 2,
+        "model_class": "flow",
+        "tag": "e3_flow_s2",
+        "stored_mmd2": -2.7392338818321704e-05,
+        "recomputed_mmd2": 3.848539443129795e-05,
+        "difference": 6.587773324961965e-05,
+        "recomputed_cov": 1.0,
+        "within_tolerance": true
+      },
+      {
+        "seed": 3,
+        "model_class": "ebm",
+        "tag": "e3_ebm_s3",
+        "stored_mmd2": 0.025768830625491734,
+        "recomputed_mmd2": 0.027561994351344987,
+        "difference": 0.001793163725853253,
+        "recomputed_cov": 0.0,
+        "within_tolerance": true
+      },
+      {
+        "seed": 3,
+        "model_class": "flow",
+        "tag": "e3_flow_s3",
+        "stored_mmd2": 2.8310156055200153e-05,
+        "recomputed_mmd2": 6.235732752646328e-05,
+        "difference": 3.404717147126313e-05,
+        "recomputed_cov": 1.0,
+        "within_tolerance": true
+      }
+    ],
+    "reestimate_tolerance": 0.002,
+    "reestimate_ok": true,
+    "acceptance_claimed": true,
+    "passed": true
+  },
+  "hypothesis": [
+    {
+      "commit": "b19ab4aef609a84292831aed24bbc66d1482c224",
+      "commit_time": "2026-11-12T21:55:18+07:00",
+      "first_e3_run": "2026-11-12T14:55:26+00:00",
+      "hypothesis_has_e3_section": true,
+      "hypothesis_committed_before_runs": true
+    }
+  ],
+  "hypothesis_ok": true,
+  "artifacts": [
+    {
+      "tag": "e1_ebm",
+      "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "9ba7771d9ab04fa9379af44489fe3eb44049284f",
+      "git_dirty": false,
+      "num_parameters": 33537
+    },
+    {
+      "tag": "e2_flow_kf2",
+      "run_id": "2aa97dc206a2aa5feb0a44469815cd87e96abefbadd76929eb9c911b4f6673b2_20261112T144932Z_4b678d75",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "8485d31bbabd3813072542ab8a8d9b24846608bb",
+      "git_dirty": false,
+      "num_parameters": 17412
+    },
+    {
+      "tag": "e2_flow_kf4",
+      "run_id": "ce16efde99093627296a81c56b75ffdec21b7c9bb256cd85d40d661df9c05432_20261112T144949Z_04e79bdd",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "8485d31bbabd3813072542ab8a8d9b24846608bb",
+      "git_dirty": false,
+      "num_parameters": 34824
+    },
+    {
+      "tag": "e2_flow_kf8",
+      "run_id": "0dfe1054cf67f1c1b2d7f20591c8e97950c0961b68c0eff46d89a49f7eb2e468_20261112T145016Z_742281e3",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "8485d31bbabd3813072542ab8a8d9b24846608bb",
+      "git_dirty": false,
+      "num_parameters": 69648
+    },
+    {
+      "tag": "e2_flow_kf16",
+      "run_id": "b3820c5f4739fa787fa9ac8bb4faf63ccc60d6914c7d95781d5e38e01d319502_20261112T145107Z_81a09967",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "8485d31bbabd3813072542ab8a8d9b24846608bb",
+      "git_dirty": false,
+      "num_parameters": 139296
+    },
+    {
+      "tag": "e3_ebm_s1",
+      "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "b19ab4aef609a84292831aed24bbc66d1482c224",
+      "git_dirty": false,
+      "num_parameters": 34581
+    },
+    {
+      "tag": "e3_ebm_s2",
+      "run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "b19ab4aef609a84292831aed24bbc66d1482c224",
+      "git_dirty": false,
+      "num_parameters": 34581
+    },
+    {
+      "tag": "e3_ebm_s3",
+      "run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "b19ab4aef609a84292831aed24bbc66d1482c224",
+      "git_dirty": false,
+      "num_parameters": 34581
+    },
+    {
+      "tag": "e3_flow_s1",
+      "run_id": "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "b19ab4aef609a84292831aed24bbc66d1482c224",
+      "git_dirty": false,
+      "num_parameters": 34824
+    },
+    {
+      "tag": "e3_flow_s2",
+      "run_id": "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "b19ab4aef609a84292831aed24bbc66d1482c224",
+      "git_dirty": false,
+      "num_parameters": 34824
+    },
+    {
+      "tag": "e3_flow_s3",
+      "run_id": "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d",
+      "exists": true,
+      "manifest": true,
+      "config": true,
+      "environment": true,
+      "summary": true,
+      "metrics": true,
+      "model": true,
+      "git_commit": "b19ab4aef609a84292831aed24bbc66d1482c224",
+      "git_dirty": false,
+      "num_parameters": 34824
+    }
+  ],
+  "artifacts_ok": true,
+  "artifacts_clean_git": true,
+  "counterfactuals_complete": true,
+  "tests_passed": true,
+  "review_status": "pending_chatgpt_final_review",
+  "passed": true
+}

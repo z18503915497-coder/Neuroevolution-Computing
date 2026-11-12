@@ -1,0 +1,195 @@
+{
+  "stage": "Lab 6 E3",
+  "target": "four_corners",
+  "metric_q": "MMD2",
+  "model_a": "EBM",
+  "model_b": "Flow",
+  "rows": [
+    {
+      "seed": 1,
+      "ebm_run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "flow_run_id": "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+      "target": "four_corners",
+      "ebm_parameters": 34581,
+      "flow_parameters": 34824,
+      "parameter_ratio": 0.9930220537560304,
+      "ebm_train_sec": 156.74754667282104,
+      "flow_train_sec": 25.02954363822937,
+      "ebm_generation_sec_5000": 0.1848654999921564,
+      "flow_generation_sec_5000": 0.004003499998361804,
+      "ebm_cov": 0.0,
+      "flow_cov": 1.0,
+      "ebm_dmode": 0.8914,
+      "flow_dmode": 0.08399999999999998,
+      "ebm_mmd2": 0.026735673222238354,
+      "flow_mmd2": 0.0002268051754670264,
+      "flow_nll_test": 2.0125865448474882,
+      "ebm_dgrid": 0.00151003191457902,
+      "ebm_tail_bound": 0.0028690129014617765,
+      "ebm_tail_empirical": 1.186068772270587e-05,
+      "ebm_normalized_on_omega": true,
+      "flow_exact_log_prob": true
+    },
+    {
+      "seed": 2,
+      "ebm_run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "flow_run_id": "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+      "target": "four_corners",
+      "ebm_parameters": 34581,
+      "flow_parameters": 34824,
+      "parameter_ratio": 0.9930220537560304,
+      "ebm_train_sec": 161.29751086235046,
+      "flow_train_sec": 25.158334732055664,
+      "ebm_generation_sec_5000": 0.18602959999407176,
+      "flow_generation_sec_5000": 0.004832399994484149,
+      "ebm_cov": 0.0,
+      "flow_cov": 1.0,
+      "ebm_dmode": 0.8676,
+      "flow_dmode": 0.06439999999999999,
+      "ebm_mmd2": 0.0268116325467056,
+      "flow_mmd2": -2.7392338818321704e-05,
+      "flow_nll_test": 2.0292675142765044,
+      "ebm_dgrid": 0.0015240665251404148,
+      "ebm_tail_bound": 0.0028690129014617765,
+      "ebm_tail_empirical": 1.0904382651890225e-05,
+      "ebm_normalized_on_omega": true,
+      "flow_exact_log_prob": true
+    },
+    {
+      "seed": 3,
+      "ebm_run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "flow_run_id": "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d",
+      "target": "four_corners",
+      "ebm_parameters": 34581,
+      "flow_parameters": 34824,
+      "parameter_ratio": 0.9930220537560304,
+      "ebm_train_sec": 159.5964550971985,
+      "flow_train_sec": 25.32538652420044,
+      "ebm_generation_sec_5000": 0.18679159999010153,
+      "flow_generation_sec_5000": 0.004897600010735914,
+      "ebm_cov": 0.0,
+      "flow_cov": 1.0,
+      "ebm_dmode": 0.8742,
+      "flow_dmode": 0.06319999999999999,
+      "ebm_mmd2": 0.025768830625491734,
+      "flow_mmd2": 2.8310156055200153e-05,
+      "flow_nll_test": 2.053551686501503,
+      "ebm_dgrid": 0.001491059285925996,
+      "ebm_tail_bound": 0.0028690129014617765,
+      "ebm_tail_empirical": 1.1976682729171508e-05,
+      "ebm_normalized_on_omega": true,
+      "flow_exact_log_prob": true
+    }
+  ],
+  "noise": {
+    "repeats": 5,
+    "fresh_seeds": [
+      7001,
+      7002,
+      7003,
+      7004,
+      7005
+    ],
+    "mmd2_mean": -5.061342722800788e-05,
+    "mmd2_abs_mean": 5.266022271825932e-05,
+    "mmd2_values": [
+      -1.0153394943701599e-05,
+      -0.00012052726773870148,
+      -0.00010277909287226272,
+      -2.4724369311002192e-05,
+      5.116988725628602e-06
+    ],
+    "dmode_mean": 0.013799999999999993,
+    "dmode_values": [
+      0.013399999999999992,
+      0.011600000000000017,
+      0.010399999999999986,
+      0.013999999999999988,
+      0.01959999999999998
+    ],
+    "note": "fresh target points compared with test; the signed MMD2 mean can be slightly negative because its expectation is zero, so the noise scale uses the mean absolute value"
+  },
+  "parameter_ratio_max_abs_deviation": 0.006977946243969635,
+  "parameter_ratio_within_20pct": true,
+  "difference_mmd2": {
+    "deltas": [
+      0.026508868046771328,
+      0.02683902488552392,
+      0.025740520469436534
+    ],
+    "mean": 0.026362804467243928,
+    "sample_std": 0.0005636301224998009,
+    "two_std": 0.0011272602449996017,
+    "same_sign": true,
+    "magnitude_at_least_two_std": true,
+    "n": 3,
+    "noise_level": 5.266022271825932e-05,
+    "mean_above_noise": true,
+    "established": true,
+    "conclusion_ru": "различие установлено"
+  },
+  "difference_dmode": {
+    "deltas": [
+      0.8074,
+      0.8032,
+      0.8109999999999999
+    ],
+    "mean": 0.8071999999999999,
+    "sample_std": 0.0039038442591885865,
+    "two_std": 0.007807688518377173,
+    "same_sign": true,
+    "magnitude_at_least_two_std": true,
+    "n": 3,
+    "noise_level": 0.013799999999999993,
+    "mean_above_noise": true,
+    "established": true,
+    "conclusion_ru": "различие установлено"
+  },
+  "bridge": [
+    {
+      "seed": 1,
+      "midpoint": [
+        -2.5,
+        0.0
+      ],
+      "distance_between_centers": 5.0,
+      "true_log_p": -34.84530086053964,
+      "flow_log_p": -16.51191520690918,
+      "ebm_log_p_hat": -4.767923427295335,
+      "ebm_normalized_on_omega": true,
+      "flow_exact": true
+    },
+    {
+      "seed": 2,
+      "midpoint": [
+        -2.5,
+        0.0
+      ],
+      "distance_between_centers": 5.0,
+      "true_log_p": -34.84530086053964,
+      "flow_log_p": -59.42295837402344,
+      "ebm_log_p_hat": -4.85198801934277,
+      "ebm_normalized_on_omega": true,
+      "flow_exact": true
+    },
+    {
+      "seed": 3,
+      "midpoint": [
+        -2.5,
+        0.0
+      ],
+      "distance_between_centers": 5.0,
+      "true_log_p": -34.84530086053964,
+      "flow_log_p": -29.251113891601562,
+      "ebm_log_p_hat": -4.758191152314895,
+      "ebm_normalized_on_omega": true,
+      "flow_exact": true
+    }
+  ],
+  "acceptance": {
+    "parameters_within_20pct": true,
+    "three_deltas_reported": true,
+    "verdict_recorded": true,
+    "passed": true
+  }
+}

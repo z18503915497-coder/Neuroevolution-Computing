@@ -126,10 +126,15 @@ def metric_noise_level(target, test_points: Tensor, bandwidth: float, repeats: i
         "repeats": int(repeats),
         "fresh_seeds": [7001 + index for index in range(int(repeats))],
         "mmd2_mean": float(sum(mmd_values) / len(mmd_values)),
+        "mmd2_abs_mean": float(sum(abs(value) for value in mmd_values) / len(mmd_values)),
         "mmd2_values": mmd_values,
         "dmode_mean": float(sum(dmode_values) / len(dmode_values)),
         "dmode_values": dmode_values,
-        "note": "fresh target points compared with test; differences below this level are not interpreted",
+        "note": (
+            "fresh target points compared with test; the signed MMD2 mean can be "
+            "slightly negative because its expectation is zero, so the noise scale "
+            "uses the mean absolute value"
+        ),
     }
 
 

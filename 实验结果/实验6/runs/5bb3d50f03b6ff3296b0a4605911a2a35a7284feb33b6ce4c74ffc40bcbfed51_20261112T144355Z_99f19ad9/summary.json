@@ -1,0 +1,213 @@
+{
+  "stage": "Lab 6 training run",
+  "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9",
+  "exp_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51",
+  "condition_hash": "81dc836044236b5a39d7385b92e7302731fd2188711fe192a34b25cd2a21e6f1",
+  "config_hash": "a3dc9be0805cbe4226afb83a40a2c653d62bc56221eed6b6b2bb2f5045ce7f8f",
+  "tag": "e1_ebm",
+  "seed": 1,
+  "model_class": "ebm",
+  "target": "two_blobs",
+  "num_parameters": 33537,
+  "train_steps": 5000,
+  "resumed_from": null,
+  "steps_completed_this_run": 5000,
+  "training_sec": 157.50746655464172,
+  "evaluation": {
+    "grid": {
+      "z_hat": 28.201641141451017,
+      "dgrid": 0.001557737766020083,
+      "grid_points": 14400,
+      "area": 0.0625,
+      "normalized_on_omega": true
+    },
+    "tail": {
+      "radius": 14.0,
+      "empirical_grid_mass_outside": 1.286551433310011e-05,
+      "analytic_bound": 0.0028690129014617765,
+      "note": "analytic bound uses s=3, r_min=-1 in (6.3)"
+    },
+    "tail_bound_formula": 0.0028690129014617765,
+    "energy_at_centers": [
+      -0.7777777910232544,
+      -0.7777777910232544
+    ],
+    "energy_at_zero": 1.0,
+    "energy_test_mean": -0.7167662382125854,
+    "energy_val_mean": -0.7155898213386536,
+    "sample_quality": {
+      "cov": 0.0,
+      "covered_modes": [],
+      "dmode": 0.7682,
+      "mmd2": 0.03795150704961081,
+      "p_model": [
+        0.1096,
+        0.111,
+        0.7794
+      ],
+      "p_true": [
+        0.4962,
+        0.4926,
+        0.0112
+      ],
+      "external_fraction": 0.7794,
+      "bandwidth": 2.6183097576503584,
+      "num_samples": 5000
+    },
+    "dk": 3.848750114440918,
+    "outside_fraction": 0.0,
+    "generation_sec_5000": 0.17741429999296088,
+    "nominal_on_omega": true,
+    "exact_log_prob": false,
+    "sampler": {
+      "eta": 0.02,
+      "temperature": 1.0,
+      "steps": 50,
+      "boundary": "reflect"
+    }
+  },
+  "data": {
+    "target": "two_blobs",
+    "centers": [
+      [
+        -2.0,
+        0.0
+      ],
+      [
+        2.0,
+        0.0
+      ]
+    ],
+    "sigma": 0.3,
+    "domain": [
+      -15.0,
+      15.0
+    ],
+    "generator_seeds": {
+      "train": 601,
+      "val": 602,
+      "test": 603
+    },
+    "counts": {
+      "train": 20000,
+      "val": 5000,
+      "test": 5000
+    },
+    "sha256": {
+      "train": "b6d3209b3ff804a4050280d242857d03adfce7404eb8a485736f4d46b28f2b8e",
+      "val": "01624692d80ae2ad8b64ae40a51d2e0ae923c810ccb992a932b07bacb3bc3382",
+      "test": "abe1ddf2206ed59d700b307290742ff80aef0c79f1bc3a60e048f5b75a1ea05c"
+    },
+    "data_fingerprint": "39d0e2da83223282f77e4a76d265c39a5655c4275b308a4783e52da20ad9623b",
+    "bandwidth": 2.6183097576503584,
+    "bandwidth_seed": 1729
+  },
+  "hyperparameters": {
+    "lab": 6,
+    "model_class": "ebm",
+    "target": "two_blobs",
+    "steps": 5000,
+    "batch_size": 256,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "langevin_steps": 50,
+    "temperature": 1.0,
+    "eta": 0.02,
+    "energy_width": 128,
+    "energy_hidden": 3,
+    "s": 3.0,
+    "flow_kf": 8,
+    "flow_width": 64,
+    "flow_hidden": 2,
+    "scale_limit": 4.0,
+    "buffer_capacity": 10000,
+    "prestart": 0.05
+  },
+  "history_last": [
+    {
+      "step": 4800,
+      "loss": -2.2534940242767334,
+      "energy_pos": -0.7191062569618225,
+      "energy_neg": 1.535871148109436,
+      "grad_norm": 0.6160238981246948,
+      "buffer_size": 10000,
+      "dk": 3.681056261062622,
+      "energy_trajectory_initial": 1.5524555444717407,
+      "energy_trajectory_final": 1.535871148109436,
+      "mode_switches_mean": 1.59765625,
+      "mode_switch_fraction": 0.3515625
+    },
+    {
+      "step": 4850,
+      "loss": -2.1965019702911377,
+      "energy_pos": -0.7152050733566284,
+      "energy_neg": 1.4838320016860962,
+      "grad_norm": 0.5104013085365295,
+      "buffer_size": 10000,
+      "dk": 3.964935541152954,
+      "energy_trajectory_initial": 1.3841525316238403,
+      "energy_trajectory_final": 1.4838320016860962,
+      "mode_switches_mean": 1.45703125,
+      "mode_switch_fraction": 0.375
+    },
+    {
+      "step": 4900,
+      "loss": -2.289572238922119,
+      "energy_pos": -0.7308037281036377,
+      "energy_neg": 1.5607585906982422,
+      "grad_norm": 0.5665855407714844,
+      "buffer_size": 10000,
+      "dk": 3.6551053524017334,
+      "energy_trajectory_initial": 1.587585687637329,
+      "energy_trajectory_final": 1.5607585906982422,
+      "mode_switches_mean": 1.7734375,
+      "mode_switch_fraction": 0.3828125
+    },
+    {
+      "step": 4950,
+      "loss": -2.378267526626587,
+      "energy_pos": -0.750002920627594,
+      "energy_neg": 1.6282936334609985,
+      "grad_norm": 0.27328577637672424,
+      "buffer_size": 10000,
+      "dk": 3.4531667232513428,
+      "energy_trajectory_initial": 1.5890008211135864,
+      "energy_trajectory_final": 1.6282936334609985,
+      "mode_switches_mean": 1.79296875,
+      "mode_switch_fraction": 0.39453125
+    },
+    {
+      "step": 4999,
+      "loss": -2.2985053062438965,
+      "energy_pos": -0.739563524723053,
+      "energy_neg": 1.5598950386047363,
+      "grad_norm": 0.6100543737411499,
+      "buffer_size": 10000,
+      "dk": 4.107913017272949,
+      "energy_trajectory_initial": 1.517693281173706,
+      "energy_trajectory_final": 1.5598950386047363,
+      "mode_switches_mean": 1.44140625,
+      "mode_switch_fraction": 0.3671875
+    }
+  ],
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "git": {
+    "commit": "9ba7771d9ab04fa9379af44489fe3eb44049284f",
+    "dirty": false,
+    "code_fingerprint": "593186c662db90db36b9410d75b50de01fab36fe68c94c4577502ee85f38bc7f",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "run_dir": "实验结果/实验6/runs/5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9"
+}

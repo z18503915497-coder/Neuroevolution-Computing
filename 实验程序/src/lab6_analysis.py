@@ -625,7 +625,7 @@ def e3_analysis(ebm_runs: dict[int, Path], flow_runs: dict[int, Path], out_dir: 
     ebm_mmd = [row["ebm_mmd2"] for row in rows]
     flow_mmd = [row["flow_mmd2"] for row in rows]
     difference = paired_difference(ebm_mmd, flow_mmd)
-    decision = verdict(difference, noise_level=noise["mmd2_mean"])
+    decision = verdict(difference, noise_level=noise["mmd2_abs_mean"])
     ebm_dmode = [row["ebm_dmode"] for row in rows]
     flow_dmode = [row["flow_dmode"] for row in rows]
     difference_dmode = paired_difference(ebm_dmode, flow_dmode)
@@ -753,8 +753,42 @@ def counterfactual_answers(e1: dict, e2: dict, e3: dict) -> dict:
     bridge_mean = {
         "true_log_p": float(np.mean([row["true_log_p"] for row in bridge])),
         "flow_log_p": float(np.mean([row["flow_log_p"] for row in bridge])),
+        "flow_log_p_min": float(min(row["flow_log_p"] for row in bridge)),
+        "flow_log_p_max": float(max(row["flow_log_p"] for row in bridge)),
         "ebm_log_p_hat": float(np.mean([row["ebm_log_p_hat"] for row in bridge])),
     }
+    flow_at_bridge_higher = bridge_mean["flow_log_p"] > bridge_mean["ebm_log_p_hat"]
+    q2_answer = (
+        "Наибольший η не ломает устойчивость: NaN нет, доля точек вне Ω равна нулю. "
+        "Cov равен нулю и при рабочем, и при наибольшем η, поэтому по Cov шаги не "
+        "различить. Первой от квадратичной картины уходит MMD²: "
+        f"{largest['mmd2']:.4f} против {working_row['mmd2']:.4f} при рабочем η. "
+        "Это согласуется с тем, что связь σ² = 2ηT верна, а страдает качество "
+        "короткой цепи, а не численная устойчивость."
+    )
+    q4_answer = (
+        "Лучшее правдоподобие и лучшие примеры не совпадают: "
+        f"NLL минимален при Kf = {best_nll_row['kf']}, а MMD² — при Kf = "
+        f"{best_mmd_row['kf']}. Различия MMD² между Kf = 4, 8 и 16 лежат на уровне "
+        "шума метрики, поэтому совпадение или несовпадение этих двух глубин не "
+        "следует переоценивать; устойчиво отличается только Kf = 2."
+    )
+    q5_answer = (
+        "Низкая энергия на точках данных сама по себе не показывает, что промежуток "
+        "пуст: у энергии плотность в середине моста получается из нормировки на Ω. "
+        f"Измерено: истинный log p = {bridge_mean['true_log_p']:.3f}, "
+        f"log p потока = {bridge_mean['flow_log_p']:.3f} "
+        f"(от {bridge_mean['flow_log_p_min']:.3f} до {bridge_mean['flow_log_p_max']:.3f}), "
+        f"log p̂ энергии = {bridge_mean['ebm_log_p_hat']:.3f}. "
+        + (
+            "Поток оставляет более высокую плотность на мосту, чем энергия."
+            if flow_at_bridge_higher
+            else "Плотность энергии на мосту оказалась выше плотности потока, "
+            "то есть ожидание «мост потока выше» не подтвердилось."
+        )
+        + " Плотность энергии на мосту всё равно на много порядков выше истинной, "
+        "поэтому барьер энергии в этом запуске нельзя считать достаточным."
+    )
     return {
         "stage": "Lab 6 counterfactual answers",
         "Q1": {
@@ -784,11 +818,7 @@ def counterfactual_answers(e1: dict, e2: dict, e3: dict) -> dict:
                 "working_cov": working_row["cov"],
                 "working_mmd2": working_row["mmd2"],
             },
-            "answer": (
-                "The quadratic chain still follows (6.7) at the largest eta. On the learned "
-                "energy the first visible departure is reported from stability, Cov and MMD2 "
-                "relative to the working step."
-            ),
+            "answer": q2_answer,
             "run_id": e1["run_id"],
         },
         "Q3": {
@@ -812,21 +842,15 @@ def counterfactual_answers(e1: dict, e2: dict, e3: dict) -> dict:
             "best_nll_kf": best_nll_row["kf"],
             "best_mmd_kf": best_mmd_row["kf"],
             "first_depth": first_depth["kf"],
-            "answer": (
-                "NLL and MMD2 are reported for every depth; the depth with the best likelihood "
-                "and the depth with the best samples are compared directly."
-            ),
+            "answer": q4_answer,
             "run_id": [row["run_id"] for row in e2["rows"]],
         },
         "Q5": {
             "question": "at the E3 bridge: true, flow and energy log densities; does low energy on data prove an empty gap",
             "bridge_mean": bridge_mean,
             "bridge_per_seed": bridge,
-            "answer": (
-                "Low energy at the data points does not by itself show that the gap is empty: "
-                "the energy is unconstrained between modes unless log p_hat_omega is evaluated "
-                "there. The three logarithms at the midpoint answer the question directly."
-            ),
+            "answer": q5_answer,
+            "flow_at_bridge_higher_than_ebm": bool(flow_at_bridge_higher),
             "run_id": {
                 "ebm": [row["ebm_run_id"] for row in e3["rows"]],
                 "flow": [row["flow_run_id"] for row in e3["rows"]],

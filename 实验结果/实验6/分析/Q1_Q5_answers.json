@@ -1,0 +1,145 @@
+{
+  "stage": "Lab 6 counterfactual answers",
+  "Q1": {
+    "question": "two smallest eta and their DK; what happens as the step tends to zero at fixed K",
+    "two_smallest": [
+      {
+        "eta": 0.005,
+        "dk": 1.017820954322815,
+        "mode_switch_fraction": 0.0
+      },
+      {
+        "eta": 0.02,
+        "dk": 3.7402024269104004,
+        "mode_switch_fraction": 0.01
+      }
+    ],
+    "answer": "DK decreases with eta; as eta -> 0 both the drift eta*grad and the noise sigma=sqrt(2*eta*T) vanish, so x_K stays at x_0 and the short chain returns the initial distribution instead of p_theta.",
+    "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9"
+  },
+  "Q2": {
+    "question": "largest eta: measured quadratic variance vs (6.7); which learned-energy quantity departs first",
+    "largest_eta": 0.5,
+    "measured_variance": 1.3360238419335353,
+    "predicted_variance": 1.3333333333333333,
+    "relative_error": 0.0020178814501515263,
+    "learned_energy": {
+      "stable": true,
+      "cov": 0.0,
+      "mmd2": 0.20533212065142514,
+      "working_eta": 0.02,
+      "working_cov": 0.0,
+      "working_mmd2": 0.03844198327202486
+    },
+    "answer": "Наибольший η не ломает устойчивость: NaN нет, доля точек вне Ω равна нулю. Cov равен нулю и при рабочем, и при наибольшем η, поэтому по Cov шаги не различить. Первой от квадратичной картины уходит MMD²: 0.2053 против 0.0384 при рабочем η. Это согласуется с тем, что связь σ² = 2ηT верна, а страдает качество короткой цепи, а не численная устойчивость.",
+    "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9"
+  },
+  "Q3": {
+    "question": "E1 coupling control: effective temperature, measured variance, stationary law",
+    "effective_temperature": 0.04000000000000001,
+    "measured_variance": 0.05336960090736335,
+    "predicted_variance": 0.053333333333333344,
+    "answer": "With the sigma of the second eta applied to the largest eta, the effective temperature is T = sigma^2/(2*eta). The chain converges to the stationary law of the discrete recursion, close to N(0,T) but with variance sigma^2/(2*eta-eta^2).",
+    "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9"
+  },
+  "Q4": {
+    "question": "two E2 depths: NLL and MMD2; does the best likelihood coincide with the best samples",
+    "rows": [
+      {
+        "kf": 2,
+        "nll_val": 2.336524008345604,
+        "mmd2": 0.010902520694690443
+      },
+      {
+        "kf": 4,
+        "nll_val": 1.166253520321846,
+        "mmd2": 0.00011076501836093655
+      },
+      {
+        "kf": 8,
+        "nll_val": 1.1552697933077811,
+        "mmd2": -4.295320366654032e-05
+      },
+      {
+        "kf": 16,
+        "nll_val": 1.152961097061634,
+        "mmd2": 0.0002553233249278364
+      }
+    ],
+    "best_nll_kf": 16,
+    "best_mmd_kf": 8,
+    "first_depth": 2,
+    "answer": "Лучшее правдоподобие и лучшие примеры не совпадают: NLL минимален при Kf = 16, а MMD² — при Kf = 8. Различия MMD² между Kf = 4, 8 и 16 лежат на уровне шума метрики, поэтому совпадение или несовпадение этих двух глубин не следует переоценивать; устойчиво отличается только Kf = 2.",
+    "run_id": [
+      "2aa97dc206a2aa5feb0a44469815cd87e96abefbadd76929eb9c911b4f6673b2_20261112T144932Z_4b678d75",
+      "ce16efde99093627296a81c56b75ffdec21b7c9bb256cd85d40d661df9c05432_20261112T144949Z_04e79bdd",
+      "0dfe1054cf67f1c1b2d7f20591c8e97950c0961b68c0eff46d89a49f7eb2e468_20261112T145016Z_742281e3",
+      "b3820c5f4739fa787fa9ac8bb4faf63ccc60d6914c7d95781d5e38e01d319502_20261112T145107Z_81a09967"
+    ]
+  },
+  "Q5": {
+    "question": "at the E3 bridge: true, flow and energy log densities; does low energy on data prove an empty gap",
+    "bridge_mean": {
+      "true_log_p": -34.84530086053964,
+      "flow_log_p": -35.06199582417806,
+      "flow_log_p_min": -59.42295837402344,
+      "flow_log_p_max": -16.51191520690918,
+      "ebm_log_p_hat": -4.7927008663176665
+    },
+    "bridge_per_seed": [
+      {
+        "seed": 1,
+        "midpoint": [
+          -2.5,
+          0.0
+        ],
+        "distance_between_centers": 5.0,
+        "true_log_p": -34.84530086053964,
+        "flow_log_p": -16.51191520690918,
+        "ebm_log_p_hat": -4.767923427295335,
+        "ebm_normalized_on_omega": true,
+        "flow_exact": true
+      },
+      {
+        "seed": 2,
+        "midpoint": [
+          -2.5,
+          0.0
+        ],
+        "distance_between_centers": 5.0,
+        "true_log_p": -34.84530086053964,
+        "flow_log_p": -59.42295837402344,
+        "ebm_log_p_hat": -4.85198801934277,
+        "ebm_normalized_on_omega": true,
+        "flow_exact": true
+      },
+      {
+        "seed": 3,
+        "midpoint": [
+          -2.5,
+          0.0
+        ],
+        "distance_between_centers": 5.0,
+        "true_log_p": -34.84530086053964,
+        "flow_log_p": -29.251113891601562,
+        "ebm_log_p_hat": -4.758191152314895,
+        "ebm_normalized_on_omega": true,
+        "flow_exact": true
+      }
+    ],
+    "answer": "Низкая энергия на точках данных сама по себе не показывает, что промежуток пуст: у энергии плотность в середине моста получается из нормировки на Ω. Измерено: истинный log p = -34.845, log p потока = -35.062 (от -59.423 до -16.512), log p̂ энергии = -4.793. Плотность энергии на мосту оказалась выше плотности потока, то есть ожидание «мост потока выше» не подтвердилось. Плотность энергии на мосту всё равно на много порядков выше истинной, поэтому барьер энергии в этом запуске нельзя считать достаточным.",
+    "flow_at_bridge_higher_than_ebm": false,
+    "run_id": {
+      "ebm": [
+        "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+        "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+        "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580"
+      ],
+      "flow": [
+        "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+        "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+        "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d"
+      ]
+    }
+  }
+}

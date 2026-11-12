@@ -1,0 +1,119 @@
+{
+  "stage": "Lab 6 artifacts reusable by Lab 7+",
+  "targets": {
+    "two_blobs": {
+      "definition": "实验程序/src/generative/distributions.py",
+      "data_root": "实验数据/数据集/lab6",
+      "notes": "实验数据/数据划分/lab6_targets.json",
+      "generator_seeds": {
+        "train": 601,
+        "val": 602,
+        "test": 603
+      }
+    },
+    "eight_gaussians": {
+      "definition": "实验程序/src/generative/distributions.py",
+      "data_root": "实验数据/数据集/lab6",
+      "notes": "实验数据/数据划分/lab6_targets.json",
+      "generator_seeds": {
+        "train": 601,
+        "val": 602,
+        "test": 603
+      }
+    },
+    "four_corners": {
+      "definition": "实验程序/src/generative/distributions.py",
+      "data_root": "实验数据/数据集/lab6",
+      "notes": "实验数据/数据划分/lab6_targets.json",
+      "generator_seeds": {
+        "train": 601,
+        "val": 602,
+        "test": 603
+      }
+    },
+    "three_blobs": {
+      "definition": "实验程序/src/generative/distributions.py",
+      "data_root": "实验数据/数据集/lab6",
+      "notes": "实验数据/数据划分/lab6_targets.json",
+      "generator_seeds": {
+        "train": 601,
+        "val": 602,
+        "test": 603
+      }
+    }
+  },
+  "checkpoints": [
+    {
+      "tag": "e1_ebm",
+      "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9",
+      "model_class": "ebm",
+      "target": "two_blobs",
+      "num_parameters": 33537,
+      "path": "实验结果/实验6/runs/5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9/checkpoints/model.pt",
+      "purpose": "EBM trained on two_blobs (E1), reference for Lab 7 comparisons"
+    },
+    {
+      "tag": "e2_flow_kf4",
+      "run_id": "ce16efde99093627296a81c56b75ffdec21b7c9bb256cd85d40d661df9c05432_20261112T144949Z_04e79bdd",
+      "model_class": "flow",
+      "target": "two_blobs",
+      "num_parameters": 34824,
+      "path": "实验结果/实验6/runs/ce16efde99093627296a81c56b75ffdec21b7c9bb256cd85d40d661df9c05432_20261112T144949Z_04e79bdd/checkpoints/model.pt",
+      "purpose": "flow selected by E2 (Kf=4) on two_blobs"
+    },
+    {
+      "tag": "e3_ebm_s1",
+      "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+      "model_class": "ebm",
+      "target": "four_corners",
+      "num_parameters": 34581,
+      "path": "实验结果/实验6/runs/a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44/checkpoints/model.pt",
+      "purpose": "EBM on four_corners, seed 1"
+    },
+    {
+      "tag": "e3_ebm_s2",
+      "run_id": "a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7",
+      "model_class": "ebm",
+      "target": "four_corners",
+      "num_parameters": 34581,
+      "path": "实验结果/实验6/runs/a127ca8c488dbf19932b526b33ffd0ba5ef3b7ef33b205488af9be409c23808c_20261112T145834Z_1588c2c7/checkpoints/model.pt",
+      "purpose": "EBM on four_corners, seed 2"
+    },
+    {
+      "tag": "e3_ebm_s3",
+      "run_id": "2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580",
+      "model_class": "ebm",
+      "target": "four_corners",
+      "num_parameters": 34581,
+      "path": "实验结果/实验6/runs/2d98672b104f6fc5e9d5ac5b94a3a804ec35f7e13e5173fc88f55bab2122682f_20261112T150148Z_4aaee580/checkpoints/model.pt",
+      "purpose": "EBM on four_corners, seed 3"
+    },
+    {
+      "tag": "e3_flow_s1",
+      "run_id": "6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a",
+      "model_class": "flow",
+      "target": "four_corners",
+      "num_parameters": 34824,
+      "path": "实验结果/实验6/runs/6f882a8bf557e3f4a56d125e129744485db891b49fdf42e6a360f7aae6d2fe42_20261112T145806Z_d277dd4a/checkpoints/model.pt",
+      "purpose": "flow on four_corners, seed 1"
+    },
+    {
+      "tag": "e3_flow_s2",
+      "run_id": "1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599",
+      "model_class": "flow",
+      "target": "four_corners",
+      "num_parameters": 34824,
+      "path": "实验结果/实验6/runs/1446e832e3f6ce361165735795a5588128649d732acacc5cbff702ad44e55584_20261112T150119Z_d3310599/checkpoints/model.pt",
+      "purpose": "flow on four_corners, seed 2"
+    },
+    {
+      "tag": "e3_flow_s3",
+      "run_id": "c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d",
+      "model_class": "flow",
+      "target": "four_corners",
+      "num_parameters": 34824,
+      "path": "实验结果/实验6/runs/c2559ae3ed259d91a1bc3154930c5e9ee2fa591ee03e3779f1847bb5775fab87_20261112T150431Z_fe60dc2d/checkpoints/model.pt",
+      "purpose": "flow on four_corners, seed 3"
+    }
+  ]
+}

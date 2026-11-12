@@ -1,0 +1,227 @@
+{
+  "stage": "Lab 6 training run",
+  "run_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44",
+  "exp_id": "a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591",
+  "condition_hash": "adb55ecf236cfadc6f3ae06c3cda1899414a97ef9b0a03a17f89ce3cae854c49",
+  "config_hash": "3b5493cb3e137517ef148dfabdafbd35dc8770649fa13372b36a7455248b5c2f",
+  "tag": "e3_ebm_s1",
+  "seed": 1,
+  "model_class": "ebm",
+  "target": "four_corners",
+  "num_parameters": 34581,
+  "train_steps": 5000,
+  "resumed_from": null,
+  "steps_completed_this_run": 5000,
+  "training_sec": 156.74754667282104,
+  "evaluation": {
+    "grid": {
+      "z_hat": 30.590858372208196,
+      "dgrid": 0.00151003191457902,
+      "grid_points": 14400,
+      "area": 0.0625,
+      "normalized_on_omega": true
+    },
+    "tail": {
+      "radius": 14.0,
+      "empirical_grid_mass_outside": 1.186068772270587e-05,
+      "analytic_bound": 0.0028690129014617765,
+      "note": "analytic bound uses s=3, r_min=-1 in (6.3)"
+    },
+    "tail_bound_formula": 0.0028690129014617765,
+    "energy_at_centers": [
+      -0.3055555820465088,
+      -0.3055555820465088,
+      -0.3055555820465088,
+      -0.3055555820465088
+    ],
+    "energy_at_zero": 1.0,
+    "energy_test_mean": -0.22657045722007751,
+    "energy_val_mean": -0.22422316670417786,
+    "sample_quality": {
+      "cov": 0.0,
+      "covered_modes": [],
+      "dmode": 0.8914,
+      "mmd2": 0.026735673222238354,
+      "p_model": [
+        0.0198,
+        0.023,
+        0.0262,
+        0.0284,
+        0.9026
+      ],
+      "p_true": [
+        0.2516,
+        0.2458,
+        0.2446,
+        0.2468,
+        0.0112
+      ],
+      "external_fraction": 0.9026,
+      "bandwidth": 5.010780049136154,
+      "num_samples": 5000
+    },
+    "dk": 3.8167006969451904,
+    "outside_fraction": 0.0,
+    "generation_sec_5000": 0.1848654999921564,
+    "nominal_on_omega": true,
+    "exact_log_prob": false,
+    "sampler": {
+      "eta": 0.02,
+      "temperature": 1.0,
+      "steps": 50,
+      "boundary": "reflect"
+    }
+  },
+  "data": {
+    "target": "four_corners",
+    "centers": [
+      [
+        -2.5,
+        -2.5
+      ],
+      [
+        -2.5,
+        2.5
+      ],
+      [
+        2.5,
+        -2.5
+      ],
+      [
+        2.5,
+        2.5
+      ]
+    ],
+    "sigma": 0.3,
+    "domain": [
+      -15.0,
+      15.0
+    ],
+    "generator_seeds": {
+      "train": 601,
+      "val": 602,
+      "test": 603
+    },
+    "counts": {
+      "train": 20000,
+      "val": 5000,
+      "test": 5000
+    },
+    "sha256": {
+      "train": "c96d37edaaf6b9e0380c59cd5c255de7466ad8cfbd7619b66f5d17e7d405a5ed",
+      "val": "6471d9d15b904df0276fba57c02641d1ed3d8e8226bb6414dd3101adc798ef78",
+      "test": "cfe0a7d8d0e2790577bdd930322db5392ed10a7b495b56cd94ee15bc25835921"
+    },
+    "data_fingerprint": "7eeb11efad4c4697981e64b7b10e87bb8b27d491c6eb1d41e48baf2b22a7aa14",
+    "bandwidth": 5.010780049136154,
+    "bandwidth_seed": 1729
+  },
+  "hyperparameters": {
+    "lab": 6,
+    "model_class": "ebm",
+    "target": "four_corners",
+    "steps": 5000,
+    "batch_size": 256,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "langevin_steps": 50,
+    "temperature": 1.0,
+    "eta": 0.02,
+    "energy_width": 130,
+    "energy_hidden": 3,
+    "s": 3.0,
+    "flow_kf": 4,
+    "flow_width": 64,
+    "flow_hidden": 2,
+    "scale_limit": 4.0,
+    "buffer_capacity": 10000,
+    "prestart": 0.05
+  },
+  "history_last": [
+    {
+      "step": 4800,
+      "loss": -1.7313249111175537,
+      "energy_pos": -0.26857826113700867,
+      "energy_neg": 1.460768222808838,
+      "grad_norm": 0.9940186738967896,
+      "buffer_size": 10000,
+      "dk": 3.571265459060669,
+      "energy_trajectory_initial": 1.460715651512146,
+      "energy_trajectory_final": 1.460768222808838,
+      "mode_switches_mean": 1.92578125,
+      "mode_switch_fraction": 0.4140625
+    },
+    {
+      "step": 4850,
+      "loss": -1.710834264755249,
+      "energy_pos": -0.2801695764064789,
+      "energy_neg": 1.4324049949645996,
+      "grad_norm": 1.3666226863861084,
+      "buffer_size": 10000,
+      "dk": 3.301361083984375,
+      "energy_trajectory_initial": 1.4031105041503906,
+      "energy_trajectory_final": 1.4324049949645996,
+      "mode_switches_mean": 1.703125,
+      "mode_switch_fraction": 0.41796875
+    },
+    {
+      "step": 4900,
+      "loss": -1.553180456161499,
+      "energy_pos": -0.21858838200569153,
+      "energy_neg": 1.3387371301651,
+      "grad_norm": 1.0414191484451294,
+      "buffer_size": 10000,
+      "dk": 3.5153112411499023,
+      "energy_trajectory_initial": 1.3470641374588013,
+      "energy_trajectory_final": 1.3387371301651,
+      "mode_switches_mean": 1.84765625,
+      "mode_switch_fraction": 0.43359375
+    },
+    {
+      "step": 4950,
+      "loss": -1.7735345363616943,
+      "energy_pos": -0.20258592069149017,
+      "energy_neg": 1.578944444656372,
+      "grad_norm": 1.637050986289978,
+      "buffer_size": 10000,
+      "dk": 3.5271685123443604,
+      "energy_trajectory_initial": 1.5110210180282593,
+      "energy_trajectory_final": 1.578944444656372,
+      "mode_switches_mean": 1.58203125,
+      "mode_switch_fraction": 0.390625
+    },
+    {
+      "step": 4999,
+      "loss": -1.6713926792144775,
+      "energy_pos": -0.26937052607536316,
+      "energy_neg": 1.4112982749938965,
+      "grad_norm": 1.4824632406234741,
+      "buffer_size": 10000,
+      "dk": 3.9956367015838623,
+      "energy_trajectory_initial": 1.429102897644043,
+      "energy_trajectory_final": 1.4112982749938965,
+      "mode_switches_mean": 1.796875,
+      "mode_switch_fraction": 0.4453125
+    }
+  ],
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "git": {
+    "commit": "b19ab4aef609a84292831aed24bbc66d1482c224",
+    "dirty": false,
+    "code_fingerprint": "53645f85cccea4c99d38386f9844e4324034fa5d43e0fd268efab1694b08c0f0",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "run_dir": "实验结果/实验6/runs/a0d145623e49929c96bcacdc9156847861b7486706ec52cb53b0d6e1ae179591_20261112T145526Z_70d46a44"
+}

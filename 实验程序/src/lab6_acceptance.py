@@ -8,12 +8,15 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+import torch
+
 from .analysis.generative_comparison import paired_difference, verdict
-from .diagnostics.density_metrics import flow_nll
+from .diagnostics.density_metrics import flow_nll, median_bandwidth, sample_quality
 from .diagnostics.mcmc import quadratic_chain_variance
-from .generative.distributions import load_or_create_datasets
+from .generative.distributions import get_target, load_or_create_datasets
+from .generative.samplers import langevin_sample
 from .lab6_analysis import load_model, load_run
-from .utils import load_json, resolve_project_path, save_json
+from .utils import load_json, relative_path, resolve_project_path, save_json
 
 PROGRAM_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = PROGRAM_ROOT.parent
@@ -133,13 +136,66 @@ def main() -> None:
         "bridge_rows": len(e3["bridge"]) == 3,
     }
 
+    # --- E3 independent sample-metric re-estimate --------------------------
+    target = get_target(e3["target"])
+    data = load_or_create_datasets(
+        e3["target"], resolve_project_path("实验数据/数据集/lab6")
+    )
+    bandwidth = median_bandwidth(data["splits"]["train"], 2000, 1729)["h"]
+    test_x = data["splits"]["test"]
+    reestimate = []
+    tolerance = max(5.0 * e3["noise"]["mmd2_abs_mean"], 0.002)
+    for row in e3["rows"]:
+        for model_class, tag, key in (
+            ("ebm", f"e3_ebm_s{row['seed']}", "ebm_mmd2"),
+            ("flow", f"e3_flow_s{row['seed']}", "flow_mmd2"),
+        ):
+            run_dir = runs[tag]
+            summary, config = load_run(run_dir)
+            model, _ = load_model(summary, run_dir)
+            generator = torch.Generator().manual_seed(
+                31000 + 10 * row["seed"] + (0 if model_class == "ebm" else 1)
+            )
+            if model_class == "ebm":
+                samples, _ = langevin_sample(
+                    model,
+                    torch.randn((5000, 2), generator=generator),
+                    float(config["lab6"]["eta"]),
+                    float(config["lab6"]["temperature"]),
+                    int(config["lab6"]["langevin_steps"]),
+                    boundary="reflect",
+                    domain=target.domain,
+                    generator=generator,
+                )
+            else:
+                samples = model.sample(5000, generator=generator)
+            quality = sample_quality(target, samples.double(), test_x, bandwidth)
+            reestimate.append(
+                {
+                    "seed": int(row["seed"]),
+                    "model_class": model_class,
+                    "tag": tag,
+                    "stored_mmd2": float(row[key]),
+                    "recomputed_mmd2": float(quality["mmd2"]),
+                    "difference": abs(float(quality["mmd2"]) - float(row[key])),
+                    "recomputed_cov": float(quality["cov"]),
+                    "within_tolerance": abs(float(quality["mmd2"]) - float(row[key]))
+                    <= tolerance,
+                }
+            )
+    e3_reestimate_ok = all(item["within_tolerance"] for item in reestimate)
+
     # --- Hypothesis timing -------------------------------------------------
     e3_tags = [f"e3_ebm_s{seed}" for seed in (1, 2, 3)] + [
         f"e3_flow_s{seed}" for seed in (1, 2, 3)
     ]
     e3_summaries = [json.loads((runs[tag] / "summary.json").read_text(encoding="utf-8")) for tag in e3_tags]
     commits = {summary["git"]["commit"] for summary in e3_summaries}
-    first_run = min(summary["created_at"] for summary in e3_summaries)
+    e3_created = [
+        json.loads((runs[tag] / "manifest.json").read_text(encoding="utf-8"))["created_at"]
+        for tag in e3_tags
+    ]
+    first_run = min(e3_created)
     first_run_time = datetime.fromisoformat(first_run)
     timing = []
     for commit in commits:
@@ -221,6 +277,9 @@ def main() -> None:
         },
         "E3": {
             **e3_recompute,
+            "sample_metric_reestimate": reestimate,
+            "reestimate_tolerance": tolerance,
+            "reestimate_ok": e3_reestimate_ok,
             "acceptance_claimed": e3["acceptance"]["passed"],
             "passed": bool(
                 e3_recompute["deltas_match"]
@@ -229,6 +288,7 @@ def main() -> None:
                 and e3_recompute["verdict_match"]
                 and e3_recompute["parameter_ratio_ok"]
                 and e3_recompute["three_seeds"]
+                and e3_reestimate_ok
                 and e3["acceptance"]["passed"]
             ),
         },
@@ -265,6 +325,40 @@ def main() -> None:
         ]
     )
     save_json(ANALYSIS / "Lab6_acceptance.json", checks)
+
+    reusable = {"stage": "Lab 6 artifacts reusable by Lab 7+", "targets": {}, "checkpoints": []}
+    for name in ("two_blobs", "eight_gaussians", "four_corners", "three_blobs"):
+        reusable["targets"][name] = {
+            "definition": "实验程序/src/generative/distributions.py",
+            "data_root": "实验数据/数据集/lab6",
+            "notes": "实验数据/数据划分/lab6_targets.json",
+            "generator_seeds": {"train": 601, "val": 602, "test": 603},
+        }
+    purposes = {
+        "e1_ebm": "EBM trained on two_blobs (E1), reference for Lab 7 comparisons",
+        "e2_flow_kf4": "flow selected by E2 (Kf=4) on two_blobs",
+        "e3_ebm_s1": "EBM on four_corners, seed 1",
+        "e3_ebm_s2": "EBM on four_corners, seed 2",
+        "e3_ebm_s3": "EBM on four_corners, seed 3",
+        "e3_flow_s1": "flow on four_corners, seed 1",
+        "e3_flow_s2": "flow on four_corners, seed 2",
+        "e3_flow_s3": "flow on four_corners, seed 3",
+    }
+    for tag, purpose in purposes.items():
+        run_dir = runs[tag]
+        summary = json.loads((run_dir / "summary.json").read_text(encoding="utf-8"))
+        reusable["checkpoints"].append(
+            {
+                "tag": tag,
+                "run_id": summary["run_id"],
+                "model_class": summary["model_class"],
+                "target": summary["target"],
+                "num_parameters": summary["num_parameters"],
+                "path": relative_path(run_dir / "checkpoints" / "model.pt"),
+                "purpose": purpose,
+            }
+        )
+    save_json(ANALYSIS / "Lab6_artifacts.json", reusable)
     print(json.dumps(checks, ensure_ascii=False, indent=2))
 
 

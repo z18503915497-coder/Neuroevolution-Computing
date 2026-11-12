@@ -1,0 +1,332 @@
+{
+  "stage": "Lab 6 E1",
+  "run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9",
+  "config_hash": "a3dc9be0805cbe4226afb83a40a2c653d62bc56221eed6b6b2bb2f5045ce7f8f",
+  "condition_hash": "81dc836044236b5a39d7385b92e7302731fd2188711fe192a34b25cd2a21e6f1",
+  "target": "two_blobs",
+  "profile_eta_grid": [
+    0.005,
+    0.02,
+    0.08,
+    0.5
+  ],
+  "temperature": 1.0,
+  "langevin_steps": 50,
+  "domain": [
+    -15.0,
+    15.0
+  ],
+  "grid": {
+    "z_hat": 28.201641141451017,
+    "dgrid": 0.001557737766020083,
+    "grid_points": 14400,
+    "area": 0.0625,
+    "normalized_on_omega": true
+  },
+  "tail": {
+    "radius": 14.0,
+    "empirical_grid_mass_outside": 1.286551433310011e-05,
+    "analytic_bound": 0.0028690129014617765,
+    "note": "analytic bound uses s=3, r_min=-1 in (6.3)"
+  },
+  "energy_at_centers": [
+    -0.7777777910232544,
+    -0.7777777910232544
+  ],
+  "energy_at_zero": 1.0,
+  "energy_test_mean": -0.7167662382125854,
+  "eta_rows": [
+    {
+      "eta": 0.005,
+      "mmd2": 0.05071292548622952,
+      "cov": 0.0,
+      "covered_modes": [],
+      "dmode": 0.7514,
+      "dk": 1.017820954322815,
+      "outside_fraction": 0.0,
+      "finite": true,
+      "stable": true,
+      "mode_switch_fraction": 0.0,
+      "mode_switching": {
+        "from_0_to_1": 0.0,
+        "from_0_stays": 0.785,
+        "from_1_to_0": 0.0,
+        "from_1_stays": 0.73
+      },
+      "mixes": false,
+      "external_fraction": 0.7626,
+      "p_model": [
+        0.1142,
+        0.1232,
+        0.7626
+      ],
+      "p_true": [
+        0.4962,
+        0.4926,
+        0.0112
+      ],
+      "trajectory_summary": {
+        "num_chains": 5000,
+        "steps": 50,
+        "initial_mean_norm": 1.2631877660751343,
+        "final_mean_norm": 1.549257755279541
+      }
+    },
+    {
+      "eta": 0.02,
+      "mmd2": 0.03844198327202486,
+      "cov": 0.0,
+      "covered_modes": [],
+      "dmode": 0.7706,
+      "dk": 3.7402024269104004,
+      "outside_fraction": 0.0,
+      "finite": true,
+      "stable": true,
+      "mode_switch_fraction": 0.01,
+      "mode_switching": {
+        "from_0_to_1": 0.01,
+        "from_0_stays": 0.295,
+        "from_1_to_0": 0.01,
+        "from_1_stays": 0.335
+      },
+      "mixes": false,
+      "external_fraction": 0.7818,
+      "p_model": [
+        0.1026,
+        0.1156,
+        0.7818
+      ],
+      "p_true": [
+        0.4962,
+        0.4926,
+        0.0112
+      ],
+      "trajectory_summary": {
+        "num_chains": 5000,
+        "steps": 50,
+        "initial_mean_norm": 1.259427547454834,
+        "final_mean_norm": 2.0836942195892334
+      }
+    },
+    {
+      "eta": 0.08,
+      "mmd2": 0.1315929205286489,
+      "cov": 0.0,
+      "covered_modes": [],
+      "dmode": 0.9126,
+      "dk": 14.07693862915039,
+      "outside_fraction": 0.0,
+      "finite": true,
+      "stable": true,
+      "mode_switch_fraction": 0.03,
+      "mode_switching": {
+        "from_0_to_1": 0.03,
+        "from_0_stays": 0.04,
+        "from_1_to_0": 0.035,
+        "from_1_stays": 0.045
+      },
+      "mixes": false,
+      "external_fraction": 0.9238,
+      "p_model": [
+        0.0364,
+        0.0398,
+        0.9238
+      ],
+      "p_true": [
+        0.4962,
+        0.4926,
+        0.0112
+      ],
+      "trajectory_summary": {
+        "num_chains": 5000,
+        "steps": 50,
+        "initial_mean_norm": 1.2611790895462036,
+        "final_mean_norm": 3.3934948444366455
+      }
+    },
+    {
+      "eta": 0.5,
+      "mmd2": 0.20533212065142514,
+      "cov": 0.0,
+      "covered_modes": [],
+      "dmode": 0.9319999999999999,
+      "dk": 26.278911590576172,
+      "outside_fraction": 0.0,
+      "finite": true,
+      "stable": true,
+      "mode_switch_fraction": 0.02,
+      "mode_switching": {
+        "from_0_to_1": 0.02,
+        "from_0_stays": 0.03,
+        "from_1_to_0": 0.03,
+        "from_1_stays": 0.035
+      },
+      "mixes": false,
+      "external_fraction": 0.9432,
+      "p_model": [
+        0.0268,
+        0.03,
+        0.9432
+      ],
+      "p_true": [
+        0.4962,
+        0.4926,
+        0.0112
+      ],
+      "trajectory_summary": {
+        "num_chains": 5000,
+        "steps": 50,
+        "initial_mean_norm": 1.2524908781051636,
+        "final_mean_norm": 4.330766677856445
+      }
+    }
+  ],
+  "variance_rows": [
+    {
+      "eta": 0.005,
+      "sigma": 0.1,
+      "sigma_sq": 0.010000000000000002,
+      "temperature": 1.0,
+      "effective_temperature": 1.0000000000000002,
+      "chains": 8,
+      "steps": 200000,
+      "burn": 10000,
+      "measured_variance_mean": 0.9988556284905179,
+      "measured_variance_chains": [
+        0.9230740525516176,
+        0.9536102616926139,
+        0.9897975349145077,
+        1.0443257311071068,
+        1.0742725177937231,
+        0.9701010764987118,
+        1.0265429883151593,
+        1.0091208650507035
+      ],
+      "predicted_variance": 1.0025062656641606,
+      "relative_error": 0.003641510580708561,
+      "within_5_percent": true
+    },
+    {
+      "eta": 0.02,
+      "sigma": 0.2,
+      "sigma_sq": 0.04000000000000001,
+      "temperature": 1.0,
+      "effective_temperature": 1.0000000000000002,
+      "chains": 8,
+      "steps": 200000,
+      "burn": 10000,
+      "measured_variance_mean": 1.0042651972495165,
+      "measured_variance_chains": [
+        1.0155912911286413,
+        1.008134733886346,
+        1.0416850270182563,
+        1.003446904361834,
+        0.9923453623579823,
+        0.9814003524143603,
+        0.9829553314895342,
+        1.008562575339177
+      ],
+      "predicted_variance": 1.0101010101010102,
+      "relative_error": 0.005777454722978768,
+      "within_5_percent": true
+    },
+    {
+      "eta": 0.08,
+      "sigma": 0.4,
+      "sigma_sq": 0.16000000000000003,
+      "temperature": 1.0,
+      "effective_temperature": 1.0000000000000002,
+      "chains": 8,
+      "steps": 200000,
+      "burn": 10000,
+      "measured_variance_mean": 1.0425759603422888,
+      "measured_variance_chains": [
+        1.0340470122191963,
+        1.0350527869065589,
+        1.044531955496839,
+        1.043131292213735,
+        1.0338681426151146,
+        1.051252494121545,
+        1.049279940546665,
+        1.0494440586186562
+      ],
+      "predicted_variance": 1.0416666666666667,
+      "relative_error": 0.0008729219285972078,
+      "within_5_percent": true
+    },
+    {
+      "eta": 0.5,
+      "sigma": 1.0,
+      "sigma_sq": 1.0,
+      "temperature": 1.0,
+      "effective_temperature": 1.0,
+      "chains": 8,
+      "steps": 200000,
+      "burn": 10000,
+      "measured_variance_mean": 1.3360238419335353,
+      "measured_variance_chains": [
+        1.3410421518013513,
+        1.3343451082356386,
+        1.3311878385569902,
+        1.3282352294697177,
+        1.3447257608588243,
+        1.340027292525715,
+        1.3324249227553897,
+        1.3362024312646543
+      ],
+      "predicted_variance": 1.3333333333333333,
+      "relative_error": 0.0020178814501515263,
+      "within_5_percent": true
+    }
+  ],
+  "control": {
+    "eta": 0.5,
+    "sigma": 0.2,
+    "sigma_sq": 0.04000000000000001,
+    "temperature": 1.0,
+    "effective_temperature": 0.04000000000000001,
+    "chains": 8,
+    "steps": 200000,
+    "burn": 10000,
+    "measured_variance_mean": 0.05336960090736335,
+    "measured_variance_chains": [
+      0.053283550086759085,
+      0.05345198528425836,
+      0.05319664907546681,
+      0.05348101264347021,
+      0.05340422814674646,
+      0.05362226275648951,
+      0.053300558097909255,
+      0.0532165611678071
+    ],
+    "predicted_variance": 0.053333333333333344,
+    "relative_error": 0.000680017013062568,
+    "within_5_percent": true
+  },
+  "control_note": {
+    "sigma_from_eta": 0.02,
+    "sigma": 0.2,
+    "applied_to_eta": 0.5,
+    "effective_temperature": 0.04000000000000001
+  },
+  "regimes": {
+    "too_small": 0.005,
+    "working": 0.02,
+    "too_large": 0.5,
+    "working_note": "no eta satisfied the mixing rule; the stable eta with the smallest MMD2 was taken",
+    "too_small_observation": "chain displacement is small; at K=50 the modes do not mix",
+    "too_large_observation": "stability or marginals degrade relative to the working step"
+  },
+  "acceptance": {
+    "variance_within_5pct_all_eta": true,
+    "tail_bound_at_most_0_01": true,
+    "energy_centers_below_zero": true,
+    "dk_cov_mmd2_stability_recorded": true,
+    "largest_eta_predicted_v_at_least_1_2": true,
+    "named_regimes": true,
+    "passed": true
+  },
+  "bandwidth": 2.6183097576503584,
+  "data_fingerprint": "39d0e2da83223282f77e4a76d265c39a5655c4275b308a4783e52da20ad9623b",
+  "artifact_hash": "56b8e744e96361db8211cb445a78b7d76c8ca98dd2e051f2ad4fe0a3e3bbf540"
+}

@@ -99,6 +99,14 @@ def table(doc, headers, rows, widths, size=8, first_left=False):
     tbl.style = "Table Grid"
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
     tbl.autofit = False
+    tbl_pr = tbl._tbl.tblPr
+    layout = OxmlElement("w:tblLayout")
+    layout.set(qn("w:type"), "fixed")
+    tbl_pr.append(layout)
+    tbl_w = OxmlElement("w:tblW")
+    tbl_w.set(qn("w:type"), "dxa")
+    tbl_w.set(qn("w:w"), str(int(sum(widths) * 567)))
+    tbl_pr.append(tbl_w)
     for row in tbl.rows:
         for cell, width in zip(row.cells, widths):
             cell.width = Cm(width)
@@ -203,18 +211,18 @@ def build(e1, e2, e3, answers, freeze, registry):
     )
     body(
         doc,
-        "Данные — смеси равных круговых нормальных компонент: two_blobs (2 моды, σ = 0,3), "
-        "eight_gaussians (8 мод, σ = 0,2), four_corners (4 моды, σ = 0,3), "
-        "three_blobs (3 моды, σ = 0,25). Train 20 000, val 5 000, test 5 000; "
+        "Данные — смеси равных круговых нормальных компонент: two_blobs (2 моды, σ = 0.3), "
+        "eight_gaussians (8 мод, σ = 0.2), four_corners (4 моды, σ = 0.3), "
+        "three_blobs (3 моды, σ = 0.25). Train 20 000, val 5 000, test 5 000; "
         "генераторы train/val/test имеют начальные значения 601/602/603; cal не создаётся. "
         "Координаты не стандартизуются. Ширина ядра MMD² — медиана попарных расстояний "
         "по 2 000 точкам train, своя для каждой цели, seed 1729. "
-        "В середине между центрами two_blobs истинный log p = −21,65.",
+        "В середине между центрами two_blobs истинный log p = −21.65.",
     )
     body(
         doc,
         "EBM: энергия (6.2), остаток — сеть 2 → 128 → 128 → 128 → 1 с ReLU и tanh на выходе; "
-        "Adam, lr = 10⁻³, пакет 256, 5 000 шагов, K = 50, T = 1, буфер 10 000 с prestart = 0,05. "
+        "Adam, lr = 10⁻³, пакет 256, 5 000 шагов, K = 50, T = 1, буфер 10 000 с prestart = 0.05. "
         "Шаг Ланжевена — (6.6) при σ² = 2ηT, граница — отражение внутрь Ω. "
         "Flow: Kf слоёв связи (6.10)–(6.11), сети s и t ширины 64 с двумя скрытыми слоями ReLU, "
         f"предел c = {freeze['scale_limit']:g}, между слоями Kf − 1 перестановка; "
@@ -234,9 +242,9 @@ def build(e1, e2, e3, answers, freeze, registry):
             ["Сетка η", ", ".join(f"{value:g}" for value in protocol)],
             ["c", f"{freeze['scale_limit']:g}"],
             ["Шагов оптимизатора", "5000"],
-            ["Пакет / lr", "256 / 0,001"],
+            ["Пакет / lr", "256 / 0.001"],
             ["K, T", "50, 1"],
-            ["Буфер / prestart", "10000 / 0,05"],
+            ["Буфер / prestart", "10000 / 0.05"],
             ["Kf для E3", str(freeze["selected_kf_from_E2"])],
             ["η для E3", f"{freeze['selected_eta_from_E1']:g}"],
             ["seeds E3", "1, 2, 3"],
@@ -278,7 +286,7 @@ def build(e1, e2, e3, answers, freeze, registry):
         doc,
         f"Оценка хвоста (6.3) при R = 14: {f(e1['tail']['analytic_bound'], 5)}; "
         f"эмпирическая масса сетки вне радиуса 14: {sci(e1['tail']['empirical_grid_mass_outside'])}. "
-        "Порог приёмки 0,01 выполнен.",
+        "Порог приёмки 0.01 выполнен.",
     )
     rows = []
     for row in e1["eta_rows"]:
@@ -356,7 +364,7 @@ def build(e1, e2, e3, answers, freeze, registry):
         f"смещается, DK = {e1['eta_rows'][0]['dk']:.3f}), рабочий η = {regimes['working']:g}, "
         f"слишком большой η = {regimes['too_large']:g}. "
         f"Правило выбора: {regimes['working_note']}. "
-        f"Предсказанная v при наибольшем η = {e1['variance_rows'][-1]['predicted_variance']:.4f} ≥ 1,2. "
+        f"Предсказанная v при наибольшем η = {e1['variance_rows'][-1]['predicted_variance']:.4f} ≥ 1.2. "
         f"Приёмка E1: {e1['acceptance']['passed']}.",
     )
 
@@ -403,11 +411,13 @@ def build(e1, e2, e3, answers, freeze, registry):
     heading1(doc, "4 E3. Энергетическая модель и поток на трудной цели")
     body(
         doc,
-        "Гипотеза зафиксирована в hypothesis.md до запусков E3. Q — MMD²; модель A — EBM, "
-        "модель B — поток, поэтому Δ_s = MMD²(EBM, s) − MMD²(Flow, s). Ожидаемый знак Δ̄ < 0: "
-        "гладкое обратимое отображение оставляет положительную плотность на мосту между "
-        "далёкими модами, а энергия может поставить там барьер. Опровержение — Δ̄ ≥ 0 при "
-        "|Δ̄| ≥ 2s_Δ или отсутствие видимого моста у потока при низкой плотности EBM.",
+        "Гипотеза зафиксирована в hypothesis.md до запусков E3 (коммит b19ab4a). Q — MMD²; "
+        "модель A — EBM, модель B — поток, поэтому Δ_s = MMD²(EBM, s) − MMD²(Flow, s). "
+        "По итогам E1 ожидался знак Δ̄ > 0: цепь K = 50 при η = 0.02 не покрыла моды, "
+        "поэтому качество примеров EBM должно быть хуже. Дополнительно ожидалось, что "
+        "поток оставит на мосту между модами более высокую плотность, чем энергия. "
+        "Опровержение основного предсказания — Δ̄ ≤ 0 при |Δ̄| ≥ 2s_Δ и |Δ̄| не ниже "
+        "уровня шума; опровержение дополнительного — более низкая плотность потока на мосту.",
     )
     rows = []
     for row in e3["rows"]:
@@ -431,7 +441,7 @@ def build(e1, e2, e3, answers, freeze, registry):
         doc,
         ["seed", "пар. EBM", "пар. flow", "отн.", "t EBM, с", "t flow, с", "Cov E/F", "Dmode E/F", "MMD² E/F", "NLL flow", "Dgrid"],
         rows,
-        [0.9, 1.4, 1.4, 0.9, 1.3, 1.3, 1.8, 2.0, 2.0, 1.6, 1.4],
+        [0.9, 1.3, 1.3, 1.05, 1.3, 1.3, 1.7, 2.0, 2.25, 1.6, 1.5],
         size=7,
     )
     body(
@@ -479,6 +489,32 @@ def build(e1, e2, e3, answers, freeze, registry):
         + f"; Δ̄ = {dmode_difference['mean']:+.4f}; s_Δ = {dmode_difference['sample_std']:.4f}; "
         f"вывод: {dmode_difference['conclusion_ru']}.",
     )
+    bridge = e3["bridge"]
+    flow_values = [row["flow_log_p"] for row in bridge]
+    ebm_values = [row["ebm_log_p_hat"] for row in bridge]
+    true_value = bridge[0]["true_log_p"]
+    flow_mean = sum(flow_values) / len(flow_values)
+    ebm_mean = sum(ebm_values) / len(ebm_values)
+    flow_higher = flow_mean > ebm_mean
+    body(
+        doc,
+        "Мост между ближайшими центрами: истинный log p = "
+        f"{true_value:.3f}; log p потока по seeds = "
+        + ", ".join(f"{value:.3f}" for value in flow_values)
+        + f" (среднее {flow_mean:.3f}); log p̂ энергии по seeds = "
+        + ", ".join(f"{value:.3f}" for value in ebm_values)
+        + f" (среднее {ebm_mean:.3f}). "
+        + (
+            "Дополнительное предсказание о более высоком мосте потока не подтвердилось: "
+            "плотность энергии на мосту выше плотности потока. "
+            if not flow_higher
+            else "Плотность потока на мосту выше плотности энергии, как и предполагалось. "
+        )
+        + "При этом обе плотности на мосту далеки от истинной: энергия даёт на много "
+        "порядков больше массы в промежутке, а поток сильно зависит от seed. "
+        "Таким образом, низкая энергия на точках данных сама по себе не показывает, "
+        "что промежуток пуст.",
+    )
 
     heading1(doc, "5 Ответы на контрфактические вопросы")
     q1 = answers["Q1"]
@@ -523,13 +559,7 @@ def build(e1, e2, e3, answers, freeze, registry):
         f"{q4['best_mmd_kf']}. " + q4["answer"],
     )
     q5 = answers["Q5"]
-    body(
-        doc,
-        f"Q5. В середине моста: истинный log p = {q5['bridge_mean']['true_log_p']:.3f}, "
-        f"log p потока = {q5['bridge_mean']['flow_log_p']:.3f}, "
-        f"log p̂ энергии = {q5['bridge_mean']['ebm_log_p_hat']:.3f} (среднее по seeds). "
-        + q5["answer"],
-    )
+    body(doc, "Q5. " + q5["answer"])
 
     heading1(doc, "Ограничения", page_break=False)
     body(

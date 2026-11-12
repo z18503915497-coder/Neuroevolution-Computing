@@ -1,0 +1,91 @@
+{
+  "lab": "Lab 6",
+  "status": "completed",
+  "error": null,
+  "started_at": "2026-11-12 21:43:55",
+  "updated_at": "2026-11-12 22:04:59",
+  "current_run": {
+    "name": "e3_analysis",
+    "step": 1,
+    "total_steps": 1,
+    "percent": 100.0
+  },
+  "runs_completed": 14,
+  "runs_total": 14,
+  "overall_percent": 100.0,
+  "elapsed_sec": 1264.7,
+  "eta_sec": null,
+  "eta_note": "估计，按当前实测速度动态更新",
+  "plan": [
+    {
+      "name": "e1_ebm",
+      "steps": 5000,
+      "weight": 170.0
+    },
+    {
+      "name": "e1_analysis",
+      "steps": 2050000,
+      "weight": 95.0
+    },
+    {
+      "name": "e2_flow_kf2",
+      "steps": 5000,
+      "weight": 15.0
+    },
+    {
+      "name": "e2_flow_kf4",
+      "steps": 5000,
+      "weight": 25.0
+    },
+    {
+      "name": "e2_flow_kf8",
+      "steps": 5000,
+      "weight": 45.0
+    },
+    {
+      "name": "e2_flow_kf16",
+      "steps": 5000,
+      "weight": 90.0
+    },
+    {
+      "name": "e2_analysis",
+      "steps": 1,
+      "weight": 20.0
+    },
+    {
+      "name": "e3_ebm_s1",
+      "steps": 5000,
+      "weight": 170.0
+    },
+    {
+      "name": "e3_ebm_s2",
+      "steps": 5000,
+      "weight": 170.0
+    },
+    {
+      "name": "e3_ebm_s3",
+      "steps": 5000,
+      "weight": 170.0
+    },
+    {
+      "name": "e3_flow_s1",
+      "steps": 5000,
+      "weight": 45.0
+    },
+    {
+      "name": "e3_flow_s2",
+      "steps": 5000,
+      "weight": 45.0
+    },
+    {
+      "name": "e3_flow_s3",
+      "steps": 5000,
+      "weight": 45.0
+    },
+    {
+      "name": "e3_analysis",
+      "steps": 1,
+      "weight": 30.0
+    }
+  ]
+}
