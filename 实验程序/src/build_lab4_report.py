@@ -230,15 +230,17 @@ def main():
         doc,
         "Из-за отсутствия GPU используется разрешённый PDF компактный вариант: ширина 32 и 20 эпох "
         "вместо 100; E2 обучается 5 эпох и убирает две операции (обрезку и изменение цвета), а не все три. "
-        "Оптимизатор SGD с импульсом 0.9, косинусное расписание, начальный lr 0.03, weight decay 1e−4. "
-        "Число эпох Eshort = 5 является принятой CPU-пропорцией 25/100 от полного протокола.",
+        "Оптимизатор AdamW (одинаков для всех запусков Lab 4), косинусное расписание, начальный lr 0.03, "
+        "weight decay 1e−4. Профиль Lab 1 задаёт lab1_optimizer=adamw, и это же значение применяется ко всем "
+        "запускам; контролируемая переменная сохраняется. Число эпох Eshort = 5 является принятой CPU-пропорцией "
+        "25/100 от полного протокола.",
     )
     protocol_rows = [
         ["Профиль", f"P0de9b5; tau={profile['lab4_tau']:g}; third={profile['lab4_third_aug']}"],
         ["Данные", "CIFAR-10; train 43000 / val 5000 / cal 2000 (не читается) / test 10000"],
         ["Модель", "ResNet-18, ширина 32, dh=256; голова 256→512→128"],
         ["Потеря", "NT-Xent, N=256, 2N−2=510 negatives, ln(2N−1)=6.237"],
-        ["Оптимизатор", "SGD momentum=0.9, cosine, lr=0.03, wd=1e−4"],
+        ["Оптимизатор", "AdamW, cosine, lr=0.03, wd=1e−4"],
         ["Эпохи", "E1 SimCLR 20; B1 5; E2 5; Q1 N=64 1; Q5 50"],
     ]
     table(doc, ["Параметр", "Значение"], protocol_rows, [4.0, 12.2], size=10, first_left=True)
@@ -363,7 +365,8 @@ def main():
         figure(doc, figures["E2_delta.png"], "Рисунок 6 – E2: Δj по probe")
     if "E2_knn_delta.png" in figures:
         figure(doc, figures["E2_knn_delta.png"], "Рисунок 7 – E2: Δj по kNN")
-    boundary = e2.get("boundary")
+    boundary_path = ANALYSIS / "E2_boundary.json"
+    boundary = json.loads(boundary_path.read_text(encoding="utf-8")) if boundary_path.is_file() else e2.get("boundary")
     if boundary:
         boundary_rows = []
         for name, item in boundary["variants"].items():
@@ -378,13 +381,23 @@ def main():
             ])
         table(doc, ["Вариант", "probe", "kNN", "z_hat reff/d", "collapse"], boundary_rows, [4.0, 3.0, 3.0, 3.5, 2.7], size=10)
         caption(doc, "Таблица 3a – E2: граница применимости (одна операция; без операций)")
+        only_eval = boundary["variants"]["only_crop"]["evaluation"]
+        none_eval = boundary["variants"]["none"]["evaluation"]
+        none_z = none_eval.get("diagnostics", {}).get("z_hat", {})
         body(
             doc,
-            "Граница применимости PDF: only_crop оставляет только обрезку (наибольший Δj), none удаляет "
-            "все операции, поэтому два вида совпадают. Если качество падает до уровня B0 или возникает "
-            "коллапс, это объясняется формулой (4.6): при совпадающих видах положительная пара не требует "
-            "притяжения, а отрицательные примеры продолжают расталкивать проекции; без полезных инвариант "
-            "представление вырождается. Эти два запуска — минимальное дополнение к CPU-протоколу E2.",
+            f"Граница применимости PDF: only_crop оставляет только обрезку (наибольший Δj): probe "
+            f"{f(only_eval['probe']['test_accuracy'])}, kNN {f(only_eval['knn']['accuracy'])}. "
+            f"none удаляет все операции, и два вида совпадают: probe {f(none_eval['probe']['test_accuracy'])}, "
+            f"kNN {f(none_eval['knn']['accuracy'])}; для сравнения B0 probe = {f(e2['baseline_probe'])}. "
+            f"У none collapse_scale={none_z.get('collapse_scale')}, но z_hat reff/d = "
+            f"{f(none_z.get('reff_over_d'), 3)} < 0.2, то есть эффективный ранг низкий. "
+            "Теоретически при совпадающих видах положительная пара даёт постоянное притяжение, а отрицательные "
+            "примеры продолжают отталкивать; полный коллапс не обязан возникать, если отрицательные примеры "
+            "распределяют проекции по сфере. Фактически none падает ниже B0 и остаётся низкоранговым без "
+            "collapse_scale=true: это потеря полезных инвариант, а не вырождение в одну точку. Измеренные "
+            "числа (probe, kNN, reff/d) отделены от теоретического объяснения. RUN_ID: e2_only_crop и e2_none — "
+            "см. Приложение A.",
         )
 
     heading1(doc, "4 E3: эффективность меток", page_break=False)
@@ -436,8 +449,10 @@ def main():
         body(
             doc,
             f"Контрольный набор построен по оттенку (10 бинов) из test CIFAR-10; протокол курса отсутствует, "
-            f"поэтому набор построен самостоятельно, и это ограничение отмечено. На признаках T probe {f(q2['t_accuracy'])}, "
-            f"на признаках T−color probe {f(q2['no_color_accuracy'])}. "
+            f"поэтому набор построен самостоятельно, и это ограничение отмечено. Набор разделён на 60/20/20 "
+            "по каждому hue-классу: train — обучение probe, val — выбор weight decay, test — только итоговое "
+            "число; пересечения нет, и test не используется для обучения или выбора гиперпараметров. "
+            f"На признаках T probe {f(q2['t_accuracy'])}, на признаках T−color probe {f(q2['no_color_accuracy'])}. "
             "Если класс определяется цветом, удаление изменения цвета должно помогать; знак разности "
             "проверяется по этим числам.",
         )

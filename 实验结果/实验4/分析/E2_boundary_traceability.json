@@ -1,0 +1,85 @@
+{
+  "stage": "Lab 4 E2 boundary traceability",
+  "runs": {
+    "only_crop": {
+      "run_id": "6f85aa985856d6a05b7b13b7c6d31f910790abd41452ec4f79eb5ebae40a469f_20261112T040224Z_2d83bf84",
+      "git": {
+        "commit": "2aba29607d0a271e0eecdd94250cf88e7c1af265",
+        "dirty": true,
+        "code_fingerprint": "50ddff79dd34f1d5d8041776f34d2d324e7711f1f7e2f427515d44db4887eb94",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      },
+      "config_hash": "27687524d1726647100c0dc3507e3d2a758c5aa50ca6532a133604ba9e4b8178",
+      "condition_hash": "6ef6d22de3a86260bfdd2ba820fe16bb406e5f4eeed652b60ad18abd3c82fb8a"
+    },
+    "none": {
+      "run_id": "1eb4dc32b3868ebc01693d8a7cf330d3798bb1cc08f01a860ff7293b0073a91a_20261112T045936Z_4c0a5181",
+      "git": {
+        "commit": "2aba29607d0a271e0eecdd94250cf88e7c1af265",
+        "dirty": true,
+        "code_fingerprint": "b2cb325bd6354fbabc9ff3108a25c28927f85c03ea06d4cbd23a2ce7f284ca78",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      },
+      "config_hash": "27687524d1726647100c0dc3507e3d2a758c5aa50ca6532a133604ba9e4b8178",
+      "condition_hash": "6ef6d22de3a86260bfdd2ba820fe16bb406e5f4eeed652b60ad18abd3c82fb8a"
+    }
+  },
+  "file_hashes": {
+    "实验程序/src/train_lab4.py": {
+      "sha256_current": "b9dea88b80f78ab0ba5be3d3b905af46dfb923610aba205cf229cb08cbb08df3",
+      "sha256_commit_22b6d2e": "e41e4fc12812f86f0d84144734f038c5ccb56b060e314f3671757d4acb3c884c",
+      "identical_to_head": false
+    },
+    "实验程序/src/ssl/augmentations.py": {
+      "sha256_current": "d927c1bdc6fd79808bce749334b311400ef50f0a9363e7efec690f44b5474e49",
+      "sha256_commit_22b6d2e": "d927c1bdc6fd79808bce749334b311400ef50f0a9363e7efec690f44b5474e49",
+      "identical_to_head": true
+    },
+    "实验程序/src/ssl/views.py": {
+      "sha256_current": "b7f6efbdd4cfe516429acf667cae2820643f79a5285445527b62eb17ed1ff348",
+      "sha256_commit_22b6d2e": "b7f6efbdd4cfe516429acf667cae2820643f79a5285445527b62eb17ed1ff348",
+      "identical_to_head": true
+    },
+    "实验程序/src/ssl/losses.py": {
+      "sha256_current": "645d14ea3d580e406b45562c693bda1d03d3cb1c030a81e5f994f457bbdc083d",
+      "sha256_commit_22b6d2e": "645d14ea3d580e406b45562c693bda1d03d3cb1c030a81e5f994f457bbdc083d",
+      "identical_to_head": true
+    },
+    "实验程序/src/ssl/simclr.py": {
+      "sha256_current": "ba72a46169085d575179bd081c90ee8118179167ccade78e91eeda8f6b339b26",
+      "sha256_commit_22b6d2e": "ba72a46169085d575179bd081c90ee8118179167ccade78e91eeda8f6b339b26",
+      "identical_to_head": true
+    },
+    "实验程序/src/lab4_data.py": {
+      "sha256_current": "8cd64b6bcbe9d8506b538eb7a56c4fc720fe0bcae5e595c9e8203a3857f869a7",
+      "sha256_commit_22b6d2e": "8cd64b6bcbe9d8506b538eb7a56c4fc720fe0bcae5e595c9e8203a3857f869a7",
+      "identical_to_head": true
+    },
+    "实验程序/src/config.py": {
+      "sha256_current": "1d16024028825503c9658e7bf6f18f3de31b1f60c0927e685a5588a03f481de6",
+      "sha256_commit_22b6d2e": "bbe8acc761ef01644abf8912b3efdbbe532bbc395a46c512e736d63baadb2190",
+      "identical_to_head": false
+    },
+    "实验程序/src/evaluation/features.py": {
+      "sha256_current": "f3de23989a63a894c1c3119f8e3d642b8ed5779135fc95347c4ca07f8a975922",
+      "sha256_commit_22b6d2e": "f3de23989a63a894c1c3119f8e3d642b8ed5779135fc95347c4ca07f8a975922",
+      "identical_to_head": true
+    },
+    "实验程序/src/evaluation/linear_probe.py": {
+      "sha256_current": "cabf2e510e28f3c69b7a8d8989db6d0be4532208fc9bb8f7cbe5e967412d8f16",
+      "sha256_commit_22b6d2e": "5f7ad2fc8e41d522dba033e76e85b58031698a7a7de5334c86bb97a82bf72365",
+      "identical_to_head": false
+    },
+    "实验程序/src/evaluation/knn.py": {
+      "sha256_current": "2263cf8f2f785705c04c31a1bba9fcec5236ad05d4406da08628f32e6afe0955",
+      "sha256_commit_22b6d2e": "2263cf8f2f785705c04c31a1bba9fcec5236ad05d4406da08628f32e6afe0955",
+      "identical_to_head": true
+    }
+  },
+  "global_fingerprint_identical": false,
+  "note": "Global code_fingerprint covers all of 实验程序/src and configs, including analysis/report files (and untracked files when present). The two boundary runs share commit 22b6d2e and dirty_scope but differ in the global fingerprint. Training code files listed above are byte-identical to commit 22b6d2e. linear_probe.py was changed after the boundary runs for Q2/Q4 freezing and is an evaluation file; saved boundary evaluations remain valid. Manifests do not persist the untracked file list, so the exact cause of the global fingerprint difference cannot be fully reconstructed -> evidence limitation.",
+  "fingerprint_scope": "实验程序/src and 实验程序/configs (all source, including analysis/report scripts and untracked files)",
+  "config_hashes_identical": true,
+  "condition_hashes_identical": true,
+  "evidence_limitation": "Manifests store only the global code_fingerprint and dirty flag, not the diff or untracked file list. The two boundary runs share commit 22b6d2e, dirty_scope and config/condition hashes, but their global fingerprints differ because the fingerprint covers all src/configs including analysis/report files changed between runs. Byte-identical training code between the two runs cannot be proven from the saved manifests; this is an explicit evidence limitation."
+}

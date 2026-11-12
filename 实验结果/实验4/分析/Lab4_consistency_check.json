@@ -1,0 +1,38 @@
+{
+  "stage": "Lab 4 cross-file consistency check",
+  "q2_q4_frozen_values": {
+    "Q2_T": "0.4389",
+    "Q2_no_color": "0.7267",
+    "Q4_h": "0.4857",
+    "Q4_z": "0.3022"
+  },
+  "q2_q4_answer_values": {
+    "Q2_T": "0.4389",
+    "Q2_no_color": "0.7267",
+    "Q4_h": "0.4857",
+    "Q4_z": "0.3022"
+  },
+  "optimizer_runs": {
+    "b0": "adamw",
+    "b1": "adamw",
+    "simclr": "adamw",
+    "T": "adamw",
+    "no_crop": "adamw",
+    "no_color": "adamw"
+  },
+  "boundary_values": {
+    "only_crop_probe": "0.3303",
+    "only_crop_knn": "0.3377",
+    "none_probe": "0.2651",
+    "none_knn": "0.2620",
+    "b0_probe": "0.2936"
+  },
+  "boundary_none_reff_over_d": 0.07643868029117584,
+  "run_id_count": 10,
+  "report_pages": [
+    11,
+    11
+  ],
+  "issues": [],
+  "passed": true
+}

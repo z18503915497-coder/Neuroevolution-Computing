@@ -1,6 +1,6 @@
 {
   "stage": "Lab 4 acceptance matrix",
-  "generated_at": "2026-11-12T06:20:27+00:00",
+  "generated_at": "2026-11-12T11:22:15+00:00",
   "items": [
     {
       "id": "views",
@@ -67,6 +67,12 @@
       "requirement": "no blank pages; DOCX and PDF page counts match; report checks pass",
       "status": "pass",
       "evidence": "Lab4_report_check.json"
+    },
+    {
+      "id": "consistency",
+      "requirement": "Q2/Q4 values, E1/E2 optimizer, E2 boundary and RUN_IDs agree across files",
+      "status": "pass",
+      "evidence": "Lab4_consistency_check.json"
     },
     {
       "id": "tests",

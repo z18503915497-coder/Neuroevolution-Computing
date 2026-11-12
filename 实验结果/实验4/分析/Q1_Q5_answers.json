@@ -10,18 +10,18 @@
     "epochs": 1
   },
   "Q2": {
-    "stage": "Lab 4 Q2 hue control set",
+    "stage": "Lab 4 Q2 hue control set (frozen)",
     "note": "course data protocol is absent; the control set is built by mapping CIFAR-10 test images to 10 hue bins",
     "count": 10000,
-    "t_accuracy": 0.43840399002493763,
-    "no_color_accuracy": 0.715211970074813,
+    "t_accuracy": 0.4389027431421446,
+    "no_color_accuracy": 0.7266832917705736,
     "results": {
       "T": {
         "run_dir": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T214051Z_9ca394a0",
         "probe": {
-          "test_accuracy": 0.43840399002493763,
-          "val_accuracy": 0.4335,
-          "weight_decay": 0.01,
+          "test_accuracy": 0.4389027431421446,
+          "val_accuracy": 0.434,
+          "weight_decay": 0.001,
           "epochs": 100,
           "lr": 0.1,
           "batch_size": 512,
@@ -32,8 +32,8 @@
       "no_color": {
         "run_dir": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T233801Z_ea023130",
         "probe": {
-          "test_accuracy": 0.715211970074813,
-          "val_accuracy": 0.7185,
+          "test_accuracy": 0.7266832917705736,
+          "val_accuracy": 0.733,
           "weight_decay": 0.001,
           "epochs": 100,
           "lr": 0.1,
@@ -42,7 +42,15 @@
           "feature_dim": 256
         }
       }
-    }
+    },
+    "probe_seed": 20261112,
+    "hue_split_per_class": "60% train / 20% val / 20% test",
+    "hyperparameter_selection": "weight decay selected on val; test used only for the final report",
+    "feature_sources": {
+      "T": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T214051Z_9ca394a0",
+      "no_color": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T233801Z_ea023130"
+    },
+    "frozen_at": "2026-11-12T11:15:42+00:00"
   },
   "Q3": {
     "points": [
@@ -86,14 +94,14 @@
     "conclusion": "Сравнение reff и probe по сохранённым запускам: одинаковый reff не гарантирует одинаковую полезность представления; при trC = 0 эффективный ранг не определён."
   },
   "Q4": {
-    "stage": "Lab 4 Q4 probe on h vs z_hat",
-    "h_accuracy": 0.4984,
-    "z_accuracy": 0.3358,
+    "stage": "Lab 4 Q4 probe on h vs z_hat (frozen)",
+    "h_accuracy": 0.4857,
+    "z_accuracy": 0.3022,
     "results": {
       "h": {
-        "test_accuracy": 0.4984,
-        "val_accuracy": 0.512,
-        "weight_decay": 0.001,
+        "test_accuracy": 0.4857,
+        "val_accuracy": 0.4882,
+        "weight_decay": 0.0001,
         "epochs": 100,
         "lr": 0.1,
         "batch_size": 512,
@@ -101,8 +109,8 @@
         "feature_dim": 256
       },
       "z": {
-        "test_accuracy": 0.3358,
-        "val_accuracy": 0.3368,
+        "test_accuracy": 0.3022,
+        "val_accuracy": 0.3026,
         "weight_decay": 0.0001,
         "epochs": 100,
         "lr": 0.1,
@@ -110,7 +118,10 @@
         "num_classes": 10,
         "feature_dim": 128
       }
-    }
+    },
+    "probe_seed": 20261112,
+    "feature_source": "实验结果\\实验4\\4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6",
+    "frozen_at": "2026-11-12T11:19:00+00:00"
   },
   "Q5": {
     "stage": "Lab 4 Q5 fair B1 on r_min",

@@ -32,7 +32,7 @@ train:
   log_every_steps: 50
 
 optimizer:
-  name: sgd_momentum
+  name: adamw
   lr: 0.03
   momentum: 0.9
   weight_decay: 0.0001

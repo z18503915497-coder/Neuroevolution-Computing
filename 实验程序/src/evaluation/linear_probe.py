@@ -49,7 +49,8 @@ def train_linear_probe(
     generator = torch.Generator().manual_seed(int(seed))
 
     best = None
-    for weight_decay in weight_decay_grid:
+    for index, weight_decay in enumerate(weight_decay_grid):
+        torch.manual_seed(int(seed) + index)
         model = nn.Linear(feature_dim, num_classes).to(device)
         optimizer = torch.optim.AdamW(model.parameters(), lr=float(lr), weight_decay=float(weight_decay))
         dataset = TensorDataset(train_features, train_labels)

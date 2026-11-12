@@ -1,10 +1,10 @@
 {
   "stage": "Lab 4 report verification",
-  "generated_at": "2026-11-12T06:11:47+00:00",
+  "generated_at": "2026-11-12T11:21:55+00:00",
   "docx": "实验报告\\实验4\\实验4_正式报告.docx",
   "pdf": "实验报告\\实验4\\实验4_正式报告.pdf",
-  "page_count_docx": 10,
-  "page_count_pdf": 10,
+  "page_count_docx": 11,
+  "page_count_pdf": 11,
   "checks": {
     "e1_table": {
       "passed": true,
@@ -42,6 +42,11 @@
         },
         {
           "table": 3,
+          "twips": 9185,
+          "cm": 16.2
+        },
+        {
+          "table": 4,
           "twips": 3969,
           "cm": 7.0
         }
@@ -49,8 +54,8 @@
     },
     "page_count": {
       "passed": true,
-      "docx": 10,
-      "pdf": 10,
+      "docx": 11,
+      "pdf": 11,
       "docx_error": null,
       "pdf_error": null
     }

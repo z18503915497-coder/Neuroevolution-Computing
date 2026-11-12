@@ -1,12 +1,12 @@
 {
-  "stage": "Lab 4 Q4 probe on h vs z_hat",
-  "h_accuracy": 0.4984,
-  "z_accuracy": 0.3358,
+  "stage": "Lab 4 Q4 probe on h vs z_hat (frozen)",
+  "h_accuracy": 0.4857,
+  "z_accuracy": 0.3022,
   "results": {
     "h": {
-      "test_accuracy": 0.4984,
-      "val_accuracy": 0.512,
-      "weight_decay": 0.001,
+      "test_accuracy": 0.4857,
+      "val_accuracy": 0.4882,
+      "weight_decay": 0.0001,
       "epochs": 100,
       "lr": 0.1,
       "batch_size": 512,
@@ -14,8 +14,8 @@
       "feature_dim": 256
     },
     "z": {
-      "test_accuracy": 0.3358,
-      "val_accuracy": 0.3368,
+      "test_accuracy": 0.3022,
+      "val_accuracy": 0.3026,
       "weight_decay": 0.0001,
       "epochs": 100,
       "lr": 0.1,
@@ -23,5 +23,8 @@
       "num_classes": 10,
       "feature_dim": 128
     }
-  }
+  },
+  "probe_seed": 20261112,
+  "feature_source": "实验结果\\实验4\\4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6",
+  "frozen_at": "2026-11-12T11:19:00+00:00"
 }

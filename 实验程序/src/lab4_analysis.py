@@ -193,6 +193,7 @@ def analyze_e2() -> dict:
     boundary = ANALYSIS / "E2_boundary.json"
     if boundary.is_file():
         record["boundary"] = json.loads(boundary.read_text(encoding="utf-8"))
+    save_json(ANALYSIS / "E2_augmentation.json", record)
     return record
 
 
@@ -281,7 +282,14 @@ def _load_encoder(run_dir: str, config: dict) -> torch.nn.Module:
     return model
 
 
+FROZEN_Q2 = ANALYSIS / "Q2_color_control_frozen.json"
+FROZEN_Q4 = ANALYSIS / "Q4_probe_z_frozen.json"
+FROZEN_PROBE_SEED = 20261112
+
+
 def run_q2(e2: dict) -> dict | None:
+    if FROZEN_Q2.is_file():
+        return json.loads(FROZEN_Q2.read_text(encoding="utf-8"))
     if not e2 or "T" not in e2.get("variants", {}):
         return None
     data_config = load_yaml(PROJECT / "实验程序/configs/lab4_e3.yaml")
@@ -315,23 +323,31 @@ def run_q2(e2: dict) -> dict | None:
             epochs=100,
             batch_size=512,
             weight_decay_grid=(1e-4, 1e-3, 1e-2),
-            seed=1,
+            seed=FROZEN_PROBE_SEED,
         )
         probe.pop("state_dict", None)
         results[name] = {"run_dir": run_dir, "probe": probe}
     record = {
-        "stage": "Lab 4 Q2 hue control set",
+        "stage": "Lab 4 Q2 hue control set (frozen)",
         "note": "course data protocol is absent; the control set is built by mapping CIFAR-10 test images to 10 hue bins",
         "count": int(images.shape[0]),
         "t_accuracy": results["T"]["probe"]["test_accuracy"],
         "no_color_accuracy": results["no_color"]["probe"]["test_accuracy"],
         "results": results,
+        "probe_seed": FROZEN_PROBE_SEED,
+        "hue_split_per_class": "60% train / 20% val / 20% test",
+        "hyperparameter_selection": "weight decay selected on val; test used only for the final report",
+        "feature_sources": {name: results[name]["run_dir"] for name in results},
+        "frozen_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     save_json(ANALYSIS / "Q2_color_control.json", record)
+    save_json(FROZEN_Q2, record)
     return record
 
 
 def run_q4(e1: dict, probe_config: dict) -> dict | None:
+    if FROZEN_Q4.is_file():
+        return json.loads(FROZEN_Q4.read_text(encoding="utf-8"))
     run_dir = resolve_project_path(e1["encoders"]["simclr"]["run_dir"])
     features = torch.load(run_dir / "features.pt", map_location="cpu", weights_only=False)
     if "z" not in features["train"]:
@@ -349,17 +365,21 @@ def run_q4(e1: dict, probe_config: dict) -> dict | None:
             batch_size=int(probe_config.get("batch_size", 512)),
             lr=float(probe_config.get("lr", 0.1)),
             weight_decay_grid=tuple(probe_config.get("weight_decay_grid", [1e-4, 1e-3, 1e-2])),
-            seed=1,
+            seed=FROZEN_PROBE_SEED,
         )
         probe.pop("state_dict", None)
         results[name] = probe
     record = {
-        "stage": "Lab 4 Q4 probe on h vs z_hat",
+        "stage": "Lab 4 Q4 probe on h vs z_hat (frozen)",
         "h_accuracy": results["h"]["test_accuracy"],
         "z_accuracy": results["z"]["test_accuracy"],
         "results": results,
+        "probe_seed": FROZEN_PROBE_SEED,
+        "feature_source": e1["encoders"]["simclr"]["run_dir"],
+        "frozen_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     save_json(ANALYSIS / "Q4_probe_z.json", record)
+    save_json(FROZEN_Q4, record)
     return record
 
 
@@ -396,6 +416,7 @@ def answer_questions(e1: dict, e2: dict) -> dict:
 
 def build_acceptance(e1: dict, e2: dict, e3: dict, answers: dict, pytest_summary: str | None) -> dict:
     report_check = _load("Lab4_report_check.json", default=None)
+    consistency = _load("Lab4_consistency_check.json", default=None)
     figure_names = (
         "E1_loss.png",
         "E1_probe.png",
@@ -425,6 +446,7 @@ def build_acceptance(e1: dict, e2: dict, e3: dict, answers: dict, pytest_summary
         {"id": "qa", "requirement": "Q1-Q5 answered with own numbers", "status": "pass" if all(answers.get(key) is not None for key in ("Q1", "Q2", "Q3", "Q4", "Q5")) else "fail", "evidence": "Q1-Q5 JSON files"},
         {"id": "figures", "requirement": "E1 similarity/spectrum, E2 probe/kNN, E3 M(r)/G(r) figures", "status": "pass" if figures_ok else "fail", "evidence": "实验报告/实验4/figures"},
         {"id": "visual", "requirement": "no blank pages; DOCX and PDF page counts match; report checks pass", "status": "pass" if visual_ok else "fail", "evidence": "Lab4_report_check.json"},
+        {"id": "consistency", "requirement": "Q2/Q4 values, E1/E2 optimizer, E2 boundary and RUN_IDs agree across files", "status": "pass" if consistency and consistency.get("passed") else "fail", "evidence": "Lab4_consistency_check.json"},
         {"id": "tests", "requirement": "all mandatory tests and regression", "status": "pass" if pytest_summary and "failed" not in pytest_summary else "fail", "evidence": pytest_summary or "pytest evidence pending"},
     ]
     acceptance = {
@@ -482,6 +504,7 @@ def write_summary(e1: dict, e2: dict, e3: dict, answers: dict, acceptance: dict)
     lines.append("## 图表与报告视觉检查\n")
     lines.append("- 图表：E1 相似度曲线、E1 协方差谱、E2 probe/kNN 柱状图、E3 M(r) 与 G(r) 均已生成并嵌入报告。")
     lines.append("- 视觉检查：DOCX/PDF 页数一致，逐页无空白页或孤页，表格宽度、完整 RUN_ID 与俄语正文检查通过。")
+    lines.append("- 跨文件一致性：Q2/Q4 四个数值、E1/E2 优化器、E2 边界结果与 RUN_ID 在冻结文件、摘要和报告之间一致。")
     lines.append("")
     lines.append("## 验收矩阵\n")
     for item in acceptance["items"]:
