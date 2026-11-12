@@ -392,10 +392,11 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
         doc,
         "Гипотеза зафиксирована в hypothesis.md до запусков E3. A — косинусное "
         "расписание, B — линейное; Q = Dmode, Δs = Dmode(A,s) − Dmode(B,s). "
-        "Ожидаемый знак Δ̄ < 0: косинусное расписание тратит меньше шагов на очень "
-        "высокий шум и может лучше сохранять редкую моду. Опровержение — Δ̄ ≥ 0 при "
-        "|Δ̄| ≥ 2sΔ. Все остальные факторы (цель, T, сеть, шаги обучения, сэмплер "
-        "DDPM, K = T, seeds 1,2,3) зафиксированы.",
+        "По итогам E1 ожидался знак Δ̄ > 0: линейное расписание имеет 32.6% шагов "
+        "с SNR < 0.01 против 6.4% у косинусного, и более длинная зона высокого шума "
+        "может лучше перемешивать редкую моду. Опровержение — Δ̄ ≤ 0 при |Δ̄| ≥ 2sΔ "
+        "или все три Δs отрицательны. Все остальные факторы (цель, T, сеть, шаги "
+        "обучения, сэмплер DDPM, K = T, seeds 1,2,3) зафиксированы.",
     )
     rows = []
     for row in sorted(e3["rows"], key=lambda item: (item["schedule"], item["seed"])):
@@ -421,7 +422,13 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
         f"2sΔ = {difference['two_std']:.5f}; уровень шума Dmode = "
         f"{e3['noise']['dmode_mean']:.5f}. Знаки совпали: {ru_bool(difference['same_sign'])}; "
         f"|Δ̄| ≥ 2sΔ: {ru_bool(difference['magnitude_at_least_two_std'])}; |Δ̄| выше шума: "
-        f"{ru_bool(difference['mean_above_noise'])}. Вывод: {difference['conclusion_ru']}.",
+        f"{ru_bool(difference['mean_above_noise'])}. Вывод: {difference['conclusion_ru']}. "
+        + (
+            "Предсказанный знак Δ̄ > 0 не подтвердился: три Δs не одного знака, "
+            "поэтому различие расписаний по Dmode не установлено."
+            if not difference["established"]
+            else ""
+        ),
     )
 
     heading1(doc, "6 Ответы на контрфактические вопросы")
