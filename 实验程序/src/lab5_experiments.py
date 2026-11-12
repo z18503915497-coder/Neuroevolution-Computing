@@ -393,16 +393,22 @@ def phase_e2(plan: str, force: bool = False) -> dict:
     return result
 
 
-def _classify_cause(row: dict, lstar: dict, gi_threshold: float = 1.0) -> str:
+def _classify_cause(row: dict, lstar: dict, gi_margin: float = 0.5) -> str:
+    if row.get("depth") == lstar.get("depth"):
+        return "reference_lstar"
     rho = row.get("median_rho_T")
     gi = row.get("median_GI")
+    gi_star = lstar.get("median_GI")
     energy = row.get("smoothing_last_energy")
     energy_star = lstar.get("smoothing_last_energy")
     probe = row.get("probe_last")
     probe_star = lstar.get("probe_last")
     if rho is not None and rho >= 0.9:
         return "not_trained"
-    if gi is not None and gi > gi_threshold:
+    # GI depends on layer role, so the reference depth itself can have GI > 1.
+    # A depth is called gradient-limited only when its GI exceeds GI(l*) by
+    # 0.5 dex; this avoids classifying l* as gradient attenuation.
+    if gi is not None and gi_star is not None and gi >= float(gi_star) + gi_margin:
         return "gradient_attenuation"
     if rho is not None and rho <= 0.5 and energy is not None and energy_star is not None and energy >= energy_star:
         return "overfitting"
@@ -455,8 +461,12 @@ def phase_e3(plan: str, force: bool = False) -> dict:
         "sm_e2_val_std": s_m,
         "noticeable_threshold": None if s_m is None else 2.0 * s_m,
         "residual_d16": _e3_row(residual),
-        "gi_threshold": 1.0,
-        "gi_threshold_note": "Analysis convention: GI > 1.0 is treated as strong gradient imbalance; the PDF does not fix a numeric threshold.",
+        "gi_margin": 0.5,
+        "gi_threshold_note": (
+            "Analysis convention: GI is called large only when it exceeds GI(l*) "
+            "by 0.5 dex; an absolute threshold would classify l* itself because "
+            "GI depends on layer role. The PDF does not fix a numeric threshold."
+        ),
     }
     save_json(ANALYSIS / "E3_depth.json", result)
     return result
