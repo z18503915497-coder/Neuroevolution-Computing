@@ -50,3 +50,6 @@ lab7:
   log_every: 100
   checkpoint_every: 1000
   progress_interval_sec: 30.0
+  e3_A: cosine
+  e3_B: linear
+  e2_selected_K: 20

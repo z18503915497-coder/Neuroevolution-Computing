@@ -1,0 +1,29 @@
+{
+  "A": "cosine",
+  "B": "linear",
+  "metric": "Dmode",
+  "target": {
+    "M": 8,
+    "rho": 0.08,
+    "rare_weight": 0.02
+  },
+  "T": 500,
+  "beta_min": 0.0001,
+  "beta_max": 0.04,
+  "training_steps": 20000,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "sigma_mode": "beta_tilde",
+  "sampler": "DDPM",
+  "K": 500,
+  "eta": null,
+  "selected_K_from_E2": 20,
+  "e1_run_ids": [
+    "ca7eb9ca5e4952b8d261a1539723b6cb21f292fb586bb6dd33ba3522ff73bc47_20261112T162001Z_4251f868",
+    "007af4d86554c0297c5aaf70e78423f33618002cbd8091978e760e4a9919b525_20261112T162548Z_0c1fea6c"
+  ],
+  "frozen_config": "configs/lab7_e3.yaml"
+}
