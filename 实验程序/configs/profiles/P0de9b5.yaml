@@ -39,3 +39,11 @@ profile:
   - 4
   - 8
   - 16
+  lab6_target: four_corners
+  lab6_eta:
+  - 0.005
+  - 0.02
+  - 0.08
+  - 0.5
+  lab6_scale: 4.0
+  lab6_student_id_hash_sha256: 3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278

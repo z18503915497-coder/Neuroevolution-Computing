@@ -67,6 +67,9 @@ def apply_profile(config: dict, profile: dict) -> dict:
         "lab5_dataset",
         "lab5_second_gnn",
         "lab5_depths",
+        "lab6_target",
+        "lab6_eta",
+        "lab6_scale",
     ):
         if key in profile:
             config["profile"][key] = profile[key]

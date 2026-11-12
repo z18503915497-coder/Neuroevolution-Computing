@@ -41,6 +41,10 @@ LAB5_DATASETS = ["cora", "citeseer", "pubmed"]
 LAB5_SECOND_GNNS = ["sage", "gat"]
 LAB5_DEPTHS = [[2, 4, 8, 16], [2, 3, 6, 12, 24]]
 
+LAB6_TARGETS = ["eight_gaussians", "four_corners", "three_blobs"]
+LAB6_ETAS = [[0.01, 0.05, 0.1, 0.4], [0.005, 0.02, 0.08, 0.5]]
+LAB6_SCALES = [1.0, 2.0, 4.0]
+
 
 def generate_profile(student_id: str) -> dict:
     student_id = student_id.strip()
@@ -141,6 +145,18 @@ def generate_lab5_fields(student_id: str) -> dict:
     }
 
 
+def generate_lab6_fields(student_id: str) -> dict:
+    """Lab 6 profile fields from the PDF section 8 (no student_id is stored)."""
+    student_id = student_id.strip()
+    if not student_id:
+        raise ValueError("student_id must not be empty")
+    return {
+        "lab6_target": lab_pick(student_id, 6, 0, 2, LAB6_TARGETS),
+        "lab6_eta": lab_pick(student_id, 6, 2, 4, LAB6_ETAS),
+        "lab6_scale": lab_pick(student_id, 6, 4, 6, LAB6_SCALES),
+    }
+
+
 def _read_student_id_interactive() -> str:
     if not sys.stdin.isatty():
         raise SystemExit(
@@ -156,7 +172,7 @@ def _read_student_id_interactive() -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate a profile from student_id")
-    parser.add_argument("--lab", type=int, default=0, choices=[0, 1, 4, 5])
+    parser.add_argument("--lab", type=int, default=0, choices=[0, 1, 4, 5, 6])
     parser.add_argument("--interactive", action="store_true")
     parser.add_argument("--student-id", default=None)
     parser.add_argument("--profile", default=None, help="existing profile YAML for Lab 4 fields")
@@ -239,6 +255,31 @@ def main() -> None:
         print(f"lab5_dataset={fields['lab5_dataset']}")
         print(f"lab5_second_gnn={fields['lab5_second_gnn']}")
         print(f"lab5_depths={fields['lab5_depths']}")
+        print(f"written={out}")
+        return
+
+    if args.lab == 6:
+        if args.student_id is not None:
+            raise SystemExit(
+                "Error: Lab 6 profile requires hidden interactive input; "
+                "do not pass student_id on the command line."
+            )
+        if not args.interactive:
+            raise SystemExit(
+                "Error: Lab 6 profile must be generated with --interactive "
+                "in a local terminal."
+            )
+        if not args.profile:
+            raise SystemExit("Error: Lab 6 requires --profile <existing profile YAML>")
+        profile_path = Path(args.profile)
+        profile = load_yaml(profile_path)
+        fields = generate_lab6_fields(_read_student_id_interactive())
+        profile.setdefault("profile", {}).update(fields)
+        out = Path(args.out) if args.out else profile_path
+        save_yaml(out, profile)
+        print(f"lab6_target={fields['lab6_target']}")
+        print(f"lab6_eta={fields['lab6_eta']}")
+        print(f"lab6_scale={fields['lab6_scale']}")
         print(f"written={out}")
         return
 
