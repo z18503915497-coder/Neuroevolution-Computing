@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 
 import docx
+import yaml
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
 from docx.oxml import OxmlElement
@@ -132,15 +133,18 @@ def main():
     e3 = load("E3_label_efficiency.json")
     q = load("Q1_Q5_answers.json")
     acceptance = load("Lab4_acceptance.json", default=None)
-    profile = json.loads((PROJECT / "实验程序/configs/profiles/P0de9b5.yaml").read_text(encoding="utf-8"))["profile"]
+    profile = yaml.safe_load((PROJECT / "实验程序/configs/profiles/P0de9b5.yaml").read_text(encoding="utf-8"))["profile"]
 
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     figures = {}
     for name in ("E1_loss.png", "E1_probe.png", "E1_rank.png", "E2_delta.png", "E3_label_efficiency.png"):
-        source = ANALYSIS / name
+        source = FIG_DIR / name
+        if not source.is_file():
+            source = ANALYSIS / name
         if source.is_file():
-            shutil.copy2(source, FIG_DIR / name)
+            if source != FIG_DIR / name:
+                shutil.copy2(source, FIG_DIR / name)
             figures[name] = FIG_DIR / name
 
     doc = docx.Document(str(TEMPLATE))
@@ -239,7 +243,7 @@ def main():
     )
     e1_rows = []
     for name in ("b0", "b1", "simclr"):
-        item = e1["encoders"][name]
+        item = e1[name]["evaluation"]
         e1_rows.append([
             name.upper(),
             f(item["probe"]["test_accuracy"]),
@@ -249,7 +253,10 @@ def main():
         ])
     table(doc, ["Кодировщик", "probe test", "kNN test", "reff(h)", "trC(h)"], e1_rows, [3.0, 3.0, 3.0, 3.2, 3.2], size=10)
     caption(doc, "Таблица 2 – E1: probe и kNN на test")
-    history = e1["encoders"]["simclr"]["probe_history"]
+    simclr_dir = PROJECT / e1["simclr"]["run_dir"]
+    simclr_summary = json.loads((simclr_dir / "summary.json").read_text(encoding="utf-8"))
+    simclr_metrics = [json.loads(line) for line in (simclr_dir / "metrics.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    history = simclr_summary.get("probe_history", [])
     if history:
         body(
             doc,
@@ -261,7 +268,7 @@ def main():
         figure(doc, figures["E1_loss.png"], "Рисунок 1 – E1: NT-Xent loss и уровень ln(2N−1)")
     if "E1_probe.png" in figures:
         figure(doc, figures["E1_probe.png"], "Рисунок 2 – E1: точность probe по эпохам")
-    losses = [row["loss"] for row in e1["encoders"]["simclr"]["metrics"] if "loss" in row]
+    losses = [row["loss"] for row in simclr_metrics if "loss" in row]
     if losses:
         body(
             doc,

@@ -246,6 +246,7 @@ def main() -> None:
     parser.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
     parser.add_argument("--mode", choices=["simclr", "supervised"], default="simclr")
     parser.add_argument("--epochs", type=int, default=None)
+    parser.add_argument("--max-steps", type=int, default=None)
     parser.add_argument("--resume-from", default=None)
     parser.add_argument("--remove-aug", action="append", default=[])
     parser.add_argument("--subset-indices", default=None, help="JSON with {'indices': [...]} to replace train split")
@@ -447,6 +448,8 @@ def main() -> None:
                     else:
                         record["train_accuracy"] = epoch_correct / max(1, epoch_count)
                     append_jsonl(metrics_path, record)
+                if args.max_steps is not None and step >= int(args.max_steps):
+                    break
             scheduler.step()
             epoch_time = time.perf_counter() - epoch_start
             epoch_record = {

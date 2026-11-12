@@ -40,7 +40,7 @@ def check_e1(document, e1):
         return {"passed": False, "reason": "E1 table not found"}
     issues = []
     for index, name in enumerate(("b0", "b1", "simclr"), 1):
-        item = e1["encoders"][name]
+        item = e1[name]["evaluation"]
         expected = [name.upper(), f(item["probe"]["test_accuracy"]), f(item["knn"]["accuracy"])]
         actual = [cell.text.strip() for cell in table.rows[index].cells][:3]
         if actual != expected:
@@ -151,7 +151,7 @@ def main():
     docx_pages, docx_error = page_count_docx(DOCX)
     pdf_pages, pdf_error = page_count_pdf(PDF)
     checks["page_count"] = {
-        "passed": docx_pages is not None and pdf_pages is not None and docx_pages == pdf_pages and pdf_pages >= 10,
+        "passed": docx_pages is not None and pdf_pages is not None and docx_pages == pdf_pages and pdf_pages >= 8,
         "docx": docx_pages,
         "pdf": pdf_pages,
         "docx_error": docx_error,

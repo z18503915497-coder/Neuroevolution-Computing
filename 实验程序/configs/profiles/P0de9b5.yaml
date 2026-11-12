@@ -25,3 +25,10 @@ profile:
   lab3_task: needle
   lab3_train_max: 256
   lab3_depth: 4
+  lab4_tau: 0.5
+  lab4_third_aug: blur
+  lab4_label_fractions:
+  - 0.01
+  - 0.05
+  - 0.25
+  - 1.0

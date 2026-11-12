@@ -1,0 +1,456 @@
+{
+  "stage": "Lab 4 E3 label efficiency",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "fractions": [
+    0.01,
+    0.05,
+    0.25,
+    1.0
+  ],
+  "r_min": 0.01,
+  "curve": {
+    "simclr": {
+      "1": {
+        "0.01": {
+          "test_accuracy": 0.3953,
+          "val_accuracy": 0.4188,
+          "weight_decay": 0.0001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 430
+        },
+        "0.05": {
+          "test_accuracy": 0.4111,
+          "val_accuracy": 0.418,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 2150
+        },
+        "0.25": {
+          "test_accuracy": 0.4604,
+          "val_accuracy": 0.4772,
+          "weight_decay": 0.0001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 10750
+        },
+        "1": {
+          "test_accuracy": 0.4572,
+          "val_accuracy": 0.4708,
+          "weight_decay": 0.0001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 43000
+        }
+      },
+      "2": {
+        "0.01": {
+          "test_accuracy": 0.3854,
+          "val_accuracy": 0.3924,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 430
+        },
+        "0.05": {
+          "test_accuracy": 0.4264,
+          "val_accuracy": 0.4316,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 2150
+        },
+        "0.25": {
+          "test_accuracy": 0.4391,
+          "val_accuracy": 0.459,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 10750
+        },
+        "1": {
+          "test_accuracy": 0.4594,
+          "val_accuracy": 0.467,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 43000
+        }
+      },
+      "3": {
+        "0.01": {
+          "test_accuracy": 0.3921,
+          "val_accuracy": 0.3968,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 430
+        },
+        "0.05": {
+          "test_accuracy": 0.4421,
+          "val_accuracy": 0.4498,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 2150
+        },
+        "0.25": {
+          "test_accuracy": 0.4533,
+          "val_accuracy": 0.464,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 10750
+        },
+        "1": {
+          "test_accuracy": 0.4682,
+          "val_accuracy": 0.4788,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 43000
+        }
+      }
+    },
+    "b0": {
+      "1": {
+        "0.01": {
+          "test_accuracy": 0.2359,
+          "val_accuracy": 0.2316,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 430
+        },
+        "0.05": {
+          "test_accuracy": 0.1993,
+          "val_accuracy": 0.2008,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 2150
+        },
+        "0.25": {
+          "test_accuracy": 0.3074,
+          "val_accuracy": 0.3222,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 10750
+        },
+        "1": {
+          "test_accuracy": 0.3357,
+          "val_accuracy": 0.335,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 43000
+        }
+      },
+      "2": {
+        "0.01": {
+          "test_accuracy": 0.2136,
+          "val_accuracy": 0.2164,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 430
+        },
+        "0.05": {
+          "test_accuracy": 0.2163,
+          "val_accuracy": 0.219,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 2150
+        },
+        "0.25": {
+          "test_accuracy": 0.2898,
+          "val_accuracy": 0.2836,
+          "weight_decay": 0.0001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 10750
+        },
+        "1": {
+          "test_accuracy": 0.3029,
+          "val_accuracy": 0.309,
+          "weight_decay": 0.0001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 43000
+        }
+      },
+      "3": {
+        "0.01": {
+          "test_accuracy": 0.2519,
+          "val_accuracy": 0.2472,
+          "weight_decay": 0.0001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 430
+        },
+        "0.05": {
+          "test_accuracy": 0.2727,
+          "val_accuracy": 0.2736,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 2150
+        },
+        "0.25": {
+          "test_accuracy": 0.3199,
+          "val_accuracy": 0.3302,
+          "weight_decay": 0.0001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 10750
+        },
+        "1": {
+          "test_accuracy": 0.337,
+          "val_accuracy": 0.3348,
+          "weight_decay": 0.0001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 43000
+        }
+      }
+    },
+    "b1": {
+      "1": {
+        "0.01": {
+          "test_accuracy": 0.6298,
+          "val_accuracy": 0.6304,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 430
+        },
+        "0.05": {
+          "test_accuracy": 0.6519,
+          "val_accuracy": 0.6546,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 2150
+        },
+        "0.25": {
+          "test_accuracy": 0.6855,
+          "val_accuracy": 0.6854,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 10750
+        },
+        "1": {
+          "test_accuracy": 0.6911,
+          "val_accuracy": 0.6896,
+          "weight_decay": 0.0001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 43000
+        }
+      },
+      "2": {
+        "0.01": {
+          "test_accuracy": 0.6426,
+          "val_accuracy": 0.645,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 430
+        },
+        "0.05": {
+          "test_accuracy": 0.6623,
+          "val_accuracy": 0.657,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 2150
+        },
+        "0.25": {
+          "test_accuracy": 0.6802,
+          "val_accuracy": 0.6754,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 10750
+        },
+        "1": {
+          "test_accuracy": 0.7023,
+          "val_accuracy": 0.7042,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 43000
+        }
+      },
+      "3": {
+        "0.01": {
+          "test_accuracy": 0.6282,
+          "val_accuracy": 0.6318,
+          "weight_decay": 0.0001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 430
+        },
+        "0.05": {
+          "test_accuracy": 0.65,
+          "val_accuracy": 0.6578,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 2150
+        },
+        "0.25": {
+          "test_accuracy": 0.6781,
+          "val_accuracy": 0.6794,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 10750
+        },
+        "1": {
+          "test_accuracy": 0.7013,
+          "val_accuracy": 0.6962,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256,
+          "subset_size": 43000
+        }
+      }
+    }
+  },
+  "deltas_rmin": [
+    0.1594,
+    0.1718,
+    0.1402
+  ],
+  "mean": 0.15713333333333332,
+  "sample_std": 0.015921473968616522,
+  "two_std": 0.031842947937233045,
+  "same_sign": true,
+  "established": true,
+  "conclusion": "SimCLR лучше B0 при r_min",
+  "deltas_r1": [
+    0.1215,
+    0.15649999999999997,
+    0.13119999999999998
+  ],
+  "preregistration_commit": "22b6d2e4e86c2b8de2fcdb0001e49395b9f90b0c",
+  "preregistration_commit_time": "2026-11-12T00:14:15+07:00",
+  "preregistration_before_runs": true
+}

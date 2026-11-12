@@ -1,0 +1,9 @@
+{
+  "stage": "Lab 4 Q1 batch-size comparison",
+  "run_dir": "实验结果\\实验4\\7219092aff4e2c9326922f167a4c8f0aab3656acdc0df0d6c5b12f10b38a9368_20261112T013820Z_109ad725",
+  "batch_size": 64,
+  "first_loss": 4.065568923950195,
+  "last_loss": 4.034475326538086,
+  "ln_2n_minus_1": 4.844187086458591,
+  "epochs": 1
+}

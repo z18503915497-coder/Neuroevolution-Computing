@@ -1,0 +1,58 @@
+{
+  "stage": "Lab 4 report verification",
+  "generated_at": "2026-11-12T03:18:33+00:00",
+  "docx": "实验报告\\实验4\\实验4_正式报告.docx",
+  "pdf": "实验报告\\实验4\\实验4_正式报告.pdf",
+  "page_count_docx": 10,
+  "page_count_pdf": 10,
+  "checks": {
+    "e1_table": {
+      "passed": true,
+      "issues": []
+    },
+    "e2_table": {
+      "passed": true,
+      "issues": []
+    },
+    "e3_table": {
+      "passed": true,
+      "issues": []
+    },
+    "text": {
+      "passed": true,
+      "issues": []
+    },
+    "table_width": {
+      "passed": true,
+      "tables": [
+        {
+          "table": 0,
+          "twips": 9185,
+          "cm": 16.2
+        },
+        {
+          "table": 1,
+          "twips": 8731,
+          "cm": 15.4
+        },
+        {
+          "table": 2,
+          "twips": 9185,
+          "cm": 16.2
+        },
+        {
+          "table": 3,
+          "twips": 3969,
+          "cm": 7.0
+        }
+      ]
+    },
+    "page_count": {
+      "passed": true,
+      "docx": 10,
+      "pdf": 10,
+      "docx_error": null,
+      "pdf_error": null
+    }
+  }
+}

@@ -17,6 +17,7 @@ from .analysis.label_efficiency import assert_nested, build_label_subsets
 from .engine.progress import build_plan, mark_completed
 from .evaluation.linear_probe import train_linear_probe
 from .lab4_data import load_lab4_datasets
+from .train_lab4 import load_lab4_config
 from .utils import load_json, load_yaml, resolve_project_path, save_json
 
 PROGRAM_ROOT = Path(__file__).resolve().parents[1]
@@ -29,6 +30,18 @@ B1_EPOCHS = 5
 E2_EPOCHS = 5
 Q1_EPOCHS = 1
 Q5_EPOCHS = 50
+STEPS_PER_EPOCH = 43000 // 256
+
+PLAN_RUNS = [
+    {"name": "b0", "steps": 1, "weight": 1},
+    {"name": "b1", "steps": B1_EPOCHS * STEPS_PER_EPOCH, "weight": B1_EPOCHS * 43000},
+    {"name": "simclr", "steps": E1_EPOCHS * STEPS_PER_EPOCH, "weight": E1_EPOCHS * 43000 * 2},
+    {"name": "e2_T", "steps": E2_EPOCHS * STEPS_PER_EPOCH, "weight": E2_EPOCHS * 43000 * 2},
+    {"name": "e2_no_crop", "steps": E2_EPOCHS * STEPS_PER_EPOCH, "weight": E2_EPOCHS * 43000 * 2},
+    {"name": "e2_no_color", "steps": E2_EPOCHS * STEPS_PER_EPOCH, "weight": E2_EPOCHS * 43000 * 2},
+    {"name": "q1_n64", "steps": 43000 // 64, "weight": 43000},
+    {"name": "q5_b1_rmin", "steps": Q5_EPOCHS, "weight": 430 * Q5_EPOCHS},
+]
 
 
 def _run(command: list[str], log_path: Path) -> None:
@@ -90,18 +103,16 @@ def _evaluate(tag: str, run_dir: Path) -> dict:
     return json.loads((run_dir / "evaluation.json").read_text(encoding="utf-8"))
 
 
-def _plan(runs: list[dict]) -> str:
-    info = build_plan("Lab 4", OUTPUT_ROOT, runs)
+def _ensure_plan() -> str:
+    path = OUTPUT_ROOT / "进度计划.json"
+    if path.is_file():
+        return str(path)
+    info = build_plan("Lab 4", OUTPUT_ROOT, PLAN_RUNS)
     return info["path"]
 
 
 def phase_e1() -> dict:
-    runs = [
-        {"name": "b0", "steps": 1, "weight": 1},
-        {"name": "b1", "steps": B1_EPOCHS * (43000 // 256), "weight": B1_EPOCHS * 43000},
-        {"name": "simclr", "steps": E1_EPOCHS * (43000 // 256), "weight": E1_EPOCHS * 43000 * 2},
-    ]
-    plan = _plan(runs)
+    plan = _ensure_plan()
     b1_dir = _train("b1", config="configs/lab4_e1.yaml", mode="supervised", epochs=B1_EPOCHS, plan=plan)
     mark_completed(plan, "b1")
     b0_dir = _train("b0", config="configs/lab4_e1.yaml", mode="simclr", epochs=0, plan=plan)
@@ -122,12 +133,7 @@ def phase_e1() -> dict:
 
 def phase_e2() -> dict:
     e1 = load_json(ANALYSIS / "E1_index.json")
-    runs = [
-        {"name": "e2_T", "steps": E2_EPOCHS * (43000 // 256), "weight": E2_EPOCHS * 43000 * 2},
-        {"name": "e2_no_crop", "steps": E2_EPOCHS * (43000 // 256), "weight": E2_EPOCHS * 43000 * 2},
-        {"name": "e2_no_color", "steps": E2_EPOCHS * (43000 // 256), "weight": E2_EPOCHS * 43000 * 2},
-    ]
-    plan = _plan(runs)
+    plan = _ensure_plan()
     variants = {
         "T": [],
         "no_crop": ["random_resized_crop"],
@@ -194,7 +200,7 @@ def _git(*args: str) -> str:
 
 
 def phase_e3() -> dict:
-    config = load_yaml(PROGRAM_ROOT / "configs/lab4_e3.yaml")
+    config = load_lab4_config("configs/lab4_e3.yaml")
     e1 = load_json(ANALYSIS / "E1_index.json")
     datasets = load_lab4_datasets(config)
     labels = datasets["train_full"].targets
@@ -281,12 +287,15 @@ def phase_e3() -> dict:
 
 
 def phase_q1() -> dict:
+    plan = _ensure_plan()
     run_dir = _train(
         "q1_n64",
         config="configs/lab4_e1.yaml",
         epochs=Q1_EPOCHS,
         overrides=["train.batch_size=64"],
+        plan=plan,
     )
+    mark_completed(plan, "q1_n64")
     metrics = [json.loads(line) for line in (run_dir / "metrics.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     losses = [row["loss"] for row in metrics if "loss" in row]
     record = {
@@ -304,7 +313,7 @@ def phase_q1() -> dict:
 
 def phase_q5() -> dict:
     e1 = load_json(ANALYSIS / "E1_index.json")
-    config = load_yaml(PROGRAM_ROOT / "configs/lab4_e3.yaml")
+    config = load_lab4_config("configs/lab4_e3.yaml")
     fractions = [float(x) for x in config["profile"]["lab4_label_fractions"]]
     datasets = load_lab4_datasets(config)
     subsets = build_label_subsets(
@@ -317,13 +326,16 @@ def phase_q5() -> dict:
     subset = subsets["subsets"][1][r_min]
     subset_path = ANALYSIS / "Q5_b1_rmin_indices.json"
     save_json(subset_path, {"indices": subset, "fraction": float(min(fractions)), "seed": 1})
+    plan = _ensure_plan()
     run_dir = _train(
         "q5_b1_rmin",
         config="configs/lab4_e1.yaml",
         mode="supervised",
         epochs=Q5_EPOCHS,
         subset=str(subset_path),
+        plan=plan,
     )
+    mark_completed(plan, "q5_b1_rmin")
     evaluation = _evaluate("q5_b1_rmin", run_dir)
     record = {
         "stage": "Lab 4 Q5 fair B1 on r_min",

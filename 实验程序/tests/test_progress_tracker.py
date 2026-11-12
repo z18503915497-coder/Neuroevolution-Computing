@@ -36,7 +36,7 @@ def test_progress_plan_priority_and_resume(tmp_path):
 
     tracker.finish()
     snapshot = json.loads((output_root / "训练进度.json").read_text(encoding="utf-8"))
-    assert snapshot["status"] == "completed"
+    assert snapshot["status"] == "running"  # the whole plan is not finished yet
     assert snapshot["runs_completed"] == 1
     assert snapshot["overall_percent"] == 25.0
     assert "训练进度" in (output_root / "训练进度.txt").read_text(encoding="utf-8")
@@ -57,6 +57,11 @@ def test_progress_plan_priority_and_resume(tmp_path):
     assert snapshot["overall_percent"] == 62.5  # 0.25 + 0.75 * 0.5
     assert snapshot["started_at"] == first_started_at
     assert snapshot["elapsed_sec"] >= 0
+    resumed.finish()
+    snapshot = json.loads((output_root / "训练进度.json").read_text(encoding="utf-8"))
+    assert snapshot["status"] == "completed"
+    assert snapshot["runs_completed"] == 2
+    assert snapshot["overall_percent"] == 100.0
 
 
 def test_progress_failure_state(tmp_path):

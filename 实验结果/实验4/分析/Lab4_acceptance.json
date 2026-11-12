@@ -1,0 +1,75 @@
+{
+  "stage": "Lab 4 acceptance matrix",
+  "generated_at": "2026-11-12T03:14:26+00:00",
+  "items": [
+    {
+      "id": "views",
+      "requirement": "two-view dataset and configurable augmentations",
+      "status": "pass",
+      "evidence": "tests/test_lab4_core.py"
+    },
+    {
+      "id": "ntxent",
+      "requirement": "NT-Xent known values and gradient",
+      "status": "pass",
+      "evidence": "tests/test_lab4_core.py"
+    },
+    {
+      "id": "probe",
+      "requirement": "linear probe and kNN without changing encoder",
+      "status": "pass",
+      "evidence": "tests/test_lab4_core.py"
+    },
+    {
+      "id": "rank",
+      "requirement": "effective rank and collapse convention",
+      "status": "pass",
+      "evidence": "tests/test_lab4_core.py"
+    },
+    {
+      "id": "subsets",
+      "requirement": "stratified nested label subsets; cal blocked",
+      "status": "pass",
+      "evidence": "tests/test_lab4_core.py"
+    },
+    {
+      "id": "e1",
+      "requirement": "B0/B1/SimCLR probe and kNN; >=5 probe points; final loss <= ln(2N-1)",
+      "status": "pass",
+      "evidence": "E1_index.json"
+    },
+    {
+      "id": "e2",
+      "requirement": "augmentation variants, deltas and collapse diagnostics",
+      "status": "pass",
+      "evidence": "E2_augmentation.json"
+    },
+    {
+      "id": "e3",
+      "requirement": "three-seed label-efficiency comparison with PDF criterion",
+      "status": "pass",
+      "evidence": "E3_label_efficiency.json"
+    },
+    {
+      "id": "qa",
+      "requirement": "Q1-Q5 answered with own numbers",
+      "status": "pass",
+      "evidence": "Q1-Q5 JSON files"
+    },
+    {
+      "id": "tests",
+      "requirement": "all mandatory tests and regression",
+      "status": "pass",
+      "evidence": "105 passed in 58.92s"
+    }
+  ],
+  "limitations": [
+    "CIFAR-10 only; CPU compact protocol",
+    "val/test never used in pretraining; cal not read",
+    "E1/E2 single seed; E3 three label subsets, one SimCLR encoder",
+    "course data protocol is absent; Q2 uses a self-built hue control set",
+    "CPU memory is reported as measured tensors, not GPU peak"
+  ],
+  "review_status": "pending_chatgpt_final_review",
+  "passed": true
+}

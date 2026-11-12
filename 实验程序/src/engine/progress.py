@@ -183,10 +183,11 @@ class ProgressTracker:
 
     def finish(self) -> None:
         self.current_step = self.current_steps
-        self.status = "completed"
         if self.run_name not in self.completed_names:
             self.completed_names.add(self.run_name)
             self.completed_weight += self.weights[self.current_index]
+        all_done = all(str(run["name"]) in self.completed_names for run in self.runs)
+        self.status = "completed" if all_done else "running"
         self.write(force=True)
 
     def fail(self, error: str) -> None:

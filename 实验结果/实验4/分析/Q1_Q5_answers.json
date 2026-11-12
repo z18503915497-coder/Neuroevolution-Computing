@@ -1,0 +1,136 @@
+{
+  "stage": "Lab 4 counterfactual questions Q1-Q5",
+  "Q1": {
+    "stage": "Lab 4 Q1 batch-size comparison",
+    "run_dir": "实验结果\\实验4\\7219092aff4e2c9326922f167a4c8f0aab3656acdc0df0d6c5b12f10b38a9368_20261112T013820Z_109ad725",
+    "batch_size": 64,
+    "first_loss": 4.065568923950195,
+    "last_loss": 4.034475326538086,
+    "ln_2n_minus_1": 4.844187086458591,
+    "epochs": 1
+  },
+  "Q2": {
+    "stage": "Lab 4 Q2 hue control set",
+    "note": "course data protocol is absent; the control set is built by mapping CIFAR-10 test images to 10 hue bins",
+    "count": 10000,
+    "t_accuracy": 0.4428927680798005,
+    "no_color_accuracy": 0.7556109725685786,
+    "results": {
+      "T": {
+        "run_dir": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T214051Z_9ca394a0",
+        "probe": {
+          "test_accuracy": 0.4428927680798005,
+          "val_accuracy": 0.428,
+          "weight_decay": 0.01,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256
+        }
+      },
+      "no_color": {
+        "run_dir": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T233801Z_ea023130",
+        "probe": {
+          "test_accuracy": 0.7556109725685786,
+          "val_accuracy": 0.7485,
+          "weight_decay": 0.001,
+          "epochs": 100,
+          "lr": 0.1,
+          "batch_size": 512,
+          "num_classes": 10,
+          "feature_dim": 256
+        }
+      }
+    }
+  },
+  "Q3": {
+    "points": [
+      {
+        "run": "E1-b0",
+        "effective_rank": 1.6973141431808472,
+        "trace_cov": 86.71197509765625,
+        "probe": 0.2936
+      },
+      {
+        "run": "E1-b1",
+        "effective_rank": 15.744260787963867,
+        "trace_cov": 11.361644744873047,
+        "probe": 0.6912
+      },
+      {
+        "run": "E1-simclr",
+        "effective_rank": 15.58580493927002,
+        "trace_cov": 370.11846923828125,
+        "probe": 0.4503
+      },
+      {
+        "run": "E2-T",
+        "effective_rank": 5.325904846191406,
+        "trace_cov": 247.65447998046875,
+        "probe": 0.3896
+      },
+      {
+        "run": "E2-no_crop",
+        "effective_rank": 7.732683181762695,
+        "trace_cov": 122.28201293945312,
+        "probe": 0.3241
+      },
+      {
+        "run": "E2-no_color",
+        "effective_rank": 11.473586082458496,
+        "trace_cov": 245.95941162109375,
+        "probe": 0.3601
+      }
+    ],
+    "conclusion": "Сравнение reff и probe по сохранённым запускам: одинаковый reff не гарантирует одинаковую полезность представления; при trC = 0 эффективный ранг не определён."
+  },
+  "Q4": {
+    "stage": "Lab 4 Q4 probe on h vs z_hat",
+    "h_accuracy": 0.4557,
+    "z_accuracy": 0.3047,
+    "results": {
+      "h": {
+        "test_accuracy": 0.4557,
+        "val_accuracy": 0.4646,
+        "weight_decay": 0.01,
+        "epochs": 100,
+        "lr": 0.1,
+        "batch_size": 512,
+        "num_classes": 10,
+        "feature_dim": 256
+      },
+      "z": {
+        "test_accuracy": 0.3047,
+        "val_accuracy": 0.3182,
+        "weight_decay": 0.0001,
+        "epochs": 100,
+        "lr": 0.1,
+        "batch_size": 512,
+        "num_classes": 10,
+        "feature_dim": 128
+      }
+    }
+  },
+  "Q5": {
+    "stage": "Lab 4 Q5 fair B1 on r_min",
+    "run_dir": "实验结果\\实验4\\23476df2bd43347b204aa87a1a6a5d364278ee0be7aae273a83d1fe1b412a160_20261112T015256Z_7eaba7c9",
+    "subset_size": 430,
+    "probe": {
+      "test_accuracy": 0.2288,
+      "val_accuracy": 0.2226,
+      "weight_decay": 0.001,
+      "epochs": 100,
+      "lr": 0.1,
+      "batch_size": 512,
+      "num_classes": 10,
+      "feature_dim": 256
+    },
+    "knn": {
+      "accuracy": 0.2038,
+      "k": 20,
+      "tau": 0.07,
+      "count": 10000
+    }
+  }
+}
