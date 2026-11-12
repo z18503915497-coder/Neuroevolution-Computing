@@ -1,0 +1,78 @@
+{
+  "lab": "Lab 7",
+  "output_root": "W:\\研二\\神经进化计算\\实验结果\\实验7",
+  "created_at": "2026-11-12 23:19:44",
+  "completed": [],
+  "runs": [
+    {
+      "name": "e1_linear",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e1_cosine",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e1_analysis",
+      "steps": 1,
+      "weight": 120.0
+    },
+    {
+      "name": "e2_analysis",
+      "steps": 1,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_cosine_s1",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_cosine_s2",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_cosine_s3",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_linear_s1",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_linear_s2",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_linear_s3",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_analysis",
+      "steps": 1,
+      "weight": 120.0
+    },
+    {
+      "name": "diagnostics",
+      "steps": 1,
+      "weight": 300.0
+    },
+    {
+      "name": "q1_T5000",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "q1_analysis",
+      "steps": 1,
+      "weight": 300.0
+    }
+  ]
+}

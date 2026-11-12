@@ -150,7 +150,8 @@ def load_or_create_datasets(target: GMM2DTarget, root) -> dict:
     import numpy as np
 
     datasets = make_datasets(target)
-    root = Path(root)
+    signature = f"M{target.num_modes}_rho{target.rho:g}_p{target.rare_weight:g}"
+    root = Path(root) / signature
     root.mkdir(parents=True, exist_ok=True)
     for role, values in datasets["splits"].items():
         path = root / f"gmm2d_{role}_seed{datasets['meta']['generator_seeds'][role]}.npz"
