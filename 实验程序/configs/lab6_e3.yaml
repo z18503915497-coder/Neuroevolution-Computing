@@ -15,7 +15,7 @@ data:
   split_seed: 1729
 model:
   name: ebm
-  width: 185
+  width: 130
   depth: 3
 optimizer:
   name: adam
@@ -33,9 +33,9 @@ lab6:
   target: null
   s: 3.0
   rmin: -1.0
-  energy_width: 185
+  energy_width: 130
   energy_hidden: 3
-  flow_kf: 8
+  flow_kf: 4
   flow_width: 64
   flow_hidden: 2
   scale_limit: null

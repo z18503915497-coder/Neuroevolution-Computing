@@ -1,0 +1,23 @@
+{
+  "selected_eta_from_E1": 0.02,
+  "e1_run_id": "5bb3d50f03b6ff3296b0a4605911a2a35a7284feb33b6ce4c74ffc40bcbfed51_20261112T144355Z_99f19ad9",
+  "selected_kf_from_E2": 4,
+  "e2_run_ids": [
+    "2aa97dc206a2aa5feb0a44469815cd87e96abefbadd76929eb9c911b4f6673b2_20261112T144932Z_4b678d75",
+    "ce16efde99093627296a81c56b75ffdec21b7c9bb256cd85d40d661df9c05432_20261112T144949Z_04e79bdd",
+    "0dfe1054cf67f1c1b2d7f20591c8e97950c0961b68c0eff46d89a49f7eb2e468_20261112T145016Z_742281e3",
+    "b3820c5f4739fa787fa9ac8bb4faf63ccc60d6914c7d95781d5e38e01d319502_20261112T145107Z_81a09967"
+  ],
+  "flow_parameters": 34824,
+  "energy_width": 130,
+  "energy_parameters": 34581,
+  "parameter_ratio": 0.9930220537560304,
+  "target": "four_corners",
+  "scale_limit": 4.0,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "frozen_config": "configs/lab6_e3.yaml"
+}
