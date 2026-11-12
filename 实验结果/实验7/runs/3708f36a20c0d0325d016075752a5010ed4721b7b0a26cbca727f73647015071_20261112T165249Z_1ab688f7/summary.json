@@ -1,0 +1,193 @@
+{
+  "stage": "Lab 7 training run",
+  "run_id": "3708f36a20c0d0325d016075752a5010ed4721b7b0a26cbca727f73647015071_20261112T165249Z_1ab688f7",
+  "exp_id": "3708f36a20c0d0325d016075752a5010ed4721b7b0a26cbca727f73647015071",
+  "condition_hash": "46862b6de4f8c34695b8ccb642db331d1b699567244689bad297f3b6f99023eb",
+  "config_hash": "896f2a7e5c989289b25ccb0105378dfea86ecebe0819b0b4ed3d2f70a41ca6ec",
+  "tag": "e1_cosine",
+  "seed": 1,
+  "schedule": {
+    "kind": "cosine",
+    "T": 500,
+    "beta_min": 0.0001,
+    "beta_max": 0.04,
+    "alpha_bar_T": 9.715044036169864e-09,
+    "alpha_bar_max": 0.001
+  },
+  "target": {
+    "M": 8,
+    "rho": 0.08,
+    "rare_weight": 0.02
+  },
+  "num_parameters": 888066,
+  "train_steps": 20000,
+  "resumed_from": null,
+  "training_sec": 349.95188450813293,
+  "final_train_loss": 0.3641224503517151,
+  "final_val_loss": 0.33793389797210693,
+  "sample_quality": {
+    "cov": 1.0,
+    "covered_modes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "dmode": 0.03799999999999999,
+    "mmd2": 0.00023738543104734333,
+    "p_model": [
+      0.018,
+      0.13,
+      0.1312,
+      0.1366,
+      0.1378,
+      0.136,
+      0.15,
+      0.1346,
+      0.0258
+    ],
+    "p_true": [
+      0.021,
+      0.1406,
+      0.1342,
+      0.1424,
+      0.1478,
+      0.1288,
+      0.1344,
+      0.1402,
+      0.0106
+    ],
+    "external_fraction": 0.0258,
+    "num_samples": 5000,
+    "bandwidth": 1.4142680903529476
+  },
+  "generation": {
+    "sampler": "DDPM",
+    "n_samples": 5000,
+    "NFE": 500,
+    "time_sec": 18.990784900001017
+  },
+  "data": {
+    "target": "gmm2d",
+    "num_modes": 8,
+    "rho": 0.08,
+    "rare_weight": 0.02,
+    "centers": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      [
+        6.123233995736766e-17,
+        1.0
+      ],
+      [
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      [
+        -0.7071067811865477,
+        -0.7071067811865475
+      ],
+      [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      [
+        0.7071067811865474,
+        -0.7071067811865477
+      ]
+    ],
+    "weights": [
+      0.02,
+      0.13999999999999999,
+      0.13999999999999999,
+      0.13999999999999999,
+      0.13999999999999999,
+      0.13999999999999999,
+      0.13999999999999999,
+      0.13999999999999999
+    ],
+    "generator_seeds": {
+      "train": 701,
+      "val": 702,
+      "test": 703
+    },
+    "counts": {
+      "train": 20000,
+      "val": 5000,
+      "test": 5000
+    },
+    "standardizer": {
+      "mean": -0.06196591193544109,
+      "std": 0.7090625452073646
+    },
+    "sha256": {
+      "train": "dfc367826ad677ffd4e3a922cfb43c3e902ebc2e6988045252816dd360bb8b77",
+      "val": "a777ea1f9cd6d7e1678c0ce505720706da030330ce26b3ab3b8938b65fdadd35",
+      "test": "091f1f8e60f72393e3ed3c540ff11fd23e8ecb7982792949639ad96cad5be729"
+    },
+    "data_fingerprint": "091d176ca53516c2808134dbac41a2ccd3db53028f0cdd2ee3b887321a43c619",
+    "bandwidth": 1.4142680903529476,
+    "bandwidth_seed": 1729
+  },
+  "hyperparameters": {
+    "lab": 7,
+    "schedule": {
+      "kind": "cosine",
+      "T": 500,
+      "beta_min": 0.0001,
+      "beta_max": 0.04,
+      "alpha_bar_T": 9.715044036169864e-09,
+      "alpha_bar_max": 0.001
+    },
+    "model": {
+      "name": "mlp_eps",
+      "width": 256,
+      "depth": 6,
+      "time_embed_dim": 128
+    },
+    "target": {
+      "M": 8,
+      "rho": 0.08,
+      "rare_weight": 0.02
+    },
+    "steps": 20000,
+    "batch_size": 512,
+    "lr": 0.001,
+    "optimizer": "adam",
+    "sigma_mode": "beta_tilde"
+  },
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "git": {
+    "commit": "9e9b0c7999db9fc6ba53c43c4e685f31e4563a88",
+    "dirty": false,
+    "code_fingerprint": "f9c42d64ca88a6f49cfe8a7104806895d3db7098d50da571f8aaecf8350088a2",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "run_dir": "实验结果/实验7/runs/3708f36a20c0d0325d016075752a5010ed4721b7b0a26cbca727f73647015071_20261112T165249Z_1ab688f7"
+}

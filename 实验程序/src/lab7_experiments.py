@@ -222,9 +222,28 @@ def phase_e3(plan: str | None = None) -> dict:
     return result
 
 
+def phase_replot() -> dict:
+    from .lab7_analysis import _plot_e1, _plot_e2, _plot_e3
+    from .lab7_diagnostics import _plot as plot_diagnostics
+    from .diffusion.schedules import make_schedule
+
+    e1 = load_json(ANALYSIS / "E1_summary.json")
+    schedules = {
+        row["schedule"]: make_schedule(
+            row["schedule"], row["T"], row["beta_min"], row["beta_max"]
+        )
+        for row in e1["rows"]
+    }
+    _plot_e1(e1, schedules, {}, ANALYSIS)
+    _plot_e2(load_json(ANALYSIS / "E2_summary.json"), ANALYSIS)
+    _plot_e3(load_json(ANALYSIS / "E3_comparison.json"), ANALYSIS)
+    plot_diagnostics(load_json(ANALYSIS / "Lab7_diagnostics.json")["results"], ANALYSIS)
+    return {"replot": ["E1", "E2", "E3", "diagnostics"]}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lab 7 experiment driver")
-    parser.add_argument("phase", choices=["prepare", "e1", "e2", "freeze-e3", "e3", "diagnostics", "counterfactuals", "plan-status"])
+    parser.add_argument("phase", choices=["prepare", "e1", "e2", "freeze-e3", "e3", "diagnostics", "counterfactuals", "replot", "plan-status"])
     args = parser.parse_args()
     if args.phase == "prepare":
         result = phase_prepare()
@@ -242,6 +261,8 @@ def main() -> None:
     elif args.phase == "counterfactuals":
         from .lab7_counterfactuals import phase_counterfactuals
         result = phase_counterfactuals()
+    elif args.phase == "replot":
+        result = phase_replot()
     else:
         result = load_json(ensure_plan())
     print(json.dumps(result, ensure_ascii=False, indent=2), flush=True)

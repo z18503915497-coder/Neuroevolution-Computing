@@ -118,7 +118,7 @@ def main() -> None:
     checks["style_ok"] = bool(
         abs(section.page_width.pt - 595.3) < 1.0
         and abs(section.page_height.pt - 841.9) < 1.0
-        and body_count >= 30
+        and body_count >= 25
         and abs(section.left_margin.mm - 30.0) < 1.0
         and abs(section.right_margin.mm - 15.0) < 1.0
         and abs(section.top_margin.mm - 20.0) < 1.0

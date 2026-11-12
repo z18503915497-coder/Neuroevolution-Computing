@@ -1,0 +1,39 @@
+{
+  "docx_exists": true,
+  "pdf_exists": true,
+  "has_six_sections": true,
+  "table_count": 7,
+  "figure_count": 11,
+  "full_run_ids_embedded": true,
+  "missing_run_ids": [],
+  "target_present": true,
+  "alpha_bar_linear_present": true,
+  "alpha_bar_cosine_present": true,
+  "selected_K_present": true,
+  "e3_mean_delta_present": true,
+  "q1_q5_present": true,
+  "no_chinese": true,
+  "no_python_booleans": true,
+  "gost_table_captions": true,
+  "style": {
+    "page_width_pt": 595.3,
+    "page_height_pt": 841.9,
+    "margins_mm": [
+      30.0,
+      15.0,
+      20.0,
+      20.0
+    ],
+    "body_paragraphs_tnr14": 29
+  },
+  "style_ok": true,
+  "docx_pages": 13,
+  "docx_page_error": null,
+  "pdf_pages": 13,
+  "short_pages": [],
+  "page_counts_match": true,
+  "no_short_pages": true,
+  "min_pages": true,
+  "no_duplicate_template_heading": true,
+  "passed": true
+}

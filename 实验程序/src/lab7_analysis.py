@@ -29,6 +29,7 @@ from .models.diffusion.mlp_eps import EpsilonMLP
 from .utils import load_json, load_yaml, resolve_project_path, save_json, sha256_json
 
 FIGURE_DIR = "figures"
+RU = {"linear": "линейное", "cosine": "косинусное"}
 ANALYSIS = resolve_project_path("实验结果/实验7/分析")
 
 
@@ -236,9 +237,9 @@ def _plot_e1(result: dict, schedules: dict, data_store: dict, out_dir: Path) -> 
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.2))
     for kind, schedule in schedules.items():
         t = np.arange(1, schedule.T + 1)
-        axes[0].plot(t, schedule.beta[1:].numpy(), label=kind)
-        axes[1].plot(t, schedule.alpha_bar[1:].numpy(), label=kind)
-        axes[2].plot(t, schedule.log_snr[1:].numpy(), label=kind)
+        axes[0].plot(t, schedule.beta[1:].numpy(), label=RU[kind])
+        axes[1].plot(t, schedule.alpha_bar[1:].numpy(), label=RU[kind])
+        axes[2].plot(t, schedule.log_snr[1:].numpy(), label=RU[kind])
     axes[0].set_ylabel("β_t")
     axes[1].set_ylabel("ᾱ_t")
     axes[2].set_ylabel("log SNR")
@@ -252,10 +253,10 @@ def _plot_e1(result: dict, schedules: dict, data_store: dict, out_dir: Path) -> 
     for kind, row in zip([item["schedule"] for item in result["rows"]], result["rows"]):
         metrics = row["metrics"]
         steps = [item["step"] for item in metrics]
-        axes[0].plot(steps, [item["train_loss"] for item in metrics], label=f"{kind} train")
-        axes[0].plot(steps, [item["val_loss"] for item in metrics], "--", label=f"{kind} val")
+        axes[0].plot(steps, [item["train_loss"] for item in metrics], label=f"{RU[kind]} обучение")
+        axes[0].plot(steps, [item["val_loss"] for item in metrics], "--", label=f"{RU[kind]} валидация")
         errors = row["timestep_errors"]
-        axes[1].plot([item["t"] for item in errors], [item["E_eps"] for item in errors], label=kind)
+        axes[1].plot([item["t"] for item in errors], [item["E_eps"] for item in errors], label=RU[kind])
     axes[0].set_xlabel("step")
     axes[0].set_ylabel("L_simple")
     axes[1].set_xlabel("t")
@@ -270,10 +271,10 @@ def _plot_e1(result: dict, schedules: dict, data_store: dict, out_dir: Path) -> 
     for kind, row in zip([item["schedule"] for item in result["rows"]], result["rows"]):
         quality = row["sample_quality"]
         axes[0].plot(range(len(quality["p_true"])), quality["p_true"], "o--", label="p true")
-        axes[0].plot(range(len(quality["p_model"])), quality["p_model"], "s-", label=f"{kind} p̂")
+        axes[0].plot(range(len(quality["p_model"])), quality["p_model"], "s-", label=f"{RU[kind]} p̂")
         errors = row["timestep_errors"]
-        axes[1].plot([item["t"] for item in errors], [item["E_eps_star"] for item in errors], label=f"{kind} E*")
-        axes[1].plot([item["t"] for item in errors], [item["E_net"] for item in errors], "--", label=f"{kind} E_net")
+        axes[1].plot([item["t"] for item in errors], [item["E_eps_star"] for item in errors], label=f"{RU[kind]} E*")
+        axes[1].plot([item["t"] for item in errors], [item["E_net"] for item in errors], "--", label=f"{RU[kind]} E_net")
     axes[0].set_xlabel("mode")
     axes[0].set_ylabel("frequency")
     axes[1].set_xlabel("t")
@@ -292,7 +293,7 @@ def _plot_e1(result: dict, schedules: dict, data_store: dict, out_dir: Path) -> 
         for fraction, points in clouds.items():
             points = np.asarray(points)
             ax.scatter(points[:, 0], points[:, 1], s=2, alpha=0.35, label=f"t/T={fraction}")
-        ax.set_title(f"{kind}: q(x_t | x_0)")
+        ax.set_title(f"{RU[kind]}: q(x_t | x_0)")
         ax.set_xlabel("x")
         ax.set_ylabel("y")
         ax.legend(fontsize=7, markerscale=4)
@@ -485,9 +486,9 @@ def _plot_e2(result: dict, out_dir: Path) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
     for variant in ("network", "exact"):
         subset = [row for row in result["rows"] if row["variant"] == variant]
-        axes[0].plot([row["NFE"] for row in subset], [row["mmd2"] for row in subset], "o-", label=variant)
-        axes[1].plot([row["NFE"] for row in subset], [row["dmode"] for row in subset], "o-", label=variant)
-    axes[0].axhline(result["noise"]["mmd2_abs_mean"], color="gray", linestyle=":", label="noise")
+        axes[0].plot([row["NFE"] for row in subset], [row["mmd2"] for row in subset], "o-", label="сеть" if variant == "network" else "ϵ*")
+        axes[1].plot([row["NFE"] for row in subset], [row["dmode"] for row in subset], "o-", label="сеть" if variant == "network" else "ϵ*")
+    axes[0].axhline(result["noise"]["mmd2_abs_mean"], color="gray", linestyle=":", label="шум")
     axes[0].set_ylabel("MMD²")
     axes[1].set_ylabel("Dmode")
     for axis in axes:
@@ -564,14 +565,14 @@ def _plot_e3(result: dict, out_dir: Path) -> None:
     for index, schedule in enumerate(("cosine", "linear")):
         subset = sorted([row for row in rows if row["schedule"] == schedule], key=lambda row: row["seed"])
         positions = np.arange(len(seeds)) + (index - 0.5) * width
-        axes[0].bar(positions, [row["rare_model"] for row in subset], width, label=f"{schedule} p̂0")
-        axes[1].bar(positions, [row["dmode"] for row in subset], width, label=schedule)
+        axes[0].bar(positions, [row["rare_model"] for row in subset], width, label=f"{RU[schedule]} p̂0")
+        axes[1].bar(positions, [row["dmode"] for row in subset], width, label=RU[schedule])
     axes[0].axhline(rows[0]["rare_true"], color="black", linestyle="--", label="p0 true")
-    axes[0].set_ylabel("rare-mode frequency")
+    axes[0].set_ylabel("частота редкой моды")
     axes[1].set_ylabel("Dmode")
     for axis in axes:
         axis.set_xticks(range(len(seeds)))
-        axis.set_xticklabels([f"seed {seed}" for seed in seeds])
+        axis.set_xticklabels([f"семя {seed}" for seed in seeds])
         axis.grid(axis="y", alpha=0.3)
         axis.legend(fontsize=8)
     _save(fig, figures / "E3_rare_mode_and_dmode.png")
@@ -579,9 +580,9 @@ def _plot_e3(result: dict, out_dir: Path) -> None:
     deltas = result["difference"]["deltas"]
     fig, axis = plt.subplots(figsize=(6.2, 4.2))
     axis.plot(range(1, len(deltas) + 1), deltas, "o-", label="Δ_s")
-    axis.axhline(result["difference"]["mean"], color="tab:red", linestyle="--", label="mean")
-    axis.set_xlabel("seed")
-    axis.set_ylabel("Dmode(cosine) − Dmode(linear)")
+    axis.axhline(result["difference"]["mean"], color="tab:red", linestyle="--", label="среднее")
+    axis.set_xlabel("семя")
+    axis.set_ylabel("Dmode(косинусное) − Dmode(линейное)")
     axis.set_xticks(range(1, len(deltas) + 1))
     axis.grid(alpha=0.3)
     axis.legend()

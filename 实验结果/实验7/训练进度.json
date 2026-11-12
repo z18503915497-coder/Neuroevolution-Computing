@@ -1,0 +1,91 @@
+{
+  "lab": "Lab 7",
+  "status": "completed",
+  "error": null,
+  "started_at": "2026-11-12 23:46:53",
+  "updated_at": "2026-11-13 01:28:46",
+  "current_run": {
+    "name": "diagnostics",
+    "step": 1,
+    "total_steps": 1,
+    "percent": 100.0
+  },
+  "runs_completed": 14,
+  "runs_total": 14,
+  "overall_percent": 100.0,
+  "elapsed_sec": 6113.5,
+  "eta_sec": null,
+  "eta_note": "估计，按当前实测速度动态更新",
+  "plan": [
+    {
+      "name": "e1_linear",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e1_cosine",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e1_analysis",
+      "steps": 1,
+      "weight": 120.0
+    },
+    {
+      "name": "e2_analysis",
+      "steps": 1,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_cosine_s1",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_cosine_s2",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_cosine_s3",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_linear_s1",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_linear_s2",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_linear_s3",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "e3_analysis",
+      "steps": 1,
+      "weight": 120.0
+    },
+    {
+      "name": "diagnostics",
+      "steps": 1,
+      "weight": 300.0
+    },
+    {
+      "name": "q1_T5000",
+      "steps": 20000,
+      "weight": 600.0
+    },
+    {
+      "name": "q1_analysis",
+      "steps": 1,
+      "weight": 300.0
+    }
+  ]
+}

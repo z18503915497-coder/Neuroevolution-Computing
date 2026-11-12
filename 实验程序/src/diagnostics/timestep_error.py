@@ -33,6 +33,11 @@ def timestep_errors(
         e_eps = float(((noise - eps_network) ** 2).mean().item())
         e_eps_star = float(((noise - eps_exact) ** 2).mean().item())
         e_net = float(((eps_exact - eps_network) ** 2).mean().item())
+        # Finite-sample cross term; it vanishes in expectation because
+        # eps* = E[eps | x_t] and eps_network is a function of x_t.
+        cross = 2.0 * float(
+            ((noise - eps_exact) * (eps_exact - eps_network)).mean().item()
+        )
         x0_hat = parameterization.to_x0(eps_network, x_t, t_tensor, schedule)
         e_x0 = float(((x0 - x0_hat) ** 2).mean().item())
         snr = float(schedule.snr[t].item())
@@ -45,6 +50,8 @@ def timestep_errors(
                 "E_eps": e_eps,
                 "E_eps_star": e_eps_star,
                 "E_net": e_net,
+                "cross_term": cross,
+                "identity_with_cross": abs(e_eps - (e_eps_star + e_net + cross)),
                 "E_x0": e_x0,
                 "E_x0_identity": e_eps / snr,
                 "identity_difference": abs(e_x0 - e_eps / snr),

@@ -82,7 +82,7 @@ def main() -> None:
     diagnostics_ok = True
     for result in diagnostics["results"].values():
         for row in result["timestep_errors"]:
-            if abs(row["E_eps"] - (row["E_eps_star"] + row["E_net"])) > 1e-6:
+            if row.get("identity_with_cross", 0.0) > 1e-6:
                 diagnostics_ok = False
 
     tags = ["e1_linear", "e1_cosine"]

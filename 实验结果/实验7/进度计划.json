@@ -1,8 +1,23 @@
 {
   "lab": "Lab 7",
   "output_root": "W:\\研二\\神经进化计算\\实验结果\\实验7",
-  "created_at": "2026-11-12 23:19:44",
-  "completed": [],
+  "created_at": "2026-11-12 23:46:45",
+  "completed": [
+    "e1_linear",
+    "e1_cosine",
+    "e1_analysis",
+    "e2_analysis",
+    "e3_cosine_s1",
+    "e3_cosine_s2",
+    "e3_cosine_s3",
+    "e3_linear_s1",
+    "e3_linear_s2",
+    "e3_linear_s3",
+    "e3_analysis",
+    "diagnostics",
+    "q1_T5000",
+    "q1_analysis"
+  ],
   "runs": [
     {
       "name": "e1_linear",

@@ -1,0 +1,119 @@
+{
+  "run_id": "fd07b983e8ac6a40949f73adc6d959a5b04523e0e3cff9b654f4703a08575e3e_20261112T180605Z_9dd97796",
+  "exp_id": "fd07b983e8ac6a40949f73adc6d959a5b04523e0e3cff9b654f4703a08575e3e",
+  "created_at": "2026-11-12T18:06:05+00:00",
+  "profile": {
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "path": "configs/profiles/P0de9b5.yaml"
+  },
+  "git": {
+    "commit": "5cbf004d15c68500fe5a12c2ea26711c29fa9f4d",
+    "dirty": false,
+    "code_fingerprint": "26f4231db6c74690371fba111af8142eadb0638bc28d6744e375baccf0094ec9",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "config_hash": "5ba21138901fb3a0b9082d853b563d07ed6048228c95feb18c50bc0390914f5c",
+  "condition_hash": "655e1339dfc78fa904b36831c13fc79dd631eba862090b0b0922e195a22082de",
+  "data": {
+    "target": "gmm2d",
+    "num_modes": 8,
+    "rho": 0.08,
+    "rare_weight": 0.02,
+    "centers": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.7071067811865476,
+        0.7071067811865475
+      ],
+      [
+        6.123233995736766e-17,
+        1.0
+      ],
+      [
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      [
+        -1.0,
+        1.2246467991473532e-16
+      ],
+      [
+        -0.7071067811865477,
+        -0.7071067811865475
+      ],
+      [
+        -1.8369701987210297e-16,
+        -1.0
+      ],
+      [
+        0.7071067811865474,
+        -0.7071067811865477
+      ]
+    ],
+    "weights": [
+      0.02,
+      0.13999999999999999,
+      0.13999999999999999,
+      0.13999999999999999,
+      0.13999999999999999,
+      0.13999999999999999,
+      0.13999999999999999,
+      0.13999999999999999
+    ],
+    "generator_seeds": {
+      "train": 701,
+      "val": 702,
+      "test": 703
+    },
+    "counts": {
+      "train": 20000,
+      "val": 5000,
+      "test": 5000
+    },
+    "standardizer": {
+      "mean": -0.06196591193544109,
+      "std": 0.7090625452073646
+    },
+    "sha256": {
+      "train": "dfc367826ad677ffd4e3a922cfb43c3e902ebc2e6988045252816dd360bb8b77",
+      "val": "a777ea1f9cd6d7e1678c0ce505720706da030330ce26b3ab3b8938b65fdadd35",
+      "test": "091f1f8e60f72393e3ed3c540ff11fd23e8ecb7982792949639ad96cad5be729"
+    },
+    "data_fingerprint": "091d176ca53516c2808134dbac41a2ccd3db53028f0cdd2ee3b887321a43c619",
+    "bandwidth": 1.4142680903529476,
+    "bandwidth_seed": 1729
+  },
+  "data_fingerprint": "091d176ca53516c2808134dbac41a2ccd3db53028f0cdd2ee3b887321a43c619",
+  "seed": 1,
+  "determinism": {
+    "deterministic": true,
+    "deterministic_strict": false,
+    "amp": false,
+    "num_workers": 0,
+    "num_threads": 4
+  },
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e",
+  "num_parameters": 888066,
+  "resolved_config_path": "config.resolved.yaml",
+  "resume_from": null,
+  "run_dir": "实验结果/实验7/runs/fd07b983e8ac6a40949f73adc6d959a5b04523e0e3cff9b654f4703a08575e3e_20261112T180605Z_9dd97796"
+}

@@ -18,6 +18,7 @@ from .diagnostics.score_field import score_field
 from .diagnostics.timestep_error import timestep_errors
 from .diagnostics.trajectory import mode_trajectory
 from .lab7_analysis import (
+    RU,
     FIGURE_DIR,
     data_from_config,
     load_model,
@@ -78,11 +79,11 @@ def _plot(results: dict, out_dir: Path) -> None:
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.4))
     for kind, result in results.items():
         rows = result["timestep_errors"]
-        axes[0].plot([row["t"] for row in rows], [row["E_eps"] for row in rows], "o-", label=f"{kind} E_ϵ")
-        axes[0].plot([row["t"] for row in rows], [row["E_eps_star"] for row in rows], "--", label=f"{kind} E*")
-        axes[0].plot([row["t"] for row in rows], [row["E_net"] for row in rows], ":", label=f"{kind} E_net")
-        axes[1].plot([row["t"] for row in rows], [row["E_x0"] for row in rows], "o-", label=kind)
-    axes[0].set_ylabel("error per dimension")
+        axes[0].plot([row["t"] for row in rows], [row["E_eps"] for row in rows], "o-", label=f"{RU[kind]} E_ϵ")
+        axes[0].plot([row["t"] for row in rows], [row["E_eps_star"] for row in rows], "--", label=f"{RU[kind]} E*")
+        axes[0].plot([row["t"] for row in rows], [row["E_net"] for row in rows], ":", label=f"{RU[kind]} E_net")
+        axes[1].plot([row["t"] for row in rows], [row["E_x0"] for row in rows], "o-", label=RU[kind])
+    axes[0].set_ylabel("ошибка на размерность")
     axes[1].set_ylabel("E_x0")
     for axis in axes:
         axis.set_xlabel("t")
@@ -113,9 +114,9 @@ def _plot(results: dict, out_dir: Path) -> None:
     fig, axis = plt.subplots(figsize=(7.0, 4.2))
     for kind, result in results.items():
         rows = result["trajectory"]["rows"]
-        axis.plot([row["t_over_T"] for row in rows], [row["fraction_matching_final"] for row in rows], "o-", label=kind)
+        axis.plot([row["t_over_T"] for row in rows], [row["fraction_matching_final"] for row in rows], "o-", label=RU[kind])
     axis.set_xlabel("t/T")
-    axis.set_ylabel("fraction matching final mode")
+    axis.set_ylabel("доля, выбравших итоговую моду")
     axis.set_xlim(1.0, 0.0)
     axis.grid(alpha=0.3)
     axis.legend()

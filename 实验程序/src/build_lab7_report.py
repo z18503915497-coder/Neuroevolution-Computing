@@ -335,7 +335,7 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
     table_caption(doc, "Таблица 5 — E2: DDIM и DDPM для сети и точного предсказателя")
     table(
         doc,
-        ["предсказатель", "сэмплер", "K", "NFE", "MMD²", "Dmode", "Cov", "t, с"],
+        ["модель", "сэмплер", "K", "NFE", "MMD²", "Dmode", "Cov", "t, с"],
         rows,
         [2.2, 1.8, 1.0, 1.2, 2.0, 2.0, 1.0, 1.8],
         size=8,
@@ -371,7 +371,7 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
     table_caption(doc, "Таблица 6 — Диагностика: ошибки при t = T")
     table(
         doc,
-        ["расписание", "E_ϵ(T)", "E_ϵ*(T)", "E_net(T)", "E_x0(T)", "SNR(T)"],
+        ["тип", "E_ϵ(T)", "E_ϵ*(T)", "E_net(T)", "E_x0(T)", "SNR(T)"],
         rows,
         [2.0, 2.2, 2.2, 2.2, 2.2, 2.0],
         size=9,
@@ -384,7 +384,11 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
         "Ошибки нормированы на размерность; E_x0 = E_ϵ / SNR(t) выполняется по "
         "построению (7.18). Точный предсказатель даёт E_net = 0; у сети E_net растёт "
         "к малым шумам, где ошибка по x0 усиливается в 1/SNR раз (7.7). Поля score "
-        "усреднены с весом p_t(x), чтобы пустые области не доминировали.",
+        "усреднены с весом p_t(x), чтобы пустые области не доминировали. "
+        "Эмпирическое разложение (7.19) включает конечный перекрёстный член; "
+        "он равен "
+        f"{max(abs(row['cross_term']) for result in diagnostics['results'].values() for row in result['timestep_errors']):.5f} "
+        "по модулю и обращается в нуль в пределе, поскольку ϵ* = E[ϵ | x_t].",
     )
 
     heading1(doc, "5 E3. Покрытие мод")
@@ -407,7 +411,7 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
     table_caption(doc, "Таблица 7 — E3: Cov, Dmode и частота редкой моды")
     table(
         doc,
-        ["расписание", "семя", "Cov", "Dmode", "p̂0", "p0", "MMD²"],
+        ["тип", "семя", "Cov", "Dmode", "p̂0", "p0", "MMD²"],
         rows,
         [2.4, 1.2, 1.2, 2.0, 1.6, 1.6, 2.2],
         size=9,
