@@ -418,7 +418,9 @@ def e2_analysis(linear_dir: Path, out_dir: Path) -> dict:
     # both variants would compare different operations.
     time_per_variant = {}
     time_ok = True
-    for variant in ("network", "exact"):
+    # The PDF threshold applies to one network call; the analytic exact
+    # predictor is not a network and is recorded only for information.
+    for variant in ("network",):
         values = [
             row["time_median_sec"] / row["NFE"]
             for row in rows
@@ -431,6 +433,17 @@ def e2_analysis(linear_dir: Path, out_dir: Path) -> dict:
             "within_20pct": all(abs(value / median_value - 1.0) <= 0.20 for value in values),
         }
         time_ok = time_ok and time_per_variant[variant]["within_20pct"]
+    exact_values = [
+        row["time_median_sec"] / row["NFE"]
+        for row in rows
+        if row["variant"] == "exact" and row["NFE"] >= 10
+    ]
+    time_per_variant["exact"] = {
+        "median_seconds_per_call": float(statistics.median(exact_values)),
+        "values": exact_values,
+        "within_20pct": None,
+        "note": "analytic predictor, not a network call; excluded from the 20% rule",
+    }
     acceptance = {
         "nfe_ddim_equals_K": all(
             row["NFE"] == len(ddim_taus(schedule.T, row["K"]))
