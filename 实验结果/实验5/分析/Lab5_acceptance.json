@@ -146,12 +146,12 @@
     {
       "id": "checkpoint_resume",
       "passed": true,
-      "evidence": "1 passed in 2.16s"
+      "evidence": "2 passed in 2.51s"
     },
     {
       "id": "tests",
       "passed": true,
-      "evidence": "117 passed in 58.85s"
+      "evidence": "117 passed in 64.50s (0:01:04)"
     },
     {
       "id": "provenance",

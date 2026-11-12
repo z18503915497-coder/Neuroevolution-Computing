@@ -28,6 +28,13 @@ from src.lab5_train import restore_rng_from_checkpoint, train_graph_model
 from src.models.graph import build_graph_model
 from src.utils import seed_everything
 
+CACHE_ROOT = Path(__file__).resolve().parents[2] / "实验数据" / "缓存"
+
+
+def _cache_tempdir() -> tempfile.TemporaryDirectory:
+    CACHE_ROOT.mkdir(parents=True, exist_ok=True)
+    return tempfile.TemporaryDirectory(prefix="lab5_resume_", dir=CACHE_ROOT)
+
 
 def ring_graph(num_nodes: int = 10) -> torch.Tensor:
     edges = [(index, (index + 1) % num_nodes) for index in range(num_nodes)]
@@ -233,8 +240,9 @@ def test_continuous_training_equals_interrupted_resume() -> None:
     continuous = _train_once(
         x, y, train_mask, val_mask, test_mask, edge_index, epochs=6, seed=17
     )
-    with tempfile.TemporaryDirectory() as temporary:
+    with _cache_tempdir() as temporary:
         checkpoint_dir = Path(temporary)
+        assert checkpoint_dir.is_relative_to(CACHE_ROOT)
         first = _train_once(
             x, y, train_mask, val_mask, test_mask, edge_index,
             epochs=3, seed=17, checkpoint_dir=checkpoint_dir,
@@ -267,8 +275,9 @@ def test_continuous_training_equals_interrupted_resume() -> None:
 
 def test_resume_accepts_legacy_checkpoint_without_best_state() -> None:
     x, y, train_mask, val_mask, test_mask, edge_index = _resume_fixture()
-    with tempfile.TemporaryDirectory() as temporary:
+    with _cache_tempdir() as temporary:
         checkpoint_dir = Path(temporary)
+        assert checkpoint_dir.is_relative_to(CACHE_ROOT)
         _train_once(
             x, y, train_mask, val_mask, test_mask, edge_index,
             epochs=2, seed=23, checkpoint_dir=checkpoint_dir,
