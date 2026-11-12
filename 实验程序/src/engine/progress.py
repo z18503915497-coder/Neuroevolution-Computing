@@ -84,7 +84,12 @@ class ProgressTracker:
         return time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(self._wall_clock()))
 
     def _elapsed_sec(self) -> float:
-        return max(0.0, self._clock() - self._start_monotonic)
+        """Wall-clock time since the plan started, across all phase processes."""
+        try:
+            started = time.mktime(time.strptime(self._started_at, "%Y-%m-%d %H:%M:%S"))
+            return max(0.0, self._wall_clock() - started)
+        except (ValueError, OverflowError):
+            return max(0.0, self._clock() - self._start_monotonic)
 
     def _overall_fraction(self) -> float:
         fraction = 0.0
