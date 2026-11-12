@@ -45,6 +45,10 @@ LAB6_TARGETS = ["eight_gaussians", "four_corners", "three_blobs"]
 LAB6_ETAS = [[0.01, 0.05, 0.1, 0.4], [0.005, 0.02, 0.08, 0.5]]
 LAB6_SCALES = [1.0, 2.0, 4.0]
 
+LAB7_T_BETAS = [[500, 1e-4, 0.04], [1000, 1e-4, 0.02]]
+LAB7_MODES = [[6, 0.10], [8, 0.08], [10, 0.06]]
+LAB7_RARE_WEIGHTS = [0.01, 0.02, 0.04]
+
 
 def generate_profile(student_id: str) -> dict:
     student_id = student_id.strip()
@@ -157,6 +161,18 @@ def generate_lab6_fields(student_id: str) -> dict:
     }
 
 
+def generate_lab7_fields(student_id: str) -> dict:
+    """Lab 7 profile fields from the PDF section 7 (no student_id is stored)."""
+    student_id = student_id.strip()
+    if not student_id:
+        raise ValueError("student_id must not be empty")
+    return {
+        "lab7_T_beta": lab_pick(student_id, 7, 0, 2, LAB7_T_BETAS),
+        "lab7_modes": lab_pick(student_id, 7, 2, 4, LAB7_MODES),
+        "lab7_rare_weight": lab_pick(student_id, 7, 4, 6, LAB7_RARE_WEIGHTS),
+    }
+
+
 def _read_student_id_interactive() -> str:
     if not sys.stdin.isatty():
         raise SystemExit(
@@ -172,7 +188,7 @@ def _read_student_id_interactive() -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate a profile from student_id")
-    parser.add_argument("--lab", type=int, default=0, choices=[0, 1, 4, 5, 6])
+    parser.add_argument("--lab", type=int, default=0, choices=[0, 1, 4, 5, 6, 7])
     parser.add_argument("--interactive", action="store_true")
     parser.add_argument("--student-id", default=None)
     parser.add_argument("--profile", default=None, help="existing profile YAML for Lab 4 fields")
@@ -280,6 +296,31 @@ def main() -> None:
         print(f"lab6_target={fields['lab6_target']}")
         print(f"lab6_eta={fields['lab6_eta']}")
         print(f"lab6_scale={fields['lab6_scale']}")
+        print(f"written={out}")
+        return
+
+    if args.lab == 7:
+        if args.student_id is not None:
+            raise SystemExit(
+                "Error: Lab 7 profile requires hidden interactive input; "
+                "do not pass student_id on the command line."
+            )
+        if not args.interactive:
+            raise SystemExit(
+                "Error: Lab 7 profile must be generated with --interactive "
+                "in a local terminal."
+            )
+        if not args.profile:
+            raise SystemExit("Error: Lab 7 requires --profile <existing profile YAML>")
+        profile_path = Path(args.profile)
+        profile = load_yaml(profile_path)
+        fields = generate_lab7_fields(_read_student_id_interactive())
+        profile.setdefault("profile", {}).update(fields)
+        out = Path(args.out) if args.out else profile_path
+        save_yaml(out, profile)
+        print(f"lab7_T_beta={fields['lab7_T_beta']}")
+        print(f"lab7_modes={fields['lab7_modes']}")
+        print(f"lab7_rare_weight={fields['lab7_rare_weight']}")
         print(f"written={out}")
         return
 

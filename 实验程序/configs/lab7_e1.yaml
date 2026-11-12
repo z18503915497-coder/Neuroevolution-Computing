@@ -1,0 +1,52 @@
+experiment:
+  name: lab7_e1
+  seed: 1
+  output_root: 实验结果/实验7/runs
+  deterministic: true
+  device: cpu
+  num_threads: 4
+profile:
+  path: configs/profiles/P0de9b5.yaml
+data:
+  name: gmm2d
+  root: 实验数据/数据集/lab7
+  train_fraction: 1.0
+  num_workers: 0
+  split_seed: 1729
+model:
+  name: mlp_eps
+  width: 256
+  depth: 6
+optimizer:
+  name: adam
+  lr: 0.001
+  weight_decay: 0.0
+scheduler:
+  name: none
+train:
+  epochs: 1
+  batch_size: 512
+  amp: false
+  evaluate_test: true
+lab7:
+  schedule: linear
+  T: null
+  beta_min: null
+  beta_max: null
+  alpha_bar_max: 0.001
+  mode_count: null
+  rho: null
+  rare_weight: null
+  width: 256
+  depth: 6
+  time_embed_dim: 128
+  steps: 20000
+  lr: 0.001
+  batch_size: 512
+  sigma_mode: beta_tilde
+  n_samples: 5000
+  bandwidth_points: 2000
+  bandwidth_seed: 1729
+  log_every: 100
+  checkpoint_every: 1000
+  progress_interval_sec: 30.0

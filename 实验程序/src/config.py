@@ -70,6 +70,9 @@ def apply_profile(config: dict, profile: dict) -> dict:
         "lab6_target",
         "lab6_eta",
         "lab6_scale",
+        "lab7_T_beta",
+        "lab7_modes",
+        "lab7_rare_weight",
     ):
         if key in profile:
             config["profile"][key] = profile[key]
