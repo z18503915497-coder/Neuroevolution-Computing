@@ -1,6 +1,6 @@
 # Lab 4 中文核查摘要
 
-- 状态：Lab 4 内部核查完成，**等待 ChatGPT 最终验收**；未开始 Lab 5。
+- 状态：Lab 4 已验收（附已记录限制）；未开始 Lab 5。
 - 任务：SimCLR self-supervised；CIFAR-10；CPU 紧凑协议（宽 32 ResNet-18，E1 20 epochs，E2 5 epochs）。
 
 ## E1 编码器对比
@@ -24,7 +24,7 @@
 ## 反事实问题
 
 - Q1：N=64 首末 loss = 4.066 / 4.034，ln(2N−1) = 4.844。
-- Q2：hue 控制集上 T = 0.4389，T−color = 0.7267。
+- Q2：CIFAR-10 train 固定抽样 10000 张，按 hue 分层 60/20/20（train/val/test = 5996/1996/2008）；T = 0.4183，T−color = 0.7136。
 - Q3：reff 与 probe 的配对点见 Q3；相同 reff 不保证相同 probe，trC=0 时 reff 未定义。
 - Q4：h probe = 0.4857，ẑ probe = 0.3022。
 - Q5：r_min 子集 B1 probe = 0.2288（子集 430 张）。
@@ -49,6 +49,6 @@
 - figures: pass（实验报告/实验4/figures）
 - visual: pass（Lab4_report_check.json）
 - consistency: pass（Lab4_consistency_check.json）
-- tests: pass（105 passed in 80.04s (0:01:20)）
+- tests: pass（105 passed in 57.89s）
 
 - 限制：CIFAR-10、CPU 紧凑协议、E1/E2 单 seed、E3 三个标签子集但仅一个 SimCLR 编码器；课程数据协议缺失，Q2 使用自建 hue 控制集。

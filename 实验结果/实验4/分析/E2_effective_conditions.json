@@ -1,0 +1,73 @@
+{
+  "stage": "Lab 4 E2 effective conditions",
+  "runs": {
+    "T": {
+      "run_id": "6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T214051Z_9ca394a0",
+      "augmentations": [
+        [
+          "random_resized_crop",
+          1.0
+        ],
+        [
+          "color_jitter",
+          0.8
+        ],
+        [
+          "blur",
+          0.5
+        ]
+      ],
+      "removed": [],
+      "config_hash": "27687524d1726647100c0dc3507e3d2a758c5aa50ca6532a133604ba9e4b8178",
+      "condition_hash": "6ef6d22de3a86260bfdd2ba820fe16bb406e5f4eeed652b60ad18abd3c82fb8a",
+      "data_fingerprint": "3906034fb4a5080d3dcc215e8d235ac6d0b43269b4242ed53fb74291fc7fe1da",
+      "non_augmentation_config_sha256": "f837664c29d9e1032a6f5284d9d0b854253d4c6e1c4e339188767133a5348354",
+      "effective_condition_fingerprint": "b5bef741fec0ae382083db0e9078490001e9584ffd5ff321d3b83048963a03d0"
+    },
+    "no_crop": {
+      "run_id": "6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T224106Z_57e0c76a",
+      "augmentations": [
+        [
+          "color_jitter",
+          0.8
+        ],
+        [
+          "blur",
+          0.5
+        ]
+      ],
+      "removed": [
+        "random_resized_crop"
+      ],
+      "config_hash": "27687524d1726647100c0dc3507e3d2a758c5aa50ca6532a133604ba9e4b8178",
+      "condition_hash": "6ef6d22de3a86260bfdd2ba820fe16bb406e5f4eeed652b60ad18abd3c82fb8a",
+      "data_fingerprint": "3906034fb4a5080d3dcc215e8d235ac6d0b43269b4242ed53fb74291fc7fe1da",
+      "non_augmentation_config_sha256": "f837664c29d9e1032a6f5284d9d0b854253d4c6e1c4e339188767133a5348354",
+      "effective_condition_fingerprint": "e1a202f24536be5d9a04e47153ac843c9552729c7387f43bb17d11f4adcf7f62"
+    },
+    "no_color": {
+      "run_id": "6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T233801Z_ea023130",
+      "augmentations": [
+        [
+          "random_resized_crop",
+          1.0
+        ],
+        [
+          "blur",
+          0.5
+        ]
+      ],
+      "removed": [
+        "color_jitter"
+      ],
+      "config_hash": "27687524d1726647100c0dc3507e3d2a758c5aa50ca6532a133604ba9e4b8178",
+      "condition_hash": "6ef6d22de3a86260bfdd2ba820fe16bb406e5f4eeed652b60ad18abd3c82fb8a",
+      "data_fingerprint": "3906034fb4a5080d3dcc215e8d235ac6d0b43269b4242ed53fb74291fc7fe1da",
+      "non_augmentation_config_sha256": "f837664c29d9e1032a6f5284d9d0b854253d4c6e1c4e339188767133a5348354",
+      "effective_condition_fingerprint": "abc4ef55c98e5834fa4e6fe5aaaeeada1cb032138d0eb3efdff13ad81828e9a9"
+    }
+  },
+  "effective_fingerprints_distinct": true,
+  "non_augmentation_configs_identical": true,
+  "legacy_condition_identity_limitation": "Original EXP_ID, config_hash and condition_hash were computed before the effective augmentation list was materialized into the resolved config, so T/no_crop/no_color share them. RUN_IDs, manifests and checkpoints are unchanged and are not retroactively rewritten. This file reconstructs the effective conditions from each saved manifest, data fingerprint and resolved config."
+}

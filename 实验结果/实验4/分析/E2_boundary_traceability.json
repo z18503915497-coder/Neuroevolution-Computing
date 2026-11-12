@@ -77,9 +77,23 @@
     }
   },
   "global_fingerprint_identical": false,
-  "note": "Global code_fingerprint covers all of 实验程序/src and configs, including analysis/report files (and untracked files when present). The two boundary runs share commit 22b6d2e and dirty_scope but differ in the global fingerprint. Training code files listed above are byte-identical to commit 22b6d2e. linear_probe.py was changed after the boundary runs for Q2/Q4 freezing and is an evaluation file; saved boundary evaluations remain valid. Manifests do not persist the untracked file list, so the exact cause of the global fingerprint difference cannot be fully reconstructed -> evidence limitation.",
+  "note": "Config/condition identity is confirmed. The global code fingerprint differs, but the manifests do not persist enough information to prove byte-identical training code between the two boundary runs; this is an explicit evidence limitation, not a claim of identical code versions.",
   "fingerprint_scope": "实验程序/src and 实验程序/configs (all source, including analysis/report scripts and untracked files)",
   "config_hashes_identical": true,
   "condition_hashes_identical": true,
-  "evidence_limitation": "Manifests store only the global code_fingerprint and dirty flag, not the diff or untracked file list. The two boundary runs share commit 22b6d2e, dirty_scope and config/condition hashes, but their global fingerprints differ because the fingerprint covers all src/configs including analysis/report files changed between runs. Byte-identical training code between the two runs cannot be proven from the saved manifests; this is an explicit evidence limitation."
+  "evidence_limitation": "Do not claim that the two boundary runs used exactly the same code version. The supported statement is: same commit, same dirty scope, same config/condition hashes, different global fingerprint; the cause cannot be fully reconstructed from saved manifests.",
+  "legacy_condition_identity_limitation": "Original EXP_ID, config_hash and condition_hash were computed before the effective augmentation list was materialized into the resolved config, so T/no_crop/no_color share them. RUN_IDs, manifests and checkpoints are unchanged and are not retroactively rewritten. This file reconstructs the effective conditions from each saved manifest, data fingerprint and resolved config.",
+  "evidence_status": {
+    "confirmed": [
+      "both boundary runs record commit 22b6d2e, the same dirty_scope, and identical config_hash/condition_hash",
+      "the two boundary runs have different global code_fingerprint values (50ddff79... vs b2cb325b...)",
+      "the global fingerprint covers all of 实验程序/src and 实验程序/configs, including analysis/report files",
+      "manifests do not store per-file hashes, diff text or the untracked file list"
+    ],
+    "not_confirmed": [
+      "byte-identical per-file training code at the historical time of the two boundary runs",
+      "the exact untracked file set that caused the global fingerprint difference"
+    ],
+    "current_working_tree_hashes_note": "The file_hashes section contains current working-tree hashes compared with commit 22b6d2e; these are not historical run-time hashes and cannot reconstruct the per-file state at the time of the runs."
+  }
 }

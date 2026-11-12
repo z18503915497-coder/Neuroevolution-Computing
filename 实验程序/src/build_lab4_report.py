@@ -106,6 +106,9 @@ def table(doc, headers, rows, widths, size=10, first_left=False):
         for column, value in enumerate(row):
             align = WD_ALIGN_PARAGRAPH.LEFT if (first_left and column == 0) else WD_ALIGN_PARAGRAPH.CENTER
             _cell(tbl.rows[row_index].cells[column], value, size=size, align=align)
+    for row in tbl.rows:
+        tr_pr = row._tr.get_or_add_trPr()
+        tr_pr.append(OxmlElement("w:cantSplit"))
     return tbl
 
 
@@ -243,8 +246,10 @@ def main():
         ["Оптимизатор", "AdamW, cosine, lr=0.03, wd=1e−4"],
         ["Эпохи", "E1 SimCLR 20; B1 5; E2 5; Q1 N=64 1; Q5 50"],
     ]
+    caption_paragraph = caption(doc, "Таблица 1 – Профиль, данные и условия Lab 4")
+    caption_paragraph.paragraph_format.page_break_before = True
+    caption_paragraph.paragraph_format.keep_with_next = True
     table(doc, ["Параметр", "Значение"], protocol_rows, [4.0, 12.2], size=10, first_left=True)
-    caption(doc, "Таблица 1 – Профиль, данные и условия Lab 4")
 
     heading1(doc, "2 E1: SimCLR против базовых моделей", page_break=False)
     body(
@@ -448,10 +453,11 @@ def main():
         heading2(doc, "Q2. Класс, заданный цветом")
         body(
             doc,
-            f"Контрольный набор построен по оттенку (10 бинов) из test CIFAR-10; протокол курса отсутствует, "
+            f"Контрольный набор построен по оттенку (10 бинов) из train CIFAR-10: фиксированная выборка "
+            f"{q2.get('count')} изображений из 43000, seed {q2.get('sample_seed')}; протокол курса отсутствует, "
             f"поэтому набор построен самостоятельно, и это ограничение отмечено. Набор разделён на 60/20/20 "
-            "по каждому hue-классу: train — обучение probe, val — выбор weight decay, test — только итоговое "
-            "число; пересечения нет, и test не используется для обучения или выбора гиперпараметров. "
+            "по каждому hue-классу: train — обучение probe, val — выбор weight decay, held-out test — только "
+            "итоговое число; пересечения нет, и test не используется для обучения или выбора гиперпараметров. "
             f"На признаках T probe {f(q2['t_accuracy'])}, на признаках T−color probe {f(q2['no_color_accuracy'])}. "
             "Если класс определяется цветом, удаление изменения цвета должно помогать; знак разности "
             "проверяется по этим числам.",

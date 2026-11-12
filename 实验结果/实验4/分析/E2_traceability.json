@@ -278,5 +278,6 @@
   "config_hash_identical": true,
   "condition_hash_identical": true,
   "code_fingerprint": "973d1594c67293f2bebaef2d19d16b710f2006d3b73d40964d8c16d036ec8bae",
-  "note": "dirty=true is identical for all runs and refers to uncommitted Lab 4 sources/configs before commit 22b6d2e; actual augmentation conditions are stored in each manifest lab4.augmentations."
+  "note": "dirty=true is identical for all runs and refers to uncommitted Lab 4 sources/configs before commit 22b6d2e; actual augmentation conditions are stored in each manifest lab4.augmentations.",
+  "legacy_condition_identity_limitation": "Original EXP_ID, config_hash and condition_hash were computed before the effective augmentation list was materialized into the resolved config, so T/no_crop/no_color share them. RUN_IDs, manifests and checkpoints are unchanged and are not retroactively rewritten. This file reconstructs the effective conditions from each saved manifest, data fingerprint and resolved config."
 }

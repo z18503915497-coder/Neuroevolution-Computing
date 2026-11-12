@@ -13,7 +13,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader
 
-from .config import apply_profile, config_hash, experiment_conditions_hash
+from .config import apply_profile, config_hash, experiment_conditions_hash, materialize_runtime_conditions
 from .data.fingerprint import cifar10_raw_data_fingerprint
 from .data.splits import load_or_create_split
 from .engine.manifest import (
@@ -309,6 +309,15 @@ def main() -> None:
         global_step = int(payload.get("global_step", 0))
         resume_from = relative_path(checkpoint_path.parent.parent)
 
+    materialize_runtime_conditions(
+        config,
+        {
+            "mode": args.mode,
+            "augmentations": specs,
+            "removed_augmentations": list(args.remove_aug),
+            "subset": subset_info,
+        },
+    )
     cfg_hash = config_hash(config)
     condition_hash = experiment_conditions_hash(config)
     data_info = _data_info(config, datasets)

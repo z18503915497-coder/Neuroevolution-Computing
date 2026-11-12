@@ -1,14 +1,14 @@
 {
   "stage": "Lab 4 cross-file consistency check",
   "q2_q4_frozen_values": {
-    "Q2_T": "0.4389",
-    "Q2_no_color": "0.7267",
+    "Q2_T": "0.4183",
+    "Q2_no_color": "0.7136",
     "Q4_h": "0.4857",
     "Q4_z": "0.3022"
   },
   "q2_q4_answer_values": {
-    "Q2_T": "0.4389",
-    "Q2_no_color": "0.7267",
+    "Q2_T": "0.4183",
+    "Q2_no_color": "0.7136",
     "Q4_h": "0.4857",
     "Q4_z": "0.3022"
   },

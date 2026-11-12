@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import random
 import statistics
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,13 +17,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 import torch.nn.functional as F
-from PIL import Image
 
 from .evaluation.linear_probe import train_linear_probe
 from .lab4_data import load_lab4_datasets
-from .ssl.augmentations import build_eval_transform
-from .ssl.simclr import build_simclr_model
-from .utils import load_json, load_yaml, resolve_project_path, save_json
+from .utils import load_json, load_yaml, resolve_project_path, save_json, sha256_json
 
 PROJECT = Path(__file__).resolve().parents[2]
 ANALYSIS = PROJECT / "实验结果/实验4/分析"
@@ -240,105 +238,103 @@ def analyze_e3() -> dict:
     return record
 
 
-def _hue_control_set(config: dict) -> tuple[torch.Tensor, torch.Tensor]:
+FROZEN_Q2 = ANALYSIS / "Q2_color_control_frozen.json"
+FROZEN_Q4 = ANALYSIS / "Q4_probe_z_frozen.json"
+FROZEN_PROBE_SEED = 20261112
+
+
+def _train_hue_control(
+    config: dict,
+    seed: int = FROZEN_PROBE_SEED,
+    count: int = 10000,
+) -> tuple[list[int], list[int]]:
     datasets = load_lab4_datasets(config)
-    transform = build_eval_transform(
-        mean=tuple(config["data"]["mean"]),
-        std=tuple(config["data"]["std"]),
-    )
-    images = []
+    rng = random.Random(int(seed))
+    available = list(datasets["train_indices"])
+    sampled = sorted(rng.sample(available, min(int(count), len(available))))
     labels = []
-    for image, _label in datasets["test_full"]:
+    for index in sampled:
+        image, _label = datasets["train_full"][index]
         hsv = np.asarray(image.convert("HSV"), dtype=np.float32)
         hue = hsv[:, :, 0]
         angles = hue / 256.0 * 2.0 * math.pi
         mean_angle = math.atan2(float(np.sin(angles).mean()), float(np.cos(angles).mean()))
         if mean_angle < 0:
             mean_angle += 2.0 * math.pi
-        label = int(mean_angle / (2.0 * math.pi) * 10.0) % 10
-        images.append(transform(image))
-        labels.append(label)
-    return torch.stack(images), torch.tensor(labels, dtype=torch.long)
-
-
-def _extract_from_model(model, images: torch.Tensor, device: torch.device, batch_size: int = 256) -> torch.Tensor:
-    model.eval()
-    parts = []
-    with torch.no_grad():
-        for start in range(0, images.shape[0], batch_size):
-            parts.append(model.forward_features(images[start : start + batch_size].to(device)).cpu())
-    return torch.cat(parts, dim=0)
-
-
-def _load_encoder(run_dir: str, config: dict) -> torch.nn.Module:
-    model = build_simclr_model(
-        width=int(config["model"]["width"]),
-        projection_hidden=int(config["model"].get("projection_hidden", 512)),
-        projection_dim=int(config["model"].get("projection_dim", 128)),
-    )
-    checkpoint = torch.load(resolve_project_path(run_dir) / "checkpoints" / "last.pt", map_location="cpu", weights_only=False)
-    model.load_state_dict(checkpoint["model"])
-    model.eval()
-    return model
-
-
-FROZEN_Q2 = ANALYSIS / "Q2_color_control_frozen.json"
-FROZEN_Q4 = ANALYSIS / "Q4_probe_z_frozen.json"
-FROZEN_PROBE_SEED = 20261112
+        labels.append(int(mean_angle / (2.0 * math.pi) * 10.0) % 10)
+    return sampled, labels
 
 
 def run_q2(e2: dict) -> dict | None:
     if FROZEN_Q2.is_file():
-        return json.loads(FROZEN_Q2.read_text(encoding="utf-8"))
+        previous = json.loads(FROZEN_Q2.read_text(encoding="utf-8"))
+        if previous.get("source_role") == "cifar10 train":
+            return previous
+        legacy_frozen = ANALYSIS / "Q2_color_control_frozen_legacy_test_source.json"
+        if not legacy_frozen.is_file():
+            save_json(legacy_frozen, previous)
     if not e2 or "T" not in e2.get("variants", {}):
         return None
     data_config = load_yaml(PROJECT / "实验程序/configs/lab4_e3.yaml")
-    model_config = load_yaml(PROJECT / "实验程序/configs/lab4_e1.yaml")
-    images, labels = _hue_control_set(data_config)
-    device = torch.device("cpu")
+    sampled, hue_labels = _train_hue_control(data_config)
+    labels = torch.tensor(hue_labels, dtype=torch.long)
     per_class: dict[int, list[int]] = {label: [] for label in range(10)}
-    for index, label in enumerate(labels.tolist()):
-        per_class[int(label)].append(index)
-    train_rows, val_rows, test_rows = [], [], []
-    for label in range(10):
+    for row, label in enumerate(hue_labels):
+        per_class[int(label)].append(row)
+    train_rows: list[int] = []
+    val_rows: list[int] = []
+    test_rows: list[int] = []
+    for label in sorted(per_class):
         group = per_class[label]
-        train_rows.extend(group[: int(0.6 * len(group))])
-        val_rows.extend(group[int(0.6 * len(group)) : int(0.8 * len(group))])
-        test_rows.extend(group[int(0.8 * len(group)) :])
+        n_train = int(0.6 * len(group))
+        n_val = int(0.2 * len(group))
+        train_rows.extend(group[:n_train])
+        val_rows.extend(group[n_train : n_train + n_val])
+        test_rows.extend(group[n_train + n_val :])
+    train_index = torch.tensor(train_rows, dtype=torch.long)
+    val_index = torch.tensor(val_rows, dtype=torch.long)
+    test_index = torch.tensor(test_rows, dtype=torch.long)
     results = {}
     for name in ("T", "no_color"):
         run_dir = e2["variants"][name]["run_dir"]
-        model = _load_encoder(run_dir, model_config)
-        h = _extract_from_model(model, images, device)
-        train_rows_t = torch.tensor(train_rows)
-        val_rows_t = torch.tensor(val_rows)
-        test_rows_t = torch.tensor(test_rows)
+        features = torch.load(
+            resolve_project_path(run_dir) / "features.pt", map_location="cpu", weights_only=False
+        )
+        row_of = {int(index): row for row, index in enumerate(features["train"]["indices"].tolist())}
+        rows = torch.tensor([row_of[int(index)] for index in sampled], dtype=torch.long)
+        h = features["train"]["h"][rows]
         probe = train_linear_probe(
-            h[train_rows_t],
-            labels[train_rows_t],
-            h[val_rows_t],
-            labels[val_rows_t],
-            h[test_rows_t],
-            labels[test_rows_t],
+            h[train_index],
+            labels[train_index],
+            h[val_index],
+            labels[val_index],
+            h[test_index],
+            labels[test_index],
             epochs=100,
             batch_size=512,
             weight_decay_grid=(1e-4, 1e-3, 1e-2),
             seed=FROZEN_PROBE_SEED,
         )
         probe.pop("state_dict", None)
-        results[name] = {"run_dir": run_dir, "probe": probe}
+        summary = json.loads((resolve_project_path(run_dir) / "summary.json").read_text(encoding="utf-8"))
+        results[name] = {"run_dir": run_dir, "run_id": summary["run_id"], "probe": probe}
     record = {
-        "stage": "Lab 4 Q2 hue control set (frozen)",
-        "note": "course data protocol is absent; the control set is built by mapping CIFAR-10 test images to 10 hue bins",
-        "count": int(images.shape[0]),
+        "stage": "Lab 4 Q2 hue control set (frozen, train source)",
+        "source_role": "cifar10 train",
+        "source": "CIFAR-10 train split (43000 available), fixed-seed sample of 10000",
+        "count": len(sampled),
+        "sample_seed": FROZEN_PROBE_SEED,
+        "sample_indices_sha256": sha256_json(sampled),
+        "split_sizes": {"train": len(train_rows), "val": len(val_rows), "test": len(test_rows)},
+        "hue_split_per_class": "60% train / 20% val / 20% test",
+        "hyperparameter_selection": "weight decay selected on val; held-out test used only for the final report",
         "t_accuracy": results["T"]["probe"]["test_accuracy"],
         "no_color_accuracy": results["no_color"]["probe"]["test_accuracy"],
         "results": results,
         "probe_seed": FROZEN_PROBE_SEED,
-        "hue_split_per_class": "60% train / 20% val / 20% test",
-        "hyperparameter_selection": "weight decay selected on val; test used only for the final report",
         "feature_sources": {name: results[name]["run_dir"] for name in results},
         "frozen_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "limitations": "hue bins are a self-built control set; course data protocol is absent; control set sampled from CIFAR-10 train only",
     }
     save_json(ANALYSIS / "Q2_color_control.json", record)
     save_json(FROZEN_Q2, record)
@@ -457,10 +453,12 @@ def build_acceptance(e1: dict, e2: dict, e3: dict, answers: dict, pytest_summary
             "CIFAR-10 only; CPU compact protocol",
             "val/test never used in pretraining; cal not read",
             "E1/E2 single seed; E3 three label subsets, one SimCLR encoder",
-            "course data protocol is absent; Q2 uses a self-built hue control set",
+            "course data protocol is absent; Q2 uses a self-built hue control set sampled from CIFAR-10 train",
             "CPU memory is reported as measured tensors, not GPU peak",
+            "Legacy E2 runs share EXP_ID/config_hash/condition_hash because augmentations were not materialized; see E2_effective_conditions.json and legacy_condition_identity_limitation",
+            "E2 boundary runs have different global code fingerprints; per-file historical equivalence is not proven and is recorded as an evidence limitation",
         ],
-        "review_status": "pending_chatgpt_final_review",
+        "review_status": "accepted_with_recorded_limitations",
     }
     acceptance["passed"] = all(item["status"] == "pass" for item in items)
     save_json(ANALYSIS / "Lab4_acceptance.json", acceptance)
@@ -469,7 +467,7 @@ def build_acceptance(e1: dict, e2: dict, e3: dict, answers: dict, pytest_summary
 
 def write_summary(e1: dict, e2: dict, e3: dict, answers: dict, acceptance: dict) -> None:
     lines = ["# Lab 4 中文核查摘要\n"]
-    lines.append("- 状态：Lab 4 内部核查完成，**等待 ChatGPT 最终验收**；未开始 Lab 5。")
+    lines.append("- 状态：Lab 4 已验收（附已记录限制）；未开始 Lab 5。")
     lines.append("- 任务：SimCLR self-supervised；CIFAR-10；CPU 紧凑协议（宽 32 ResNet-18，E1 20 epochs，E2 5 epochs）。")
     lines.append("")
     lines.append("## E1 编码器对比\n")
@@ -493,7 +491,13 @@ def write_summary(e1: dict, e2: dict, e3: dict, answers: dict, acceptance: dict)
     if answers.get("Q1"):
         lines.append(f"- Q1：N=64 首末 loss = {answers['Q1']['first_loss']:.3f} / {answers['Q1']['last_loss']:.3f}，ln(2N−1) = {answers['Q1']['ln_2n_minus_1']:.3f}。")
     if answers.get("Q2"):
-        lines.append(f"- Q2：hue 控制集上 T = {answers['Q2']['t_accuracy']:.4f}，T−color = {answers['Q2']['no_color_accuracy']:.4f}。")
+        q2 = answers["Q2"]
+        splits = q2.get("split_sizes", {})
+        lines.append(
+            f"- Q2：CIFAR-10 train 固定抽样 {q2.get('count')} 张，按 hue 分层 60/20/20"
+            f"（train/val/test = {splits.get('train')}/{splits.get('val')}/{splits.get('test')}）；"
+            f"T = {q2['t_accuracy']:.4f}，T−color = {q2['no_color_accuracy']:.4f}。"
+        )
     if answers.get("Q3"):
         lines.append("- Q3：reff 与 probe 的配对点见 Q3；相同 reff 不保证相同 probe，trC=0 时 reff 未定义。")
     if answers.get("Q4"):

@@ -1,0 +1,43 @@
+{
+  "stage": "Lab 4 Q2 hue control set (frozen)",
+  "note": "course data protocol is absent; the control set is built by mapping CIFAR-10 test images to 10 hue bins",
+  "count": 10000,
+  "t_accuracy": 0.4389027431421446,
+  "no_color_accuracy": 0.7266832917705736,
+  "results": {
+    "T": {
+      "run_dir": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T214051Z_9ca394a0",
+      "probe": {
+        "test_accuracy": 0.4389027431421446,
+        "val_accuracy": 0.434,
+        "weight_decay": 0.001,
+        "epochs": 100,
+        "lr": 0.1,
+        "batch_size": 512,
+        "num_classes": 10,
+        "feature_dim": 256
+      }
+    },
+    "no_color": {
+      "run_dir": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T233801Z_ea023130",
+      "probe": {
+        "test_accuracy": 0.7266832917705736,
+        "val_accuracy": 0.733,
+        "weight_decay": 0.001,
+        "epochs": 100,
+        "lr": 0.1,
+        "batch_size": 512,
+        "num_classes": 10,
+        "feature_dim": 256
+      }
+    }
+  },
+  "probe_seed": 20261112,
+  "hue_split_per_class": "60% train / 20% val / 20% test",
+  "hyperparameter_selection": "weight decay selected on val; test used only for the final report",
+  "feature_sources": {
+    "T": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T214051Z_9ca394a0",
+    "no_color": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T233801Z_ea023130"
+  },
+  "frozen_at": "2026-11-12T11:15:42+00:00"
+}

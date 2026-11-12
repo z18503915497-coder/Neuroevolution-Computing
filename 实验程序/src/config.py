@@ -157,6 +157,13 @@ def validate_config(config: dict) -> None:
         raise ValueError("train.batch_size must be positive")
 
 
+def materialize_runtime_conditions(config: dict, conditions: dict) -> dict:
+    """Embed every runtime condition that changes training into the identity."""
+    config.setdefault("runtime_conditions", {})
+    config["runtime_conditions"].update(deepcopy(conditions))
+    return config
+
+
 def config_hash(config: dict) -> str:
     return sha256_json(config)
 

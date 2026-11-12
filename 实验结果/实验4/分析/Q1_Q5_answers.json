@@ -10,17 +10,28 @@
     "epochs": 1
   },
   "Q2": {
-    "stage": "Lab 4 Q2 hue control set (frozen)",
-    "note": "course data protocol is absent; the control set is built by mapping CIFAR-10 test images to 10 hue bins",
+    "stage": "Lab 4 Q2 hue control set (frozen, train source)",
+    "source_role": "cifar10 train",
+    "source": "CIFAR-10 train split (43000 available), fixed-seed sample of 10000",
     "count": 10000,
-    "t_accuracy": 0.4389027431421446,
-    "no_color_accuracy": 0.7266832917705736,
+    "sample_seed": 20261112,
+    "sample_indices_sha256": "3bce43855477ea1ab75d55451c5284ad9b1c5c8fb5775eadd4a24982e2254626",
+    "split_sizes": {
+      "train": 5996,
+      "val": 1996,
+      "test": 2008
+    },
+    "hue_split_per_class": "60% train / 20% val / 20% test",
+    "hyperparameter_selection": "weight decay selected on val; held-out test used only for the final report",
+    "t_accuracy": 0.41832669322709165,
+    "no_color_accuracy": 0.7136454183266933,
     "results": {
       "T": {
         "run_dir": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T214051Z_9ca394a0",
+        "run_id": "6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T214051Z_9ca394a0",
         "probe": {
-          "test_accuracy": 0.4389027431421446,
-          "val_accuracy": 0.434,
+          "test_accuracy": 0.41832669322709165,
+          "val_accuracy": 0.4288577154308617,
           "weight_decay": 0.001,
           "epochs": 100,
           "lr": 0.1,
@@ -31,10 +42,11 @@
       },
       "no_color": {
         "run_dir": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T233801Z_ea023130",
+        "run_id": "6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T233801Z_ea023130",
         "probe": {
-          "test_accuracy": 0.7266832917705736,
-          "val_accuracy": 0.733,
-          "weight_decay": 0.001,
+          "test_accuracy": 0.7136454183266933,
+          "val_accuracy": 0.7319639278557114,
+          "weight_decay": 0.0001,
           "epochs": 100,
           "lr": 0.1,
           "batch_size": 512,
@@ -44,13 +56,12 @@
       }
     },
     "probe_seed": 20261112,
-    "hue_split_per_class": "60% train / 20% val / 20% test",
-    "hyperparameter_selection": "weight decay selected on val; test used only for the final report",
     "feature_sources": {
       "T": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T214051Z_9ca394a0",
       "no_color": "实验结果\\实验4\\6cc9437927034d9e0b8aff5291f7acb79cd2200b0e14c07c815dbd98dafd0824_20261111T233801Z_ea023130"
     },
-    "frozen_at": "2026-11-12T11:15:42+00:00"
+    "frozen_at": "2026-11-12T11:38:05+00:00",
+    "limitations": "hue bins are a self-built control set; course data protocol is absent; control set sampled from CIFAR-10 train only"
   },
   "Q3": {
     "points": [
