@@ -1,0 +1,37 @@
+{
+  "stage": "Lab 9 E2 audio-only noise diagnostic",
+  "audio_run": "67e8ba14605d39614a75d13a643a1ec489880e05da64867cd7af550efae3d51d_20261113T154226Z_35bbd081",
+  "audio_cnn_run": "038413f8d5f1b8ad3e052381495c1fe9f10776752c60fb57ddd344e5d753146e_20261113T153413Z_fe00f18b",
+  "records": {
+    "clean": {
+      "macro_f1": 0.39811334777632856,
+      "accuracy": 0.45
+    },
+    "30": {
+      "macro_f1": 0.10143321132133835,
+      "accuracy": 0.22,
+      "mean_feature_cosine": 0.6711288145184517
+    },
+    "20": {
+      "macro_f1": 0.13625852641981673,
+      "accuracy": 0.21,
+      "mean_feature_cosine": 0.5819754550854365
+    },
+    "10": {
+      "macro_f1": 0.1459247299998273,
+      "accuracy": 0.21666666666666667,
+      "mean_feature_cosine": 0.51975423792998
+    },
+    "0": {
+      "macro_f1": 0.08672756314265748,
+      "accuracy": 0.19333333333333333,
+      "mean_feature_cosine": 0.45021191755930584
+    },
+    "-5": {
+      "macro_f1": 0.08092948717948717,
+      "accuracy": 0.19333333333333333,
+      "mean_feature_cosine": 0.41886087372899056
+    }
+  },
+  "note": "audio-only model; log-mel with eps=1e-6 is sensitive in low-energy bins"
+}
