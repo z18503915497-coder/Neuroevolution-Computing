@@ -1,20 +1,20 @@
 {
   "lab": "Lab 9",
-  "status": "running",
+  "status": "completed",
   "error": null,
   "started_at": "2026-11-13 22:26:38",
-  "updated_at": "2026-11-13 22:44:30",
+  "updated_at": "2026-11-13 22:50:39",
   "current_run": {
-    "name": "e1_main_U_seed3",
-    "step": 700,
-    "total_steps": 700,
+    "name": "e3_eval",
+    "step": 1,
+    "total_steps": 1,
     "percent": 100.0
   },
-  "runs_completed": 61,
+  "runs_completed": 64,
   "runs_total": 64,
-  "overall_percent": 90.42,
-  "elapsed_sec": 1072.6,
-  "eta_sec": 113.7,
+  "overall_percent": 100.0,
+  "elapsed_sec": 1441.3,
+  "eta_sec": null,
   "eta_note": "估计，按当前实测速度动态更新",
   "plan": [
     {

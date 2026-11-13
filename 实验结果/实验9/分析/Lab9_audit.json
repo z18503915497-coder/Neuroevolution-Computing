@@ -1,0 +1,522 @@
+{
+  "stage": "Lab 9 independent audit",
+  "passed": true,
+  "num_checks": 62,
+  "num_failed": 0,
+  "checks": [
+    {
+      "name": "index_clips_1320",
+      "passed": true,
+      "detail": 1320
+    },
+    {
+      "name": "role_counts_840_180_300",
+      "passed": true,
+      "detail": {
+        "train": 840,
+        "val": 180,
+        "test": 300
+      }
+    },
+    {
+      "name": "cal_not_read",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "split_actors_24",
+      "passed": true,
+      "detail": {
+        "test": [
+          1,
+          2,
+          3,
+          18,
+          20
+        ],
+        "cal": [
+          7,
+          24
+        ],
+        "val": [
+          5,
+          14,
+          15
+        ],
+        "train": [
+          4,
+          6,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          16,
+          17,
+          19,
+          21,
+          22,
+          23
+        ]
+      }
+    },
+    {
+      "name": "quality_no_zero_detection",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "quality_detection_rate",
+      "passed": true,
+      "detail": 0.9997955470139641
+    },
+    {
+      "name": "feature_clip_ids_match",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "feature_counts",
+      "passed": true,
+      "detail": {
+        "visual": 1320,
+        "audio": 1320
+      }
+    },
+    {
+      "name": "feature_missing",
+      "passed": true,
+      "detail": {
+        "visual": 0,
+        "audio": 0
+      }
+    },
+    {
+      "name": "feature_dims",
+      "passed": true,
+      "detail": {
+        "visual": 256,
+        "audio": 128
+      }
+    },
+    {
+      "name": "e1_search_video_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
+        "dirty": false,
+        "code_fingerprint": "a9a0cdaeca501dddebfd1003eff6b9edbf096acbaa21470f356c09eefa895c2d",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_search_video_metrics_match",
+      "passed": true,
+      "detail": {
+        "summary": 0.13230002228163995,
+        "search": 0.13230002228163995
+      }
+    },
+    {
+      "name": "e1_search_audio_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
+        "dirty": false,
+        "code_fingerprint": "a9a0cdaeca501dddebfd1003eff6b9edbf096acbaa21470f356c09eefa895c2d",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_search_audio_metrics_match",
+      "passed": true,
+      "detail": {
+        "summary": 0.39811334777632856,
+        "search": 0.39811334777632856
+      }
+    },
+    {
+      "name": "e1_search_early_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
+        "dirty": false,
+        "code_fingerprint": "a9a0cdaeca501dddebfd1003eff6b9edbf096acbaa21470f356c09eefa895c2d",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_search_early_metrics_match",
+      "passed": true,
+      "detail": {
+        "summary": 0.445762179738195,
+        "search": 0.445762179738195
+      }
+    },
+    {
+      "name": "e1_search_gated_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
+        "dirty": false,
+        "code_fingerprint": "a9a0cdaeca501dddebfd1003eff6b9edbf096acbaa21470f356c09eefa895c2d",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_search_gated_metrics_match",
+      "passed": true,
+      "detail": {
+        "summary": 0.46696963628929183,
+        "search": 0.46696963628929183
+      }
+    },
+    {
+      "name": "e1_search_ctrl_video_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
+        "dirty": false,
+        "code_fingerprint": "a9a0cdaeca501dddebfd1003eff6b9edbf096acbaa21470f356c09eefa895c2d",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_search_ctrl_audio_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
+        "dirty": false,
+        "code_fingerprint": "a9a0cdaeca501dddebfd1003eff6b9edbf096acbaa21470f356c09eefa895c2d",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "g_matches",
+      "passed": true,
+      "detail": {
+        "recomputed": 0.06885628851296327,
+        "stored": 0.06885628851296327
+      }
+    },
+    {
+      "name": "g_int_matches",
+      "passed": true,
+      "detail": {
+        "recomputed": 0.07135091271605842,
+        "stored": 0.07135091271605842
+      }
+    },
+    {
+      "name": "g_ctrl_matches",
+      "passed": true,
+      "detail": {
+        "recomputed": 0.016382879296284847,
+        "stored": 0.016382879296284847
+      }
+    },
+    {
+      "name": "e1_main_seed1_F_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
+        "dirty": false,
+        "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_seed1_U_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
+        "dirty": false,
+        "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_seed2_F_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
+        "dirty": false,
+        "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_seed2_U_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
+        "dirty": false,
+        "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_seed3_F_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
+        "dirty": false,
+        "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_seed3_U_clean",
+      "passed": true,
+      "detail": {
+        "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
+        "dirty": false,
+        "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
+        "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_deltas_match",
+      "passed": true,
+      "detail": {
+        "recomputed": [
+          0.016382879296284847,
+          0.017393384644542098,
+          0.024779448261095238
+        ],
+        "stored": [
+          0.016382879296284847,
+          0.017393384644542098,
+          0.024779448261095238
+        ]
+      }
+    },
+    {
+      "name": "e1_main_mean_std",
+      "passed": true,
+      "detail": {
+        "mean": 0.01951857073397406,
+        "std": 0.0045839834785086865
+      }
+    },
+    {
+      "name": "e1_main_criterion",
+      "passed": true,
+      "detail": {
+        "same_sign": true,
+        "established": true,
+        "stored": true
+      }
+    },
+    {
+      "name": "hypothesis_frozen",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "preregistered_before_main",
+      "passed": true,
+      "detail": "commit 7b6f0f9 at 2026-11-13T15:43:50Z; first main run at 15:44:07Z"
+    },
+    {
+      "name": "e2_early_run_id",
+      "passed": true,
+      "detail": "29d19adb805ac584953b1b4ffb997a7f521cb89b6b799e4062411331d90e35e4_20261113T154230Z_4168c558"
+    },
+    {
+      "name": "e2_early_contribution",
+      "passed": true,
+      "detail": {
+        "Ra": 0.3840243748601462,
+        "Rv": 0.21067078687161567
+      }
+    },
+    {
+      "name": "e2_gated_run_id",
+      "passed": true,
+      "detail": "4ef31b9924250266b8b658cc3f2ab6872773c798098706fc41e95572b9e8ba94_20261113T154234Z_599b91a1"
+    },
+    {
+      "name": "e2_gated_contribution",
+      "passed": true,
+      "detail": {
+        "Ra": 0.3856339468890863,
+        "Rv": 0.12701987998075526
+      }
+    },
+    {
+      "name": "e2_gated_dropout_run_id",
+      "passed": true,
+      "detail": "be0192a9ba332bd37486a99fb2176177d8b47c5204aae9638fae1057e3130d3e_20261113T154907Z_49ff9438"
+    },
+    {
+      "name": "e2_gated_dropout_contribution",
+      "passed": true,
+      "detail": {
+        "Ra": 0.2986249208576099,
+        "Rv": 0.041776450440620616
+      }
+    },
+    {
+      "name": "e2_late_run_id",
+      "passed": true,
+      "detail": "58803931cebdd00efd688e734cf54119d25cef4cabf828557e3f9e85ac53dc3e_20261113T154238Z_cbee289d"
+    },
+    {
+      "name": "e2_late_contribution",
+      "passed": true,
+      "detail": {
+        "Ra": 0.26331870129159346,
+        "Rv": -0.0024946242030951526
+      }
+    },
+    {
+      "name": "e2_shuffle_no_fixed_points",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "e2_cal_not_read",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "e3_pair_counts",
+      "passed": true,
+      "detail": {
+        "count_a": 200,
+        "count_b": 200,
+        "available_a": 4640,
+        "available_b": 31360
+      }
+    },
+    {
+      "name": "e3_early_follow_fractions",
+      "passed": true,
+      "detail": {
+        "rv": 0.12,
+        "ra": 0.435,
+        "r0": 0.445
+      }
+    },
+    {
+      "name": "e3_early_no_forbidden_protocol_b_metrics",
+      "passed": true,
+      "detail": [
+        "rv",
+        "ra",
+        "r0",
+        "conf",
+        "delta",
+        "count",
+        "gate_mean"
+      ]
+    },
+    {
+      "name": "e3_early_confidence_auroc_range",
+      "passed": true,
+      "detail": 0.5135
+    },
+    {
+      "name": "e3_early_delta_a_auroc_range",
+      "passed": true,
+      "detail": 0.697975
+    },
+    {
+      "name": "e3_gated_follow_fractions",
+      "passed": true,
+      "detail": {
+        "rv": 0.13,
+        "ra": 0.435,
+        "r0": 0.435
+      }
+    },
+    {
+      "name": "e3_gated_no_forbidden_protocol_b_metrics",
+      "passed": true,
+      "detail": [
+        "rv",
+        "ra",
+        "r0",
+        "conf",
+        "delta",
+        "count",
+        "gate_mean"
+      ]
+    },
+    {
+      "name": "e3_gated_confidence_auroc_range",
+      "passed": true,
+      "detail": 0.5341
+    },
+    {
+      "name": "e3_gated_delta_a_auroc_range",
+      "passed": true,
+      "detail": 0.694
+    },
+    {
+      "name": "e3_late_follow_fractions",
+      "passed": true,
+      "detail": {
+        "rv": 0.065,
+        "ra": 0.48,
+        "r0": 0.45500000000000007
+      }
+    },
+    {
+      "name": "e3_late_no_forbidden_protocol_b_metrics",
+      "passed": true,
+      "detail": [
+        "rv",
+        "ra",
+        "r0",
+        "conf",
+        "delta",
+        "count",
+        "gate_mean"
+      ]
+    },
+    {
+      "name": "e3_late_confidence_auroc_range",
+      "passed": true,
+      "detail": 0.520575
+    },
+    {
+      "name": "e3_late_delta_a_auroc_range",
+      "passed": true,
+      "detail": 0.68855
+    },
+    {
+      "name": "e3_cal_not_read",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "q2_run_exists",
+      "passed": true,
+      "detail": "dd3905776138cd343d2a97cfa5f8d8910f348133e5cea2194dad7b1b882e328d_20261113T155320Z_dcb8fcd3"
+    },
+    {
+      "name": "q4_video_control",
+      "passed": true,
+      "detail": {
+        "clean": 0.13230002228163995,
+        "blurred": 0.1309012977171545
+      }
+    },
+    {
+      "name": "q_cal_not_read",
+      "passed": true,
+      "detail": false
+    },
+    {
+      "name": "audio_checkpoint_sha",
+      "passed": true,
+      "detail": "c6080088bf6615aee9773a8498bc12641d4e947c4bc73ac31ac4bddb83e5ce66"
+    }
+  ],
+  "split_fingerprint": "57b441f2294838f081b6ed45a3f53ba5ae5a1f6374571783aaf94ed8078fc644",
+  "git_head": "ff87963d8fe18cccfc5df92a88cb8536ccf13838",
+  "cal_read": false
+}

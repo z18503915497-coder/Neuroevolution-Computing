@@ -1,0 +1,14 @@
+{
+  "pdf_pages": 10,
+  "docx_paragraphs": 105,
+  "tables": 7,
+  "inline_shapes": 6,
+  "short_pages_excluding_cover": [],
+  "missing_sections": [],
+  "run_id_total": 16,
+  "missing_run_ids": [],
+  "missing_key_numbers": [],
+  "audit_passed": true,
+  "bad_font_paragraphs": 0,
+  "passed": true
+}
