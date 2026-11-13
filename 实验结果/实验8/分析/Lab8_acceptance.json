@@ -1,0 +1,31 @@
+{
+  "stage": "Lab 8 acceptance",
+  "status": "accepted_with_documented_limitations",
+  "accepted_at": "2026-11-13",
+  "reviewer": "ChatGPT independent final review",
+  "review_basis": [
+    "FPR@95 positive class, threshold direction and all 12 corrected values verified",
+    "OOD summary, FPR@95 correction record, CNN reliability profile and RUN_ID consistency verified",
+    "Russian report values match the correction; Q5 OOD provenance and E3 delta caption verified",
+    "DOCX re-rendered to 10 pages; no blocking layout problem found"
+  ],
+  "limitations": [
+    "CIFAR-100 close OOD was not constructed: it was not downloaded and the course 11-class exclusion list is missing, so its metrics remain undefined",
+    "OOD reliability profiles cover CNN and ViT seed 1 only",
+    "E1/E3 use one seed; E2 uses three CNN seeds and one ViT seed",
+    "Page 10 is a standalone RUN_ID appendix with substantial whitespace; the report should not be described globally as having no short pages",
+    "Only far OOD SVHN was evaluated; optional conformal prediction, ensemble and close/far OOD comparison were not done"
+  ],
+  "superseded_values": {
+    "scope": "Old FPR@95 values computed from the 95th percentile of OOD scores",
+    "status": "void",
+    "history_preserved": true,
+    "record": "实验结果/实验8/分析/Lab8_ood_fpr95_correction.json"
+  },
+  "evidence": {
+    "consistency_audit": "实验结果/实验8/分析/Lab8_consistency.json",
+    "report_check": "实验结果/实验8/分析/Lab8_report_check.json",
+    "report_docx": "实验报告/实验8/实验8_正式报告.docx",
+    "report_pdf": "实验报告/实验8/实验8_正式报告.pdf"
+  }
+}
