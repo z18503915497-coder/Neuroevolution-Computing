@@ -89,6 +89,7 @@
       "num_id_match": true,
       "num_ood_match": true,
       "auroc_match": true,
+      "fpr95_details_match_and_tpr": true,
       "ood_run_id_match": true
     },
     {
@@ -96,9 +97,19 @@
       "num_id_match": true,
       "num_ood_match": true,
       "auroc_match": true,
+      "fpr95_details_match_and_tpr": true,
       "ood_run_id_match": true
     }
   ],
+  "ood_correction": {
+    "old_run_id": "0147875d87fbd6620f15752f2bcc63cf529025916f950939aa2fcf1ea60ccf58_20261113T133000Z_7e90544c",
+    "new_run_id": "898fa594718ecab335c2ecc33199813beca842e006b5e67d27adb64c2ad9d109_20261113T135038Z_2c01e5dd",
+    "old_values_void": true,
+    "old_values_match": true,
+    "new_values_match": true,
+    "rows_ok": true,
+    "old_run_preserved": true
+  },
   "ood_ok": true,
   "counterfactuals_present": true,
   "runs": {
@@ -124,7 +135,7 @@
       "run_json": true
     },
     "OOD": {
-      "run_id": "0147875d87fbd6620f15752f2bcc63cf529025916f950939aa2fcf1ea60ccf58_20261113T133000Z_7e90544c",
+      "run_id": "898fa594718ecab335c2ecc33199813beca842e006b5e67d27adb64c2ad9d109_20261113T135038Z_2c01e5dd",
       "exists": true,
       "summary": true,
       "config": true,

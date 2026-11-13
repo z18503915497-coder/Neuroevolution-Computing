@@ -66,6 +66,7 @@ def main() -> None:
     e3 = load("E3_summary.json")
     ood = load("Lab8_ood_summary.json")
     profile_cnn = load("reliability_cnn_seed1.json")
+    fpr_details = profile_cnn["ood"]["svhn"]["t1"]["umsp"]["fpr_at_95_details"]
     document = docx.Document(str(DOCX))
     text = document_text(document)
     runs = registry()
@@ -85,6 +86,13 @@ def main() -> None:
             f"{profile_cnn['ood']['svhn']['t1']['umsp']['auroc']:.4f}" in text
             and str(ood["rows"][0]["num_ood"]) in text
         ),
+        "fpr95_present": (
+            f"{fpr_details['id_fpr']:.4f}" in text
+            and f"{fpr_details['ood_tpr']:.4f}" in text
+            and "TPR" in text
+        ),
+        "correction_present": "Исправление протокола" in text,
+        "old_fpr95_absent": "0.0346" not in text and "0.0513" not in text,
         "undefined_present": "Неопределённые комбинации" in text,
         "no_old_ood_english": "OOD data not available" not in text,
         "no_chinese": not bool(CJK.search(text)),
@@ -139,8 +147,10 @@ def main() -> None:
         checks["table_count"] >= 6, checks["figure_count"] >= 5,
         checks["full_run_ids_embedded"], checks["e1_ece_present"],
         checks["e2_mean_delta_present"], checks["e3_pgd_present"],
-        checks["ood_auroc_present"], checks["undefined_present"],
-        checks["no_old_ood_english"], checks["no_chinese"], checks["no_python_booleans"],
+        checks["ood_auroc_present"], checks["fpr95_present"],
+        checks["correction_present"], checks["old_fpr95_absent"],
+        checks["undefined_present"], checks["no_old_ood_english"],
+        checks["no_chinese"], checks["no_python_booleans"],
         checks["style_ok"], checks["page_counts_match"], checks["no_short_pages"],
         checks["min_pages"], checks["no_duplicate_template_heading"],
     ])

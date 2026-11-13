@@ -1,0 +1,151 @@
+{
+  "stage": "Lab 8 FPR@95 protocol correction",
+  "status": "corrected; pending ChatGPT final acceptance",
+  "pdf_definition": "FPR@95 = Pr(U(X_ID) > tau95), where tau95 is the threshold at which 95% of OOD objects are recognized",
+  "error": "The previous implementation used the 95th percentile of OOD scores as tau95. With larger scores meaning more OOD-like, that threshold detects only about 5% of OOD objects; the old FPR@95 values therefore describe a TPR≈5% operating point and are void.",
+  "corrected_protocol": {
+    "positive_class": "OOD",
+    "score_direction": "higher score = more OOD-like",
+    "threshold": "highest observed OOD score whose inclusive rate P(U_OOD >= tau) is at least 0.95",
+    "tie_rule": "scores equal to the threshold count as OOD for both TPR and FPR",
+    "fpr": "share of ID scores >= tau95"
+  },
+  "old_run_id": "0147875d87fbd6620f15752f2bcc63cf529025916f950939aa2fcf1ea60ccf58_20261113T133000Z_7e90544c",
+  "new_run_id": "898fa594718ecab335c2ecc33199813beca842e006b5e67d27adb64c2ad9d109_20261113T135038Z_2c01e5dd",
+  "old_summary_copy": "实验结果/实验8/分析/Lab8_ood_summary_before_fpr95_fix.json",
+  "old_values_void": true,
+  "rows": [
+    {
+      "label": "cnn_seed1",
+      "temperature": "t1",
+      "measure": "umsp",
+      "old_fpr_at_95_void": 0.0183,
+      "new_fpr_at_95": 0.495,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.0361020565032959,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "cnn_seed1",
+      "temperature": "t1",
+      "measure": "entropy",
+      "old_fpr_at_95_void": 0.0225,
+      "new_fpr_at_95": 0.4939,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.18392764031887054,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "cnn_seed1",
+      "temperature": "t1",
+      "measure": "margin",
+      "old_fpr_at_95_void": 0.0148,
+      "new_fpr_at_95": 0.4969,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.06047184020280838,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "cnn_seed1",
+      "temperature": "tstar",
+      "measure": "umsp",
+      "old_fpr_at_95_void": 0.0178,
+      "new_fpr_at_95": 0.4954,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.05237293243408203,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "cnn_seed1",
+      "temperature": "tstar",
+      "measure": "entropy",
+      "old_fpr_at_95_void": 0.0222,
+      "new_fpr_at_95": 0.4896,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.25271254777908325,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "cnn_seed1",
+      "temperature": "tstar",
+      "measure": "margin",
+      "old_fpr_at_95_void": 0.0149,
+      "new_fpr_at_95": 0.4964,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.086407370865345,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "vit_seed1",
+      "temperature": "t1",
+      "measure": "umsp",
+      "old_fpr_at_95_void": 0.0346,
+      "new_fpr_at_95": 0.6274,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.18471229076385498,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "vit_seed1",
+      "temperature": "t1",
+      "measure": "entropy",
+      "old_fpr_at_95_void": 0.0513,
+      "new_fpr_at_95": 0.613,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.665644645690918,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "vit_seed1",
+      "temperature": "t1",
+      "measure": "margin",
+      "old_fpr_at_95_void": 0.0316,
+      "new_fpr_at_95": 0.6355,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.28833281993865967,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "vit_seed1",
+      "temperature": "tstar",
+      "measure": "umsp",
+      "old_fpr_at_95_void": 0.0347,
+      "new_fpr_at_95": 0.6279,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.1766146421432495,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "vit_seed1",
+      "temperature": "tstar",
+      "measure": "entropy",
+      "old_fpr_at_95_void": 0.0502,
+      "new_fpr_at_95": 0.6134,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.6447286009788513,
+      "id_count": 10000,
+      "ood_count": 26032
+    },
+    {
+      "label": "vit_seed1",
+      "temperature": "tstar",
+      "measure": "margin",
+      "old_fpr_at_95_void": 0.0316,
+      "new_fpr_at_95": 0.6355,
+      "new_ood_tpr": 0.9500230485556238,
+      "new_threshold": 0.2768738567829132,
+      "id_count": 10000,
+      "ood_count": 26032
+    }
+  ]
+}

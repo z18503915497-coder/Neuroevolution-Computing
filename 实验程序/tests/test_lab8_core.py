@@ -170,6 +170,33 @@ def test_lab8_ood_metrics_and_monotone_invariance() -> None:
     assert 0.0 <= result["auroc"] <= 1.0
 
 
+def test_lab8_fpr95_threshold_reaches_target_tpr() -> None:
+    from src.reliability.ood import fpr_at_95_details
+
+    id_scores = torch.linspace(0.0, 1.0, 101)
+    ood_scores = torch.linspace(0.5, 1.5, 101)
+    details = fpr_at_95_details(id_scores, ood_scores)
+    assert details["ood_tpr"] >= 0.95
+    assert abs(details["threshold"] - 0.55) < 1e-6
+    assert abs(details["id_fpr"] - 46.0 / 101.0) < 1e-12
+    assert abs(details["ood_tpr"] - 96.0 / 101.0) < 1e-12
+
+    tied = fpr_at_95_details(
+        torch.tensor([0.1, 0.5, 0.5]), torch.tensor([0.5, 0.5, 0.5])
+    )
+    assert tied["threshold"] == 0.5
+    assert tied["ood_tpr"] == 1.0
+    assert abs(tied["id_fpr"] - 2.0 / 3.0) < 1e-12
+
+    reversed_details = fpr_at_95_details(
+        torch.tensor([1.0, 1.0]), torch.tensor([0.0, 0.0])
+    )
+    assert reversed_details["ood_tpr"] == 1.0
+    assert reversed_details["id_fpr"] == 1.0
+    constant = fpr_at_95_details(torch.tensor([0.5]), torch.tensor([0.5]))
+    assert constant["ood_tpr"] == 1.0 and constant["id_fpr"] == 1.0
+
+
 def test_lab8_ood_threshold_and_direction_boundaries() -> None:
     id_scores = torch.tensor([0.1, 0.9])
     ood_scores = torch.tensor([0.5, 0.6])

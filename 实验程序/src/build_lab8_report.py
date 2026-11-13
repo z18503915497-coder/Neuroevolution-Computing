@@ -479,7 +479,7 @@ def build(e1, e2, e3, profiles, answers):
     figure(doc, _e3_figure(e3), "Рисунок 3. E3: точность от ε для FGSM и PGD.")
     examples = FIG_DIR / "E3_examples.png"
     if examples.is_file():
-        figure(doc, examples, "Рисунок 4. E3: исходное изображение, FGSM-пример и |δ|.", width_cm=16.0)
+        figure(doc, examples, "Рисунок 4. E3: исходное изображение, FGSM-пример и δ.", width_cm=16.0)
     body(
         doc,
         "Для всех состязательных примеров ‖δ‖∞ ≤ ε + 10⁻⁶ и x_adv ∈ [0,1]d "
@@ -512,14 +512,17 @@ def build(e1, e2, e3, profiles, answers):
     for label, profile in profiles.items():
         entry = profile["ood"]["svhn"]
         for measure, measure_name in (("umsp", "UMSP"), ("entropy", "H"), ("margin", "margin")):
+            details = entry["t1"][measure]["fpr_at_95_details"]
             ood_rows.append([
                 label, measure_name,
                 f(entry["t1"][measure]["auroc"]), f(entry["t1"][measure]["aupr"]),
-                f(entry["t1"][measure]["fpr_at_95"]), f(entry["tstar"][measure]["auroc"]),
+                f(details["ood_tpr"]), f(details["id_fpr"]),
+                f(entry["tstar"][measure]["auroc"]),
             ])
-    table_caption(doc, "Таблица 8 — SVHN (далёкий OOD): AUROC, AUPR и FPR@95")
-    table(doc, ["модель", "мера", "AUROC T=1", "AUPR T=1", "FPR@95 T=1", "AUROC T*"],
-          ood_rows, [2.2, 1.8, 2.6, 2.6, 2.8, 2.6], size=8)
+    table_caption(doc, "Таблица 8 — SVHN (далёкий OOD): AUROC, AUPR, TPR и FPR@95")
+    table(doc, ["модель", "мера", "AUROC T=1", "AUPR T=1", "TPR T=1", "FPR@95 T=1",
+                "AUROC T*"],
+          ood_rows, [2.0, 1.6, 2.2, 2.2, 2.0, 2.4, 2.2], size=8)
     figure(doc, _ood_figure(profiles),
            "Рисунок 6. Распределения UMSP для CIFAR-10 test (ID) и SVHN (OOD).", width_cm=15.5)
     first_ood = profiles[next(iter(profiles))]["ood"]["svhn"]
@@ -528,9 +531,19 @@ def build(e1, e2, e3, profiles, answers):
         f"ID — {first_ood['num_id']} изображений CIFAR-10 test, OOD — "
         f"{first_ood['num_ood']} изображений SVHN test. Все три меры определены так, "
         "что большее значение означает меньшую уверенность; поэтому OOD-объекты "
-        "должны иметь более высокие оценки. Порог τ95 — 95-й процентиль "
-        "OOD-оценок; FPR@95 — доля ID-объектов выше этого порога. Метки SVHN "
-        "не использовались ни для выбора порога, ни для обучения.",
+        "должны иметь более высокие оценки. Порог τ95 — наибольший наблюдаемый "
+        "OOD-score, при котором TPR ≥ 0.95; равенство порогу засчитывается как "
+        "OOD. FPR@95 — доля ID-объектов со значением ≥ τ95. Фактический TPR "
+        "приведён в таблице 8. Метки SVHN не использовались ни для выбора "
+        "порога, ни для обучения.",
+    )
+    body(
+        doc,
+        "Исправление протокола: ранее FPR@95 ошибочно вычислялся по 95-му "
+        "процентилю OOD-оценок, что соответствовало TPR ≈ 5%, а не 95%. Эти "
+        "значения аннулированы и сохранены только в историческом RUN_ID; "
+        "действующие значения пересчитаны по порогу ROC при TPR ≥ 0.95. "
+        "Старые и новые числа перечислены в Lab8_ood_fpr95_correction.json.",
     )
     body(
         doc,
@@ -562,12 +575,13 @@ def build(e1, e2, e3, profiles, answers):
     for index in range(1, 6):
         entry = answers[f"Q{index}"]
         body(doc, f"Q{index}. " + entry["text"])
-        if entry.get("run_id"):
+        run_ids = entry.get("run_ids") or ([entry["run_id"]] if entry.get("run_id") else [])
+        for run_id in run_ids:
             run_paragraph = doc.add_paragraph()
             run_paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
             run_paragraph.paragraph_format.space_before = Pt(0)
-            run_paragraph.paragraph_format.space_after = Pt(6)
-            set_run_font(run_paragraph.add_run(f"RUN_ID: {entry['run_id']}"), 8, name="Courier New")
+            run_paragraph.paragraph_format.space_after = Pt(3)
+            set_run_font(run_paragraph.add_run(f"RUN_ID: {run_id}"), 8, name="Courier New")
 
     heading1(doc, "Список использованных источников", page_break=False)
     sources = [

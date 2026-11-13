@@ -200,7 +200,10 @@ def _q5(e1: dict, profiles: dict) -> dict:
         "зависящее от объекта, поэтому порядок ID и OOD-объектов может немного "
         "перестроиться. Эффект мал по сравнению с разрывом между моделями."
     )
-    return {"text": text, "values": rows, "run_id": e1["run_id"]}
+    ood_run_ids = sorted({profile["ood_run_id"] for profile in profiles.values()
+                          if profile.get("ood_run_id")})
+    return {"text": text, "values": rows,
+            "run_ids": ood_run_ids + [e1["run_id"]]}
 
 
 def main() -> None:

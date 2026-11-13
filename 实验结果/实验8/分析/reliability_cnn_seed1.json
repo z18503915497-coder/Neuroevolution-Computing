@@ -2843,13 +2843,13 @@
   "ood": {
     "svhn": {
       "available": true,
-      "run_id": "0147875d87fbd6620f15752f2bcc63cf529025916f950939aa2fcf1ea60ccf58_20261113T133000Z_7e90544c",
+      "run_id": "898fa594718ecab335c2ecc33199813beca842e006b5e67d27adb64c2ad9d109_20261113T135038Z_2c01e5dd",
       "num_id": 10000,
       "num_ood": 26032,
       "id_role": "cifar10_test",
       "ood_role": "svhn_test",
       "score_direction": "больше значение — менее уверенно, то есть более OOD-подобно",
-      "threshold_rule": "tau95 — 95-й процентиль OOD-оценок; FPR@95 — доля ID-объектов со значением выше tau95",
+      "threshold_rule": "tau95 — наибольший наблюдаемый OOD-score, при котором TPR >= 0.95 (включая равенство); FPR@95 — доля ID-объектов со значением >= tau95; объекты на пороге считаются OOD",
       "source": {
         "dataset": "svhn",
         "role": "ood_far_test",
@@ -2905,7 +2905,17 @@
           "id_count": 10000,
           "auroc": 0.8137463352796558,
           "aupr": 0.8836083193895887,
-          "fpr_at_95": 0.0183,
+          "fpr_at_95": 0.495,
+          "fpr_at_95_details": {
+            "threshold": 0.0361020565032959,
+            "ood_tpr": 0.9500230485556238,
+            "id_fpr": 0.495,
+            "target_tpr": 0.95,
+            "id_count": 10000,
+            "ood_count": 26032,
+            "score_direction": "higher score = more OOD-like",
+            "tie_rule": "scores equal to the threshold count as OOD for both TPR and FPR"
+          },
           "score_histogram": {
             "bins": 30,
             "edges": [
@@ -3013,7 +3023,17 @@
           "id_count": 10000,
           "auroc": 0.8277175668408113,
           "aupr": 0.8889952169596054,
-          "fpr_at_95": 0.0225,
+          "fpr_at_95": 0.4939,
+          "fpr_at_95_details": {
+            "threshold": 0.18392764031887054,
+            "ood_tpr": 0.9500230485556238,
+            "id_fpr": 0.4939,
+            "target_tpr": 0.95,
+            "id_count": 10000,
+            "ood_count": 26032,
+            "score_direction": "higher score = more OOD-like",
+            "tie_rule": "scores equal to the threshold count as OOD for both TPR and FPR"
+          },
           "score_histogram": {
             "bins": 30,
             "edges": [
@@ -3121,7 +3141,17 @@
           "id_count": 10000,
           "auroc": 0.8063835644591272,
           "aupr": 0.8806637559674284,
-          "fpr_at_95": 0.0148,
+          "fpr_at_95": 0.4969,
+          "fpr_at_95_details": {
+            "threshold": 0.06047184020280838,
+            "ood_tpr": 0.9500230485556238,
+            "id_fpr": 0.4969,
+            "target_tpr": 0.95,
+            "id_count": 10000,
+            "ood_count": 26032,
+            "score_direction": "higher score = more OOD-like",
+            "tie_rule": "scores equal to the threshold count as OOD for both TPR and FPR"
+          },
           "score_histogram": {
             "bins": 30,
             "edges": [
@@ -3231,7 +3261,17 @@
           "id_count": 10000,
           "auroc": 0.8160337392440074,
           "aupr": 0.8848369221109385,
-          "fpr_at_95": 0.0178,
+          "fpr_at_95": 0.4954,
+          "fpr_at_95_details": {
+            "threshold": 0.05237293243408203,
+            "ood_tpr": 0.9500230485556238,
+            "id_fpr": 0.4954,
+            "target_tpr": 0.95,
+            "id_count": 10000,
+            "ood_count": 26032,
+            "score_direction": "higher score = more OOD-like",
+            "tie_rule": "scores equal to the threshold count as OOD for both TPR and FPR"
+          },
           "score_histogram": {
             "bins": 30,
             "edges": [
@@ -3339,7 +3379,17 @@
           "id_count": 10000,
           "auroc": 0.8308088525660725,
           "aupr": 0.8909742074172182,
-          "fpr_at_95": 0.0222,
+          "fpr_at_95": 0.4896,
+          "fpr_at_95_details": {
+            "threshold": 0.25271254777908325,
+            "ood_tpr": 0.9500230485556238,
+            "id_fpr": 0.4896,
+            "target_tpr": 0.95,
+            "id_count": 10000,
+            "ood_count": 26032,
+            "score_direction": "higher score = more OOD-like",
+            "tie_rule": "scores equal to the threshold count as OOD for both TPR and FPR"
+          },
           "score_histogram": {
             "bins": 30,
             "edges": [
@@ -3447,7 +3497,17 @@
           "id_count": 10000,
           "auroc": 0.8071186405193608,
           "aupr": 0.8811562621265701,
-          "fpr_at_95": 0.0149,
+          "fpr_at_95": 0.4964,
+          "fpr_at_95_details": {
+            "threshold": 0.086407370865345,
+            "ood_tpr": 0.9500230485556238,
+            "id_fpr": 0.4964,
+            "target_tpr": 0.95,
+            "id_count": 10000,
+            "ood_count": 26032,
+            "score_direction": "higher score = more OOD-like",
+            "tie_rule": "scores equal to the threshold count as OOD for both TPR and FPR"
+          },
           "score_histogram": {
             "bins": 30,
             "edges": [
@@ -4127,5 +4187,5 @@
       }
     }
   },
-  "ood_run_id": "0147875d87fbd6620f15752f2bcc63cf529025916f950939aa2fcf1ea60ccf58_20261113T133000Z_7e90544c"
+  "ood_run_id": "898fa594718ecab335c2ecc33199813beca842e006b5e67d27adb64c2ad9d109_20261113T135038Z_2c01e5dd"
 }

@@ -611,8 +611,9 @@ def run_ood(config: dict) -> dict:
             "ood_role": "svhn_test",
             "score_direction": "больше значение — менее уверенно, то есть более OOD-подобно",
             "threshold_rule": (
-                "tau95 — 95-й процентиль OOD-оценок; FPR@95 — доля ID-объектов "
-                "со значением выше tau95"
+                "tau95 — наибольший наблюдаемый OOD-score, при котором TPR >= 0.95 "
+                "(включая равенство); FPR@95 — доля ID-объектов со значением >= tau95; "
+                "объекты на пороге считаются OOD"
             ),
             "source": manifest,
             "t1": t1,
@@ -646,6 +647,11 @@ def run_ood(config: dict) -> dict:
             for row in rows for entry in row["tstar"].values()
             for metric in ("auroc", "aupr", "fpr_at_95")
         ),
+        "fpr95_tpr_ok": all(
+            entry["fpr_at_95_details"]["ood_tpr"] >= 0.95
+            for row in rows for temperature in ("t1", "tstar")
+            for entry in row[temperature].values()
+        ),
         "svhn_labels_not_used": True,
     }
     summary = {
@@ -665,7 +671,8 @@ def run_ood(config: dict) -> dict:
             "ood_role": "svhn_test",
             "score_direction": "larger uncertainty = more OOD",
             "threshold_rule": (
-                "tau95 = 95th percentile of OOD scores; FPR@95 = share of ID scores above tau95"
+                "tau95 = highest observed OOD score with inclusive TPR >= 0.95; "
+                "FPR@95 = share of ID scores >= tau95; ties at the threshold count as OOD"
             ),
             "labels_used": False,
         },

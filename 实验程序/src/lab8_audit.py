@@ -34,6 +34,7 @@ def main() -> None:
     e2 = _load("E2_summary.json")
     e3 = _load("E3_summary.json")
     ood = _load("Lab8_ood_summary.json")
+    correction = _load("Lab8_ood_fpr95_correction.json")
     profiles = {
         path.stem.replace("reliability_", ""): json.loads(path.read_text(encoding="utf-8"))
         for path in sorted(ANALYSIS.glob("reliability_*.json"))
@@ -114,6 +115,17 @@ def main() -> None:
     for row in ood["rows"]:
         profile = profiles[row["label"]]
         stored = profile["ood"]["svhn"]
+        details_ok = True
+        for temperature in ("t1", "tstar"):
+            for measure in ("umsp", "entropy", "margin"):
+                summary_details = row[temperature][measure]["fpr_at_95_details"]
+                stored_details = stored[temperature][measure]["fpr_at_95_details"]
+                details_ok = details_ok and all([
+                    summary_details["ood_tpr"] >= 0.95,
+                    abs(stored_details["ood_tpr"] - summary_details["ood_tpr"]) < 1e-12,
+                    abs(stored_details["id_fpr"] - summary_details["id_fpr"]) < 1e-12,
+                    abs(stored_details["threshold"] - summary_details["threshold"]) < 1e-12,
+                ])
         ood_matches.append({
             "label": row["label"],
             "num_id_match": stored["num_id"] == row["num_id"] == 10000,
@@ -121,11 +133,43 @@ def main() -> None:
             "auroc_match": abs(
                 stored["t1"]["umsp"]["auroc"] - row["t1"]["umsp"]["auroc"]
             ) < 1e-12,
+            "fpr95_details_match_and_tpr": details_ok,
             "ood_run_id_match": stored["run_id"] == ood["run_id"],
         })
+    old_summary_path = RUNS / correction["old_run_id"] / "summary.json"
+    old_summary = (
+        json.loads(old_summary_path.read_text(encoding="utf-8"))
+        if old_summary_path.is_file() else None
+    )
+    old_rows = {row["label"]: row for row in old_summary["rows"]} if old_summary else {}
+    new_rows = {row["label"]: row for row in ood["rows"]}
+    old_values_match = bool(old_summary) and all(
+        abs(row["old_fpr_at_95_void"]
+            - old_rows[row["label"]][row["temperature"]][row["measure"]]["fpr_at_95"]) < 1e-12
+        for row in correction["rows"]
+    )
+    new_values_match = all(
+        abs(row["new_fpr_at_95"]
+            - new_rows[row["label"]][row["temperature"]][row["measure"]]["fpr_at_95"]) < 1e-12
+        and abs(row["new_ood_tpr"]
+                - new_rows[row["label"]][row["temperature"]][row["measure"]]
+                ["fpr_at_95_details"]["ood_tpr"]) < 1e-12
+        for row in correction["rows"]
+    )
+    correction_rows_ok = bool(
+        len(correction["rows"]) == 12
+        and all(row["new_ood_tpr"] >= 0.95 for row in correction["rows"])
+        and correction["old_values_void"]
+        and correction["new_run_id"] == ood["run_id"]
+        and old_values_match
+        and new_values_match
+    )
+    old_run_preserved = bool(old_summary and old_summary["run_id"] == correction["old_run_id"])
     ood_ok = bool(
         all(ood["checks"].values())
         and all(all(value for key, value in row.items() if key != "label") for row in ood_matches)
+        and correction_rows_ok
+        and old_run_preserved
     )
 
     runs = {
@@ -146,6 +190,15 @@ def main() -> None:
         "e3_checks": e3["checks"],
         "reliability_profiles": profile_rows,
         "ood_matches": ood_matches,
+        "ood_correction": {
+            "old_run_id": correction["old_run_id"],
+            "new_run_id": correction["new_run_id"],
+            "old_values_void": correction["old_values_void"],
+            "old_values_match": old_values_match,
+            "new_values_match": new_values_match,
+            "rows_ok": correction_rows_ok,
+            "old_run_preserved": old_run_preserved,
+        },
         "ood_ok": ood_ok,
         "counterfactuals_present": all(f"Q{index}" in answers for index in range(1, 6)),
         "runs": runs,

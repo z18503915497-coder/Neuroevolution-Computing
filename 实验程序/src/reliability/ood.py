@@ -2,6 +2,8 @@
 """OOD detection metrics (8.13); class labels are never accepted."""
 from __future__ import annotations
 
+import math
+
 import numpy as np
 import torch
 from torch import Tensor
@@ -58,12 +60,43 @@ def aupr(id_scores: Tensor | np.ndarray, ood_scores: Tensor | np.ndarray) -> flo
     return float(np.sum((recall - previous_recall) * precision))
 
 
-def fpr_at_95(id_scores: Tensor | np.ndarray, ood_scores: Tensor | np.ndarray) -> float:
-    """FPR on ID objects at the threshold that detects 95% of OOD objects."""
+def fpr_at_95_details(id_scores: Tensor | np.ndarray, ood_scores: Tensor | np.ndarray,
+                      target_tpr: float = 0.95) -> dict:
+    """Threshold, OOD TPR and ID FPR for the FPR@95 operating point.
+
+    Positive class is OOD and larger scores mean more OOD-like.  The
+    threshold is the highest observed OOD score whose inclusive rate
+    ``P(U_OOD >= threshold)`` is at least ``target_tpr``.  Scores equal to the
+    threshold count as OOD for both TPR and FPR (ROC convention); this makes
+    the reported TPR no smaller than the target even with ties.
+    """
     id_values = _as_numpy(id_scores)
     ood_values = _as_numpy(ood_scores)
-    threshold = float(np.quantile(ood_values, 0.95))
-    return float(np.mean(id_values > threshold))
+    if id_values.size == 0 or ood_values.size == 0:
+        raise ValueError("both score sets must be non-empty")
+    if not 0.0 < float(target_tpr) <= 1.0:
+        raise ValueError("target_tpr must lie in (0, 1]")
+    n_ood = int(ood_values.size)
+    needed = int(math.ceil(float(target_tpr) * n_ood))
+    threshold = float(np.sort(ood_values)[n_ood - needed])
+    ood_tpr = float(np.mean(ood_values >= threshold))
+    id_fpr = float(np.mean(id_values >= threshold))
+    return {
+        "threshold": threshold,
+        "ood_tpr": ood_tpr,
+        "id_fpr": id_fpr,
+        "target_tpr": float(target_tpr),
+        "id_count": int(id_values.size),
+        "ood_count": n_ood,
+        "score_direction": "higher score = more OOD-like",
+        "tie_rule": "scores equal to the threshold count as OOD for both TPR and FPR",
+    }
+
+
+def fpr_at_95(id_scores: Tensor | np.ndarray, ood_scores: Tensor | np.ndarray,
+              target_tpr: float = 0.95) -> float:
+    """ID false-positive rate at the threshold where OOD TPR reaches 95%."""
+    return float(fpr_at_95_details(id_scores, ood_scores, target_tpr)["id_fpr"])
 
 
 def score_histogram(id_scores: Tensor | np.ndarray, ood_scores: Tensor | np.ndarray,
@@ -95,12 +128,14 @@ def detection_metrics(scores: Tensor | np.ndarray, ood_flags: Tensor | np.ndarra
     values = _as_numpy(scores)
     if flags.size != values.size:
         raise ValueError("scores and OOD flags must have the same length")
+    details = fpr_at_95_details(values[~flags], values[flags])
     result = {
         "count": int(values.size),
         "ood_count": int(flags.sum()),
         "id_count": int((~flags).sum()),
         "auroc": auroc(values[~flags], values[flags]),
         "aupr": aupr(values[~flags], values[flags]),
-        "fpr_at_95": fpr_at_95(values[~flags], values[flags]),
+        "fpr_at_95": details["id_fpr"],
+        "fpr_at_95_details": details,
     }
     return result
