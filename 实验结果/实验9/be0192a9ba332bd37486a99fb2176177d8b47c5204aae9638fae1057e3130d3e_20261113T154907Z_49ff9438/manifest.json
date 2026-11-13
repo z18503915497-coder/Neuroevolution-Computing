@@ -1,0 +1,110 @@
+{
+  "run_id": "be0192a9ba332bd37486a99fb2176177d8b47c5204aae9638fae1057e3130d3e_20261113T154907Z_49ff9438",
+  "exp_id": "be0192a9ba332bd37486a99fb2176177d8b47c5204aae9638fae1057e3130d3e",
+  "created_at": "2026-11-13T15:49:07+00:00",
+  "profile": {
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "path": "configs/profiles/P0de9b5.yaml"
+  },
+  "git": {
+    "commit": "c39eb36ae249718d28cfc86903f912f6f5ca3aa2",
+    "dirty": false,
+    "code_fingerprint": "6b0a3efb67c4c54d629c7459aab0dd86cef9aede7a620577486236ffd69773f3",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "config_hash": "0148b8a3c379c34f6ce9cc1c1d0ef6a6486626fb37ef1e32fd1ddcf868405482",
+  "condition_hash": "48abb0d75a4f1f8f3a5760f8d2b01532f0dc861a32eee65956ee7673f32d7baf",
+  "data": {
+    "dataset": "RAVDESS",
+    "subset": "Audio-Video speech; frozen feature bundles",
+    "split_fingerprint": "57b441f2294838f081b6ed45a3f53ba5ae5a1f6374571783aaf94ed8078fc644",
+    "visual_features": {
+      "name": "ssl_lab4",
+      "arch": "ssl_resnet18",
+      "run_id": "4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6",
+      "checkpoint": "实验结果\\实验4\\4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6\\checkpoints\\last.pt",
+      "checkpoint_sha256": "2f9cf2130a492e72055845f07e322f34fcccc2e474f3052d59021f0004df9a0c",
+      "config": "实验结果\\实验4\\4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6\\config.resolved.yaml",
+      "feature_dim": 256,
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.4914,
+          0.4822,
+          0.4465
+        ],
+        "std": [
+          0.2023,
+          0.1994,
+          0.201
+        ]
+      },
+      "frozen": true,
+      "fps": 5.0,
+      "frame_selection": "one valid 10fps frame nearest to each 5fps slot, tolerance 0.1 s",
+      "preprocess_index": "实验数据\\数据划分\\ravdess_index.json",
+      "preprocess_index_sha256": "ac70411451248c09c12ded01e151887012b7d60e7b27d9c3d420d8a95a1cc283",
+      "processed_now": 1320,
+      "clips": 1320,
+      "frames": 25442,
+      "clips_without_features": 0,
+      "created_at": "2026-11-13 22:27:37",
+      "fingerprint": "d53992c781d8baf3ce8482ca03c1cd46e70ac63d3e0162bf6683351475bb9fc3"
+    },
+    "audio_features": {
+      "name": "audio_cnn",
+      "arch": "audio_cnn",
+      "checkpoint": "实验结果\\实验9\\038413f8d5f1b8ad3e052381495c1fe9f10776752c60fb57ddd344e5d753146e_20261113T153413Z_fe00f18b\\checkpoints\\best.pt",
+      "checkpoint_sha256": "c6080088bf6615aee9773a8498bc12641d4e947c4bc73ac31ac4bddb83e5ce66",
+      "feature_dim": 128,
+      "sample_rate": 16000,
+      "nhop": 160,
+      "time_reduction": 4,
+      "feature_step_samples": 640,
+      "frozen": true,
+      "preprocess_index": "实验数据\\数据划分\\ravdess_index.json",
+      "preprocess_index_sha256": "ac70411451248c09c12ded01e151887012b7d60e7b27d9c3d420d8a95a1cc283",
+      "processed_now": 1320,
+      "clips": 1320,
+      "frames": 121682,
+      "clips_without_features": 0,
+      "created_at": "2026-11-13 22:41:38",
+      "fingerprint": "c1bc97fde8ba75a9e73a257776350c7addb111d7e9cb5b8d2bb40a6de8dffcae"
+    },
+    "train_clips": 840,
+    "val_clips": 180,
+    "test_clips": 300,
+    "cal_read": false,
+    "data_fingerprint": "4f4362ed5735841d8a49d43ab1ced1be986099703dca7843bce6471283b010cc"
+  },
+  "data_fingerprint": "4f4362ed5735841d8a49d43ab1ced1be986099703dca7843bce6471283b010cc",
+  "seed": 1,
+  "determinism": {
+    "deterministic": true,
+    "deterministic_strict": false,
+    "amp": false,
+    "num_workers": 0,
+    "num_threads": 8
+  },
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 8
+  },
+  "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e",
+  "num_parameters": 54024,
+  "resolved_config_path": "config.resolved.yaml",
+  "resume_from": null,
+  "run_dir": "实验结果/实验9/be0192a9ba332bd37486a99fb2176177d8b47c5204aae9638fae1057e3130d3e_20261113T154907Z_49ff9438"
+}
