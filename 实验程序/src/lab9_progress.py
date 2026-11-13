@@ -25,20 +25,21 @@ def _runs() -> list[dict]:
     for actor in range(1, 25):
         if actor in CAL_ACTORS:
             continue
-        runs.append({"name": f"preprocess_actor_{actor:02d}", "steps": 60, "weight": 60 * 35})
-    runs.append({"name": "visual_features", "steps": 1320, "weight": 1320 * 18})
-    runs.append({"name": "audio_cnn_train", "steps": AUDIO_STEPS, "weight": 840 * 30})
-    runs.append({"name": "audio_features", "steps": 1320, "weight": 1320 * 88})
+        # Calibrated from the measured 44 s per actor (60 clips).
+        runs.append({"name": f"preprocess_actor_{actor:02d}", "steps": 60, "weight": 48})
+    runs.append({"name": "visual_features", "steps": 1320, "weight": 70})
+    runs.append({"name": "audio_cnn_train", "steps": AUDIO_STEPS, "weight": 360})
+    runs.append({"name": "audio_features", "steps": 1320, "weight": 35})
     for name in ("video", "audio", "early", "gated", "ctrl_video", "ctrl_audio"):
-        runs.append({"name": f"e1_search_{name}", "steps": FUSION_STEPS, "weight": 840 * 50})
+        runs.append({"name": f"e1_search_{name}", "steps": FUSION_STEPS, "weight": 60})
     for seed in (1, 2, 3):
         for role in ("F", "U"):
             runs.append(
-                {"name": f"e1_main_{role}_seed{seed}", "steps": FUSION_STEPS, "weight": 840 * 50}
+                {"name": f"e1_main_{role}_seed{seed}", "steps": FUSION_STEPS, "weight": 60}
             )
-    runs.append({"name": "e2_gated_dropout", "steps": FUSION_STEPS, "weight": 840 * 50})
-    runs.append({"name": "e2_eval", "steps": 1, "weight": 2000})
-    runs.append({"name": "e3_eval", "steps": 1, "weight": 2000})
+    runs.append({"name": "e2_gated_dropout", "steps": FUSION_STEPS, "weight": 60})
+    runs.append({"name": "e2_eval", "steps": 1, "weight": 120})
+    runs.append({"name": "e3_eval", "steps": 1, "weight": 60})
     return runs
 
 

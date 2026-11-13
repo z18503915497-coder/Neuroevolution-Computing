@@ -1,0 +1,225 @@
+{
+  "available": true,
+  "clips": 1320,
+  "kept_frames": 48911,
+  "valid_frames": 48901,
+  "face_detection_rate": 0.9997955470139641,
+  "zero_detection_clips": 0,
+  "duration_mismatch_clips": 0,
+  "max_duration_mismatch_sec": 0.020920833333333277,
+  "by_actor": {
+    "1": {
+      "clips": 60,
+      "kept_frames": 2247,
+      "valid_frames": 2247,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "2": {
+      "clips": 60,
+      "kept_frames": 2291,
+      "valid_frames": 2291,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "3": {
+      "clips": 60,
+      "kept_frames": 2270,
+      "valid_frames": 2270,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "4": {
+      "clips": 60,
+      "kept_frames": 2196,
+      "valid_frames": 2196,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "5": {
+      "clips": 60,
+      "kept_frames": 2260,
+      "valid_frames": 2260,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "6": {
+      "clips": 60,
+      "kept_frames": 2266,
+      "valid_frames": 2266,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "8": {
+      "clips": 60,
+      "kept_frames": 2253,
+      "valid_frames": 2252,
+      "face_detection_rate": 0.9995561473590768,
+      "zero_detection_clips": 0
+    },
+    "9": {
+      "clips": 60,
+      "kept_frames": 2090,
+      "valid_frames": 2090,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "10": {
+      "clips": 60,
+      "kept_frames": 2264,
+      "valid_frames": 2264,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "11": {
+      "clips": 60,
+      "kept_frames": 2083,
+      "valid_frames": 2083,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "12": {
+      "clips": 60,
+      "kept_frames": 2251,
+      "valid_frames": 2251,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "13": {
+      "clips": 60,
+      "kept_frames": 2017,
+      "valid_frames": 2017,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "14": {
+      "clips": 60,
+      "kept_frames": 2209,
+      "valid_frames": 2209,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "15": {
+      "clips": 60,
+      "kept_frames": 2098,
+      "valid_frames": 2095,
+      "face_detection_rate": 0.9985700667302193,
+      "zero_detection_clips": 0
+    },
+    "16": {
+      "clips": 60,
+      "kept_frames": 2260,
+      "valid_frames": 2259,
+      "face_detection_rate": 0.9995575221238938,
+      "zero_detection_clips": 0
+    },
+    "17": {
+      "clips": 60,
+      "kept_frames": 2198,
+      "valid_frames": 2196,
+      "face_detection_rate": 0.9990900818926297,
+      "zero_detection_clips": 0
+    },
+    "18": {
+      "clips": 60,
+      "kept_frames": 2268,
+      "valid_frames": 2268,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "19": {
+      "clips": 60,
+      "kept_frames": 2321,
+      "valid_frames": 2321,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "20": {
+      "clips": 60,
+      "kept_frames": 2256,
+      "valid_frames": 2253,
+      "face_detection_rate": 0.9986702127659575,
+      "zero_detection_clips": 0
+    },
+    "21": {
+      "clips": 60,
+      "kept_frames": 2372,
+      "valid_frames": 2372,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "22": {
+      "clips": 60,
+      "kept_frames": 2253,
+      "valid_frames": 2253,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "23": {
+      "clips": 60,
+      "kept_frames": 2188,
+      "valid_frames": 2188,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    }
+  },
+  "by_emotion": {
+    "neutral": {
+      "clips": 88,
+      "kept_frames": 3077,
+      "valid_frames": 3077,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "calm": {
+      "clips": 176,
+      "kept_frames": 6707,
+      "valid_frames": 6707,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "happy": {
+      "clips": 176,
+      "kept_frames": 6415,
+      "valid_frames": 6412,
+      "face_detection_rate": 0.9995323460639127,
+      "zero_detection_clips": 0
+    },
+    "sad": {
+      "clips": 176,
+      "kept_frames": 6499,
+      "valid_frames": 6496,
+      "face_detection_rate": 0.9995383905216187,
+      "zero_detection_clips": 0
+    },
+    "angry": {
+      "clips": 176,
+      "kept_frames": 6806,
+      "valid_frames": 6805,
+      "face_detection_rate": 0.9998530708198649,
+      "zero_detection_clips": 0
+    },
+    "fearful": {
+      "clips": 176,
+      "kept_frames": 6301,
+      "valid_frames": 6300,
+      "face_detection_rate": 0.9998412950325345,
+      "zero_detection_clips": 0
+    },
+    "disgust": {
+      "clips": 176,
+      "kept_frames": 6944,
+      "valid_frames": 6944,
+      "face_detection_rate": 1.0,
+      "zero_detection_clips": 0
+    },
+    "surprised": {
+      "clips": 176,
+      "kept_frames": 6162,
+      "valid_frames": 6160,
+      "face_detection_rate": 0.9996754300551769,
+      "zero_detection_clips": 0
+    }
+  },
+  "quality_gate_passed": true
+}
