@@ -69,6 +69,7 @@ def main() -> None:
     e3 = load("E3_comparison.json")
     answers = load("Q1_Q5_answers.json")
     freeze = load("E3_freeze.json")
+    full_val = load("Lab7_full_val_lsimple.json")
     document = docx.Document(str(DOCX))
     text = document_text(document)
     runs = registry()
@@ -87,6 +88,8 @@ def main() -> None:
     )
     linear = next(row for row in e1["rows"] if row["schedule"] == "linear")
     cosine = next(row for row in e1["rows"] if row["schedule"] == "cosine")
+    full_linear = next(row for row in full_val["rows"] if row["tag"] == "e1_linear")
+    full_cosine = next(row for row in full_val["rows"] if row["tag"] == "e1_cosine")
     checks = {
         "docx_exists": DOCX.is_file(),
         "pdf_exists": PDF.is_file(),
@@ -101,6 +104,18 @@ def main() -> None:
         "selected_K_present": str(e2["selected_K"]) in text,
         "e3_mean_delta_present": f"{e3['difference']['mean']:+.5f}" in text,
         "q1_q5_present": all(f"Q{index}." in text for index in range(1, 6)),
+        "full_val_uniform_present": (
+            f"{full_linear['uniform_t']['lsimple']:.4f}" in text
+            and f"{full_cosine['uniform_t']['lsimple']:.4f}" in text
+        ),
+        "full_val_legacy_present": (
+            f"{full_linear['legacy_log_grid']['lsimple']:.4f}" in text
+            and f"{full_cosine['legacy_log_grid']['lsimple']:.4f}" in text
+        ),
+        "full_val_protocol_present": (
+            "Uniform{1,...,T}" in text
+            and f"{full_val['settings']['draws_per_point']} независимых t" in text
+        ),
         "no_chinese": not bool(CJK.search(text)),
         "no_python_booleans": "True" not in text and "False" not in text,
         "gost_table_captions": all(f"Таблица {index} —" in text for index in range(1, 8))
@@ -150,7 +165,9 @@ def main() -> None:
         checks["full_run_ids_embedded"], checks["target_present"],
         checks["alpha_bar_linear_present"], checks["alpha_bar_cosine_present"],
         checks["selected_K_present"], checks["e3_mean_delta_present"],
-        checks["q1_q5_present"], checks["no_chinese"], checks["no_python_booleans"],
+        checks["q1_q5_present"], checks["full_val_uniform_present"],
+        checks["full_val_legacy_present"], checks["full_val_protocol_present"],
+        checks["no_chinese"], checks["no_python_booleans"],
         checks["gost_table_captions"], checks["style_ok"],
         checks["page_counts_match"], checks["no_short_pages"], checks["min_pages"],
         checks["no_duplicate_template_heading"],

@@ -313,3 +313,61 @@ def test_lab7_rejects_unsupported_optimizer_and_scheduler() -> None:
         load_lab7_config(resolve_program_path("configs/lab7_e1.yaml"), overrides=["optimizer.name=sgd"])
     with pytest.raises(ValueError):
         load_lab7_config(resolve_program_path("configs/lab7_e1.yaml"), overrides=["scheduler.name=cosine"])
+
+
+def test_lab7_uniform_t_protocol_matches_training_distribution() -> None:
+    from src.lab7_full_val_audit import DRAWS_PER_POINT, uniform_t_draws
+
+    T = 500
+    draws = uniform_t_draws(5000, DRAWS_PER_POINT, T)
+    assert draws.shape == (5000, DRAWS_PER_POINT)
+    assert int(draws.min()) >= 1 and int(draws.max()) <= T
+    assert torch.equal(draws, uniform_t_draws(5000, DRAWS_PER_POINT, T))
+    assert bool((draws[:, 1:] != draws[:, :-1]).any())
+    assert abs(float(draws.float().mean()) - (T + 1) / 2.0) < 5.0
+
+
+def test_lab7_legacy_log_grid_is_low_t_weighted() -> None:
+    from src.lab7_full_val_audit import legacy_t_grid
+
+    grid_500 = legacy_t_grid(500)
+    assert len(grid_500) == 17
+    assert len(set(grid_500)) == len(grid_500)
+    assert abs(sum(grid_500) / len(grid_500) - 95.9) < 1.0
+    assert sum(grid_500) / len(grid_500) < 0.45 * (500 + 1) / 2.0
+    grid_5000 = legacy_t_grid(5000)
+    assert len(grid_5000) == 18
+    assert len(set(grid_5000)) == len(grid_5000)
+
+
+def test_lab7_two_level_standard_error() -> None:
+    from src.lab7_full_val_audit import two_level_standard_error
+
+    point_means = torch.tensor([1.0, 2.0, 3.0, 4.0])
+    point_vars = torch.full((4,), 0.5)
+    result = two_level_standard_error(point_means, point_vars, draws=10)
+    expected_val = float(point_means.std(unbiased=True)) / 2.0
+    expected_draw = math.sqrt(0.5 / 10.0) / 2.0
+    assert abs(result["se_val_points"] - expected_val) < 1e-6
+    assert abs(result["se_timestep_draws"] - expected_draw) < 1e-6
+    assert abs(result["standard_error"] - math.hypot(expected_val, expected_draw)) < 1e-6
+
+
+def test_lab7_uniform_validation_batches_deterministically() -> None:
+    from src.lab7_full_val_audit import uniform_protocol
+
+    generator = torch.Generator().manual_seed(123)
+    val = torch.randn(16, 2, generator=generator)
+    schedule = make_schedule("linear", 20, 1e-4, 0.04, alpha_bar_max=1.0)
+    model = EpsilonMLP(input_dim=2, width=8, depth=2, embed_dim=4)
+    model.eval()
+    first = uniform_protocol(model, val, schedule, draws=4, batch_size=7)
+    second = uniform_protocol(model, val, schedule, draws=4, batch_size=7)
+    assert first == second
+    assert first["num_val_points"] == 16
+    assert first["draws_per_point"] == 4
+    assert first["num_evaluations"] == 64
+    assert first["t_distribution"] == "Uniform{1,...,T}"
+    assert 1.0 <= first["mean_sampled_t"] <= 20.0
+    assert math.isfinite(first["lsimple"]) and first["lsimple"] > 0
+    assert first["standard_error"] > 0

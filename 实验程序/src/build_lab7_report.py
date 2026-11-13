@@ -318,14 +318,22 @@ def build(e1, e2, e3, diagnostics, answers, freeze, full_val, registry):
     )
     full_linear = next(row for row in full_val["rows"] if row["tag"] == "e1_linear")
     full_cosine = next(row for row in full_val["rows"] if row["tag"] == "e1_cosine")
+    draws = full_val["settings"]["draws_per_point"]
     body(
         doc,
         "L_simple val в таблице 4 — фиксированный probe из 512 точек с фиксированными t "
-        "и шумом, а не полная val. Детерминированная полная val-оценка (5000 точек, "
-        "сетка 20 значений t, фиксированный шум) даёт: линейное "
-        f"{full_linear['full_val_lsimple']:.4f}, косинусное "
-        f"{full_cosine['full_val_lsimple']:.4f}; протокол и все значения — в "
-        "Lab7_full_val_lsimple.json.",
+        "и шумом, а не полная val. Детерминированная полная val-оценка, согласованная "
+        "с обучающим распределением t ~ Uniform{1,...,T}: каждая из 5000 val-точек "
+        f"получает {draws} независимых t и шумов из общего фиксированного seed "
+        f"({full_linear['uniform_t']['num_evaluations']} оценок на модель); линейное "
+        f"{full_linear['uniform_t']['lsimple']:.4f} ± "
+        f"{full_linear['uniform_t']['standard_error']:.4f}, косинусное "
+        f"{full_cosine['uniform_t']['lsimple']:.4f} ± "
+        f"{full_cosine['uniform_t']['standard_error']:.4f} (стандартная ошибка). "
+        "Историческая диагностика на логарифмической сетке t с равным весом по t дала "
+        f"{full_linear['legacy_log_grid']['lsimple']:.4f} и "
+        f"{full_cosine['legacy_log_grid']['lsimple']:.4f}; она переоценивает малые t "
+        "и сохранена в Lab7_full_val_lsimple.json только как справочная.",
     )
     heading2(doc, "2.1 Граница применимости: T в 10 раз меньше")
     body(

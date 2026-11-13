@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import subprocess
 from datetime import datetime
@@ -156,10 +157,22 @@ def main() -> None:
         and e2_audit["K20_within_2s_val"]
         and e2_audit["selected_K"] == 20
     )
+    full_val_rows = full_val["rows"]
     full_val_ok = bool(
-        len(full_val["rows"]) == 9
-        and next(row for row in full_val["rows"] if row["tag"] == "e1_linear")["full_val_lsimple"]
-        < next(row for row in full_val["rows"] if row["tag"] == "e1_cosine")["full_val_lsimple"]
+        full_val.get("protocol_version") == 2
+        and len(full_val_rows) == 9
+        and all(
+            row["uniform_t"]["draws_per_point"] == full_val["settings"]["draws_per_point"]
+            and row["uniform_t"]["num_val_points"] == 5000
+            and row["uniform_t"]["num_evaluations"]
+            == row["uniform_t"]["num_val_points"] * row["uniform_t"]["draws_per_point"]
+            and row["uniform_t"]["t_distribution"] == "Uniform{1,...,T}"
+            and math.isfinite(row["uniform_t"]["lsimple"])
+            and row["uniform_t"]["standard_error"] > 0
+            and row["legacy_log_grid"]["num_distinct_t"] == len(set(row["legacy_log_grid"]["t_grid"]))
+            and row["legacy_log_grid"]["reproduced"]
+            for row in full_val_rows
+        )
     )
     checks = {
         "E1": {"passed": e1_ok, "rows": e1["rows"]},
@@ -189,7 +202,14 @@ def main() -> None:
                                "K20_within_2s_val": e2_audit["K20_within_2s_val"],
                                "ddpm_dmode": e2_audit["DDPM_reference_from_E2"]["dmode"],
                                "K20_dmode": next(row["dmode"] for row in e2_audit["rows"] if row["K"] == 20 and row["reference"] == "test")},
-        "full_val_audit": {"passed": full_val_ok, "rows": full_val["rows"]},
+        "full_val_audit": {
+            "passed": full_val_ok,
+            "protocol_version": full_val["protocol_version"],
+            "draws_per_point": full_val["settings"]["draws_per_point"],
+            "data_role": full_val["settings"]["data_role"],
+            "e1_ordering": full_val["e1_ordering"],
+            "rows": full_val_rows,
+        },
     }
     checks["passed"] = all([
         checks["E1"]["passed"], checks["E2"]["passed"], checks["E3"]["passed"],
@@ -203,8 +223,8 @@ def main() -> None:
     )
     checks["acceptance_basis"] = (
         "Independent-review remediation closed the Q1 DKL numerical error, "
-        "documented the E2 K-selection scope and data role, audited the full-val "
-        "L_simple and added resume/config guards; the preregistered E3 verdict "
+        "documented the E2 K-selection scope and data role, re-audited the full-val "
+        "L_simple under the training timestep distribution and added resume/config guards; the preregistered E3 verdict "
         "remains 'difference not established'. The original training code was "
         "not line-by-line certified externally."
     )

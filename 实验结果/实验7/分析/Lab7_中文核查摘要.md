@@ -3,18 +3,18 @@
 ## 一、原始数值验收
 
 - Profile：T=500、β∈[1e-4,0.04]、M=8、ρ=0.08、π0=0.02；仅保存学号 hash。
-- E1：线性/余弦 ᾱ_T=3.86e−5/9.72e−9，均 ≤1e−3；DKL(7.5)=3.86e−5/9.72e−9；前向过程四个 t/T 与两坐标均在 4 SE 内。线性 val Lsimple=0.2234、MMD²≈0、Dmode=0.029、Cov=1、稀有模态 0.0216（真实 0.021）；余弦 0.3379、0.00024、0.038、1、0.018。
+- E1：线性/余弦 ᾱ_T=3.86e−5/9.72e−9，均 ≤1e−3；DKL(7.5)=3.86e−5/9.72e−9；前向过程四个 t/T 与两坐标均在 4 SE 内。线性 val Lsimple(512 probe)=0.2234、MMD²≈0、Dmode=0.029、Cov=1、稀有模态 0.0216（真实 0.021）；余弦 0.3379（512 probe）、0.00024、0.038、1、0.018。
 - E2：NFE 与 K/T 一致；网络每调用时间在 20% 内；精确预测器在 K=T 的 MMD² 在噪声+3s 内；选 K=20（MMD² 与 K=T 差 ≤2s_MMD）；K=1/2 已记录。K=20 只表示相对 DDIM K=T 的 MMD² 容差，不等于 Dmode/Cov 或 DDPM 等价（K=20 Dmode=0.1604、Cov=0.875；DDPM Dmode=0.0282、Cov=1）。选参使用 test MMD²（PDF 5.6/9.2），与 Lab 0 一般原则冲突；val 同种子对照 |ΔMMD²|=0.000476 ≤ 2s_MMD,val=0.000863。
 - E3：A=余弦、B=线性，Dmode 的 Δs=[+0.00900,+0.02000,−0.00920]，均值 +0.00660，sΔ=0.01475，2sΔ=0.02949，噪声 0.02312；三差不同号、|mean|<2sΔ → «различие не установлено»。预注册方向（Δ̄>0）未被证实。
 - 报告：`实验报告/实验7/实验7_正式报告.docx/.pdf`，11 页、7 表、10 张正文图、9 个完整 RUN_ID；`Lab7_report_check.json` 通过。
-- 测试：全项目 147 passed；`Lab7_acceptance.json` 的 E1/E2/E3、诊断、假设时序、工件、DKL 修正、E2 审计、完整 val 与测试全部通过，`review_status=accepted_with_documented_limits`。
+- 测试：全项目 151 passed；`Lab7_acceptance.json` 的 E1/E2/E3、诊断、假设时序、工件、DKL 修正、E2 审计、完整 val（uniform-t 协议）与测试全部通过，`review_status=accepted_with_documented_limits`。
 
 ## 二、新增稳健性/溯源检查
 
 - E3 预注册：`hypothesis_lab7.md` 的 E3 段提交 `2bafffc`（2026-11-13 00:13+07 之前），首个 E3 run 在其后；判定规则未改。
 - 运行溯源：E1 两个 run 在 `9e9b0c7`、E3 六个 run 在 `3e2f3ff`、Q1 在 `5cbf004`，全部 dirty=false。早先因未提交分析文件而 dirty 的 E1/E3 run 已移入 `实验数据/缓存/lab7_superseded_runs/`，正式结果不含它们。
 - 诊断恒等式：有限样本分解含交叉项，最大 |cross|≈0.0160（诊断 JSON 逐项最大）；加入交叉项后恒等式误差 ≤2.1e−7。
-- 完整 val L_simple：训练日志的 `final_val_loss` 是固定 512 点 probe（固定 t/噪声），不是完整 val；只读复评（5000 点、20 个 t）得到线性 0.5626、余弦 0.6474（`Lab7_full_val_lsimple.json`），历史训练记录未改。
+- 完整 val L_simple：训练日志的 `final_val_loss` 是固定 512 点 probe（固定 t/噪声），不是完整 val。训练目标为 t∼Uniform{1,…,T}，故与训练同分布的只读复评采用 5000 个 val 点 × 每点 50 个独立 t 与噪声（固定共享种子，共 250,000 次评估/模型，分 1024 批）：线性 **0.2048±0.0014**、余弦 **0.3513±0.0019**（两级标准误）。早期对数网格在 T=500/5000 时只有 17/18 个不同 t，且对 t 等权、平均 t≈95.9，旧值 0.5626/0.6474 是偏重低 t 的诊断，仅保留为 `Lab7_full_val_lsimple.json` 的 `legacy_log_grid`，不称完整 val L_simple；原协议复算逐值一致，历史训练记录未改。
 - Q1 DKL 修正审计：`Q1_dkl_correction.json` 保留旧值 2.02e−61、新值 7.40e−45、根因与公式；E3「различие не установлено」不受影响。
 - 进度：`实验结果/实验7/训练进度.txt/json` 实时显示当前 run、step、总进度、完成数、ETA；计划重建时清理旧进度状态，避免被废弃 run 的耗时污染。
 

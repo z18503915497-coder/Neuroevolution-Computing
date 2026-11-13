@@ -23,7 +23,7 @@
 
 ## 三、训练与复现保护
 
-- `final_val_loss` 的口径：训练日志使用固定前 512 个 val 点、固定 t/噪声的 probe，不是完整 val。报告已注明；只读复评（5000 点、20 个 t、固定噪声）得到线性 **0.5626**、余弦 **0.6474**（`Lab7_full_val_lsimple.json`），历史训练记录未覆盖。
+- `final_val_loss` 的口径：训练日志使用固定前 512 个 val 点、固定 t/噪声的 probe，不是完整 val。报告已注明。后续复核发现旧对数网格实际只有 17/18 个不同 t 且对 t 等权（偏重低 t），因此补做了与训练目标 t∼Uniform{1,…,T} 同分布的只读复评（5000 点 × 每点 50 个独立 t/噪声，固定共享种子，共 250,000 次/模型）：线性 **0.2048±0.0014**、余弦 **0.3513±0.0019**（两级标准误）。旧值 0.5626/0.6474 仅作为 `legacy_log_grid` 历史诊断保留；原协议复算逐值一致。历史训练记录未覆盖，未重训。
 - `load_lab7_config` 现在显式拒绝非 Adam 优化器和非 none 调度器（YAML 或 CLI 提供都拒绝），避免 manifest 与实际执行不一致。
 - `check_resume_compatibility` 校验 checkpoint 的 schedule、模型结构、data_fingerprint、condition_hash；缺少 meta 的旧 checkpoint 默认拒绝，只有显式 `--allow-legacy-resume` 才允许。
 - 新增极小规模连续 10 步 vs 5+5 步 resume 测试（缓存目录内，临时文件自动清理），最终模型参数与 Adam 状态逐值一致；另有 meta 不匹配/legacy 拒绝测试。
