@@ -1,41 +1,72 @@
-# Lab 8 只读依赖与任务准备摘要（2026-11-13）
+# Lab 8 必做项、证据与依赖核对（2026-11-13）
 
-> 本轮不启动 Lab 8 正式训练，不安装依赖、不下载数据。本文件只记录已核查的依赖、预期配置和阻塞项。
+> 本轮完成 Lab 8 的无下载、无训练准备：模块、配置、测试、预注册与报告生成器已实现。
+> OOD 数据未下载；未运行任何正式训练。实验状态见第五节。
 
-## 一、任务与实验结构
+## 一、必做项 → 证据 → 验收阈值
 
-- 必做 Tasks 1–4：校准与温度缩放；五类腐蚀 × 强度 0–5；FGSM/PGD；拒答与 OOD 检测。
-- E1（1 seed）：两模型在干净 test 上的 accuracy、ECE、NLL、Brier、可靠性图；val 上选 T★；比较缩放前后。
-- E2（主对比，3 seeds）：干净 test（A）与 profile 腐蚀强度 ℓ=5（B）的 ECE 增益 g=ECE(T=1)−ECE(T★)；预注册 hypothesis.md（E2 前提交 Git）；三配对差。
-- E3（1 seed）：FGSM ε∈{0,1,2,4,8}/255；profile ε 的 PGD（K=10、α=2.5ε/K、随机起点）；检查 ∥δ∥∞、x_adv∈[0,1]。
-- 6 项必测；报告 6 部分；`reliability.json` 必须含 `undefined` 字段。
+| 编号 | 必做内容 | 代码/证据 | 验收阈值（PDF 原文要点） |
+|---|---|---|---|
+| Task 1 | val/test logits 落盘；ECE(M、区间类型、空箱数)、NLL、Brier、可靠性图、置信度直方图；温度缩放 fit/transform；只接受 val，拒绝 OOD | `src/reliability/metrics.py`、`calibration.py`、`evaluator.py`；E1 的 `logits/*.npz` 与 `E1_summary.json` | 缩放前后预测类 100% 相同、精度差为 0；val NLL(T*) ≤ NLL(1)；每个 ECE 注明 M/类型/空箱数；ECE 涨则解释 |
+| Task 2 | ≥4 类腐蚀 × 强度 0–5；ℓ=0 恒等；同 seed 可复现；三种不确定性度量；逐对象记录 | `src/corruptions/image.py`（5 类）、`src/reliability/uncertainty.py`；E2 `logits/*.npz` | ℓ=0 与原图逐值相同；尺寸/标签不变；同 seed 同结果 |
+| Task 3 | 自实现 FGSM/PGD；随机起点、R 起点取最坏；归一化作为首层；`autograd.grad`；eval 模式、参数不变 | `src/attacks/fgsm.py`、`pgd.py`；E3 `logits/*.npz` | 所有样本 ‖δ‖∞ ≤ ε+1e-6、x_adv∈[0,1]；ε=0 精度同干净；PGD ≤ FGSM |
+| Task 4 | risk–coverage/AURC/predictor；OOD 的 AUROC/AUPR/FPR@95；每模型 `reliability.json`，含 `undefined` | `src/reliability/selective.py`、`ood.py`、`src/analysis/reliability_profile.py` | 覆盖 100% 时 risk=错误率、0% 时 None；oracle AURC ≤ 任何度量；AUROC 对严格增变换不变 |
 
-## 二、Profile 预期值（学号 13，尚未写入正式 profile）
+### 实验阈值
 
-- `lab8_arch = cnn`
-- `lab8_corruption = contrast`
-- `lab8_pgd_eps_255 = 8`
-- 公共设置：ECE M=15 等宽区间；PGD K=10、R=1。
+- **E1**（1 seed，两模型）：干净 test 的 accuracy/ECE/NLL/Brier，val 选 T*；预测类不变；val NLL 不增；ECE 的 M/类型/空箱数齐全；ECE 在 M=5、M=50、等频区间下复核。
+- **E2**（主对比，3 seeds，profile 架构）：条件 A 干净 test，条件 B profile 腐蚀强度 5；g=ECE(T=1)−ECE(T*)；Δs=gA−gB；三 Δs 全正且 Δ̄≥2sΔ → “干净数据上温度帮助更大”；全负且 |Δ̄|≥2sΔ → 反向；否则“差异未确立”。ℓ=0 与 E1 差 ≤1e-6；给出每个类型/强度的 ECE/NLL（T=1 与 T*）；找最小 g≤0 的强度；在 val 上拟合 T5 对比 T*。
+- **E3**（1 seed，两模型，同一 1000 张 test 子集）：FGSM ε∈{0,1,2,4,8}/255；PGD ε_profile、K=10、α=2.5ε/K、随机起点 R=1；复核 K=20、R=2；所有扰动满足范数/像素约束；ε=0 同干净；PGD ≤ FGSM。
+- **报告**：6 部分（协议、E1、E2、E3、可靠性画像、Q1–Q5），每个数字带 RUN_ID；`reliability.json` 必须有 `undefined`。
 
-## 三、已有依赖
+## 二、Lab 2 模型复用与可追溯性
 
-- Lab 2 的 r=1 检查点记录在 `实验结果/实验2/分析/Lab8_artifacts.json`：
-  - CNN seed1：RUN `8bed57af…_20261110T200742Z_ae128960`，test accuracy 0.8476，checkpoint 路径已记录。
-  - ViT seed1：RUN `856008ab…_20261110T221602Z_3db450a4`，test accuracy 0.6836。
-- CIFAR-10 原始数据与 Lab 0 split 已存在（`实验数据/数据集/cifar-10-batches-py`、`实验数据/数据划分/cifar10_seed1729.json`）；cal 角色 2000 张首次在 Lab 8 使用。
-- Lab 2 腐蚀参数只覆盖 3 类 × 强度 0–3；Lab 8 需要 5 类 × 强度 0–5，需要新实现/扩展，不依赖下载。
+六个 r=1 checkpoint 均已存在，且除 `experiment.name`/`seed` 外 resolved config 逐字段相同
+（lr、steps、batch、augmentation、数据 split、profile 一致）：
 
-## 四、阻塞与待确认
+| 标签 | 架构 | seed | RUN_ID | 来源实验 | test acc |
+|---|---|---|---|---|---|
+| `cnn_seed1` | resnet8 | 1 | `8bed57af…ae128960` | lab2_e1_data_efficiency | 0.8476 |
+| `cnn_seed2` | resnet8 | 2 | `50b5f1a6…1472265d` | lab2_e3_main_comparison | 0.8521 |
+| `cnn_seed3` | resnet8 | 3 | `e1380947…1aa472f8` | lab2_e3_main_comparison | 0.8481 |
+| `vit_seed1` | vit_tiny | 1 | `856008ab…3db450a4` | lab2_e1_data_efficiency | 0.6836 |
+| `vit_seed2` | vit_tiny | 2 | `6b925247…ba3604ce` | lab2_e3_main_comparison | 0.6848 |
+| `vit_seed3` | vit_tiny | 3 | `34f9cbdb…1f65901f` | lab2_e3_main_comparison | 0.6786 |
 
-1. **OOD 数据缺失**：SVHN test 与 CIFAR-100 test（排除协议 11 类）未下载；Lab 8 需要用户批准下载，或先做无 OOD 的 E1–E3 子集并明确标注。
-2. **3 个检查点**：`Lab8_artifacts.json` 只记录 seed1 的 CNN/ViT r=1 检查点；E2 需要三 seeds。若找不到 Lab 2 E3 的其他 r=1 检查点，按 PDF 允许的方式把 test 分成三份并记录替换。
-3. **课程数据协议**仍缺失：cal 的官方定义、CIFAR-100 排除的 11 类无法按官方协议构造；需记录为限制。
-4. **攻击子集**：无 GPU 时按 PDF 使用固定 1000 张 test 子集；需在配置中记录子集索引与 seed。
-5. **Lab 4 编码器**：可选分支；当前 Lab 4 编码器工件存在，但 Lab 8 主线是 Lab 2 检查点，不阻塞。
+- 清单：`实验程序/configs/lab8_checkpoints.yaml`；加载时记录 checkpoint sha256、RUN_ID、seed、arch、数据 fingerprint。
+- 数据：`实验数据/数据集/cifar-10-batches-py`；split `实验数据/数据划分/cifar10_seed1729.json`，角色 train 43000 / val 5000 / cal 2000 / test 10000；两部分 split/label fingerprint 六次运行一致。
+- 归一化：Lab 2 的 Normalize 前移为模型第一层（`NormalizedModel`），checkpoint 参数不变；攻击在 [0,1] 空间进行。
+- profile 三字段（`lab8_arch=cnn`、`lab8_corruption=contrast`、`lab8_pgd_eps_255=8`）沿用 2026-11-13 准备阶段按 `lab_pick` 规则核对的结果；学号原文未落盘，`profile_gen.py` 已加入同一规则供未来重生成。
 
-## 五、建议的下一阶段顺序
+## 三、数据依赖与缺口
 
-1. 确认是否批准 SVHN/CIFAR-100 下载；若不批准，先实现无 OOD 的校准/腐蚀/攻击主线并标注。
-2. 实现腐蚀注册表（5 类 × 0–5，固定 seed、校验和）、ECE/NLL/Brier、温度缩放、FGSM/PGD、拒答/AURC/AUROC。
-3. 用 seed1 CNN/ViT 做 E1 与 E3 的 smoke；E2 前写 hypothesis.md 并提交。
-4. 运行 E1–E3，生成 reliability.json、报告与验收矩阵。
+- **CIFAR-10**：已有，无需下载。
+- **cal**：2000 张，仅用于可选的 conformal；本轮不读取。
+- **SVHN test（远 OOD）**：未下载，`configs/lab8_profile.yaml` 标记 `available: false`；未计算 AUROC/AUPR/FPR@95，`reliability.json` 的 `undefined` 明确列出。
+- **CIFAR-100 test（近 OOD，可选任务 2）**：未下载；且课程数据协议的 11 类排除表缺失，无法按官方协议构造。
+- **RAVDESS/人脸数据**：与本 Lab 主线无关；如需人脸分支需另行准备。
+
+## 四、已实现工件
+
+- `src/reliability/`：`metrics.py`、`calibration.py`、`uncertainty.py`、`selective.py`、`ood.py`、`evaluator.py`。
+- `src/corruptions/image.py`：噪声、高斯模糊、亮度、对比度、遮挡，强度 0–5。
+- `src/attacks/fgsm.py`、`pgd.py`：纯 torch，投影到球与 [0,1] 的交集。
+- `src/lab8_common.py`、`src/lab8_experiments.py`、`src/analysis/reliability_profile.py`。
+- 配置：`configs/lab8_e1.yaml`、`lab8_e2.yaml`、`lab8_e3.yaml`、`lab8_profile.yaml`、`lab8_checkpoints.yaml`。
+- 预注册：`实验程序/hypothesis_lab8.md`（E2 前置，提交后冻结）。
+- 测试：`tests/test_lab8_core.py`（6 项必测 + 模块不变量）；全项目 161 passed。
+- 报告：`src/build_lab8_report.py`、`export_lab8_pdf.py`、`check_lab8_report.py`。
+
+## 五、实验状态
+
+- 本轮只实现与测试，E1–E3 与可靠性画像尚未运行；正式结果须在代码 Git 提交后生成。
+- E2 运行前由 `_hypothesis_gate()` 检查 `hypothesis_lab8.md` 已提交且无未提交改动。
+- OOD 缺失时 E1/E2/E3 仍可运行，但可靠性画像的 OOD 部分只能标为未定义。
+
+## 六、需要用户一次性批准的事项
+
+1. 是否允许下载 **SVHN test**（远 OOD，约 190 MB）到 `实验数据/数据集/svhn`。
+2. 是否允许下载 **CIFAR-100 test**（近 OOD，可选任务 2，约 169 MB），并提供课程协议中的 **11 类排除表**；否则近 OOD 不构造。
+3. 不需要新增依赖、不需要 GPU、不需要重新训练 Lab 2 模型。
+
+未获批准前不下载、不安装、不训练。

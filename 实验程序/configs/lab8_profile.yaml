@@ -1,0 +1,53 @@
+experiment:
+  name: lab8_reliability_profile
+  seed: 1
+  device: cpu
+  output_root: 实验结果/实验8
+
+data:
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
+  split_seed: 1729
+  batch_size: 256
+
+checkpoints_path: configs/lab8_checkpoints.yaml
+
+models:
+  - cnn_seed1
+  - vit_seed1
+
+corruption:
+  name: contrast
+  severities: [0, 1, 2, 3, 4, 5]
+  seed: 20261113
+
+ece:
+  M: 15
+  scheme: equal_width
+
+calibration:
+  min_log_t: -4.0
+  max_log_t: 4.0
+  grid: 801
+
+attack:
+  subset_size: 1000
+  subset_seed: 20261113
+  fgsm_eps_255: 8
+  pgd_eps_255: 8
+  pgd_steps: 10
+  pgd_restarts: 1
+  seed: 20261113
+
+ood:
+  svhn:
+    root: 实验数据/数据集/svhn
+    split: test
+    available: false
+    note: "requires download of SVHN test"
+  cifar100:
+    root: 实验数据/数据集/cifar-100-python
+    split: test
+    available: false
+    exclude_classes: null
+    note: "requires download and the course 11-class exclusion list, which is missing"

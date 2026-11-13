@@ -55,3 +55,6 @@ profile:
   - 8
   - 0.08
   lab7_rare_weight: 0.02
+  lab8_arch: cnn
+  lab8_corruption: contrast
+  lab8_pgd_eps_255: 8

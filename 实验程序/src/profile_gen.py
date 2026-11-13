@@ -49,6 +49,10 @@ LAB7_T_BETAS = [[500, 1e-4, 0.04], [1000, 1e-4, 0.02]]
 LAB7_MODES = [[6, 0.10], [8, 0.08], [10, 0.06]]
 LAB7_RARE_WEIGHTS = [0.01, 0.02, 0.04]
 
+LAB8_ARCHS = ["cnn", "vit"]
+LAB8_CORRUPTIONS = ["gaussian_noise", "gaussian_blur", "contrast", "occlusion"]
+LAB8_PGD_EPS = [2, 4, 8]
+
 
 def generate_profile(student_id: str) -> dict:
     student_id = student_id.strip()
@@ -170,6 +174,18 @@ def generate_lab7_fields(student_id: str) -> dict:
         "lab7_T_beta": lab_pick(student_id, 7, 0, 2, LAB7_T_BETAS),
         "lab7_modes": lab_pick(student_id, 7, 2, 4, LAB7_MODES),
         "lab7_rare_weight": lab_pick(student_id, 7, 4, 6, LAB7_RARE_WEIGHTS),
+    }
+
+
+def generate_lab8_fields(student_id: str) -> dict:
+    """Lab 8 profile fields from the PDF section 7 (no student_id is stored)."""
+    student_id = student_id.strip()
+    if not student_id:
+        raise ValueError("student_id must not be empty")
+    return {
+        "lab8_arch": lab_pick(student_id, 8, 0, 2, LAB8_ARCHS),
+        "lab8_corruption": lab_pick(student_id, 8, 2, 4, LAB8_CORRUPTIONS),
+        "lab8_pgd_eps_255": lab_pick(student_id, 8, 4, 6, LAB8_PGD_EPS),
     }
 
 
@@ -321,6 +337,31 @@ def main() -> None:
         print(f"lab7_T_beta={fields['lab7_T_beta']}")
         print(f"lab7_modes={fields['lab7_modes']}")
         print(f"lab7_rare_weight={fields['lab7_rare_weight']}")
+        print(f"written={out}")
+        return
+
+    if args.lab == 8:
+        if args.student_id is not None:
+            raise SystemExit(
+                "Error: Lab 8 profile requires hidden interactive input; "
+                "do not pass student_id on the command line."
+            )
+        if not args.interactive:
+            raise SystemExit(
+                "Error: Lab 8 profile must be generated with --interactive "
+                "in a local terminal."
+            )
+        if not args.profile:
+            raise SystemExit("Error: Lab 8 requires --profile <existing profile YAML>")
+        profile_path = Path(args.profile)
+        profile = load_yaml(profile_path)
+        fields = generate_lab8_fields(_read_student_id_interactive())
+        profile.setdefault("profile", {}).update(fields)
+        out = Path(args.out) if args.out else profile_path
+        save_yaml(out, profile)
+        print(f"lab8_arch={fields['lab8_arch']}")
+        print(f"lab8_corruption={fields['lab8_corruption']}")
+        print(f"lab8_pgd_eps_255={fields['lab8_pgd_eps_255']}")
         print(f"written={out}")
         return
 
