@@ -1,0 +1,97 @@
+2026-11-13 21:59:09 actor 01: 3 clips, already done 0
+2026-11-13 21:59:19 actor 01: 3 clips, already done 0
+2026-11-13 21:59:21 actor 01: clips=3 valid=99 kept=99 rate=1.0000 zero=0
+2026-11-13 21:59:21 all processed: clips=3 rate=1.0000 zero=0 gate=True
+2026-11-13 22:00:08 actor 01: 60 clips, already done 3
+2026-11-13 22:00:52 actor 01: clips=60 valid=2247 kept=2247 rate=1.0000 zero=0
+2026-11-13 22:00:52 all processed: clips=60 rate=1.0000 zero=0 gate=True
+2026-11-13 22:05:07 actor 02: 60 clips, already done 0
+2026-11-13 22:05:07 actor 02: 60 clips, already done 0
+2026-11-13 22:05:57 actor 02: clips=60 valid=2291 kept=2291 rate=1.0000 zero=0
+2026-11-13 22:05:57 actor 03: 60 clips, already done 0
+2026-11-13 22:05:57 actor 02: clips=60 valid=2291 kept=2291 rate=1.0000 zero=0
+2026-11-13 22:05:57 actor 03: 60 clips, already done 0
+2026-11-13 22:06:47 actor 03: clips=60 valid=2270 kept=2270 rate=1.0000 zero=0
+2026-11-13 22:06:47 actor 03: clips=60 valid=2270 kept=2270 rate=1.0000 zero=0
+2026-11-13 22:06:47 actor 04: 60 clips, already done 0
+2026-11-13 22:06:47 actor 04: 60 clips, already done 0
+2026-11-13 22:07:32 actor 04: clips=60 valid=2196 kept=2196 rate=1.0000 zero=0
+2026-11-13 22:07:32 actor 04: clips=60 valid=2196 kept=2196 rate=1.0000 zero=0
+2026-11-13 22:07:32 actor 05: 60 clips, already done 0
+2026-11-13 22:07:32 actor 05: 60 clips, already done 0
+2026-11-13 22:08:19 actor 05: clips=60 valid=2260 kept=2260 rate=1.0000 zero=0
+2026-11-13 22:08:19 actor 06: 60 clips, already done 0
+2026-11-13 22:08:19 actor 05: clips=60 valid=2260 kept=2260 rate=1.0000 zero=0
+2026-11-13 22:08:19 actor 06: 60 clips, already done 0
+2026-11-13 22:09:06 actor 06: clips=60 valid=2266 kept=2266 rate=1.0000 zero=0
+2026-11-13 22:09:06 actor 08: 60 clips, already done 0
+2026-11-13 22:09:06 actor 06: clips=60 valid=2266 kept=2266 rate=1.0000 zero=0
+2026-11-13 22:09:06 actor 08: 60 clips, already done 0
+2026-11-13 22:09:52 actor 08: clips=60 valid=2252 kept=2253 rate=0.9996 zero=0
+2026-11-13 22:09:52 actor 09: 60 clips, already done 0
+2026-11-13 22:09:52 actor 08: clips=60 valid=2252 kept=2253 rate=0.9996 zero=0
+2026-11-13 22:09:52 actor 09: 60 clips, already done 0
+2026-11-13 22:10:40 actor 09: clips=60 valid=2090 kept=2090 rate=1.0000 zero=0
+2026-11-13 22:10:40 actor 09: clips=60 valid=2090 kept=2090 rate=1.0000 zero=0
+2026-11-13 22:10:40 actor 10: 60 clips, already done 0
+2026-11-13 22:10:40 actor 10: 60 clips, already done 0
+2026-11-13 22:11:26 actor 10: clips=60 valid=2264 kept=2264 rate=1.0000 zero=0
+2026-11-13 22:11:26 actor 10: clips=60 valid=2264 kept=2264 rate=1.0000 zero=0
+2026-11-13 22:11:26 all processed: clips=540 rate=1.0000 zero=0 gate=True
+2026-11-13 22:11:26 all processed: clips=540 rate=1.0000 zero=0 gate=True
+2026-11-13 22:13:45 actor 11: 60 clips, already done 0
+2026-11-13 22:13:45 actor 11: 60 clips, already done 0
+2026-11-13 22:14:34 actor 11: clips=60 valid=2083 kept=2083 rate=1.0000 zero=0
+2026-11-13 22:14:34 actor 12: 60 clips, already done 0
+2026-11-13 22:14:34 actor 11: clips=60 valid=2083 kept=2083 rate=1.0000 zero=0
+2026-11-13 22:14:34 actor 12: 60 clips, already done 0
+2026-11-13 22:15:21 actor 12: clips=60 valid=2251 kept=2251 rate=1.0000 zero=0
+2026-11-13 22:15:21 actor 12: clips=60 valid=2251 kept=2251 rate=1.0000 zero=0
+2026-11-13 22:15:21 actor 13: 60 clips, already done 0
+2026-11-13 22:15:21 actor 13: 60 clips, already done 0
+2026-11-13 22:16:27 actor 13: clips=60 valid=2017 kept=2017 rate=1.0000 zero=0
+2026-11-13 22:16:27 actor 14: 60 clips, already done 0
+2026-11-13 22:16:27 actor 13: clips=60 valid=2017 kept=2017 rate=1.0000 zero=0
+2026-11-13 22:16:27 actor 14: 60 clips, already done 0
+2026-11-13 22:17:16 actor 14: clips=60 valid=2209 kept=2209 rate=1.0000 zero=0
+2026-11-13 22:17:16 actor 14: clips=60 valid=2209 kept=2209 rate=1.0000 zero=0
+2026-11-13 22:17:16 actor 15: 60 clips, already done 0
+2026-11-13 22:17:16 actor 15: 60 clips, already done 0
+2026-11-13 22:18:00 actor 15: clips=60 valid=2095 kept=2098 rate=0.9986 zero=0
+2026-11-13 22:18:00 actor 16: 60 clips, already done 0
+2026-11-13 22:18:00 actor 15: clips=60 valid=2095 kept=2098 rate=0.9986 zero=0
+2026-11-13 22:18:00 actor 16: 60 clips, already done 0
+2026-11-13 22:18:44 actor 16: clips=60 valid=2259 kept=2260 rate=0.9996 zero=0
+2026-11-13 22:18:44 actor 17: 60 clips, already done 0
+2026-11-13 22:18:44 actor 16: clips=60 valid=2259 kept=2260 rate=0.9996 zero=0
+2026-11-13 22:18:44 actor 17: 60 clips, already done 0
+2026-11-13 22:19:37 actor 17: clips=60 valid=2196 kept=2198 rate=0.9991 zero=0
+2026-11-13 22:19:37 actor 18: 60 clips, already done 0
+2026-11-13 22:19:37 actor 17: clips=60 valid=2196 kept=2198 rate=0.9991 zero=0
+2026-11-13 22:19:37 actor 18: 60 clips, already done 0
+2026-11-13 22:20:23 actor 18: clips=60 valid=2268 kept=2268 rate=1.0000 zero=0
+2026-11-13 22:20:23 actor 18: clips=60 valid=2268 kept=2268 rate=1.0000 zero=0
+2026-11-13 22:20:23 actor 19: 60 clips, already done 0
+2026-11-13 22:20:23 actor 19: 60 clips, already done 0
+2026-11-13 22:21:10 actor 19: clips=60 valid=2321 kept=2321 rate=1.0000 zero=0
+2026-11-13 22:21:10 actor 19: clips=60 valid=2321 kept=2321 rate=1.0000 zero=0
+2026-11-13 22:21:10 all processed: clips=1080 rate=0.9998 zero=0 gate=True
+2026-11-13 22:21:10 all processed: clips=1080 rate=0.9998 zero=0 gate=True
+2026-11-13 22:22:09 actor 20: 60 clips, already done 0
+2026-11-13 22:22:09 actor 20: 60 clips, already done 0
+2026-11-13 22:22:55 actor 20: clips=60 valid=2253 kept=2256 rate=0.9987 zero=0
+2026-11-13 22:22:55 actor 20: clips=60 valid=2253 kept=2256 rate=0.9987 zero=0
+2026-11-13 22:22:55 actor 21: 60 clips, already done 0
+2026-11-13 22:22:55 actor 21: 60 clips, already done 0
+2026-11-13 22:23:44 actor 21: clips=60 valid=2372 kept=2372 rate=1.0000 zero=0
+2026-11-13 22:23:44 actor 22: 60 clips, already done 0
+2026-11-13 22:23:44 actor 21: clips=60 valid=2372 kept=2372 rate=1.0000 zero=0
+2026-11-13 22:23:44 actor 22: 60 clips, already done 0
+2026-11-13 22:24:29 actor 22: clips=60 valid=2253 kept=2253 rate=1.0000 zero=0
+2026-11-13 22:24:29 actor 23: 60 clips, already done 0
+2026-11-13 22:24:29 actor 22: clips=60 valid=2253 kept=2253 rate=1.0000 zero=0
+2026-11-13 22:24:29 actor 23: 60 clips, already done 0
+2026-11-13 22:25:14 actor 23: clips=60 valid=2188 kept=2188 rate=1.0000 zero=0
+2026-11-13 22:25:14 actor 23: clips=60 valid=2188 kept=2188 rate=1.0000 zero=0
+2026-11-13 22:25:14 all processed: clips=1320 rate=0.9998 zero=0 gate=True
+2026-11-13 22:25:14 all processed: clips=1320 rate=0.9998 zero=0 gate=True

@@ -1,0 +1,390 @@
+{
+  "lab": "Lab 9",
+  "output_root": "W:\\研二\\神经进化计算\\实验结果\\实验9",
+  "created_at": "2026-11-13 22:26:26",
+  "completed": [
+    "download_actor_01",
+    "download_actor_02",
+    "download_actor_03",
+    "download_actor_04",
+    "download_actor_05",
+    "download_actor_06",
+    "download_actor_07",
+    "download_actor_08",
+    "download_actor_09",
+    "download_actor_10",
+    "download_actor_11",
+    "download_actor_12",
+    "download_actor_13",
+    "download_actor_14",
+    "download_actor_15",
+    "download_actor_16",
+    "download_actor_17",
+    "download_actor_18",
+    "download_actor_19",
+    "download_actor_20",
+    "download_actor_21",
+    "download_actor_22",
+    "download_actor_23",
+    "download_actor_24",
+    "preprocess_actor_01",
+    "preprocess_actor_02",
+    "preprocess_actor_03",
+    "preprocess_actor_04",
+    "preprocess_actor_05",
+    "preprocess_actor_06",
+    "preprocess_actor_08",
+    "preprocess_actor_09",
+    "preprocess_actor_10",
+    "preprocess_actor_11",
+    "preprocess_actor_12",
+    "preprocess_actor_13",
+    "preprocess_actor_14",
+    "preprocess_actor_15",
+    "preprocess_actor_16",
+    "preprocess_actor_17",
+    "preprocess_actor_18",
+    "preprocess_actor_19",
+    "preprocess_actor_20",
+    "preprocess_actor_21",
+    "preprocess_actor_22",
+    "preprocess_actor_23",
+    "visual_features",
+    "audio_cnn_train",
+    "audio_features",
+    "e1_search_video",
+    "e1_search_audio",
+    "e1_search_early",
+    "e1_search_gated",
+    "e1_search_ctrl_video",
+    "e1_search_ctrl_audio",
+    "e1_main_F_seed1",
+    "e1_main_U_seed1",
+    "e1_main_F_seed2",
+    "e1_main_U_seed2",
+    "e1_main_F_seed3",
+    "e1_main_U_seed3"
+  ],
+  "runs": [
+    {
+      "name": "download_actor_01",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_02",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_03",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_04",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_05",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_06",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_07",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_08",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_09",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_10",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_11",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_12",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_13",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_14",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_15",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_16",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_17",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_18",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_19",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_20",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_21",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_22",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_23",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_24",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "preprocess_actor_01",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_02",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_03",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_04",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_05",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_06",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_08",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_09",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_10",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_11",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_12",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_13",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_14",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_15",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_16",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_17",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_18",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_19",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_20",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_21",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_22",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_23",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "visual_features",
+      "steps": 1320,
+      "weight": 70.0
+    },
+    {
+      "name": "audio_cnn_train",
+      "steps": 1590,
+      "weight": 360.0
+    },
+    {
+      "name": "audio_features",
+      "steps": 1320,
+      "weight": 35.0
+    },
+    {
+      "name": "e1_search_video",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_search_audio",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_search_early",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_search_gated",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_search_ctrl_video",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_search_ctrl_audio",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_F_seed1",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_U_seed1",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_F_seed2",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_U_seed2",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_F_seed3",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_U_seed3",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e2_gated_dropout",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e2_eval",
+      "steps": 1,
+      "weight": 120.0
+    },
+    {
+      "name": "e3_eval",
+      "steps": 1,
+      "weight": 60.0
+    }
+  ]
+}

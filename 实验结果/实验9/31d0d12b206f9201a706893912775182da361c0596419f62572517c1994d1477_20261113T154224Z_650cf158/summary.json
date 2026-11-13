@@ -1,0 +1,440 @@
+{
+  "run_id": "31d0d12b206f9201a706893912775182da361c0596419f62572517c1994d1477_20261113T154224Z_650cf158",
+  "exp_id": "31d0d12b206f9201a706893912775182da361c0596419f62572517c1994d1477",
+  "stage": "Lab 9 fusion model",
+  "run_name": "video",
+  "model": {
+    "fusion": "video",
+    "hidden_dim": 64,
+    "fusion_dim": 64,
+    "num_classes": 8
+  },
+  "profile": {
+    "path": "configs/profiles/P0de9b5.yaml",
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "lab9_visual_encoder": "ssl_lab4",
+    "lab9_encoder": "vit_small",
+    "lab9_p_drop": 0.5,
+    "lab9_gate": "vector"
+  },
+  "num_parameters": 16968,
+  "seed": 1,
+  "best_epoch": 8,
+  "history": [
+    {
+      "epoch": 1,
+      "global_step": 14,
+      "train_loss": 2.105885564713251,
+      "val_macro_f1": 0.030456852791878174,
+      "val_accuracy": 0.13333333333333333,
+      "val_mean_confidence": 0.17738115787506104,
+      "lr": 0.0009990133642141358
+    },
+    {
+      "epoch": 2,
+      "global_step": 28,
+      "train_loss": 2.0617506935482934,
+      "val_macro_f1": 0.10123239436619719,
+      "val_accuracy": 0.15,
+      "val_mean_confidence": 0.16208960115909576,
+      "lr": 0.000996057350657239
+    },
+    {
+      "epoch": 3,
+      "global_step": 42,
+      "train_loss": 2.046416250864665,
+      "val_macro_f1": 0.087313293265878,
+      "val_accuracy": 0.16666666666666666,
+      "val_mean_confidence": 0.16020160913467407,
+      "lr": 0.0009911436253643444
+    },
+    {
+      "epoch": 4,
+      "global_step": 56,
+      "train_loss": 2.042030284518287,
+      "val_macro_f1": 0.10029203771608172,
+      "val_accuracy": 0.18888888888888888,
+      "val_mean_confidence": 0.16581940650939941,
+      "lr": 0.0009842915805643156
+    },
+    {
+      "epoch": 5,
+      "global_step": 70,
+      "train_loss": 2.0216516767229353,
+      "val_macro_f1": 0.13452361740032973,
+      "val_accuracy": 0.20555555555555555,
+      "val_mean_confidence": 0.16549673676490784,
+      "lr": 0.0009755282581475769
+    },
+    {
+      "epoch": 6,
+      "global_step": 84,
+      "train_loss": 2.0293049131120955,
+      "val_macro_f1": 0.11298304312791227,
+      "val_accuracy": 0.2111111111111111,
+      "val_mean_confidence": 0.1795233190059662,
+      "lr": 0.0009648882429441258
+    },
+    {
+      "epoch": 7,
+      "global_step": 98,
+      "train_loss": 2.0120826675778343,
+      "val_macro_f1": 0.10809785452642595,
+      "val_accuracy": 0.18888888888888888,
+      "val_mean_confidence": 0.171149343252182,
+      "lr": 0.0009524135262330099
+    },
+    {
+      "epoch": 8,
+      "global_step": 112,
+      "train_loss": 2.005240033921741,
+      "val_macro_f1": 0.17035809225021553,
+      "val_accuracy": 0.22777777777777777,
+      "val_mean_confidence": 0.17401793599128723,
+      "lr": 0.0009381533400219318
+    },
+    {
+      "epoch": 9,
+      "global_step": 126,
+      "train_loss": 1.983434704371861,
+      "val_macro_f1": 0.1191175722795684,
+      "val_accuracy": 0.18333333333333332,
+      "val_mean_confidence": 0.18713098764419556,
+      "lr": 0.0009221639627510075
+    },
+    {
+      "epoch": 10,
+      "global_step": 140,
+      "train_loss": 1.977140542439052,
+      "val_macro_f1": 0.1411364285486607,
+      "val_accuracy": 0.21666666666666667,
+      "val_mean_confidence": 0.188290536403656,
+      "lr": 0.0009045084971874736
+    },
+    {
+      "epoch": 11,
+      "global_step": 154,
+      "train_loss": 1.9730625061761766,
+      "val_macro_f1": 0.12865695280329428,
+      "val_accuracy": 0.20555555555555555,
+      "val_mean_confidence": 0.22075305879116058,
+      "lr": 0.0008852566213878945
+    },
+    {
+      "epoch": 12,
+      "global_step": 168,
+      "train_loss": 1.9759243601844425,
+      "val_macro_f1": 0.13991996831670744,
+      "val_accuracy": 0.18888888888888888,
+      "val_mean_confidence": 0.1911175400018692,
+      "lr": 0.0008644843137107056
+    },
+    {
+      "epoch": 13,
+      "global_step": 182,
+      "train_loss": 1.9666102375302996,
+      "val_macro_f1": 0.09205025284233205,
+      "val_accuracy": 0.18888888888888888,
+      "val_mean_confidence": 0.23994630575180054,
+      "lr": 0.0008422735529643443
+    },
+    {
+      "epoch": 14,
+      "global_step": 196,
+      "train_loss": 1.9681606883094425,
+      "val_macro_f1": 0.10136581013439189,
+      "val_accuracy": 0.17777777777777778,
+      "val_mean_confidence": 0.2125059962272644,
+      "lr": 0.0008187119948743448
+    },
+    {
+      "epoch": 15,
+      "global_step": 210,
+      "train_loss": 1.9569802534012568,
+      "val_macro_f1": 0.15015193140193142,
+      "val_accuracy": 0.2222222222222222,
+      "val_mean_confidence": 0.21241900324821472,
+      "lr": 0.0007938926261462366
+    },
+    {
+      "epoch": 16,
+      "global_step": 224,
+      "train_loss": 1.9515659241449266,
+      "val_macro_f1": 0.13637917054299034,
+      "val_accuracy": 0.18333333333333332,
+      "val_mean_confidence": 0.20549052953720093,
+      "lr": 0.0007679133974894982
+    }
+  ],
+  "val": {
+    "macro_f1": 0.17035809225021553,
+    "accuracy": 0.22777777777777777,
+    "confusion_matrix": [
+      [
+        0,
+        4,
+        0,
+        0,
+        0,
+        4,
+        0,
+        4
+      ],
+      [
+        0,
+        15,
+        0,
+        0,
+        0,
+        8,
+        0,
+        1
+      ],
+      [
+        0,
+        8,
+        3,
+        0,
+        0,
+        8,
+        0,
+        5
+      ],
+      [
+        0,
+        8,
+        0,
+        0,
+        6,
+        5,
+        0,
+        5
+      ],
+      [
+        0,
+        1,
+        7,
+        0,
+        8,
+        2,
+        0,
+        6
+      ],
+      [
+        0,
+        8,
+        0,
+        0,
+        6,
+        7,
+        0,
+        3
+      ],
+      [
+        0,
+        8,
+        0,
+        0,
+        8,
+        7,
+        1,
+        0
+      ],
+      [
+        0,
+        4,
+        5,
+        0,
+        0,
+        8,
+        0,
+        7
+      ]
+    ],
+    "per_class_f1": [
+      0.0,
+      0.375,
+      0.15384615384615385,
+      0.0,
+      0.3076923076923077,
+      0.1917808219178082,
+      0.08,
+      0.2545454545454545
+    ],
+    "mean_confidence": 0.17401793599128723
+  },
+  "test": {
+    "macro_f1": 0.13230002228163995,
+    "accuracy": 0.18666666666666668,
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        15,
+        0,
+        3,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        8,
+        10,
+        2,
+        14,
+        3,
+        1,
+        2
+      ],
+      [
+        0,
+        9,
+        13,
+        0,
+        14,
+        0,
+        1,
+        3
+      ],
+      [
+        0,
+        2,
+        21,
+        3,
+        12,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        2,
+        10,
+        0,
+        27,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        5,
+        14,
+        0,
+        21,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        17,
+        0,
+        18,
+        0,
+        5,
+        0
+      ],
+      [
+        0,
+        2,
+        20,
+        0,
+        16,
+        0,
+        2,
+        0
+      ]
+    ],
+    "per_class_f1": [
+      0.0,
+      0.23529411764705882,
+      0.1625,
+      0.13333333333333333,
+      0.32727272727272727,
+      0.0,
+      0.2,
+      0.0
+    ],
+    "mean_confidence": 0.1718294471502304
+  },
+  "data": {
+    "dataset": "RAVDESS",
+    "subset": "Audio-Video speech; frozen feature bundles",
+    "split_fingerprint": "57b441f2294838f081b6ed45a3f53ba5ae5a1f6374571783aaf94ed8078fc644",
+    "visual_features": {
+      "name": "ssl_lab4",
+      "arch": "ssl_resnet18",
+      "run_id": "4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6",
+      "checkpoint": "实验结果\\实验4\\4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6\\checkpoints\\last.pt",
+      "checkpoint_sha256": "2f9cf2130a492e72055845f07e322f34fcccc2e474f3052d59021f0004df9a0c",
+      "config": "实验结果\\实验4\\4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6\\config.resolved.yaml",
+      "feature_dim": 256,
+      "input_size": 32,
+      "normalization": {
+        "mean": [
+          0.4914,
+          0.4822,
+          0.4465
+        ],
+        "std": [
+          0.2023,
+          0.1994,
+          0.201
+        ]
+      },
+      "frozen": true,
+      "fps": 5.0,
+      "frame_selection": "one valid 10fps frame nearest to each 5fps slot, tolerance 0.1 s",
+      "preprocess_index": "实验数据\\数据划分\\ravdess_index.json",
+      "preprocess_index_sha256": "ac70411451248c09c12ded01e151887012b7d60e7b27d9c3d420d8a95a1cc283",
+      "processed_now": 1320,
+      "clips": 1320,
+      "frames": 25442,
+      "clips_without_features": 0,
+      "created_at": "2026-11-13 22:27:37",
+      "fingerprint": "d53992c781d8baf3ce8482ca03c1cd46e70ac63d3e0162bf6683351475bb9fc3"
+    },
+    "audio_features": {
+      "name": "audio_cnn",
+      "arch": "audio_cnn",
+      "checkpoint": "实验结果\\实验9\\038413f8d5f1b8ad3e052381495c1fe9f10776752c60fb57ddd344e5d753146e_20261113T153413Z_fe00f18b\\checkpoints\\best.pt",
+      "checkpoint_sha256": "c6080088bf6615aee9773a8498bc12641d4e947c4bc73ac31ac4bddb83e5ce66",
+      "feature_dim": 128,
+      "sample_rate": 16000,
+      "nhop": 160,
+      "time_reduction": 4,
+      "feature_step_samples": 640,
+      "frozen": true,
+      "preprocess_index": "实验数据\\数据划分\\ravdess_index.json",
+      "preprocess_index_sha256": "ac70411451248c09c12ded01e151887012b7d60e7b27d9c3d420d8a95a1cc283",
+      "processed_now": 1320,
+      "clips": 1320,
+      "frames": 121682,
+      "clips_without_features": 0,
+      "created_at": "2026-11-13 22:41:38",
+      "fingerprint": "c1bc97fde8ba75a9e73a257776350c7addb111d7e9cb5b8d2bb40a6de8dffcae"
+    },
+    "train_clips": 840,
+    "val_clips": 180,
+    "test_clips": 300,
+    "cal_read": false,
+    "data_fingerprint": "4f4362ed5735841d8a49d43ab1ced1be986099703dca7843bce6471283b010cc"
+  },
+  "git": {
+    "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
+    "dirty": false,
+    "code_fingerprint": "a9a0cdaeca501dddebfd1003eff6b9edbf096acbaa21470f356c09eefa895c2d",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "checkpoints": {
+    "best": "实验结果\\实验9\\31d0d12b206f9201a706893912775182da361c0596419f62572517c1994d1477_20261113T154224Z_650cf158\\checkpoints\\best.pt",
+    "last": "实验结果\\实验9\\31d0d12b206f9201a706893912775182da361c0596419f62572517c1994d1477_20261113T154224Z_650cf158\\checkpoints\\last.pt"
+  },
+  "cal_read": false
+}

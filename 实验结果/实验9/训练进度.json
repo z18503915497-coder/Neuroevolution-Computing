@@ -1,0 +1,341 @@
+{
+  "lab": "Lab 9",
+  "status": "running",
+  "error": null,
+  "started_at": "2026-11-13 22:26:38",
+  "updated_at": "2026-11-13 22:44:30",
+  "current_run": {
+    "name": "e1_main_U_seed3",
+    "step": 700,
+    "total_steps": 700,
+    "percent": 100.0
+  },
+  "runs_completed": 61,
+  "runs_total": 64,
+  "overall_percent": 90.42,
+  "elapsed_sec": 1072.6,
+  "eta_sec": 113.7,
+  "eta_note": "估计，按当前实测速度动态更新",
+  "plan": [
+    {
+      "name": "download_actor_01",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_02",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_03",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_04",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_05",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_06",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_07",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_08",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_09",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_10",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_11",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_12",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_13",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_14",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_15",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_16",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_17",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_18",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_19",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_20",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_21",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_22",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_23",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "download_actor_24",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "preprocess_actor_01",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_02",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_03",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_04",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_05",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_06",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_08",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_09",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_10",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_11",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_12",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_13",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_14",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_15",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_16",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_17",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_18",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_19",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_20",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_21",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_22",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "preprocess_actor_23",
+      "steps": 60,
+      "weight": 48.0
+    },
+    {
+      "name": "visual_features",
+      "steps": 1320,
+      "weight": 70.0
+    },
+    {
+      "name": "audio_cnn_train",
+      "steps": 1590,
+      "weight": 360.0
+    },
+    {
+      "name": "audio_features",
+      "steps": 1320,
+      "weight": 35.0
+    },
+    {
+      "name": "e1_search_video",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_search_audio",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_search_early",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_search_gated",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_search_ctrl_video",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_search_ctrl_audio",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_F_seed1",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_U_seed1",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_F_seed2",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_U_seed2",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_F_seed3",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e1_main_U_seed3",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e2_gated_dropout",
+      "steps": 700,
+      "weight": 60.0
+    },
+    {
+      "name": "e2_eval",
+      "steps": 1,
+      "weight": 120.0
+    },
+    {
+      "name": "e3_eval",
+      "steps": 1,
+      "weight": 60.0
+    }
+  ]
+}
