@@ -1,0 +1,108 @@
+{
+  "e1_checks": {
+    "predictions_unchanged": true,
+    "val_nll_not_increased": true,
+    "ece_reports_scheme": true
+  },
+  "e1_checkpoint_accuracy": [
+    {
+      "label": "cnn_seed1",
+      "recorded": 0.8476,
+      "measured": 0.847599983215332,
+      "absolute_difference": 1.6784667988822832e-08
+    },
+    {
+      "label": "vit_seed1",
+      "recorded": 0.6836,
+      "measured": 0.6836000084877014,
+      "absolute_difference": 8.487701430581751e-09
+    }
+  ],
+  "e1_checkpoint_accuracy_ok": true,
+  "e2_clean_vs_e1": {
+    "accuracy": {
+      "e1": 0.847599983215332,
+      "e2_severity_0": 0.847599983215332,
+      "absolute_difference": 0.0
+    },
+    "nll": {
+      "e1": 0.44467422366142273,
+      "e2_severity_0": 0.44467422366142273,
+      "absolute_difference": 0.0
+    },
+    "brier": {
+      "e1": 0.2168140560388565,
+      "e2_severity_0": 0.2168140560388565,
+      "absolute_difference": 0.0
+    },
+    "ece": {
+      "e1": 0.021576338712871075,
+      "e2_severity_0": 0.021576338712871075,
+      "absolute_difference": 0.0
+    }
+  },
+  "e2_clean_vs_e1_ok": true,
+  "e2_rule": {
+    "deltas": [
+      -0.01423440685421231,
+      -0.027410605971515106,
+      -0.013074778406322023
+    ],
+    "mean": -0.018239930410683145,
+    "sample_std": 0.007963174757332627,
+    "two_std": 0.015926349514665254,
+    "established": true,
+    "conclusion": "temperature helps more on corrupted data",
+    "matches_summary": true
+  },
+  "e3_checks": {
+    "eps_zero_equals_clean": true,
+    "all_within_eps": true,
+    "all_in_unit_interval": true,
+    "pgd_not_above_fgsm": true
+  },
+  "reliability_profiles": [
+    {
+      "label": "cnn_seed1",
+      "has_undefined": true,
+      "svhn_auroc_undefined": true,
+      "has_clean": true,
+      "has_selective": true,
+      "has_adversarial": true
+    },
+    {
+      "label": "vit_seed1",
+      "has_undefined": true,
+      "svhn_auroc_undefined": true,
+      "has_clean": true,
+      "has_selective": true,
+      "has_adversarial": true
+    }
+  ],
+  "counterfactuals_present": true,
+  "runs": {
+    "E1": {
+      "run_id": "0d78431475a3b4244c3f54d78d32e08d7e78a738519bba5f3aa709404361fdd8_20261113T053551Z_8134a60b",
+      "exists": true,
+      "summary": true,
+      "config": true,
+      "run_json": true
+    },
+    "E2": {
+      "run_id": "688eb650b62d8bdb0c92730747b27388b0b1f7e1447edf6a199f60fae686b2ac_20261113T050532Z_e6d42484",
+      "exists": true,
+      "summary": true,
+      "config": true,
+      "run_json": true
+    },
+    "E3": {
+      "run_id": "1b48675e97d034346dfd912f11c39a54fa4a983a266dd0e2f181618a7a43c67b_20261113T051313Z_5c070a2b",
+      "exists": true,
+      "summary": true,
+      "config": true,
+      "run_json": true
+    }
+  },
+  "runs_ok": true,
+  "passed": true
+}

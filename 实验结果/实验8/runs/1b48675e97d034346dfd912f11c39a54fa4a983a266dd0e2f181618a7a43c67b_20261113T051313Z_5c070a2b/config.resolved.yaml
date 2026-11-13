@@ -1,0 +1,61 @@
+experiment:
+  name: lab8_e3_adversarial
+  seed: 1
+  device: cpu
+  output_root: 实验结果/实验8
+data:
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
+  split_seed: 1729
+  batch_size: 128
+checkpoints_path: configs/lab8_checkpoints.yaml
+profile:
+  arch: cnn
+  corruption: contrast
+  pgd_eps_255: 8
+models:
+- cnn_seed1
+- vit_seed1
+subset:
+  size: 1000
+  seed: 20261113
+fgsm_eps_255:
+- 0
+- 1
+- 2
+- 4
+- 8
+pgd:
+  eps_255: 8
+  steps: 10
+  restarts: 1
+pgd_robustness:
+  eps_255: 8
+  steps: 20
+  restarts: 2
+attack_seed: 20261113
+checkpoints:
+  cnn_seed1:
+    run_id: 8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960
+    arch: cnn
+    source_experiment: lab2_e1_data_efficiency
+  cnn_seed2:
+    run_id: 50b5f1a6f5061a0c190fe9afe8140dfeeed0c80e27ce4444a8a86c5a7706bd41_20261111T011420Z_1472265d
+    arch: cnn
+    source_experiment: lab2_e3_main_comparison
+  cnn_seed3:
+    run_id: e138094790c9f2016f7584272ea6f0fc7533698bbeab0ab71cd89e8ee9b2cb6b_20261111T021350Z_1aa472f8
+    arch: cnn
+    source_experiment: lab2_e3_main_comparison
+  vit_seed1:
+    run_id: 856008abd1c38e5277ef8361927de5bb21840e9584d778a38d6a8ccabb34e29e_20261110T221602Z_3db450a4
+    arch: vit
+    source_experiment: lab2_e1_data_efficiency
+  vit_seed2:
+    run_id: 6b9252475ba6e5b756b0a2f8c606650787568f40d7fc363ff21fc972bacbfb13_20261111T015017Z_ba3604ce
+    arch: vit
+    source_experiment: lab2_e3_main_comparison
+  vit_seed3:
+    run_id: 34f9cbdbc97b06db39d7d5f6b5af1ad4035b20f2e315b3b0e1a9bc9d45fe501a_20261111T025020Z_1f65901f
+    arch: vit
+    source_experiment: lab2_e3_main_comparison

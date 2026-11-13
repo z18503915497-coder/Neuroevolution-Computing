@@ -57,11 +57,16 @@
 - 测试：`tests/test_lab8_core.py`（6 项必测 + 模块不变量）；全项目 161 passed。
 - 报告：`src/build_lab8_report.py`、`export_lab8_pdf.py`、`check_lab8_report.py`。
 
-## 五、实验状态
+## 五、实验状态与结果（2026-11-13）
 
-- 本轮只实现与测试，E1–E3 与可靠性画像尚未运行；正式结果须在代码 Git 提交后生成。
-- E2 运行前由 `_hypothesis_gate()` 检查 `hypothesis_lab8.md` 已提交且无未提交改动。
-- OOD 缺失时 E1/E2/E3 仍可运行，但可靠性画像的 OOD 部分只能标为未定义。
+- 代码提交 `050098a` 后运行 E1/E2/E3/画像；E2 前 `hypothesis_lab8.md` 已提交且工作树干净，gate 通过。
+- **E1**（RUN `0d784314…8134a60b`）：CNN acc 0.8476，T*=1.1032，ECE 0.0216→0.0077；ViT acc 0.6836，T*=0.9794，ECE 0.0141→0.0182（上升，因 T* 最小化 val NLL 而非 test ECE）。预测类不变、val NLL 不增；M=5/15/50 与等频复核显示 CNN 全部下降、ViT 全部上升，方向在模型间不同。
+- **E2**（RUN `688eb650…e6d42484`）：CNN seeds 1–3 的 gA=[0.01391,0.00681,0.01047]，gB=[0.02814,0.03422,0.02355]，Δs=[−0.01423,−0.02741,−0.01307]，Δ̄=−0.01824，sΔ=0.00796，2sΔ=0.01593。三个 Δs 全负且 |Δ̄|≥2sΔ → 按预注册规则“温度在腐蚀数据上帮助更大”；预注册的 Δ̄>0 方向未证实。ℓ=0 与 E1 逐值相同（差 0）。T5=9.99/12.04/14.33，在腐蚀 test 上进一步降 ECE，但在干净 test 上 ECE 升至 0.62–0.67。
+- **E3**（RUN `1b48675e…5c070a2b`）：1000 张固定子集；CNN FGSM ε=8 acc 0.0400、PGD 0.0000；ViT 0.0020/0.0000；K=20,R=2 均 0.0000。范数/像素/ε=0 检查全部通过；Q3 随机符号扰动 acc=0.7780。
+- **画像**（RUN `348d2b5b…1a84d995`）：两模型 `reliability.json` 含 clean/corruption/adversarial/selective/ood/undefined；SVHN 未下载，每个模型 3 条 OOD undefined。
+- **报告**：`实验报告/实验8/实验8_正式报告.docx/.pdf`，10 页、8 表、6 张正文图、4 个运行 RUN_ID；`Lab8_report_check.json` 通过；`Lab8_consistency.json` passed=true（逐项列出 checkpoint 精度复现、E2 ℓ=0 与 E1、E2 判定重算、E3 约束、undefined）。
+- 测试：全项目 162 passed（Lab 8 新增 11 项）。
+- 未做：SVHN/CIFAR-100 OOD（未批准下载）、近 OOD 的 11 类排除、可选 conformal/ensemble/近远 OOD 对比。
 
 ## 六、需要用户一次性批准的事项
 

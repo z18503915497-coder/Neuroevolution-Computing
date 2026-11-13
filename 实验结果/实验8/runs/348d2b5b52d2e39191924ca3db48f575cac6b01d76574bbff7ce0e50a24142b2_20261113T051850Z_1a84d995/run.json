@@ -1,0 +1,15 @@
+{
+  "run_id": "348d2b5b52d2e39191924ca3db48f575cac6b01d76574bbff7ce0e50a24142b2_20261113T051850Z_1a84d995",
+  "exp_id": "348d2b5b52d2e39191924ca3db48f575cac6b01d76574bbff7ce0e50a24142b2",
+  "created_at": "2026-11-13T05:18:50+00:00",
+  "git": {
+    "commit": "5c5e2ceeea4fd6667dbe49981774d6fb7a64ccff",
+    "dirty": false,
+    "status": "",
+    "diff": "",
+    "code_fingerprint": "58a8bebc896fbaf470ddbeb64168b6027bfb576a38ef8e1b3b3a278c383e9756",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "data_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+  "config_hash": "6253b9edd14aeb8e9485b1a3343a0475cd804e7c28be0ea6498c92eb00de065f"
+}

@@ -343,28 +343,34 @@ def build(e1, e2, e3, profiles, answers):
         )
     figure(doc, _e1_figure(e1), "Рисунок 1. E1: диаграммы надёжности до и после масштабирования.")
     robustness_rows = []
-    signs = []
+    model_signs = {}
     for row in e1["rows"]:
+        row_signs = []
         for M in (5, 15, 50):
             t1 = row["ece_robustness"][f"M{M}_t1"]
             tstar = row["ece_robustness"][f"M{M}_tstar"]
-            signs.append(tstar["equal_width"]["value"] - t1["equal_width"]["value"])
+            row_signs.append(tstar["equal_width"]["value"] - t1["equal_width"]["value"])
             robustness_rows.append([
                 row["label"], str(M),
                 f(t1["equal_width"]["value"]), f(tstar["equal_width"]["value"]),
                 f(t1["equal_mass"]["value"]), f(tstar["equal_mass"]["value"]),
             ])
+        model_signs[row["label"]] = all(value <= 0 for value in row_signs) or all(
+            value >= 0 for value in row_signs
+        )
     table_caption(doc, "Таблица 3 — E1: ECE при M = 5, 15, 50 и равном числе объектов")
     table(doc, ["модель", "M", "равная ширина T=1", "равная ширина T*",
                 "равное число T=1", "равное число T*"],
           robustness_rows, [2.2, 1.2, 3.0, 3.0, 3.0, 3.0], size=8)
-    e1_robust = all(value <= 0 for value in signs) or all(value >= 0 for value in signs)
+    e1_robust = all(model_signs.values())
     body(
         doc,
         "Граница применимости E1. Пересчёт при M = 5, M = 15, M = 50 и для "
         "интервалов с равным числом объектов приведён в таблице 3. Знак изменения "
-        f"ECE при переходе к T* одинаков во всех схемах: {ru_bool(e1_robust)}. "
-        "Если знак меняется, вывод E1 зависит от способа измерения.",
+        f"ECE внутри каждой модели одинаков во всех схемах: {ru_bool(e1_robust)}. "
+        "При этом направление эффекта различается между моделями: у CNN ECE "
+        "снижается, у ViT растёт, поэтому вывод о направлении не переносится "
+        "между архитектурами.",
     )
 
     heading1(doc, "3 E2. Калибровка при сдвиге распределения")
@@ -446,8 +452,9 @@ def build(e1, e2, e3, profiles, answers):
             f(row["pgd_robustness"]["accuracy"]),
         ])
     table_caption(doc, "Таблица 6 — E3: точность на подвыборке 1000 изображений")
-    table(doc, ["модель", "чистая", "FGSM ε=8", "PGD K=10", "conf PGD", "ECE PGD", "PGD K=20,R=2"],
-          rows, [2.0, 1.5, 1.8, 1.8, 1.7, 1.6, 2.2], size=8)
+    table(doc, ["модель", "чистая", "FGSM ε=8", "PGD K=10", "уверенность PGD", "ECE PGD",
+                "PGD K=20,R=2"],
+          rows, [2.2, 1.5, 1.8, 1.8, 2.4, 2.0, 2.5], size=8)
     figure(doc, _e3_figure(e3), "Рисунок 4. E3: точность от ε для FGSM и PGD.")
     examples = FIG_DIR / "E3_examples.png"
     if examples.is_file():
