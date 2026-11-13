@@ -15,6 +15,7 @@ from src.diffusion.samplers import ddim_sample, ddim_taus, ddpm_sample
 from src.diffusion.schedules import make_schedule
 from src.models.diffusion.mlp_eps import EpsilonMLP
 from src.models.diffusion.time_embedding import TimeEmbedding, sinusoidal_embedding
+from src.utils import seed_everything
 
 
 def _zero_eps(x, t):
@@ -199,3 +200,116 @@ def test_parameterization_roundtrip() -> None:
     assert torch.allclose(x0_hat, x0, atol=1e-12)
     score = parameterization.score(noise, t, schedule)
     assert torch.allclose(score, -noise / math.sqrt(1.0 - float(schedule.alpha_bar[17])))
+
+
+def test_dkl_stable_for_tiny_alpha_bar() -> None:
+    from src.diffusion.forward import gaussian_dkl_to_standard_normal
+
+    for alpha_bar in (1e-12, 1e-30, 1e-45):
+        value = float(
+            gaussian_dkl_to_standard_normal(
+                alpha_bar, torch.tensor([2.0, 2.0], dtype=torch.float64), d=2
+            ).mean()
+        )
+        assert value > 0.0
+        assert abs(value / alpha_bar - 1.0) < 1e-6
+    # The naive log(1-alpha_bar) form loses the leading term below ~1e-16.
+    alpha_bar = 1e-45
+    naive = 0.5 * (alpha_bar * 2.0 - 2.0 * alpha_bar - 2.0 * math.log(1.0 - alpha_bar))
+    assert naive == 0.0
+
+
+def _optimizer_state_equal(left, right) -> bool:
+    left_state = left.state_dict()
+    right_state = right.state_dict()
+    if left_state["param_groups"] != right_state["param_groups"]:
+        return False
+    for key in left_state["state"]:
+        for name, value in left_state["state"][key].items():
+            other = right_state["state"][key][name]
+            if torch.is_tensor(value):
+                if not torch.equal(value, other):
+                    return False
+            elif value != other:
+                return False
+    return True
+
+
+def test_lab7_resume_equivalence(tmp_path=None) -> None:
+    import tempfile
+    from pathlib import Path
+
+    from src.train_lab7 import check_resume_compatibility, restore_checkpoint, train_steps
+
+    cache = Path(__file__).resolve().parents[2] / "实验数据" / "缓存"
+    cache.mkdir(parents=True, exist_ok=True)
+    schedule = make_schedule("linear", 20, 1e-4, 0.04, alpha_bar_max=1.0)
+    train_x = torch.randn(64, 2)
+    model_meta = {"width": 16, "depth": 1, "time_embed_dim": 8}
+    meta = {
+        "schedule": schedule.to_dict(),
+        "model": model_meta,
+        "data_fingerprint": "synthetic",
+        "condition_hash": "test",
+        "num_parameters": 0,
+    }
+    seed_everything(0)
+    continuous = EpsilonMLP(2, 16, 1, 8)
+    optimizer = torch.optim.Adam(continuous.parameters(), lr=1e-3)
+    train_steps(
+        continuous, optimizer, schedule, train_x,
+        steps=10, batch_size=32, log_every=1000, checkpoint_every=1000,
+    )
+    with tempfile.TemporaryDirectory(prefix="lab7_resume_", dir=cache) as temporary:
+        seed_everything(0)
+        first = EpsilonMLP(2, 16, 1, 8)
+        first_optimizer = torch.optim.Adam(first.parameters(), lr=1e-3)
+        train_steps(
+            first, first_optimizer, schedule, train_x,
+            steps=5, batch_size=32, log_every=1000, checkpoint_every=5,
+            checkpoint_dir=Path(temporary), meta=meta,
+        )
+        payload = torch.load(Path(temporary) / "last.pt", map_location="cpu", weights_only=False)
+        check_resume_compatibility(payload, meta)
+        resumed = EpsilonMLP(2, 16, 1, 8)
+        resumed_optimizer = torch.optim.Adam(resumed.parameters(), lr=1e-3)
+        resumed.load_state_dict(payload["model"])
+        resumed_optimizer.load_state_dict(payload["optimizer"])
+        restore_checkpoint(payload)
+        train_steps(
+            resumed, resumed_optimizer, schedule, train_x,
+            steps=10, batch_size=32, start_step=5, log_every=1000, checkpoint_every=1000,
+        )
+    for name, value in continuous.state_dict().items():
+        assert torch.equal(value, resumed.state_dict()[name]), name
+    assert _optimizer_state_equal(optimizer, resumed_optimizer)
+
+
+def test_lab7_resume_rejects_mismatch_and_legacy() -> None:
+    from src.train_lab7 import check_resume_compatibility
+
+    meta = {
+        "schedule": {"kind": "linear", "T": 20},
+        "model": {"width": 16},
+        "data_fingerprint": "a",
+        "condition_hash": "b",
+    }
+    payload = {"meta": dict(meta)}
+    assert check_resume_compatibility(payload, meta)["status"] == "ok"
+    other = dict(meta)
+    other["schedule"] = {"kind": "cosine", "T": 20}
+    with pytest.raises(RuntimeError):
+        check_resume_compatibility(payload, other)
+    with pytest.raises(RuntimeError):
+        check_resume_compatibility({}, meta)
+    assert check_resume_compatibility({}, meta, allow_legacy=True)["status"] == "legacy_no_meta"
+
+
+def test_lab7_rejects_unsupported_optimizer_and_scheduler() -> None:
+    from src.train_lab7 import load_lab7_config
+    from src.utils import resolve_program_path
+
+    with pytest.raises(ValueError):
+        load_lab7_config(resolve_program_path("configs/lab7_e1.yaml"), overrides=["optimizer.name=sgd"])
+    with pytest.raises(ValueError):
+        load_lab7_config(resolve_program_path("configs/lab7_e1.yaml"), overrides=["scheduler.name=cosine"])

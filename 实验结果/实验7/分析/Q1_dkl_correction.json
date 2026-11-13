@@ -1,0 +1,20 @@
+{
+  "old_value": 2.0212353622492987e-61,
+  "new_value": 7.404761602110218e-45,
+  "alpha_bar_T": 7.404761602110218e-45,
+  "root_cause": "1-alpha_bar rounds to 1.0 in float64 for alpha_bar=7.4e-45, so math.log(1-alpha_bar)=0 and the leading -d*log(1-alpha_bar) term is lost; the remaining ab*||x0||^2 - d*ab terms cancel, leaving only ~2e-61 of floating-point residue.",
+  "fix": "use gaussian_dkl_to_standard_normal with torch.log1p(-alpha_bar) and ab*(||x0||^2-d)",
+  "formula": "DKL = 0.5*(alpha_bar*(||x0||^2-d) - d*log1p(-alpha_bar)), d=2",
+  "ratio_new_to_alpha_bar": 1.0,
+  "naive_log_value": 0.0,
+  "log1p_value": -7.404761602110218e-45,
+  "affected_fields": [
+    "Q1.dkl_exact_mean",
+    "Russian report Q1 sentence",
+    "Chinese audit summary"
+  ],
+  "conclusion_unchanged": true,
+  "stage": "Lab 7 Q1 DKL correction",
+  "q1_run_id": "fd07b983e8ac6a40949f73adc6d959a5b04523e0e3cff9b654f4703a08575e3e_20261112T180605Z_9dd97796",
+  "q1_alpha_bar_T": 7.404761602110218e-45
+}

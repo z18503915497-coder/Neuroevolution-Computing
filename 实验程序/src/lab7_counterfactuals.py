@@ -7,6 +7,7 @@ import math
 import torch
 
 from .data.gmm2d import load_or_create_datasets
+from .diffusion.forward import gaussian_dkl_to_standard_normal
 from .diffusion.samplers import ddpm_sample
 from .diffusion.schedules import make_schedule
 from .engine.progress import ProgressTracker, mark_completed
@@ -35,7 +36,7 @@ def _zero_eps(x, t):
 
 def _dkl(alpha_bar_T: float, train_standardized: torch.Tensor) -> float:
     norms_sq = (train_standardized**2).sum(dim=-1)
-    exact = 0.5 * (alpha_bar_T * norms_sq - 2 * alpha_bar_T - 2 * math.log(1.0 - alpha_bar_T))
+    exact = gaussian_dkl_to_standard_normal(alpha_bar_T, norms_sq, d=2)
     return float(exact.mean().item())
 
 

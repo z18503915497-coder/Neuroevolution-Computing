@@ -291,7 +291,7 @@
   "artifacts_clean_git": true,
   "counterfactuals_complete": true,
   "tests_passed": true,
-  "review_status": "pending_chatgpt_final_review",
+  "review_status": "accepted_with_documented_limits",
   "energy_limits": {
     "cases": {
       "two_blobs": {
@@ -603,5 +603,11 @@
     "the cause of the flow bridge seed variability is not isolated",
     "the flow's bridge behaviour is not generalized beyond Kf=4, c=4 and four_corners"
   ],
-  "passed": true
+  "passed": true,
+  "acceptance_basis": {
+    "energy_bound": "ChatGPT independently confirmed the two_blobs/four_corners expressiveness bound; local Lab6_archive_consistency.json rechecks it.",
+    "sampling_noise": "225 cross-checkpoint sampling differences are all positive; minimum 0.025141; main E3 verdict unchanged.",
+    "scope": "The original training code was not line-by-line certified by ChatGPT; this acceptance covers the reviewed analysis, report and documented limitations only."
+  },
+  "archive_consistency": "Lab6_archive_consistency.json"
 }

@@ -181,7 +181,7 @@ def _strip_template_body(doc):
             body_el.remove(child)
 
 
-def build(e1, e2, e3, diagnostics, answers, freeze, registry):
+def build(e1, e2, e3, diagnostics, answers, freeze, full_val, registry):
     doc = docx.Document(str(TEMPLATE))
     props = doc.core_properties
     props.author = "Чжи Жуйпэн"
@@ -316,6 +316,17 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
         f"{linear['run_id']} и {cosine['run_id']}. "
         f"Приёмка E1: {ru_pass(e1['acceptance']['passed'])}.",
     )
+    full_linear = next(row for row in full_val["rows"] if row["tag"] == "e1_linear")
+    full_cosine = next(row for row in full_val["rows"] if row["tag"] == "e1_cosine")
+    body(
+        doc,
+        "L_simple val в таблице 4 — фиксированный probe из 512 точек с фиксированными t "
+        "и шумом, а не полная val. Детерминированная полная val-оценка (5000 точек, "
+        "сетка 20 значений t, фиксированный шум) даёт: линейное "
+        f"{full_linear['full_val_lsimple']:.4f}, косинусное "
+        f"{full_cosine['full_val_lsimple']:.4f}; протокол и все значения — в "
+        "Lab7_full_val_lsimple.json.",
+    )
     heading2(doc, "2.1 Граница применимости: T в 10 раз меньше")
     body(
         doc,
@@ -325,7 +336,7 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
         "подробные числа приведены в ответе Q1 (раздел 6).",
     )
 
-    heading1(doc, "3 E2. Число шагов сэмплирования")
+    heading1(doc, "3 E2. Число шагов сэмплирования", page_break=False)
     rows = []
     for row in e2["rows"]:
         rows.append([
@@ -348,6 +359,17 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
         f"не более чем на 2s_MMD: {e2['selected_K']}. "
         f"Приёмка E2: {ru_pass(e2['acceptance']['passed'])}.",
     )
+    body(
+        doc,
+        "Выбор K=20 означает только попадание MMD² в допуск 2s_MMD относительно "
+        "полного DDIM K=T, а не эквивалентность других метрик или DDPM: при K=20 "
+        "Dmode=0.1604 и Cov=0.875, тогда как DDPM при T даёт Dmode=0.0282 и Cov=1. "
+        "Исходный выбор использовал MMD² относительно test (PDF 5.6/9.2), что "
+        "согласуется с протоколом ЛР6, но расходится с общим принципом ЛР0; "
+        "контроль по val с теми же seed сэмплирования даёт |ΔMMD²|=0.000476 "
+        "≤ 2s_MMD,val=0.000863. Исторический выбор не изменялся, аудит — в "
+        "E2_selection_audit.json.",
+    )
     figure(doc, FIG_DIR / "E2_quality_vs_nfe.png", "Рисунок 5. E2: MMD² и Dmode от NFE для сети и ϵ*.", width_cm=14.5)
     body(
         doc,
@@ -358,7 +380,7 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
         "сети; рост кривой ϵ* при малых K — вклад численной схемы.",
     )
 
-    heading1(doc, "4 Диагностика по шагам и траекториям")
+    heading1(doc, "4 Диагностика по шагам и траекториям", page_break=False)
     linear_diag = diagnostics["results"]["linear"]
     cosine_diag = diagnostics["results"]["cosine"]
     rows = []
@@ -391,7 +413,7 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
         "по модулю и обращается в нуль в пределе, поскольку ϵ* = E[ϵ | x_t].",
     )
 
-    heading1(doc, "5 E3. Покрытие мод")
+    heading1(doc, "5 E3. Покрытие мод", page_break=False)
     body(
         doc,
         "Гипотеза зафиксирована в hypothesis.md до запусков E3. A — косинусное "
@@ -435,7 +457,7 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
         ),
     )
 
-    heading1(doc, "6 Ответы на контрфактические вопросы")
+    heading1(doc, "6 Ответы на контрфактические вопросы", page_break=False)
     q1 = answers["Q1"]
     body(
         doc,
@@ -512,7 +534,7 @@ def build(e1, e2, e3, diagnostics, answers, freeze, registry):
     for index, text in enumerate(sources, 1):
         body(doc, f"{index}. {text}", first_indent=False)
 
-    heading1(doc, "Приложение A. Полные RUN_ID")
+    heading1(doc, "Приложение A. Полные RUN_ID", page_break=False)
     order = ["e1_linear", "e1_cosine"]
     order += [f"e3_cosine_s{seed}" for seed in (1, 2, 3)]
     order += [f"e3_linear_s{seed}" for seed in (1, 2, 3)]
@@ -541,7 +563,8 @@ def main() -> None:
     diagnostics = load("Lab7_diagnostics.json")
     answers = load("Q1_Q5_answers.json")
     freeze = load("E3_freeze.json")
-    build(e1, e2, e3, diagnostics, answers, freeze, collect_run_ids())
+    full_val = load("Lab7_full_val_lsimple.json")
+    build(e1, e2, e3, diagnostics, answers, freeze, full_val, collect_run_ids())
 
 
 if __name__ == "__main__":

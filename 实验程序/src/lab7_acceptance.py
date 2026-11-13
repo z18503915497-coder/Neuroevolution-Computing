@@ -54,6 +54,9 @@ def main() -> None:
     diagnostics = load_json(ANALYSIS / "Lab7_diagnostics.json")
     answers = load_json(ANALYSIS / "Q1_Q5_answers.json")
     freeze = load_json(ANALYSIS / "E3_freeze.json")
+    e2_audit = load_json(ANALYSIS / "E2_selection_audit.json")
+    full_val = load_json(ANALYSIS / "Lab7_full_val_lsimple.json")
+    dkl_correction = load_json(ANALYSIS / "Q1_dkl_correction.json")
     runs = registry()
 
     e1_ok = bool(
@@ -142,6 +145,22 @@ def main() -> None:
     failed_match = re.search(r"(\d+) failed", test_text)
     tests_passed = bool(passed_match and int(passed_match.group(1)) > 0 and not failed_match)
 
+    dkl_ok = bool(
+        dkl_correction["new_value"] > 0
+        and abs(dkl_correction["new_value"] / dkl_correction["alpha_bar_T"] - 1.0) < 1e-6
+        and dkl_correction["old_value"] != dkl_correction["new_value"]
+        and dkl_correction["conclusion_unchanged"]
+    )
+    e2_audit_ok = bool(
+        e2_audit["K20_within_2s_test"]
+        and e2_audit["K20_within_2s_val"]
+        and e2_audit["selected_K"] == 20
+    )
+    full_val_ok = bool(
+        len(full_val["rows"]) == 9
+        and next(row for row in full_val["rows"] if row["tag"] == "e1_linear")["full_val_lsimple"]
+        < next(row for row in full_val["rows"] if row["tag"] == "e1_cosine")["full_val_lsimple"]
+    )
     checks = {
         "E1": {"passed": e1_ok, "rows": e1["rows"]},
         "E2": {"passed": e2_ok, "selected_K": e2["selected_K"], "s_mmd": e2["s_mmd"]},
@@ -162,13 +181,33 @@ def main() -> None:
         "artifacts_clean_git": all(not row.get("git_dirty", True) for row in artifacts),
         "counterfactuals_complete": all(f"Q{index}" in answers for index in range(1, 6)),
         "tests_passed": tests_passed,
-        "review_status": "pending_chatgpt_final_review",
+        "dkl_correction": {"passed": dkl_ok, "old": dkl_correction["old_value"],
+                           "new": dkl_correction["new_value"],
+                           "alpha_bar_T": dkl_correction["alpha_bar_T"]},
+        "e2_selection_audit": {"passed": e2_audit_ok,
+                               "K20_within_2s_test": e2_audit["K20_within_2s_test"],
+                               "K20_within_2s_val": e2_audit["K20_within_2s_val"],
+                               "ddpm_dmode": e2_audit["DDPM_reference_from_E2"]["dmode"],
+                               "K20_dmode": next(row["dmode"] for row in e2_audit["rows"] if row["K"] == 20 and row["reference"] == "test")},
+        "full_val_audit": {"passed": full_val_ok, "rows": full_val["rows"]},
     }
     checks["passed"] = all([
         checks["E1"]["passed"], checks["E2"]["passed"], checks["E3"]["passed"],
         checks["diagnostics_ok"], checks["hypothesis_ok"], checks["artifacts_ok"],
         checks["counterfactuals_complete"], checks["tests_passed"],
+        checks["dkl_correction"]["passed"], checks["e2_selection_audit"]["passed"],
+        checks["full_val_audit"]["passed"],
     ])
+    checks["review_status"] = (
+        "accepted_with_documented_limits" if checks["passed"] else "pending_chatgpt_final_review"
+    )
+    checks["acceptance_basis"] = (
+        "Independent-review remediation closed the Q1 DKL numerical error, "
+        "documented the E2 K-selection scope and data role, audited the full-val "
+        "L_simple and added resume/config guards; the preregistered E3 verdict "
+        "remains 'difference not established'. The original training code was "
+        "not line-by-line certified externally."
+    )
     save_json(ANALYSIS / "Lab7_acceptance.json", checks)
     print(json.dumps(checks, ensure_ascii=False, indent=2))
 

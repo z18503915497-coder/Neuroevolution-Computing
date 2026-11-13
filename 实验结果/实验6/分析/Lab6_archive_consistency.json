@@ -1,0 +1,32 @@
+{
+  "stage": "Lab 6 final archive consistency",
+  "energy_limits_ok": true,
+  "sampling_noise_ok": true,
+  "eta_selection_ok": true,
+  "acceptance_consistency_ok": true,
+  "report_check_ok": true,
+  "report_pages": 13,
+  "report_tables": 13,
+  "checks": {
+    "energy_cases": [
+      {
+        "target": "two_blobs",
+        "true_log_ratio": 21.529075041662274,
+        "max_energy_contrast": 1.7777777777777777
+      },
+      {
+        "target": "four_corners",
+        "true_log_ratio": 34.029075041662274,
+        "max_energy_contrast": 1.652777777777778
+      }
+    ],
+    "sampling_cross_min": 0.025141409426389094,
+    "sampling_cross_positive_fraction": 1.0,
+    "e3_main_mean": 0.026362804467243928,
+    "e3_main_established": true,
+    "eta_historical": 0.02,
+    "eta_val": 0.02,
+    "eta_test": 0.02
+  },
+  "passed": true
+}

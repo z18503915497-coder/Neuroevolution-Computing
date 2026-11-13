@@ -30,3 +30,15 @@ def q_sample(
     coefficient = _view_batch(alpha_bar, x0)
     x_t = coefficient.sqrt() * x0 + (1.0 - coefficient).sqrt() * noise
     return x_t, noise
+
+
+def gaussian_dkl_to_standard_normal(alpha_bar, norms_sq, d: int = 2) -> Tensor:
+    """Stable (7.5): 0.5*(ab*(||x0||^2-d) - d*log1p(-ab)).
+
+    Using log1p avoids losing the -d*log(1-ab) term when 1-ab rounds to 1
+    for very small alpha_bar; subtracting d inside the first factor avoids
+    catastrophic cancellation between ab*||x0||^2 and d*ab.
+    """
+    ab = torch.as_tensor(alpha_bar, dtype=torch.float64)
+    n2 = torch.as_tensor(norms_sq, dtype=torch.float64)
+    return 0.5 * (ab * (n2 - float(d)) - float(d) * torch.log1p(-ab))

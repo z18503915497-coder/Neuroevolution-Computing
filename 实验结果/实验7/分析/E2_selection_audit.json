@@ -1,0 +1,59 @@
+{
+  "stage": "Lab 7 E2 K-selection audit",
+  "protocol": "K=20 and K=500 are regenerated with the same x_T and z seeds as the original E2 DDIM samples; the audit does not retrain or alter the original selection.",
+  "rows": [
+    {
+      "K": 20,
+      "reference": "test",
+      "NFE": 20,
+      "mmd2": 0.00224332497010149,
+      "dmode": 0.16040000000000004,
+      "cov": 0.875
+    },
+    {
+      "K": 20,
+      "reference": "val",
+      "NFE": 20,
+      "mmd2": 0.0027675419969885873,
+      "dmode": 0.1628,
+      "cov": 0.875
+    },
+    {
+      "K": 500,
+      "reference": "test",
+      "NFE": 500,
+      "mmd2": 0.0018133687105834628,
+      "dmode": 0.11739999999999999,
+      "cov": 1.0
+    },
+    {
+      "K": 500,
+      "reference": "val",
+      "NFE": 500,
+      "mmd2": 0.00229106414386937,
+      "dmode": 0.12160000000000001,
+      "cov": 1.0
+    }
+  ],
+  "val_s_mmd": 0.00043146534959408205,
+  "val_s_mmd_values": [
+    0.001753517486101197,
+    0.0025733107798668886,
+    0.0023967406431015803
+  ],
+  "original_test_s_mmd": 0.0003268794368366769,
+  "diff_test_mmd2_K20_vs_K500": 0.0004299562595180273,
+  "diff_val_mmd2_K20_vs_K500": 0.0004764778531192171,
+  "two_s_mmd_test": 0.0006537588736733538,
+  "two_s_mmd_val": 0.0008629306991881641,
+  "K20_within_2s_test": true,
+  "K20_within_2s_val": true,
+  "DDPM_reference_from_E2": {
+    "mmd2": -7.413950881707265e-05,
+    "dmode": 0.028199999999999996,
+    "cov": 1.0
+  },
+  "selected_K": 20,
+  "selection_data_role": "The original K selection compared test-based MMD2 values. PDF 5.6 defines the sample metrics against test points; this is consistent with the Lab 6 eta protocol but conflicts with the general Lab 0 principle that test is not used for selection.",
+  "conclusion": "K=20 satisfies the MMD2 tolerance relative to DDIM K=T only. It does not mean equivalence in Dmode/Cov or to DDPM: at K=20 Dmode=0.1604, Cov=0.875, while DDPM at T gives Dmode=0.0282, Cov=1. The val audit is a read-only cross-check with the same sample seeds; the historical selection is unchanged."
+}

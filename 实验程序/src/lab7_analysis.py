@@ -21,7 +21,7 @@ from .diagnostics.sample_quality import gmm_noise_level, gmm_sample_quality
 from .diagnostics.score_field import score_field
 from .diagnostics.timestep_error import timestep_errors
 from .diagnostics.trajectory import mode_trajectory
-from .diffusion.forward import q_sample
+from .diffusion.forward import gaussian_dkl_to_standard_normal, q_sample
 from .diffusion.parameterizations import EpsilonParameterization, ExactEpsilonPredictor
 from .diffusion.samplers import ddim_sample, ddim_taus, ddpm_sample
 from .diffusion.schedules import make_schedule
@@ -144,9 +144,7 @@ def forward_check(
 
 def _dkl(alpha_bar_T: float, train_standardized: torch.Tensor) -> dict:
     norms_sq = (train_standardized**2).sum(dim=-1)
-    exact = 0.5 * (
-        alpha_bar_T * norms_sq - 2 * alpha_bar_T - 2 * math.log(1.0 - alpha_bar_T)
-    )
+    exact = gaussian_dkl_to_standard_normal(alpha_bar_T, norms_sq, d=2)
     approx = 0.5 * alpha_bar_T * norms_sq
     return {
         "exact_mean": float(exact.mean().item()),

@@ -40,6 +40,7 @@ from .utils import (
     append_jsonl,
     get_git_state,
     load_yaml,
+    parse_scalar,
     relative_path,
     resolve_program_path,
     resolve_project_path,
@@ -51,6 +52,14 @@ from .utils import (
 
 def _explicit(overrides: list[str] | None, key: str) -> bool:
     return any(str(item).split("=", 1)[0].strip() == key for item in (overrides or []))
+
+
+def _override_value(overrides: list[str] | None, key: str) -> str | None:
+    for item in overrides or []:
+        name, value = str(item).split("=", 1)
+        if name.strip() == key:
+            return str(parse_scalar(value)).strip().lower()
+    return None
 
 
 def load_lab7_config(
@@ -72,10 +81,23 @@ def load_lab7_config(
     for key in ("name", "width", "depth"):
         if key in raw_model:
             config["model"][key] = raw_model[key]
-    if not _explicit(overrides, "optimizer.name"):
-        config["optimizer"]["name"] = "adam"
-    if not _explicit(overrides, "scheduler.name"):
-        config["scheduler"]["name"] = "none"
+    raw_optimizer = str(raw.get("optimizer", {}).get("name", "adam")).strip().lower()
+    override_optimizer = _override_value(overrides, "optimizer.name")
+    requested_optimizer = override_optimizer or raw_optimizer
+    if requested_optimizer != "adam":
+        raise ValueError(
+            f"Lab 7 training requires Adam, got optimizer.name={requested_optimizer!r}"
+        )
+    raw_scheduler = str(raw.get("scheduler", {}).get("name", "none")).strip().lower()
+    override_scheduler = _override_value(overrides, "scheduler.name")
+    requested_scheduler = override_scheduler or raw_scheduler
+    if requested_scheduler != "none":
+        raise ValueError(
+            f"Lab 7 training requires scheduler.name='none', got {requested_scheduler!r}"
+        )
+    # The Lab 1 profile may inject adamw; the validated execution is Adam/none.
+    config["optimizer"]["name"] = "adam"
+    config["scheduler"]["name"] = "none"
     yaml_seed = raw.get("experiment", {}).get("seed")
     config["experiment"]["seed"] = int(seed if seed is not None else (yaml_seed or 1))
     if schedule_kind is not None:
@@ -89,6 +111,18 @@ def load_lab7_config(
     config["lab7"]["mode_count"] = int(profile["lab7_modes"][0])
     config["lab7"]["rho"] = float(profile["lab7_modes"][1])
     config["lab7"]["rare_weight"] = float(profile["lab7_rare_weight"])
+    # The training path is Adam with no scheduler.  Reject any other value
+    # instead of letting the manifest describe an execution that did not happen.
+    optimizer_name = str(config["optimizer"]["name"]).lower()
+    if optimizer_name != "adam":
+        raise ValueError(
+            f"Lab 7 training requires Adam, got optimizer.name={optimizer_name!r}"
+        )
+    scheduler_name = str(config["scheduler"]["name"]).lower()
+    if scheduler_name != "none":
+        raise ValueError(
+            f"Lab 7 training requires scheduler.name='none', got {scheduler_name!r}"
+        )
     validate_config(config)
     return config
 
@@ -117,7 +151,14 @@ def build_data(config: dict, target: GMM2DTarget) -> dict:
     return {"datasets": datasets, "bandwidth": bandwidth, "data_info": meta}
 
 
-def save_checkpoint(path: Path, model, optimizer, step: int, history: list[dict]) -> None:
+def save_checkpoint(
+    path: Path,
+    model,
+    optimizer,
+    step: int,
+    history: list[dict],
+    meta: dict | None = None,
+) -> None:
     payload = {
         "model": model.state_dict(),
         "optimizer": optimizer.state_dict(),
@@ -126,9 +167,87 @@ def save_checkpoint(path: Path, model, optimizer, step: int, history: list[dict]
         "numpy_rng": np.random.get_state(),
         "torch_rng": torch.get_rng_state(),
         "history": list(history),
+        "meta": meta,
     }
     path.parent.mkdir(parents=True, exist_ok=True)
     torch.save(payload, path)
+
+
+def check_resume_compatibility(
+    payload: dict, current_meta: dict, *, allow_legacy: bool = False
+) -> dict:
+    saved = payload.get("meta")
+    if saved is None:
+        if allow_legacy:
+            return {"status": "legacy_no_meta"}
+        raise RuntimeError(
+            "checkpoint has no Lab 7 compatibility metadata; refusing to resume "
+            "a potentially different experiment (use --allow-legacy-resume only "
+            "for an explicitly identified legacy checkpoint)"
+        )
+    for key in ("schedule", "model", "data_fingerprint", "condition_hash"):
+        if saved.get(key) != current_meta.get(key):
+            raise RuntimeError(
+                f"resume mismatch in {key}: checkpoint={saved.get(key)!r} "
+                f"current={current_meta.get(key)!r}"
+            )
+    return {"status": "ok"}
+
+
+def train_steps(
+    model,
+    optimizer,
+    schedule,
+    train_x,
+    *,
+    steps: int,
+    batch_size: int,
+    start_step: int = 0,
+    checkpoint_dir: Path | None = None,
+    meta: dict | None = None,
+    history: list[dict] | None = None,
+    progress=None,
+    log_every: int = 100,
+    checkpoint_every: int = 1000,
+    probe: tuple | None = None,
+) -> list[dict]:
+    history = list(history or [])
+    for step in range(int(start_step), int(steps)):
+        model.train()
+        indices = torch.randint(0, train_x.shape[0], (batch_size,))
+        x0 = train_x[indices]
+        t = torch.randint(1, schedule.T + 1, (batch_size,))
+        noise = torch.randn(x0.shape)
+        x_t, _ = q_sample(x0, t, schedule, noise=noise)
+        prediction = model(x_t, t)
+        loss = epsilon_mse(prediction, noise)
+        if not torch.isfinite(loss):
+            raise RuntimeError(f"non-finite diffusion loss at step {step}")
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        optimizer.step()
+        if step % log_every == 0 or step == steps - 1:
+            record = {"step": int(step), "train_loss": float(loss.detach().item())}
+            if probe is not None:
+                probe_xt, probe_t, probe_noise = probe
+                model.eval()
+                with torch.no_grad():
+                    record["val_loss"] = float(
+                        epsilon_mse(model(probe_xt, probe_t), probe_noise).item()
+                    )
+            history.append(record)
+            if checkpoint_dir is not None:
+                append_jsonl(checkpoint_dir / "metrics.jsonl", record)
+        if (
+            checkpoint_dir is not None
+            and ((step + 1) % checkpoint_every == 0 or step == steps - 1)
+        ):
+            save_checkpoint(
+                checkpoint_dir / "last.pt", model, optimizer, step + 1, history, meta=meta
+            )
+        if progress is not None:
+            progress.update(step + 1)
+    return history
 
 
 def restore_checkpoint(payload: dict) -> None:
@@ -221,6 +340,17 @@ def run(config_path: str, args) -> dict:
     write_git_artifacts(run_dir, git_state)
     write_manifest(run_dir, manifest)
 
+    checkpoint_meta = {
+        "schedule": schedule.to_dict(),
+        "model": {
+            "width": int(config["lab7"]["width"]),
+            "depth": int(config["lab7"]["depth"]),
+            "time_embed_dim": int(config["lab7"]["time_embed_dim"]),
+        },
+        "data_fingerprint": data_info["data_fingerprint"],
+        "condition_hash": condition_hash,
+        "num_parameters": model.num_parameters(),
+    }
     optimizer = torch.optim.Adam(model.parameters(), lr=float(config["lab7"]["lr"]))
     history: list[dict] = []
     start_step = 0
@@ -229,12 +359,19 @@ def run(config_path: str, args) -> dict:
         resume_payload = torch.load(
             resolve_project_path(args.resume), map_location="cpu", weights_only=False
         )
+        compatibility = check_resume_compatibility(
+            resume_payload,
+            checkpoint_meta,
+            allow_legacy=bool(getattr(args, "allow_legacy_resume", False)),
+        )
         model.load_state_dict(resume_payload["model"])
         if resume_payload.get("optimizer") is not None:
             optimizer.load_state_dict(resume_payload["optimizer"])
         restore_checkpoint(resume_payload)
         start_step = int(resume_payload.get("step", 0))
         history = list(resume_payload.get("history") or [])
+    else:
+        compatibility = None
     progress = None
     if args.progress_plan:
         progress = ProgressTracker(
@@ -252,35 +389,22 @@ def run(config_path: str, args) -> dict:
     probe_noise = torch.randn(probe_x.shape, generator=torch.Generator().manual_seed(321))
     probe_xt, _ = q_sample(probe_x, probe_t, schedule, noise=probe_noise)
     started = time.time()
-    for step in range(int(start_step), steps):
-        model.train()
-        indices = torch.randint(0, train_x.shape[0], (batch_size,))
-        x0 = train_x[indices]
-        t = torch.randint(1, schedule.T + 1, (batch_size,))
-        noise = torch.randn(x0.shape)
-        x_t, _ = q_sample(x0, t, schedule, noise=noise)
-        prediction = model(x_t, t)
-        loss = epsilon_mse(prediction, noise)
-        if not torch.isfinite(loss):
-            raise RuntimeError(f"non-finite diffusion loss at step {step}")
-        optimizer.zero_grad(set_to_none=True)
-        loss.backward()
-        optimizer.step()
-        if step % log_every == 0 or step == steps - 1:
-            model.eval()
-            with torch.no_grad():
-                val_loss = float(epsilon_mse(model(probe_xt, probe_t), probe_noise).item())
-            record = {
-                "step": int(step),
-                "train_loss": float(loss.detach().item()),
-                "val_loss": val_loss,
-            }
-            history.append(record)
-            append_jsonl(checkpoint_dir / "metrics.jsonl", record)
-        if (step + 1) % checkpoint_every == 0 or step == steps - 1:
-            save_checkpoint(checkpoint_dir / "last.pt", model, optimizer, step + 1, history)
-        if progress is not None:
-            progress.update(step + 1)
+    history = train_steps(
+        model,
+        optimizer,
+        schedule,
+        train_x,
+        steps=steps,
+        batch_size=batch_size,
+        start_step=start_step,
+        checkpoint_dir=checkpoint_dir,
+        meta=checkpoint_meta,
+        history=history,
+        progress=progress,
+        log_every=log_every,
+        checkpoint_every=checkpoint_every,
+        probe=(probe_xt, probe_t, probe_noise),
+    )
     training_sec = time.time() - started
     model.eval()
     generator = torch.Generator().manual_seed(seed + 777)
@@ -313,7 +437,15 @@ def run(config_path: str, args) -> dict:
         "resumed_from": args.resume,
         "training_sec": training_sec,
         "final_train_loss": history[-1]["train_loss"] if history else None,
-        "final_val_loss": history[-1]["val_loss"] if history else None,
+        "final_val_loss": history[-1].get("val_loss") if history else None,
+        "val_probe": {
+            "num_points": 512,
+            "source": "first 512 val points; fixed t and noise",
+            "t_seed": 123,
+            "noise_seed": 321,
+            "note": "logging probe, not the full validation split",
+        },
+        "resume_compatibility": compatibility,
         "sample_quality": quality,
         "generation": {
             "sampler": "DDPM",
@@ -355,6 +487,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--steps", type=int, default=None)
     parser.add_argument("--T", type=int, default=None)
     parser.add_argument("--resume", default=None)
+    parser.add_argument("--allow-legacy-resume", action="store_true")
     parser.add_argument("--progress-plan", default=None)
     parser.add_argument("--progress-run", default=None)
     return parser

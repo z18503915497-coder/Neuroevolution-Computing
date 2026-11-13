@@ -847,7 +847,7 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     for index, text in enumerate(sources, 1):
         body(doc, f"{index}. {text}", first_indent=False)
 
-    heading1(doc, "Приложение A. Полные RUN_ID")
+    heading1(doc, "Приложение A. Полные RUN_ID", page_break=False)
     order = ["e1_ebm"] + [f"e2_flow_kf{kf}" for kf in (2, 4, 8, 16)]
     order += [f"e3_ebm_s{seed}" for seed in (1, 2, 3)]
     order += [f"e3_flow_s{seed}" for seed in (1, 2, 3)]
