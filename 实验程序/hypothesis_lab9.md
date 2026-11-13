@@ -113,3 +113,31 @@ label disagreement; this is reported as a negative result.
 Q1-Q5 are answered after E1-E3 from the saved RUN artifacts. Q2 retrains the
 strongest unimodal control with doubled hidden width; Q4 applies one Lab 8 blur
 level to test video. No conclusion is changed by these analyses.
+
+## E1_MAIN_FROZEN — definitions fixed after E1 search
+
+This section was written after the E1 search and before any three-seed E1 main
+run. It is not edited afterwards.
+
+E1 search result (seed 1, test macro-F1): video 0.1323, audio 0.3981, early
+0.4458, gated 0.4670, late (`lambda` from val) 0.3956, late `lambda=1/2`
+0.4205. `G=0.06886`, `G_int=0.07135`, `G_ctrl=0.01638`.
+
+Frozen F: gated fusion, vector gate, `hidden_dim=64`, `fusion_dim=64`,
+54,024 trainable parameters, best by validation macro-F1 (0.5150).
+
+Frozen U: audio-only head with `hidden_dim=394`, 53,986 trainable parameters,
+0.07% below the F parameter count (within the 1% rule); strongest
+parameter-matched control by validation macro-F1 (0.5135).
+
+Fixed for both F and U: the same frozen visual/audio features, split, optimizer
+(AdamW, lr 1e-3, weight decay 1e-4), 50-epoch budget with early stopping on
+val, batch size 64, and architecture. The seed changes only head initialization
+and batch order; it does not retrain the visual or audio encoders.
+
+Hypothesis: F has a higher test macro-F1 than U, but the expected difference is
+small because audio already carries most of the signal and U has nearly the
+same number of trainable parameters. The result falsifies the hypothesis if
+`Delta_bar <= 0`, or if the three `Delta_s` do not all have the same sign, or if
+`|Delta_bar| < 2*s_Delta`. In those cases the report says "difference not
+established" and does not claim a fusion gain over capacity.
