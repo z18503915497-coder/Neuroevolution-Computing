@@ -1,0 +1,35 @@
+experiment:
+  name: lab9_audio_cnn
+  seed: 1
+  device: cpu
+  deterministic: true
+  num_threads: 8
+  output_root: 实验结果/实验9
+
+profile:
+  path: configs/profiles/P0de9b5.yaml
+
+data:
+  index: 实验数据/数据划分/ravdess_index.json
+  split: 实验数据/数据划分/ravdess_actor_split.json
+  num_workers: 0
+
+model:
+  name: audio_cnn
+  num_classes: 8
+  visual_dim: 128
+  n_mels: 64
+  n_fft: 400
+  hop_length: 160
+  sample_rate: 16000
+
+optimizer:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+
+train:
+  epochs: 30
+  batch_size: 16
+  patience: 5
+  amp: false

@@ -58,3 +58,7 @@ profile:
   lab8_arch: cnn
   lab8_corruption: contrast
   lab8_pgd_eps_255: 8
+  lab9_visual_encoder: ssl_lab4
+  lab9_encoder: vit_small
+  lab9_p_drop: 0.5
+  lab9_gate: vector

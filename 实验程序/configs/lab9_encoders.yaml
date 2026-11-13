@@ -1,0 +1,30 @@
+# Frozen Lab 9 visual encoders. The profile selects one; the others are kept
+# for reproducibility/completeness. Checkpoint hashes are recomputed and
+# written to the feature metadata at extraction time.
+visual_encoder: ssl_lab4
+input_size: 32
+normalization:
+  mean: [0.4914, 0.4822, 0.4465]
+  std: [0.2023, 0.1994, 0.2010]
+encoders:
+  ssl_lab4:
+    arch: ssl_resnet18
+    width: 32
+    feature_dim: 256
+    run_id: 4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6
+    checkpoint: 实验结果/实验4/4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6/checkpoints/last.pt
+    config: 实验结果/实验4/4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6/config.resolved.yaml
+  cnn_lab2:
+    arch: resnet8
+    width: 48
+    feature_dim: 256
+    run_id: 8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960
+    checkpoint: 实验结果/实验2/8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960/checkpoints/last.pt
+    config: 实验结果/实验2/8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960/config.resolved.yaml
+  vit_lab2:
+    arch: vit_tiny
+    width: 192
+    feature_dim: 192
+    run_id: 856008abd1c38e5277ef8361927de5bb21840e9584d778a38d6a8ccabb34e29e_20261110T221602Z_3db450a4
+    checkpoint: 实验结果/实验2/856008abd1c38e5277ef8361927de5bb21840e9584d778a38d6a8ccabb34e29e_20261110T221602Z_3db450a4/checkpoints/last.pt
+    config: 实验结果/实验2/856008abd1c38e5277ef8361927de5bb21840e9584d778a38d6a8ccabb34e29e_20261110T221602Z_3db450a4/config.resolved.yaml

@@ -85,3 +85,18 @@
 8. 写 hypothesis.md 并在 E1 主对比前提交 Git。
 9. E1 搜索（1 seed）→ E1 主对比（F/U，3 seeds）。
 10. E2（1 seed）→ E3（1 seed）→ Q1–Q5 → 6 部分俄语报告 → 独立审计。
+
+## 九、2026-11-13 启动核对结论（本会话）
+
+- Git HEAD `3067473`；工作树原有 141 个未跟踪结果路径，本次未改动 Lab 0–8 的任何结果、checkpoint 或报告。
+- Profile：`P0de9b5.yaml` 仍无 `lab9_*` 字段；`profile_gen.py` 已新增 `--lab 9`（四字段、隐藏输入、不保存学号），`config.apply_profile` 已把四个字段加入 provenance 白名单。新增 6 项测试，全项目 **171 passed**。
+- 编码器规则（依据 PDF 第 7 页原文）：代码块列出四个字段，但紧随其后的说明句只描述“帧编码器、`p_drop`、gate 类型”三项；`lab9_visual_encoder` 的选项 `cnn_lab2/vit_lab2/ssl_lab4` 与“ЛР2 或 ЛР4 编码器”一致，`lab9_encoder`（`resnet18/vit_small`）在全文没有消费者。因此实际模型只使用 `lab9_visual_encoder`；`lab9_encoder` 按公式计算并保留，不参与模型或特征选择。
+- 编码器资产：Lab 2 六个 r=1 checkpoint 均在（CNN seeds 1–3：`8bed57af…`、`50b5f1a6…`、`e1380947…`；ViT seeds 1–3：`856008ab…`、`6b925247…`、`34f9cbdb…`），ResNet-8 特征 256 维、ViT-tiny 192 维、输入 32×32 CIFAR；Lab 4 SimCLR 为 `4954caed…_20261111T175709Z_62a50fc6`，256 维。固定使用所选架构的 seed 1 checkpoint（Lab 4 只有一个），并在 run passport 记录 checkpoint hash；E1 的 seeds 1–3 只控制融合头初始化与 batch 顺序，不改变冻结特征。
+- 数据：RAVDESS 仍缺失。官方 Zenodo record `1188976`（DOI `10.5281/zenodo.1188976`，CC BY-NC-SA 4.0）：`Audio_Speech_Actors_01-24.zip` 208,468,073 B；24 个 `Video_Speech_Actor_XX.zip` 合计 13,357,344,723 B（12.44 GiB）；合计 12.63 GiB。官方为 720p/30fps H.264 + AAC 48kHz，必须预处理为 16kHz 单声道与 224×224/10fps 帧。
+- 候选 actor split（SHA256 排序、性别平衡，项目方案，非官方协议）：train `[4,6,8,9,10,11,12,13,16,17,19,21,22,23]`（14），val `[5,14,15]`（3），cal `[7,24]`（2），test `[1,2,3,18,20]`（5）；对应 840/180/120/300 clips，24 个 actor 互不重叠。
+- 解码 smoke（本机）：ffmpeg 8.1.2 可用，`-ac 1 -ar 16000 -c:a pcm_s16le` 成功；venv 标准库 `wave` 可读 16k WAV；系统 Python 3.13 的 cv2 可读 1280×720 MP4，Haar 人脸检测器可用；venv 无 torchaudio/librosa/soundfile/scipy/cv2，训练端不需要新增依赖。自实现 log-mel 为 64×351，约 35 ms/clip；ResNet-8 18 帧约 16 ms/clip，ViT 约 10 ms/clip（CPU，torch 2.15.0）。
+- 预处理方案：系统 Python + cv2 以 10fps 解码、Haar 检测人脸、裁剪并缩放 224×224、保存 5fps 帧与 `face_found`；ffmpeg 将官方 48k WAV 转为 16k 单声道；原始包存 `实验数据/数据集/RAVDESS/raw/`，派生缓存存 `实验数据/缓存/lab9/`，split/raw manifest 存 `实验数据/数据划分/`。若人脸检测率过低，另行确定回退策略并记录，不静默改写 `face_found`。
+- E1 顺序：E1 搜索（1 seed，含单模态、early、gated、late λ=1/2 与 val λ、G/Gint、参数匹配控制）→ 冻结 F/U → `hypothesis.md` 提交 Git → E1 主对比 F/U 三 seed → E2（1 seed）→ E3（1 seed）。为同时满足 PDF 第 9 页“运行前写假设”和第 13 页“E1 主对比前提交”，搜索前先提交搜索段假设，搜索后追加 F/U 段并再次提交。
+- Profile/配置风险：`apply_profile` 会无条件把 `experiment.seed` 设为 `base_seed`，并把 `optimizer.name` 覆盖为 `lab1_optimizer`（当前为 `adamw`）；Lab 9 用 CLI `--set experiment.seed=1/2/3` 在 profile 之后覆盖，并在 precheck 中核对每个 seed 的 resolved config 仅 seed 不同。`REQUIRED_PATHS` 仍要求 `data.train_fraction`、`model.width`、`model.depth`、`train.epochs`、`train.batch_size`、`train.amp`，Lab 9 需要专用 loader/validator，不能直接复用 Lab 0 的 `validate_config`。
+- 资源：20 CPU、15.7 GiB RAM、W: 约 921 GiB 空闲；PyTorch 默认 14 线程，Lab 9 拟固定 `num_threads`（建议 4 或 8）并记录。预计预处理 20–40 min、音频 CNN 10–30 min、E1 10–30 min、E2/E3 15–30 min；下载 12.63 GiB 视网络而定。所有 >15 min 步骤启用 `src/engine/progress.py`，写 `实验结果/实验9/训练进度.txt/json`；按 clip/step 断点续跑，已完成工作量不清零。
+- 待批准：1) 从 Zenodo 下载官方 RAVDESS（12.63 GiB，CC BY-NC-SA 4.0）；2) 采用上述项目 actor split，或提供课程 split/预处理包；3) 采用 cv2+Haar 预处理与固定 seed 1 编码器 checkpoint；4) 在本地隐藏输入生成 Lab 9 profile；5) 提交本次 `profile_gen.py`、`config.py`、`test_lab9_profile.py` 改动。

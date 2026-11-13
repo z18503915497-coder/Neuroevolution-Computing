@@ -1,0 +1,33 @@
+experiment:
+  name: lab9_e2_missing_modality
+  seed: 1
+  device: cpu
+  deterministic: true
+  num_threads: 8
+  output_root: 实验结果/实验9
+
+profile:
+  path: configs/profiles/P0de9b5.yaml
+
+data:
+  index: 实验数据/数据划分/ravdess_index.json
+  split: 实验数据/数据划分/ravdess_actor_split.json
+  num_workers: 0
+
+model:
+  fusion: gated
+  hidden_dim: 64
+  fusion_dim: 64
+  num_classes: 8
+
+optimizer:
+  name: adamw
+  lr: 0.001
+  weight_decay: 0.0001
+
+train:
+  epochs: 50
+  batch_size: 64
+  patience: 8
+  amp: false
+  modality_dropout: 0.5

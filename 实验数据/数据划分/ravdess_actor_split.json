@@ -1,0 +1,77 @@
+{
+  "name": "lab9_project_actor_split_v1",
+  "status": "project_defined_not_official_course_protocol",
+  "reason": "the course data protocol and its actor list are not available",
+  "algorithm": "odd actors are male, even actors are female; sort each gender by SHA256('lab9_actor_split:'+actor) ascending; female: first 3 test, next 1 cal, next 1 val, remaining 7 train; male: first 2 test, next 1 cal, next 2 val, remaining 7 train",
+  "sha256_male_order": [
+    3,
+    1,
+    7,
+    15,
+    5,
+    11,
+    9,
+    19,
+    17,
+    23,
+    13,
+    21
+  ],
+  "sha256_female_order": [
+    20,
+    18,
+    2,
+    24,
+    14,
+    16,
+    10,
+    8,
+    22,
+    6,
+    4,
+    12
+  ],
+  "assignment": {
+    "test": [
+      1,
+      2,
+      3,
+      18,
+      20
+    ],
+    "cal": [
+      7,
+      24
+    ],
+    "val": [
+      5,
+      14,
+      15
+    ],
+    "train": [
+      4,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      16,
+      17,
+      19,
+      21,
+      22,
+      23
+    ]
+  },
+  "clips_per_actor": 60,
+  "expected_clip_counts": {
+    "train": 840,
+    "val": 180,
+    "cal": 120,
+    "test": 300
+  },
+  "cal_policy": "cal is never read in Lab 9",
+  "fingerprint": "57b441f2294838f081b6ed45a3f53ba5ae5a1f6374571783aaf94ed8078fc644"
+}

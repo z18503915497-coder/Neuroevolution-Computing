@@ -53,6 +53,11 @@ LAB8_ARCHS = ["cnn", "vit"]
 LAB8_CORRUPTIONS = ["gaussian_noise", "gaussian_blur", "contrast", "occlusion"]
 LAB8_PGD_EPS = [2, 4, 8]
 
+LAB9_VISUAL_ENCODERS = ["cnn_lab2", "vit_lab2", "ssl_lab4"]
+LAB9_ENCODERS = ["resnet18", "vit_small"]
+LAB9_P_DROPS = [0.1, 0.3, 0.5]
+LAB9_GATES = ["vector", "scalar"]
+
 
 def generate_profile(student_id: str) -> dict:
     student_id = student_id.strip()
@@ -189,6 +194,26 @@ def generate_lab8_fields(student_id: str) -> dict:
     }
 
 
+def generate_lab9_fields(student_id: str) -> dict:
+    """Lab 9 profile fields from the PDF section 7 (no student_id is stored).
+
+    The PDF code block lists four fields but its explanatory sentence names
+    only three roles: the frame encoder, ``p_drop`` for E2 and the gate type.
+    ``lab9_visual_encoder`` is the field with the Lab 2/Lab 4 option names and
+    is the one used by the model; ``lab9_encoder`` is kept because the PDF
+    still prescribes its formula, but it has no consumer in the PDF.
+    """
+    student_id = student_id.strip()
+    if not student_id:
+        raise ValueError("student_id must not be empty")
+    return {
+        "lab9_visual_encoder": lab_pick(student_id, 9, 0, 2, LAB9_VISUAL_ENCODERS),
+        "lab9_encoder": lab_pick(student_id, 9, 0, 2, LAB9_ENCODERS),
+        "lab9_p_drop": lab_pick(student_id, 9, 2, 4, LAB9_P_DROPS),
+        "lab9_gate": lab_pick(student_id, 9, 4, 6, LAB9_GATES),
+    }
+
+
 def _read_student_id_interactive() -> str:
     if not sys.stdin.isatty():
         raise SystemExit(
@@ -204,7 +229,7 @@ def _read_student_id_interactive() -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate a profile from student_id")
-    parser.add_argument("--lab", type=int, default=0, choices=[0, 1, 4, 5, 6, 7])
+    parser.add_argument("--lab", type=int, default=0, choices=[0, 1, 4, 5, 6, 7, 8, 9])
     parser.add_argument("--interactive", action="store_true")
     parser.add_argument("--student-id", default=None)
     parser.add_argument("--profile", default=None, help="existing profile YAML for Lab 4 fields")
@@ -362,6 +387,32 @@ def main() -> None:
         print(f"lab8_arch={fields['lab8_arch']}")
         print(f"lab8_corruption={fields['lab8_corruption']}")
         print(f"lab8_pgd_eps_255={fields['lab8_pgd_eps_255']}")
+        print(f"written={out}")
+        return
+
+    if args.lab == 9:
+        if args.student_id is not None:
+            raise SystemExit(
+                "Error: Lab 9 profile requires hidden interactive input; "
+                "do not pass student_id on the command line."
+            )
+        if not args.interactive:
+            raise SystemExit(
+                "Error: Lab 9 profile must be generated with --interactive "
+                "in a local terminal."
+            )
+        if not args.profile:
+            raise SystemExit("Error: Lab 9 requires --profile <existing profile YAML>")
+        profile_path = Path(args.profile)
+        profile = load_yaml(profile_path)
+        fields = generate_lab9_fields(_read_student_id_interactive())
+        profile.setdefault("profile", {}).update(fields)
+        out = Path(args.out) if args.out else profile_path
+        save_yaml(out, profile)
+        print(f"lab9_visual_encoder={fields['lab9_visual_encoder']}")
+        print(f"lab9_encoder={fields['lab9_encoder']}")
+        print(f"lab9_p_drop={fields['lab9_p_drop']}")
+        print(f"lab9_gate={fields['lab9_gate']}")
         print(f"written={out}")
         return
 
