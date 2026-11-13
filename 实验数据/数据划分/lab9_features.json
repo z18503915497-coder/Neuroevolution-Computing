@@ -1,0 +1,61 @@
+{
+  "stage": "Lab 9 frozen feature registry",
+  "visual": {
+    "name": "ssl_lab4",
+    "arch": "ssl_resnet18",
+    "run_id": "4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6",
+    "checkpoint": "实验结果\\实验4\\4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6\\checkpoints\\last.pt",
+    "checkpoint_sha256": "2f9cf2130a492e72055845f07e322f34fcccc2e474f3052d59021f0004df9a0c",
+    "config": "实验结果\\实验4\\4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T175709Z_62a50fc6\\config.resolved.yaml",
+    "feature_dim": 256,
+    "input_size": 32,
+    "normalization": {
+      "mean": [
+        0.4914,
+        0.4822,
+        0.4465
+      ],
+      "std": [
+        0.2023,
+        0.1994,
+        0.201
+      ]
+    },
+    "frozen": true,
+    "fps": 5.0,
+    "frame_selection": "one valid 10fps frame nearest to each 5fps slot, tolerance 0.1 s",
+    "preprocess_index": "实验数据\\数据划分\\ravdess_index.json",
+    "preprocess_index_sha256": "ac70411451248c09c12ded01e151887012b7d60e7b27d9c3d420d8a95a1cc283",
+    "processed_now": 1320,
+    "clips": 1320,
+    "frames": 25442,
+    "clips_without_features": 0,
+    "created_at": "2026-11-13 22:27:37",
+    "fingerprint": "d53992c781d8baf3ce8482ca03c1cd46e70ac63d3e0162bf6683351475bb9fc3"
+  },
+  "audio": {
+    "name": "audio_cnn",
+    "arch": "audio_cnn",
+    "checkpoint": "实验结果\\实验9\\038413f8d5f1b8ad3e052381495c1fe9f10776752c60fb57ddd344e5d753146e_20261113T153413Z_fe00f18b\\checkpoints\\best.pt",
+    "checkpoint_sha256": "c6080088bf6615aee9773a8498bc12641d4e947c4bc73ac31ac4bddb83e5ce66",
+    "feature_dim": 128,
+    "sample_rate": 16000,
+    "nhop": 160,
+    "time_reduction": 4,
+    "feature_step_samples": 640,
+    "frozen": true,
+    "preprocess_index": "实验数据\\数据划分\\ravdess_index.json",
+    "preprocess_index_sha256": "ac70411451248c09c12ded01e151887012b7d60e7b27d9c3d420d8a95a1cc283",
+    "processed_now": 1320,
+    "clips": 1320,
+    "frames": 121682,
+    "clips_without_features": 0,
+    "created_at": "2026-11-13 22:41:38",
+    "fingerprint": "c1bc97fde8ba75a9e73a257776350c7addb111d7e9cb5b8d2bb40a6de8dffcae"
+  },
+  "visual_bundle": "实验数据\\缓存\\lab9\\features\\visual_ssl_lab4.npz",
+  "audio_bundle": "实验数据\\缓存\\lab9\\features\\audio_cnn.npz",
+  "clip_ids_match": true,
+  "cal_read": false,
+  "created_at": "2026-11-13 22:41:53"
+}

@@ -249,7 +249,10 @@ def _analyse_pairs(output_a, output_b, original_output, pairs):
         "original": {
             "conf": float(original_output["probs"].max(-1).values.mean()),
             "gate_mean": None if original_output["gate"] is None else float(original_output["gate"].mean()),
+            "conf_values": original_output["probs"].max(-1).values.tolist(),
         },
+        "conf_a_values": conf_a.tolist(),
+        "conf_b_values": conf_b.tolist(),
     }
 
 

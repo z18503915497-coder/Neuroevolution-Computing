@@ -1,0 +1,8 @@
+{
+  "num_classes": 8,
+  "visual_dim": 128,
+  "n_mels": 64,
+  "n_fft": 400,
+  "hop_length": 160,
+  "sample_rate": 16000
+}
