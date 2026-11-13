@@ -75,8 +75,9 @@ def _late_summary(video_probs, audio_probs, labels, lam):
     m_video = macro_f1(video_probs.argmax(-1).numpy(), labels.numpy(), num_classes=8)
     m_audio = macro_f1(audio_probs.argmax(-1).numpy(), labels.numpy(), num_classes=8)
     m0 = majority_class_macro_f1(labels.numpy(), num_classes=8)["macro_f1"]
-    ra = m_av - m_audio
-    rv = m_av - m_video
+    # Removing audio leaves the video-only branch; removing video leaves audio.
+    ra = m_av - m_video
+    rv = m_av - m_audio
     denominator = m_av - m0
     return {
         "M_AV": m_av,
@@ -161,13 +162,17 @@ def phase_e2() -> dict:
         "stage": "Lab 9 E2 missing modality and noise",
         "late_lambda": lam,
         "models": {
-            "early": early_summary,
-            "gated": gated_summary,
-            "gated_dropout": dropout_summary,
-            "late": late_summary,
+            "early": {**early_summary, "run_id": search["models"]["early"]["run_id"]},
+            "gated": {**gated_summary, "run_id": search["models"]["gated"]["run_id"]},
+            "gated_dropout": {**dropout_summary, "run_id": dropout_result["run_id"]},
+            "late": {**late_summary, "run_id": search["models"]["late"]["run_id"]},
         },
         "shuffle": shuffle_result,
         "snr": snr_records,
+        "snr_source_models": {
+            "gated": search["models"]["gated"]["run_id"],
+            "gated_dropout": dropout_result["run_id"],
+        },
         "largest_snr_worse_than_missing": {
             "gated": largest_worse_than_missing("gated_macro_f1", gated_summary["M_no_audio"]),
             "dropout": largest_worse_than_missing("dropout_macro_f1", dropout_summary["M_no_audio"]),
@@ -305,7 +310,11 @@ def phase_e3() -> dict:
             "available_b": pairs["available_b"],
         },
         "late_lambda": lam,
-        "models": results,
+        "models": {
+            "early": {**results["early"], "run_id": search["models"]["early"]["run_id"]},
+            "gated": {**results["gated"], "run_id": search["models"]["gated"]["run_id"]},
+            "late": {**results["late"], "run_id": search["models"]["late"]["run_id"]},
+        },
         "undefined_on_protocol_b": ["accuracy", "macro-F1", "ECE", "risk"],
         "cal_read": False,
     }
@@ -397,10 +406,16 @@ def phase_q() -> dict:
             "shuffle_delta_a_mean": e2["shuffle"]["delta_a_mean"],
             "class_change_fraction": e2["shuffle"]["class_change_fraction"],
         },
-        "Q4": q4,
+        "Q4": {
+            **q4,
+            "run_id": search["models"]["gated"]["run_id"],
+            "blur_features": "derived from the gated run with Lab 8 blur severity 3; not a new model",
+        },
         "Q5": {
             "snr": e2["snr"],
             "largest_snr_worse_than_missing": e2["largest_snr_worse_than_missing"],
+            "run_id_gated": search["models"]["gated"]["run_id"],
+            "run_id_gated_dropout": e2["models"]["gated_dropout"].get("run_id"),
         },
         "cal_read": False,
     }
