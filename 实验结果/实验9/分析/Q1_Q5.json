@@ -1,0 +1,85 @@
+{
+  "Q1": {
+    "Rtilde_a": 0.8813324406519671,
+    "Rtilde_v": 0.29029275492428686,
+    "delta_a_mean": 1.070663571357727,
+    "delta_v_mean": 0.5631144046783447
+  },
+  "Q2": {
+    "original_control": {
+      "name": "ctrl_audio",
+      "kind": "ctrl_audio",
+      "hidden_dim": 394
+    },
+    "double_width": 788,
+    "original_G_ctrl": 0.016382879296284847,
+    "new_G_ctrl": 0.05904890208369895,
+    "double_control_run": "dd3905776138cd343d2a97cfa5f8d8910f348133e5cea2194dad7b1b882e328d_20261113T155320Z_dcb8fcd3",
+    "double_control_parameters": 107964,
+    "double_control_val_macro_f1": 0.5096077537699997,
+    "double_control_test_macro_f1": 0.4079207342055929
+  },
+  "Q3": {
+    "Ra": 0.3856339468890863,
+    "shuffle_delta_a_mean": 1.3146713972091675,
+    "class_change_fraction": 0.8366666436195374
+  },
+  "Q4": {
+    "severity": 3,
+    "M_clean": 0.46696963628929183,
+    "M_blurred": 0.46425934370830957,
+    "M_video_only_clean": 0.13230002228163995,
+    "M_video_only_blurred": 0.1309012977171545,
+    "gate_clean": 0.40617743134498596,
+    "gate_blurred": 0.4059760868549347,
+    "M_no_video": 0.3399497563085366,
+    "run_id": "4ef31b9924250266b8b658cc3f2ab6872773c798098706fc41e95572b9e8ba94_20261113T154234Z_599b91a1",
+    "blur_features": "derived from the gated run with Lab 8 blur severity 3; not a new model"
+  },
+  "Q5": {
+    "snr": {
+      "30": {
+        "measured_snr_db": 30.0,
+        "gated_macro_f1": 0.10894726633619378,
+        "gated_gate_mean": 0.4231550991535187,
+        "dropout_macro_f1": 0.14546638435813103,
+        "dropout_gate_mean": 0.13674277067184448
+      },
+      "20": {
+        "measured_snr_db": 19.999999809265137,
+        "gated_macro_f1": 0.22052221280709777,
+        "gated_gate_mean": 0.438062846660614,
+        "dropout_macro_f1": 0.21804149254535574,
+        "dropout_gate_mean": 0.13236768543720245
+      },
+      "10": {
+        "measured_snr_db": 9.999999793370565,
+        "gated_macro_f1": 0.1528242833779466,
+        "gated_gate_mean": 0.4447946548461914,
+        "dropout_macro_f1": 0.15453558001845974,
+        "dropout_gate_mean": 0.13299159705638885
+      },
+      "0": {
+        "measured_snr_db": 4.745759307904033e-08,
+        "gated_macro_f1": 0.08969310157523086,
+        "gated_gate_mean": 0.4351489841938019,
+        "dropout_macro_f1": 0.08647906393363723,
+        "dropout_gate_mean": 0.12993408739566803
+      },
+      "-5": {
+        "measured_snr_db": -4.999999944368998,
+        "gated_macro_f1": 0.08104281563185672,
+        "gated_gate_mean": 0.4273209571838379,
+        "dropout_macro_f1": 0.08152557319223985,
+        "dropout_gate_mean": 0.12577807903289795
+      }
+    },
+    "largest_snr_worse_than_missing": {
+      "gated": -5.0,
+      "dropout": 0.0
+    },
+    "run_id_gated": "4ef31b9924250266b8b658cc3f2ab6872773c798098706fc41e95572b9e8ba94_20261113T154234Z_599b91a1",
+    "run_id_gated_dropout": "be0192a9ba332bd37486a99fb2176177d8b47c5204aae9638fae1057e3130d3e_20261113T154907Z_49ff9438"
+  },
+  "cal_read": false
+}
