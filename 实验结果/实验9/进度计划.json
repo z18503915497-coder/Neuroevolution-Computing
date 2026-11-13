@@ -63,7 +63,10 @@
     "e1_main_F_seed2",
     "e1_main_U_seed2",
     "e1_main_F_seed3",
-    "e1_main_U_seed3"
+    "e1_main_U_seed3",
+    "e2_gated_dropout",
+    "e2_eval",
+    "e3_eval"
   ],
   "runs": [
     {
