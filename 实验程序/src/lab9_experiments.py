@@ -264,9 +264,11 @@ def phase_e1_search() -> dict:
     m_v = results["video"]["summary"]["test"]["macro_f1"]
     g = m_av - max(m_a, m_v)
     g_int = m_av - m_late
-    target_parameters = (
-        results[best_fusion]["summary"]["num_parameters"] if best_fusion != "late" else 0
+    trainable_best = max(
+        ("early", "gated"),
+        key=lambda name: results[name]["summary"]["val"]["macro_f1"],
     )
+    target_parameters = int(results[trainable_best]["summary"]["num_parameters"])
     visual_dim = int(visual_bundle["meta"]["feature_dim"])
     audio_dim = int(audio_bundle["meta"]["feature_dim"])
     control_records = {}
@@ -295,10 +297,13 @@ def phase_e1_search() -> dict:
         )
         m_plus_a = control_records["ctrl_audio"]["summary"]["test"]["macro_f1"]
         m_plus_v = control_records["ctrl_video"]["summary"]["test"]["macro_f1"]
-        g_ctrl = m_av - max(m_plus_a, m_plus_v)
+        m_av_trainable = results[trainable_best]["summary"]["test"]["macro_f1"]
+        g_ctrl = m_av_trainable - max(m_plus_a, m_plus_v)
+        g_ctrl_f = m_av - max(m_plus_a, m_plus_v)
     else:
         strongest_control = None
         g_ctrl = None
+        g_ctrl_f = None
     search = {
         "stage": "Lab 9 E1 search",
         "seed": 1,
@@ -312,6 +317,13 @@ def phase_e1_search() -> dict:
         "G": g,
         "G_int": g_int,
         "G_ctrl": g_ctrl,
+        "G_ctrl_F": g_ctrl_f,
+        "G_ctrl_note": (
+            "G_ctrl is measured for the best trainable fusion; if F is late, "
+            "G_ctrl_F compares late fusion (zero fusion parameters) with the same controls "
+            "and is not a parameter-matched quantity"
+        ) if best_fusion == "late" else "G_ctrl is measured for the best fusion strategy",
+        "trainable_best_by_val": trainable_best,
         "strongest_control_by_val": strongest_control,
         "controls": {
             name: {

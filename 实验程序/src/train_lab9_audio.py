@@ -67,7 +67,7 @@ def collate_waveforms(items: list[dict]) -> dict:
     }
 
 
-def compute_mel_stats(model: AudioCNN, loader: DataLoader, *, max_batches: int = 20) -> tuple[np.ndarray, np.ndarray]:
+def compute_mel_stats(model: AudioCNN, loader: DataLoader, *, max_batches: int = 100) -> tuple[np.ndarray, np.ndarray]:
     model.eval()
     total = torch.zeros(model.mel_mean.numel(), dtype=torch.float64)
     total_sq = torch.zeros_like(total)

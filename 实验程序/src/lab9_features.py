@@ -367,3 +367,26 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+def write_feature_registry(
+    visual_path: str | Path,
+    audio_path: str | Path,
+    output_path: str | Path = FEATURE_META_PATH,
+) -> dict:
+    visual = load_feature_bundle(visual_path)
+    audio = load_feature_bundle(audio_path)
+    payload = {
+        "stage": "Lab 9 frozen feature registry",
+        "visual": visual["meta"],
+        "audio": audio["meta"],
+        "visual_bundle": str(Path(visual_path).resolve().relative_to(PROJECT_ROOT)),
+        "audio_bundle": str(Path(audio_path).resolve().relative_to(PROJECT_ROOT)),
+        "clip_ids_match": visual["clip_ids"] == audio["clip_ids"],
+        "cal_read": False,
+        "created_at": time.strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    if not payload["clip_ids_match"]:
+        raise ValueError("visual and audio feature clip order differs")
+    save_json(Path(output_path), payload)
+    return payload
