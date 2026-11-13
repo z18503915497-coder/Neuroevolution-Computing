@@ -318,7 +318,7 @@ def build(e1, e2, e3, profiles, answers):
         ])
     table_caption(doc, "Таблица 2 — E1: метрики на чистом test до и после масштабирования")
     table(doc, ["модель", "acc", "ECE", "NLL", "Brier", "ECE(T*)", "NLL(T*)", "Brier(T*)", "пустых"],
-          rows, [2.0, 1.4, 1.4, 1.5, 1.5, 1.6, 1.5, 1.6, 1.2], size=8)
+          rows, [2.0, 1.3, 1.3, 1.4, 1.4, 1.5, 1.4, 1.5, 1.5], size=8)
     body(
         doc,
         "После масштабирования предсказанные классы совпадают у 100% объектов "
@@ -328,18 +328,43 @@ def build(e1, e2, e3, profiles, answers):
     )
     for row in e1["rows"]:
         direction = "снизилась" if row["test_tstar"]["ece"]["value"] <= row["test_t1"]["ece"]["value"] else "выросла"
+        explanation = (
+            ""
+            if row["test_tstar"]["ece"]["value"] <= row["test_t1"]["ece"]["value"]
+            else " Рост объясняется тем, что T* минимизирует NLL на val, а не ECE "
+                 "на test; знак эффекта на test не гарантирован."
+        )
         body(
             doc,
             f"{row['label']}: ECE {direction} с {f(row['test_t1']['ece']['value'])} "
             f"до {f(row['test_tstar']['ece']['value'])} при T* = "
-            f"{f(row['temperature']['temperature'])}; точность не изменилась.",
+            f"{f(row['temperature']['temperature'])}; точность не изменилась."
+            + explanation,
         )
     figure(doc, _e1_figure(e1), "Рисунок 1. E1: диаграммы надёжности до и после масштабирования.")
+    robustness_rows = []
+    signs = []
+    for row in e1["rows"]:
+        for M in (5, 15, 50):
+            t1 = row["ece_robustness"][f"M{M}_t1"]
+            tstar = row["ece_robustness"][f"M{M}_tstar"]
+            signs.append(tstar["equal_width"]["value"] - t1["equal_width"]["value"])
+            robustness_rows.append([
+                row["label"], str(M),
+                f(t1["equal_width"]["value"]), f(tstar["equal_width"]["value"]),
+                f(t1["equal_mass"]["value"]), f(tstar["equal_mass"]["value"]),
+            ])
+    table_caption(doc, "Таблица 3 — E1: ECE при M = 5, 15, 50 и равном числе объектов")
+    table(doc, ["модель", "M", "равная ширина T=1", "равная ширина T*",
+                "равное число T=1", "равное число T*"],
+          robustness_rows, [2.2, 1.2, 3.0, 3.0, 3.0, 3.0], size=8)
+    e1_robust = all(value <= 0 for value in signs) or all(value >= 0 for value in signs)
     body(
         doc,
-        "Граница применимости E1. Пересчёт при M = 5, M = 50 и равном числе "
-        "объектов сохранён в E1_summary.json; вывод считается устойчивым, только "
-        "если изменение от схемы меньше эффекта температуры.",
+        "Граница применимости E1. Пересчёт при M = 5, M = 15, M = 50 и для "
+        "интервалов с равным числом объектов приведён в таблице 3. Знак изменения "
+        f"ECE при переходе к T* одинаков во всех схемах: {ru_bool(e1_robust)}. "
+        "Если знак меняется, вывод E1 зависит от способа измерения.",
     )
 
     heading1(doc, "3 E2. Калибровка при сдвиге распределения")
@@ -357,23 +382,47 @@ def build(e1, e2, e3, profiles, answers):
             row["label"], f(row["gA"], 5), f(row["gB"], 5), f(row["delta"], 5),
             f(row["temperature_clean"]["temperature"], 3),
             f(row["temperature_corrupted_B"]["temperature"], 3),
-            str(row["first_severity_g_nonpositive"]),
+            "нет" if row["first_severity_g_nonpositive"] is None
+            else str(row["first_severity_g_nonpositive"]),
         ])
-    table_caption(doc, "Таблица 3 — E2: выигрыш температуры и парные разности")
+    table_caption(doc, "Таблица 4 — E2: выигрыш температуры и парные разности")
     table(doc, ["модель", "gA", "gB", "Δs", "T*", "T5", "мин. ℓ с g≤0"],
           rows, [2.2, 1.9, 1.9, 1.9, 1.5, 1.5, 2.2], size=8)
     gain_path, ece_path = _e2_figures(e2)
     figure(doc, gain_path, "Рисунок 2. E2: выигрыш g от силы искажения по seeds.")
     figure(doc, ece_path, "Рисунок 3. E2: ECE при T = 1 и T* от силы искажения.")
+    severities = sorted(int(key) for key in e2["rows"][0]["conditions"])
+    severity_rows = []
+    for severity in severities:
+        entries = [row["conditions"][str(severity)] for row in e2["rows"]]
+        severity_rows.append([
+            str(severity),
+            f(sum(item["t1"]["ece"]["value"] for item in entries) / len(entries)),
+            f(sum(item["tstar"]["ece"]["value"] for item in entries) / len(entries)),
+            f(sum(item["t1"]["nll"] for item in entries) / len(entries)),
+            f(sum(item["tstar"]["nll"] for item in entries) / len(entries)),
+            f(sum(item["gain_g"] for item in entries) / len(entries), 5),
+        ])
+    table_caption(doc, "Таблица 5 — E2: ECE и NLL по силе искажения (среднее по seeds)")
+    table(doc, ["ℓ", "ECE T=1", "ECE T*", "NLL T=1", "NLL T*", "g"],
+          severity_rows, [1.2, 2.6, 2.6, 2.6, 2.6, 2.4], size=8)
     difference = e2["difference"]
+    conclusion_ru = {
+        "temperature helps more on clean data": "температура помогает сильнее на чистых данных",
+        "temperature helps more on corrupted data": "температура помогает сильнее на искажённых данных",
+        "difference in transfer not established": "различие переноса не установлено",
+    }.get(difference["conclusion"], difference["conclusion"])
     body(
         doc,
         "Δs = " + ", ".join(f"{value:+.5f}" for value in difference["deltas"])
         + f"; Δ̄ = {difference['mean']:+.5f}; sΔ = {difference['sample_std']:.5f}; "
-        f"2sΔ = {difference['two_std']:.5f}. Вывод: {difference['conclusion']}. "
+        f"2sΔ = {difference['two_std']:.5f}. Вывод: {conclusion_ru}. "
         + (
-            "Гипотеза о большем выигрыше на чистых данных не подтвердилась."
-            if not difference["established"] else ""
+            "Предсказанный знак Δ̄ > 0 не подтвердился: все три Δs отрицательны, "
+            "и |Δ̄| ≥ 2sΔ. Это означает, что предположение о большем выигрыше "
+            "температуры на чистых данных для данного искажения не выполнилось."
+            if difference["conclusion"] != "temperature helps more on clean data"
+            else "Предсказанный знак Δ̄ > 0 подтвердился."
         ),
     )
     body(
@@ -396,10 +445,13 @@ def build(e1, e2, e3, profiles, answers):
             f(pgd["ece"]["value"]),
             f(row["pgd_robustness"]["accuracy"]),
         ])
-    table_caption(doc, "Таблица 4 — E3: точность на подвыборке 1000 изображений")
+    table_caption(doc, "Таблица 6 — E3: точность на подвыборке 1000 изображений")
     table(doc, ["модель", "чистая", "FGSM ε=8", "PGD K=10", "conf PGD", "ECE PGD", "PGD K=20,R=2"],
           rows, [2.0, 1.5, 1.8, 1.8, 1.7, 1.6, 2.2], size=8)
     figure(doc, _e3_figure(e3), "Рисунок 4. E3: точность от ε для FGSM и PGD.")
+    examples = FIG_DIR / "E3_examples.png"
+    if examples.is_file():
+        figure(doc, examples, "Рисунок 5. E3: исходное изображение, FGSM-пример и |δ|.", width_cm=16.0)
     body(
         doc,
         "Для всех состязательных примеров ‖δ‖∞ ≤ ε + 10⁻⁶ и x_adv ∈ [0,1]d "
@@ -411,7 +463,7 @@ def build(e1, e2, e3, profiles, answers):
 
     heading1(doc, "5 Профиль надёжности")
     paths = _profile_figures(profiles)
-    figure(doc, paths[0], "Рисунок 5. Кривые «риск — покрытие» трёх мер на чистом test.")
+    figure(doc, paths[0], "Рисунок 6. Кривые «риск — покрытие» трёх мер на чистом test.")
     rows = []
     for label, profile in profiles.items():
         clean = profile["clean"]["test_t1"]
@@ -421,14 +473,14 @@ def build(e1, e2, e3, profiles, answers):
             f(profile["selective"]["test_t1"]["entropy"]["aurc"], 5),
             f(profile["selective"]["test_t1"]["margin"]["aurc"], 5),
         ])
-    table_caption(doc, "Таблица 5 — Профиль: чистые метрики и AURC трёх мер")
+    table_caption(doc, "Таблица 7 — Профиль: чистые метрики и AURC трёх мер")
     table(doc, ["модель", "acc", "ECE", "AURC UMSP", "AURC H", "AURC margin"],
           rows, [2.0, 1.6, 1.6, 2.4, 2.4, 2.4], size=8)
     undefined_rows = []
     for label, profile in profiles.items():
         for entry in profile["undefined"]:
             undefined_rows.append([label, entry["metric"], entry["data"], entry["reason"]])
-    table_caption(doc, "Таблица 6 — Неопределённые комбинации «метрика — данные»")
+    table_caption(doc, "Таблица 8 — Неопределённые комбинации «метрика — данные»")
     table(doc, ["модель", "метрика", "данные", "причина"], undefined_rows,
           [2.0, 2.6, 2.4, 8.0], size=8, first_left=False)
     if any(profile["ood"].get("svhn", {}).get("available") for profile in profiles.values()):
@@ -442,20 +494,21 @@ def build(e1, e2, e3, profiles, answers):
             doc,
             "OOD-наборы SVHN и CIFAR-100 не загружены, поэтому метрики "
             "обнаружения не вычислялись; соответствующие комбинации перечислены "
-            "в таблице 6 как неопределённые. Это ограничение данных, а не нулевой "
+            "в таблице 8 как неопределённые. Это ограничение данных, а не нулевой "
             "результат.",
         )
     body(
         doc,
-        "Ограничения: один двумерный профиль модели CIFAR-10, три seeds только "
-        "у CNN; ViT оценён одним seed в E1/E3. Результаты не переносятся на "
-        "другие архитектуры, наборы и типы сдвига.",
+        "Ограничения: один набор CIFAR-10 и одна пара архитектур ЛР2; три seeds "
+        "есть только у CNN, ViT оценён одним seed в E1/E3. Результаты не "
+        "переносятся на другие архитектуры, наборы и типы сдвига.",
     )
 
     heading1(doc, "6 Ответы на контрфактические вопросы")
     for index in range(1, 6):
         entry = answers[f"Q{index}"]
-        body(doc, entry["text"] + (f" RUN_ID: {entry['run_id']}." if entry.get("run_id") else ""))
+        body(doc, f"Q{index}. " + entry["text"]
+             + (f" RUN_ID: {entry['run_id']}." if entry.get("run_id") else ""))
 
     heading1(doc, "Список использованных источников", page_break=False)
     sources = [

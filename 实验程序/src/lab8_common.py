@@ -51,7 +51,10 @@ def sha256_file(path: str | Path) -> str:
 
 
 def load_lab8_config(path: str | Path) -> dict:
-    config = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    config_path = Path(path)
+    if not config_path.is_absolute():
+        config_path = resolve_program_path(config_path)
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     checkpoints_path = config.get("checkpoints_path")
     if checkpoints_path:
         reference = Path(checkpoints_path)

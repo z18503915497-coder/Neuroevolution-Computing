@@ -91,6 +91,11 @@ def _ece_block(logits: torch.Tensor, labels: torch.Tensor, config: dict) -> dict
     return ece(logits, labels, M=int(config["ece"]["M"]), scheme=str(config["ece"]["scheme"]))
 
 
+def _ece_summary(logits: torch.Tensor, labels: torch.Tensor, M: int, scheme: str) -> dict:
+    result = ece(logits, labels, M=M, scheme=scheme)
+    return {key: result[key] for key in ("value", "M", "scheme", "num_empty_bins")}
+
+
 def _metric_row(logits: torch.Tensor, labels: torch.Tensor, temperature: float,
                 config: dict) -> dict:
     scaled = logits / float(temperature)
@@ -131,10 +136,14 @@ def run_e1(config: dict) -> dict:
             torch.equal(test_logits.argmax(1), (test_logits / scaler.temperature).argmax(1))
         )
         robustness = {}
-        for M in config["ece"].get("robustness_M", []):
-            wide = _ece_block(test_logits, test_labels, {**config, "ece": {"M": int(M), "scheme": "equal_width"}})
-            mass = _ece_block(test_logits, test_labels, {**config, "ece": {"M": 15, "scheme": "equal_mass"}})
-            robustness[str(M)] = {"equal_width": wide, "equal_mass_M15": mass}
+        schemes = [int(M) for M in config["ece"].get("robustness_M", [])] + [int(config["ece"]["M"])]
+        for M in sorted(set(schemes)):
+            for key, temperature in (("t1", 1.0), ("tstar", scaler.temperature)):
+                scaled = test_logits / float(temperature)
+                robustness[f"M{M}_{key}"] = {
+                    "equal_width": _ece_summary(scaled, test_labels, M, "equal_width"),
+                    "equal_mass": _ece_summary(scaled, test_labels, M, "equal_mass"),
+                }
         rows.append({
             "label": label,
             "run_id": meta["run_id"],
