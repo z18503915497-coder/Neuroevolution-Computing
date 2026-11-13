@@ -379,10 +379,14 @@ def phase_q() -> dict:
     blurred = blurred_visual_bundle(test_records, config, severity=3, seed=1)
     blurred_output = collect_probs(models["gated"], test_records, blurred, audio_bundle)
     clean_output = collect_probs(models["gated"], test_records, visual_bundle, audio_bundle)
+    video_clean = collect_probs(models["video"], test_records, visual_bundle, audio_bundle)
+    video_blurred = collect_probs(models["video"], test_records, blurred, audio_bundle)
     q4 = {
         "severity": 3,
         "M_clean": metrics_from_collected(clean_output)["macro_f1"],
         "M_blurred": metrics_from_collected(blurred_output)["macro_f1"],
+        "M_video_only_clean": metrics_from_collected(video_clean)["macro_f1"],
+        "M_video_only_blurred": metrics_from_collected(video_blurred)["macro_f1"],
         "gate_clean": float(clean_output["gate"].mean()) if clean_output["gate"] is not None else None,
         "gate_blurred": float(blurred_output["gate"].mean()) if blurred_output["gate"] is not None else None,
         "M_no_video": e2["models"]["gated"]["M_no_video"],
@@ -400,6 +404,9 @@ def phase_q() -> dict:
             "original_G_ctrl": search["G_ctrl"],
             "new_G_ctrl": new_gctrl,
             "double_control_run": double_result["run_id"],
+            "double_control_parameters": int(double_result["summary"]["num_parameters"]),
+            "double_control_val_macro_f1": float(double_result["summary"]["val"]["macro_f1"]),
+            "double_control_test_macro_f1": float(double_result["summary"]["test"]["macro_f1"]),
         },
         "Q3": {
             "Ra": e2["models"]["gated"].get("Ra"),
