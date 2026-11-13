@@ -71,9 +71,14 @@ def load_lab2_model(run_id: str, *, device: str = "cpu") -> tuple[NormalizedMode
     model.load_state_dict(payload["model"])
     model.to(device)
     model.eval()
-    mean = config.get("data", {}).get("mean", list(CIFAR_MEAN))
-    std = config.get("data", {}).get("std", list(CIFAR_STD))
-    wrapper = NormalizedModel(model, mean=mean, std=std).to(device)
+    stats_path = resolve_data_path("实验数据/缓存/lab2_train_stats.json")
+    if stats_path.is_file():
+        train_stats = load_json(stats_path)
+    else:
+        train_stats = summary.get("data", {}).get("train_stats")
+    if not train_stats:
+        raise RuntimeError("Lab 2 train normalization statistics are missing")
+    wrapper = NormalizedModel(model, mean=train_stats["mean"], std=train_stats["std"]).to(device)
     wrapper.eval()
     meta = {
         "run_id": run_id,

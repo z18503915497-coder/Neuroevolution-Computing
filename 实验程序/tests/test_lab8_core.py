@@ -194,6 +194,25 @@ def test_lab8_profile_contains_undefined_for_unavailable_ood() -> None:
     assert "risk_at_coverage" in profile["selective"]["test_t1"]["umsp"]
 
 
+def test_lab8_checkpoint_uses_lab2_train_stats() -> None:
+    import json
+
+    from src.lab8_common import load_lab2_model
+
+    run_id = "8bed57afbba4df1d1f3702cd7051a6712005633d9d93149dc11fb0ec1fe3a5a3_20261110T200742Z_ae128960"
+    run_dir = Path(__file__).resolve().parents[2] / "实验结果/实验2" / run_id
+    if not (run_dir / "checkpoints" / "last.pt").is_file():
+        pytest.skip("Lab 2 checkpoint is not present in this checkout")
+    model, meta, _ = load_lab2_model(run_id)
+    stats = json.loads(
+        (Path(__file__).resolve().parents[2] / "实验数据/缓存/lab2_train_stats.json").read_text(encoding="utf-8")
+    )
+    assert meta["arch"] == "resnet8" and meta["seed"] == 1
+    assert torch.allclose(model.mean.flatten(), torch.tensor(stats["mean"], dtype=torch.float32), atol=1e-6)
+    assert torch.allclose(model.std.flatten(), torch.tensor(stats["std"], dtype=torch.float32), atol=1e-6)
+    assert abs(stats["std"][0] - 0.24713151178941806) < 1e-12
+
+
 def test_lab8_normalized_model_matches_manual_normalization() -> None:
     from src.lab8_common import CIFAR_MEAN, CIFAR_STD, NormalizedModel
 
