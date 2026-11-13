@@ -42,12 +42,15 @@ attack:
 ood:
   svhn:
     root: 实验数据/数据集/svhn
+    npz: 实验数据/数据集/svhn/svhn_test_32x32.npz
+    manifest: 实验数据/数据划分/svhn_test_manifest.json
     split: test
-    available: false
-    note: "requires download of SVHN test"
+    role: far_ood
+    available: true
+    note: "test_32x32.mat only, MD5 eb5a983be6a315427106f1b164d9cef3; labels not used for OOD"
   cifar100:
     root: 实验数据/数据集/cifar-100-python
     split: test
     available: false
     exclude_classes: null
-    note: "requires download and the course 11-class exclusion list, which is missing"
+    note: "не загружен; список 11 классов отсутствует (дополнительное задание)"

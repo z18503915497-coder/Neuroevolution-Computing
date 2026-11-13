@@ -42,8 +42,8 @@
 
 - **CIFAR-10**：已有，无需下载。
 - **cal**：2000 张，仅用于可选的 conformal；本轮不读取。
-- **SVHN test（远 OOD）**：未下载，`configs/lab8_profile.yaml` 标记 `available: false`；未计算 AUROC/AUPR/FPR@95，`reliability.json` 的 `undefined` 明确列出。
-- **CIFAR-100 test（近 OOD，可选任务 2）**：未下载；且课程数据协议的 11 类排除表缺失，无法按官方协议构造。
+- **SVHN test（远 OOD）**：已按用户批准下载并核验。来源 `https://ufldl.stanford.edu/housenumbers/test_32x32.mat`，64,275,384 字节，MD5 `eb5a983be6a315427106f1b164d9cef3`（与 torchvision 记录值一致），SHA256 `cdce80df…a75b`；MAT 结构为 X[32,32,3,26032]、y[26032,1]，标签 1–10 仅用于完整性检查。项目内 `.npz` 由系统 Python SciPy 一次性转换，venv 评估只读 `.npz`，未安装新包；清单 `实验数据/数据划分/svhn_test_manifest.json`。
+- **CIFAR-100 test（近 OOD，可选任务 2）**：未下载；课程数据协议的 11 类排除表缺失，无法按官方协议构造。本轮不请求下载。
 - **RAVDESS/人脸数据**：与本 Lab 主线无关；如需人脸分支需另行准备。
 
 ## 四、已实现工件
@@ -63,15 +63,15 @@
 - **E1**（RUN `0d784314…8134a60b`）：CNN acc 0.8476，T*=1.1032，ECE 0.0216→0.0077；ViT acc 0.6836，T*=0.9794，ECE 0.0141→0.0182（上升，因 T* 最小化 val NLL 而非 test ECE）。预测类不变、val NLL 不增；M=5/15/50 与等频复核显示 CNN 全部下降、ViT 全部上升，方向在模型间不同。
 - **E2**（RUN `688eb650…e6d42484`）：CNN seeds 1–3 的 gA=[0.01391,0.00681,0.01047]，gB=[0.02814,0.03422,0.02355]，Δs=[−0.01423,−0.02741,−0.01307]，Δ̄=−0.01824，sΔ=0.00796，2sΔ=0.01593。三个 Δs 全负且 |Δ̄|≥2sΔ → 按预注册规则“温度在腐蚀数据上帮助更大”；预注册的 Δ̄>0 方向未证实。ℓ=0 与 E1 逐值相同（差 0）。T5=9.99/12.04/14.33，在腐蚀 test 上进一步降 ECE，但在干净 test 上 ECE 升至 0.62–0.67。
 - **E3**（RUN `1b48675e…5c070a2b`）：1000 张固定子集；CNN FGSM ε=8 acc 0.0400、PGD 0.0000；ViT 0.0020/0.0000；K=20,R=2 均 0.0000。范数/像素/ε=0 检查全部通过；Q3 随机符号扰动 acc=0.7780。
-- **画像**（RUN `348d2b5b…1a84d995`）：两模型 `reliability.json` 含 clean/corruption/adversarial/selective/ood/undefined；SVHN 未下载，每个模型 3 条 OOD undefined。
-- **报告**：`实验报告/实验8/实验8_正式报告.docx/.pdf`，10 页、8 表、6 张正文图、4 个运行 RUN_ID；`Lab8_report_check.json` 通过；`Lab8_consistency.json` passed=true（逐项列出 checkpoint 精度复现、E2 ℓ=0 与 E1、E2 判定重算、E3 约束、undefined）。
-- 测试：全项目 162 passed（Lab 8 新增 11 项）。
-- 未做：SVHN/CIFAR-100 OOD（未批准下载）、近 OOD 的 11 类排除、可选 conformal/ensemble/近远 OOD 对比。
+- **SVHN 远 OOD**（RUN `0147875d…7e90544c`）：ID=10000 张 CIFAR-10 test，OOD=26032 张 SVHN test；分数方向为“越大越不确定/越像 OOD”，τ95 取 OOD 分数 95 百分位，FPR@95 为 ID 分数高于 τ95 的比例；SVHN 标签未用于阈值或训练。CNN：UMSP AUROC 0.8137→0.8160（T*=1.1032）、AUPR 0.8836→0.8848、FPR@95 0.0183→0.0178；熵 AUROC 0.8277→0.8308；margin AUROC 0.8064→0.8071。ViT：UMSP AUROC 0.7110→0.7108、AUPR 0.8191→0.8192、FPR@95 0.0346→0.0347。
+- **画像**（基础 RUN `348d2b5b…1a84d995`，OOD 合并到 `0147875d…`）：两模型 `reliability.json` 含 clean/corruption/adversarial/selective/ood/undefined；每模型 8 条 undefined（SVHN 的 accuracy/ECE/NLL/Brier/risk 因无真实类；CIFAR-100 的 AUROC/AUPR/FPR@95 因未下载且 11 类表缺失）。
+- **报告**：`实验报告/实验8/实验8_正式报告.docx/.pdf`，9 页、9 表、6 张正文图、5 个运行 RUN_ID；`Lab8_report_check.json` 通过；`Lab8_consistency.json` passed=true（逐项列出 checkpoint 精度复现、E2 ℓ=0 与 E1、E2 判定重算、E3 约束、SVHN OOD 一致性、undefined）。
+- 测试：全项目 164 passed（Lab 8 新增 13 项）。
+- 未做：CIFAR-100 近 OOD（11 类排除表缺失）、可选 conformal/ensemble/近远 OOD 对比。
 
-## 六、需要用户一次性批准的事项
+## 六、批准与依赖状态
 
-1. 是否允许下载 **SVHN test**（远 OOD，约 190 MB）到 `实验数据/数据集/svhn`。
-2. 是否允许下载 **CIFAR-100 test**（近 OOD，可选任务 2，约 169 MB），并提供课程协议中的 **11 类排除表**；否则近 OOD 不构造。
-3. 不需要新增依赖、不需要 GPU、不需要重新训练 Lab 2 模型。
-
-未获批准前不下载、不安装、不训练。
+1. **SVHN test**：已获批准并完成下载/校验/评估；未下载 train/extra。
+2. **CIFAR-100 test**：未下载、本轮不请求；如需近 OOD，须额外提供课程协议的 11 类排除表。
+3. 依赖：未安装任何新包；`.mat` 由系统 Python 的既有 SciPy 一次性转换，venv 只读 `.npz`。
+4. 未训练任何模型，未重跑 Lab 2；OOD 使用原 Lab 2 checkpoint 与训练集归一化统计量（mean 0.49155/0.48225/0.44649，std 0.24713/0.24358/0.26170）。

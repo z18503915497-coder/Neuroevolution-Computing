@@ -170,6 +170,37 @@ def test_lab8_ood_metrics_and_monotone_invariance() -> None:
     assert 0.0 <= result["auroc"] <= 1.0
 
 
+def test_lab8_ood_threshold_and_direction_boundaries() -> None:
+    id_scores = torch.tensor([0.1, 0.9])
+    ood_scores = torch.tensor([0.5, 0.6])
+    assert auroc(id_scores, ood_scores) == 0.5
+    assert abs(fpr_at_95(id_scores, ood_scores) - 0.5) < 1e-12
+    assert auroc(torch.tensor([0.0, 0.1]), torch.tensor([0.9, 1.0])) == 1.0
+    assert auroc(torch.tensor([0.9, 1.0]), torch.tensor([0.0, 0.1])) == 0.0
+    assert aupr(torch.tensor([0.0, 0.0]), torch.tensor([1.0, 1.0])) == 1.0
+    reversed_aupr = aupr(torch.tensor([1.0, 1.0]), torch.tensor([0.0, 0.0]))
+    assert 0.0 < reversed_aupr < 1.0
+    with pytest.raises(ValueError):
+        detection_metrics(torch.tensor([0.5]), torch.tensor([False]))
+    result = detection_metrics(torch.tensor([0.1, 0.9]), torch.tensor([False, True]))
+    assert result["id_count"] == 1 and result["ood_count"] == 1
+
+
+def test_lab8_svhn_loader_contract() -> None:
+    from src.lab8_common import load_lab8_config, load_svhn_test
+
+    config = load_lab8_config("configs/lab8_profile.yaml")
+    loaded = load_svhn_test(config)
+    if not loaded["available"]:
+        pytest.skip("SVHN npz is not present in this checkout")
+    assert len(loaded["dataset"]) == 26032
+    image, label = loaded["dataset"][0]
+    assert image.shape == (3, 32, 32)
+    assert float(image.min()) >= 0.0 and float(image.max()) <= 1.0
+    assert label == -1
+    assert loaded["info"]["md5"] == "eb5a983be6a315427106f1b164d9cef3"
+
+
 def test_lab8_profile_contains_undefined_for_unavailable_ood() -> None:
     from src.analysis.reliability_profile import build_reliability_profile
 

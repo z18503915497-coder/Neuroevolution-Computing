@@ -10,7 +10,7 @@ import numpy as np
 import torch
 import yaml
 from torch import nn
-from torch.utils.data import DataLoader, Subset
+from torch.utils.data import DataLoader, Dataset, Subset
 from torchvision import datasets, transforms
 
 from .train_lab2 import build_model
@@ -95,6 +95,38 @@ def load_lab2_model(run_id: str, *, device: str = "cpu") -> tuple[NormalizedMode
         "data_fingerprint": summary.get("data", {}).get("data_fingerprint"),
     }
     return wrapper, meta, config
+
+
+class SVHNTestDataset(Dataset):
+    """SVHN test images from the project-local npz; labels are never used."""
+
+    def __init__(self, path: str | Path):
+        with np.load(Path(path), allow_pickle=False) as payload:
+            self.images = np.asarray(payload["images"], dtype=np.uint8)
+        if self.images.ndim != 4 or self.images.shape[1:] != (3, 32, 32):
+            raise ValueError(f"unexpected SVHN image shape: {self.images.shape}")
+
+    def __len__(self) -> int:
+        return int(self.images.shape[0])
+
+    def __getitem__(self, index: int):
+        image = torch.from_numpy(self.images[index]).float() / 255.0
+        return image, -1
+
+
+def load_svhn_test(config: dict) -> dict:
+    entry = config.get("ood", {}).get("svhn", {})
+    if not bool(entry.get("available", False)):
+        return {"available": False, "reason": entry.get("note", "SVHN not available")}
+    npz_path = resolve_project_path(entry["npz"])
+    manifest_path = resolve_project_path(entry["manifest"])
+    if not npz_path.is_file() or not manifest_path.is_file():
+        return {"available": False, "reason": "SVHN npz or manifest is missing"}
+    manifest = load_json(manifest_path)
+    dataset = SVHNTestDataset(npz_path)
+    if int(manifest["num_images"]) != len(dataset):
+        raise ValueError("SVHN manifest and npz disagree on the number of images")
+    return {"available": True, "dataset": dataset, "info": manifest}
 
 
 def load_cifar10_roles(config: dict) -> tuple[datasets.CIFAR10, datasets.CIFAR10, dict]:

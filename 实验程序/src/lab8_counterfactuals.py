@@ -172,11 +172,15 @@ def _q5(e1: dict, profiles: dict) -> dict:
     for label, profile in profiles.items():
         t1 = profile["selective"]["test_t1"]["umsp"]
         tstar = profile["selective"]["test_tstar"]["umsp"]
+        ood = profile["ood"]["svhn"]
         rows.append({
             "label": label,
             "aurc_t1": t1["aurc"],
             "aurc_tstar": tstar["aurc"],
             "delta_aurc": tstar["aurc"] - t1["aurc"],
+            "auroc_t1": ood["t1"]["umsp"]["auroc"],
+            "auroc_tstar": ood["tstar"]["umsp"]["auroc"],
+            "delta_auroc": ood["tstar"]["umsp"]["auroc"] - ood["t1"]["umsp"]["auroc"],
         })
     text = (
         "В наших данных AURC меры UMSP практически не изменился: температура "
@@ -185,13 +189,18 @@ def _q5(e1: dict, profiles: dict) -> dict:
             f"{row['label']}: AURC {row['aurc_t1']:.5f}→{row['aurc_tstar']:.5f}"
             for row in rows
         )
-        + ". AUROC на своих данных вычислить нельзя: SVHN/CIFAR-100 не загружены, "
-        "поэтому соответствующая комбинация остаётся undefined. AUROC инвариантен "
-        "к фиксированному строго возрастающему преобразованию меры, но "
-        "температурное преобразование зависит от объекта и может менять порядок."
+        + ". AUROC UMSP на SVHN изменился слабо: "
+        + "; ".join(
+            f"{row['label']} {row['auroc_t1']:.4f}→{row['auroc_tstar']:.4f} "
+            f"(Δ={row['delta_auroc']:+.4f})"
+            for row in rows
+        )
+        + ". Значит, температура может слегка изменить AUROC: это не фиксированное "
+        "строго возрастающее преобразование одной и той же оценки, а преобразование, "
+        "зависящее от объекта, поэтому порядок ID и OOD-объектов может немного "
+        "перестроиться. Эффект мал по сравнению с разрывом между моделями."
     )
-    return {"text": text, "values": rows, "undefined": ["auroc on svhn: OOD data not available"],
-            "run_id": e1["run_id"]}
+    return {"text": text, "values": rows, "run_id": e1["run_id"]}
 
 
 def main() -> None:

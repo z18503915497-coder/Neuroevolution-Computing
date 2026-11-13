@@ -33,6 +33,7 @@ def main() -> None:
     e1 = _load("E1_summary.json")
     e2 = _load("E2_summary.json")
     e3 = _load("E3_summary.json")
+    ood = _load("Lab8_ood_summary.json")
     profiles = {
         path.stem.replace("reliability_", ""): json.loads(path.read_text(encoding="utf-8"))
         for path in sorted(ANALYSIS.glob("reliability_*.json"))
@@ -101,16 +102,37 @@ def main() -> None:
         profile_rows.append({
             "label": label,
             "has_undefined": bool(profile["undefined"]),
-            "svhn_auroc_undefined": ("auroc", "svhn") in undefined,
+            "svhn_available": bool(profile["ood"]["svhn"]["available"]),
+            "svhn_clean_metrics_undefined": ("accuracy", "svhn") in undefined,
+            "cifar100_auroc_undefined": ("auroc", "cifar100") in undefined,
             "has_clean": "clean" in profile,
             "has_selective": "selective" in profile,
             "has_adversarial": "adversarial" in profile,
         })
 
+    ood_matches = []
+    for row in ood["rows"]:
+        profile = profiles[row["label"]]
+        stored = profile["ood"]["svhn"]
+        ood_matches.append({
+            "label": row["label"],
+            "num_id_match": stored["num_id"] == row["num_id"] == 10000,
+            "num_ood_match": stored["num_ood"] == row["num_ood"] == 26032,
+            "auroc_match": abs(
+                stored["t1"]["umsp"]["auroc"] - row["t1"]["umsp"]["auroc"]
+            ) < 1e-12,
+            "ood_run_id_match": stored["run_id"] == ood["run_id"],
+        })
+    ood_ok = bool(
+        all(ood["checks"].values())
+        and all(all(value for key, value in row.items() if key != "label") for row in ood_matches)
+    )
+
     runs = {
         "E1": _run_ok(e1["run_id"]),
         "E2": _run_ok(e2["run_id"]),
         "E3": _run_ok(e3["run_id"]),
+        "OOD": _run_ok(ood["run_id"]),
     }
     runs_ok = all(all(value for key, value in row.items() if key != "run_id") for row in runs.values())
 
@@ -123,6 +145,8 @@ def main() -> None:
         "e2_rule": e2_rule,
         "e3_checks": e3["checks"],
         "reliability_profiles": profile_rows,
+        "ood_matches": ood_matches,
+        "ood_ok": ood_ok,
         "counterfactuals_present": all(f"Q{index}" in answers for index in range(1, 6)),
         "runs": runs,
         "runs_ok": runs_ok,
@@ -133,7 +157,12 @@ def main() -> None:
         and clean_ok
         and e2_rule["matches_summary"]
         and all(e3["checks"].values())
-        and all(row["has_undefined"] and row["svhn_auroc_undefined"] for row in profile_rows)
+        and all(
+            row["has_undefined"] and row["svhn_available"]
+            and row["svhn_clean_metrics_undefined"] and row["cifar100_auroc_undefined"]
+            for row in profile_rows
+        )
+        and ood_ok
         and checks["counterfactuals_present"]
         and runs_ok
     )

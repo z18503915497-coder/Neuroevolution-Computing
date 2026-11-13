@@ -85,19 +85,19 @@ def undefined_entries(clean_count: int, ood_available: dict[str, bool]) -> list[
                 entries.append({
                     "metric": metric,
                     "data": name,
-                    "reason": "OOD data not available (download not approved)",
+                    "reason": "OOD-набор не загружен",
                 })
             continue
         for metric in clean_metrics:
             entries.append({
                 "metric": metric,
                 "data": name,
-                "reason": "no true class for OOD objects",
+                "reason": "у OOD-объектов нет верного класса",
             })
         entries.append({
             "metric": "selective risk",
             "data": name,
-            "reason": "no true class for OOD objects",
+            "reason": "у OOD-объектов нет верного класса",
         })
     return entries
 

@@ -64,6 +64,8 @@ def main() -> None:
     e1 = load("E1_summary.json")
     e2 = load("E2_summary.json")
     e3 = load("E3_summary.json")
+    ood = load("Lab8_ood_summary.json")
+    profile_cnn = load("reliability_cnn_seed1.json")
     document = docx.Document(str(DOCX))
     text = document_text(document)
     runs = registry()
@@ -79,7 +81,12 @@ def main() -> None:
         "e1_ece_present": f"{e1['rows'][0]['test_t1']['ece']['value']:.4f}" in text,
         "e2_mean_delta_present": f"{e2['difference']['mean']:+.5f}" in text,
         "e3_pgd_present": f"{e3['rows'][0]['pgd']['accuracy']:.4f}" in text,
+        "ood_auroc_present": (
+            f"{profile_cnn['ood']['svhn']['t1']['umsp']['auroc']:.4f}" in text
+            and str(ood["rows"][0]["num_ood"]) in text
+        ),
         "undefined_present": "Неопределённые комбинации" in text,
+        "no_old_ood_english": "OOD data not available" not in text,
         "no_chinese": not bool(CJK.search(text)),
         "no_python_booleans": "True" not in text and "False" not in text,
     }
@@ -132,7 +139,8 @@ def main() -> None:
         checks["table_count"] >= 6, checks["figure_count"] >= 5,
         checks["full_run_ids_embedded"], checks["e1_ece_present"],
         checks["e2_mean_delta_present"], checks["e3_pgd_present"],
-        checks["undefined_present"], checks["no_chinese"], checks["no_python_booleans"],
+        checks["ood_auroc_present"], checks["undefined_present"],
+        checks["no_old_ood_english"], checks["no_chinese"], checks["no_python_booleans"],
         checks["style_ok"], checks["page_counts_match"], checks["no_short_pages"],
         checks["min_pages"], checks["no_duplicate_template_heading"],
     ])

@@ -2,14 +2,16 @@
   "docx_exists": true,
   "pdf_exists": true,
   "has_six_sections": true,
-  "table_count": 8,
+  "table_count": 9,
   "figure_count": 7,
   "full_run_ids_embedded": true,
   "missing_run_ids": [],
   "e1_ece_present": true,
   "e2_mean_delta_present": true,
   "e3_pgd_present": true,
+  "ood_auroc_present": true,
   "undefined_present": true,
+  "no_old_ood_english": true,
   "no_chinese": true,
   "no_python_booleans": true,
   "style": {
@@ -21,12 +23,12 @@
       20.0,
       20.0
     ],
-    "body_paragraphs_tnr14": 34
+    "body_paragraphs_tnr14": 36
   },
   "style_ok": true,
-  "docx_pages": 10,
+  "docx_pages": 9,
   "docx_page_error": null,
-  "pdf_pages": 10,
+  "pdf_pages": 9,
   "short_pages": [],
   "page_counts_match": true,
   "no_short_pages": true,

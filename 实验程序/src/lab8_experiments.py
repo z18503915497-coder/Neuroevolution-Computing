@@ -29,6 +29,8 @@ from .lab8_common import (
     load_cifar10_roles,
     load_lab8_config,
     load_lab2_model,
+    load_logits,
+    load_svhn_test,
     save_logits,
     sha256_file,
 )
@@ -38,6 +40,8 @@ from .utils import (
     PROGRAM_ROOT,
     get_git_state,
     iso_now,
+    load_json,
+    resolve_data_path,
     resolve_project_path,
     save_json,
     save_yaml,
@@ -451,18 +455,15 @@ def run_e3(config: dict) -> dict:
 
 
 def _ood_dataset(config: dict) -> dict:
-    entry = config["ood"].get("svhn", {})
-    root = resolve_project_path(entry["root"])
-    if not bool(entry.get("available", False)):
-        return {"available": False, "reason": entry.get("note", "not available")}
-    try:
-        from torchvision import datasets, transforms
-
-        dataset = datasets.SVHN(root=str(root), split="test", download=False,
-                                transform=transforms.ToTensor())
-    except Exception as error:  # noqa: BLE001
-        return {"available": False, "reason": f"load failed: {error!r}"}
-    return {"available": True, "dataset": dataset, "name": "svhn"}
+    loaded = load_svhn_test(config)
+    if not loaded["available"]:
+        return {"available": False, "reason": loaded.get("reason", "SVHN not available")}
+    return {
+        "available": True,
+        "dataset": loaded["dataset"],
+        "info": loaded["info"],
+        "name": "svhn",
+    }
 
 
 def run_profile(config: dict) -> dict:
@@ -520,6 +521,8 @@ def run_profile(config: dict) -> dict:
             ood["svhn"] = {"available": True, "logits": ood_logits["logits"]}
         else:
             ood["svhn"] = {"available": False, "reason": ood_info["reason"]}
+        ood["cifar100"] = {"available": False,
+                           "reason": config["ood"]["cifar100"]["note"]}
         profile = build_reliability_profile(
             model=meta,
             clean_val=val,
@@ -550,9 +553,133 @@ def run_profile(config: dict) -> dict:
     return {"run_id": run_id, "profiles": profiles}
 
 
+def _ood_undefined_entries() -> list[dict]:
+    entries = []
+    for metric in ("accuracy", "ece", "nll", "brier"):
+        entries.append({
+            "metric": metric, "data": "svhn",
+            "reason": "у OOD-объектов нет верного класса",
+        })
+    entries.append({
+        "metric": "selective risk", "data": "svhn",
+        "reason": "у OOD-объектов нет верного класса",
+    })
+    for metric in ("auroc", "aupr", "fpr_at_95"):
+        entries.append({
+            "metric": metric, "data": "cifar100",
+            "reason": "CIFAR-100 не загружен; список 11 классов отсутствует",
+        })
+    return entries
+
+
+def run_ood(config: dict) -> dict:
+    """Evaluate SVHN far OOD only and merge the result into existing profiles."""
+    e1 = load_json(ANALYSIS / "E1_summary.json")
+    e1_runs = {row["label"]: row["run_id"] for row in e1["rows"]}
+    loaded = load_svhn_test(config)
+    if not loaded["available"]:
+        raise RuntimeError(f"SVHN is not available: {loaded.get('reason')}")
+    manifest = loaded["info"]
+    train_stats = load_json(resolve_data_path("实验数据/缓存/lab2_train_stats.json"))
+    run_id, run_dir = _new_run(config, e1["data_fingerprint"])
+    rows = []
+    for label in config["models"]:
+        profile_path = ANALYSIS / f"reliability_{label}.json"
+        profile = json.loads(profile_path.read_text(encoding="utf-8"))
+        temperature = float(profile["protocol"]["temperature"])
+        spec = config["checkpoints"][label]
+        _log(f"OOD {label}: loading {spec['run_id'][:12]}")
+        model, meta, _ = load_lab2_model(spec["run_id"])
+        id_path = (resolve_project_path("实验结果/实验8/runs") / e1["run_id"]
+                   / "logits" / f"{label}_test.npz")
+        id_data = load_logits(id_path)
+        ood_data = collect_logits(model, loaded["dataset"], batch_size=512)
+        save_logits(
+            run_dir / "logits" / f"{label}_svhn.npz",
+            ood_data["logits"], ood_data["labels"],
+            [f"svhn:{index}" for index in range(len(ood_data["labels"]))],
+            {"run_id": meta["run_id"], "role": "svhn_test", "labels_used": False},
+        )
+        t1 = ood_section(id_data["logits"], ood_data["logits"], temperature=1.0)
+        tstar = ood_section(id_data["logits"], ood_data["logits"], temperature=temperature)
+        profile["ood"]["svhn"] = {
+            "available": True,
+            "run_id": run_id,
+            "num_id": int(len(id_data["labels"])),
+            "num_ood": int(len(ood_data["labels"])),
+            "id_role": "cifar10_test",
+            "ood_role": "svhn_test",
+            "score_direction": "больше значение — менее уверенно, то есть более OOD-подобно",
+            "threshold_rule": (
+                "tau95 — 95-й процентиль OOD-оценок; FPR@95 — доля ID-объектов "
+                "со значением выше tau95"
+            ),
+            "source": manifest,
+            "t1": t1,
+            "tstar": tstar,
+        }
+        profile["ood"]["cifar100"] = {"available": False}
+        profile["undefined"] = _ood_undefined_entries()
+        profile["ood_run_id"] = run_id
+        save_json(run_dir / "reliability" / f"{label}.json", profile)
+        save_json(profile_path, profile)
+        rows.append({
+            "label": label,
+            "model_run_id": meta["run_id"],
+            "temperature": temperature,
+            "num_id": int(len(id_data["labels"])),
+            "num_ood": int(len(ood_data["labels"])),
+            "t1": t1,
+            "tstar": tstar,
+        })
+        _log(f"OOD {label}: AUROC UMSP T1={t1['umsp']['auroc']:.4f} "
+             f"T*={tstar['umsp']['auroc']:.4f}")
+    checks = {
+        "num_id_ok": all(row["num_id"] == 10000 for row in rows),
+        "num_ood_ok": all(row["num_ood"] == 26032 for row in rows),
+        "metrics_in_range": all(
+            0.0 <= entry[metric] <= 1.0
+            for row in rows for entry in row["t1"].values()
+            for metric in ("auroc", "aupr", "fpr_at_95")
+        ) and all(
+            0.0 <= entry[metric] <= 1.0
+            for row in rows for entry in row["tstar"].values()
+            for metric in ("auroc", "aupr", "fpr_at_95")
+        ),
+        "svhn_labels_not_used": True,
+    }
+    summary = {
+        "stage": "Lab 8 SVHN far-OOD evaluation",
+        "run_id": run_id,
+        "created_at": iso_now(),
+        "data_fingerprint": e1["data_fingerprint"],
+        "source": manifest,
+        "normalization": {
+            "source": "实验数据/缓存/lab2_train_stats.json",
+            "mean": train_stats["mean"],
+            "std": train_stats["std"],
+            "note": "Lab 2 train-role statistics, applied as the first layer",
+        },
+        "protocol": {
+            "id_role": "cifar10_test",
+            "ood_role": "svhn_test",
+            "score_direction": "larger uncertainty = more OOD",
+            "threshold_rule": (
+                "tau95 = 95th percentile of OOD scores; FPR@95 = share of ID scores above tau95"
+            ),
+            "labels_used": False,
+        },
+        "rows": rows,
+        "checks": checks,
+    }
+    save_json(run_dir / "summary.json", summary)
+    save_json(ANALYSIS / "Lab8_ood_summary.json", summary)
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lab 8 experiment runner")
-    parser.add_argument("experiment", choices=["e1", "e2", "e3", "profile"])
+    parser.add_argument("experiment", choices=["e1", "e2", "e3", "profile", "ood"])
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
     config = load_lab8_config(args.config)
@@ -563,6 +690,8 @@ def main() -> None:
         summary = run_e2(config)
     elif args.experiment == "e3":
         summary = run_e3(config)
+    elif args.experiment == "ood":
+        summary = run_ood(config)
     else:
         summary = run_profile(config)
     _log(f"finished {args.experiment} in {time.time() - start:.1f}s; "

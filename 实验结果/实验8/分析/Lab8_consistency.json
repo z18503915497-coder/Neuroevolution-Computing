@@ -65,7 +65,9 @@
     {
       "label": "cnn_seed1",
       "has_undefined": true,
-      "svhn_auroc_undefined": true,
+      "svhn_available": true,
+      "svhn_clean_metrics_undefined": true,
+      "cifar100_auroc_undefined": true,
       "has_clean": true,
       "has_selective": true,
       "has_adversarial": true
@@ -73,12 +75,31 @@
     {
       "label": "vit_seed1",
       "has_undefined": true,
-      "svhn_auroc_undefined": true,
+      "svhn_available": true,
+      "svhn_clean_metrics_undefined": true,
+      "cifar100_auroc_undefined": true,
       "has_clean": true,
       "has_selective": true,
       "has_adversarial": true
     }
   ],
+  "ood_matches": [
+    {
+      "label": "cnn_seed1",
+      "num_id_match": true,
+      "num_ood_match": true,
+      "auroc_match": true,
+      "ood_run_id_match": true
+    },
+    {
+      "label": "vit_seed1",
+      "num_id_match": true,
+      "num_ood_match": true,
+      "auroc_match": true,
+      "ood_run_id_match": true
+    }
+  ],
+  "ood_ok": true,
   "counterfactuals_present": true,
   "runs": {
     "E1": {
@@ -97,6 +118,13 @@
     },
     "E3": {
       "run_id": "1b48675e97d034346dfd912f11c39a54fa4a983a266dd0e2f181618a7a43c67b_20261113T051313Z_5c070a2b",
+      "exists": true,
+      "summary": true,
+      "config": true,
+      "run_json": true
+    },
+    "OOD": {
+      "run_id": "0147875d87fbd6620f15752f2bcc63cf529025916f950939aa2fcf1ea60ccf58_20261113T133000Z_7e90544c",
       "exists": true,
       "summary": true,
       "config": true,

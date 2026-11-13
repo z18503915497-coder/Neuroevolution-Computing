@@ -1,0 +1,48 @@
+{
+  "dataset": "svhn",
+  "role": "ood_far_test",
+  "source_url": "https://ufldl.stanford.edu/housenumbers/test_32x32.mat",
+  "downloaded_at_utc": "2026-11-13T13:21:41.464162+00:00",
+  "bytes": 64275384,
+  "md5": "eb5a983be6a315427106f1b164d9cef3",
+  "sha256": "cdce80dfb2a2c4c6160906d0bd7c68ec5a99d7ca4831afa54f09182025b6a75b",
+  "mat_header": "MATLAB 5.0 MAT-file, Platform: GLNXA64, Created on: Mon Dec  5 21:18:15 2011",
+  "mat_variables": [
+    "X",
+    "y"
+  ],
+  "X_shape": [
+    32,
+    32,
+    3,
+    26032
+  ],
+  "y_shape": [
+    26032,
+    1
+  ],
+  "num_images": 26032,
+  "image_shape": [
+    3,
+    32,
+    32
+  ],
+  "label_counts_1_to_10": [
+    5099,
+    4149,
+    2882,
+    2523,
+    2384,
+    1977,
+    2019,
+    1660,
+    1595,
+    1744
+  ],
+  "label_used_for_ood": false,
+  "converted_npz": "实验数据/数据集/svhn/svhn_test_32x32.npz",
+  "converted_npz_bytes": 66002675,
+  "converted_npz_sha256": "38707fd834ddafa0f7bc188ad96d95f7fb2db75e0bb1a315ecd9a98822ca91dd",
+  "conversion": "scipy.io.loadmat in system Python 3.13 (scipy 1.17.1); no package installed; venv reads npz only",
+  "protocol_note": "SVHN labels are retained only for integrity checks and are never used for OOD scoring or threshold selection"
+}

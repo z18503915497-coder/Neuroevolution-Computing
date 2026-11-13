@@ -115,6 +115,12 @@ def table(doc, headers, rows, widths, size=8, first_left=False):
         for column, value in enumerate(row):
             align = WD_ALIGN_PARAGRAPH.LEFT if (first_left and column == 0) else WD_ALIGN_PARAGRAPH.CENTER
             _cell(tbl.rows[row_index].cells[column], value, size=size, align=align)
+    for row_index, row in enumerate(tbl.rows):
+        row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        if row_index < len(tbl.rows) - 1:
+            for cell in row.cells:
+                for paragraph in cell.paragraphs:
+                    paragraph.paragraph_format.keep_with_next = True
     return tbl
 
 
@@ -193,34 +199,28 @@ def _e1_figure(e1):
 def _e2_figures(e2):
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     severities = sorted(int(key) for key in e2["rows"][0]["conditions"])
-    fig, axis = plt.subplots(figsize=(6.4, 4.2))
+    fig, (left, right) = plt.subplots(1, 2, figsize=(10.4, 4.0))
     for row in e2["rows"]:
         gains = [row["conditions"][str(severity)]["gain_g"] for severity in severities]
-        axis.plot(severities, gains, "o-", label=row["label"])
-    axis.axhline(0.0, color="k", lw=1)
-    axis.set_xlabel("сила искажения ℓ")
-    axis.set_ylabel("g = ECE(T=1) − ECE(T*)")
-    axis.legend()
-    fig.tight_layout()
-    gain_path = FIG_DIR / "E2_gain_vs_severity.png"
-    fig.savefig(gain_path, dpi=170)
-    plt.close(fig)
-
-    fig, axis = plt.subplots(figsize=(6.4, 4.2))
+        left.plot(severities, gains, "o-", label=row["label"])
+    left.axhline(0.0, color="k", lw=1)
+    left.set_xlabel("сила искажения ℓ")
+    left.set_ylabel("g = ECE(T=1) − ECE(T*)")
+    left.legend(fontsize=8)
     for key, label in (("t1", "T = 1"), ("tstar", "T = T*")):
         means = []
         for severity in severities:
             values = [row["conditions"][str(severity)][key]["ece"]["value"] for row in e2["rows"]]
             means.append(sum(values) / len(values))
-        axis.plot(severities, means, "o-", label=label)
-    axis.set_xlabel("сила искажения ℓ")
-    axis.set_ylabel("ECE, M = 15")
-    axis.legend()
+        right.plot(severities, means, "o-", label=label)
+    right.set_xlabel("сила искажения ℓ")
+    right.set_ylabel("ECE, M = 15")
+    right.legend(fontsize=8)
     fig.tight_layout()
-    ece_path = FIG_DIR / "E2_ece_vs_severity.png"
-    fig.savefig(ece_path, dpi=170)
+    path = FIG_DIR / "E2_calibration.png"
+    fig.savefig(path, dpi=170)
     plt.close(fig)
-    return gain_path, ece_path
+    return path
 
 
 def _e3_figure(e3):
@@ -237,6 +237,28 @@ def _e3_figure(e3):
     axis.legend(fontsize=8)
     fig.tight_layout()
     path = FIG_DIR / "E3_accuracy_vs_epsilon.png"
+    fig.savefig(path, dpi=170)
+    plt.close(fig)
+    return path
+
+
+def _ood_figure(profiles):
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
+    fig, axes = plt.subplots(1, len(profiles), figsize=(5.2 * len(profiles), 4.0))
+    if len(profiles) == 1:
+        axes = [axes]
+    for axis, (label, profile) in zip(axes, profiles.items()):
+        histogram = profile["ood"]["svhn"]["t1"]["umsp"]["score_histogram"]
+        edges = histogram["edges"]
+        centers = [(edges[index] + edges[index + 1]) / 2 for index in range(len(edges) - 1)]
+        axis.plot(centers, histogram["id_counts"], label="ID", lw=1.5)
+        axis.plot(centers, histogram["ood_counts"], label="SVHN", lw=1.5)
+        axis.set_title(label)
+        axis.set_xlabel("UMSP")
+        axis.set_ylabel("число объектов")
+        axis.legend()
+    fig.tight_layout()
+    path = FIG_DIR / "ood_histograms.png"
     fig.savefig(path, dpi=170)
     plt.close(fig)
     return path
@@ -306,7 +328,7 @@ def build(e1, e2, e3, profiles, answers):
         "Параметры искажений и атак зафиксированы в конфигурациях E2/E3.",
     )
 
-    heading1(doc, "2 E1. Калибровка и температурное масштабирование")
+    heading1(doc, "2 E1. Калибровка и температурное масштабирование", page_break=False)
     rows = []
     for row in e1["rows"]:
         t1, tstar = row["test_t1"], row["test_tstar"]
@@ -341,7 +363,6 @@ def build(e1, e2, e3, profiles, answers):
             f"{f(row['temperature']['temperature'])}; точность не изменилась."
             + explanation,
         )
-    figure(doc, _e1_figure(e1), "Рисунок 1. E1: диаграммы надёжности до и после масштабирования.")
     robustness_rows = []
     model_signs = {}
     for row in e1["rows"]:
@@ -372,8 +393,9 @@ def build(e1, e2, e3, profiles, answers):
         "снижается, у ViT растёт, поэтому вывод о направлении не переносится "
         "между архитектурами.",
     )
+    figure(doc, _e1_figure(e1), "Рисунок 1. E1: диаграммы надёжности до и после масштабирования.")
 
-    heading1(doc, "3 E2. Калибровка при сдвиге распределения")
+    heading1(doc, "3 E2. Калибровка при сдвиге распределения", page_break=False)
     body(
         doc,
         f"Архитектура профиля — {e2['rows'][0]['arch']}; искажение "
@@ -394,9 +416,8 @@ def build(e1, e2, e3, profiles, answers):
     table_caption(doc, "Таблица 4 — E2: выигрыш температуры и парные разности")
     table(doc, ["модель", "gA", "gB", "Δs", "T*", "T5", "мин. ℓ с g≤0"],
           rows, [2.2, 1.9, 1.9, 1.9, 1.5, 1.5, 2.2], size=8)
-    gain_path, ece_path = _e2_figures(e2)
-    figure(doc, gain_path, "Рисунок 2. E2: выигрыш g от силы искажения по seeds.")
-    figure(doc, ece_path, "Рисунок 3. E2: ECE при T = 1 и T* от силы искажения.")
+    figure(doc, _e2_figures(e2),
+           "Рисунок 2. E2: выигрыш g и ECE при T = 1 и T* от силы искажения.", width_cm=14.5)
     severities = sorted(int(key) for key in e2["rows"][0]["conditions"])
     severity_rows = []
     for severity in severities:
@@ -439,7 +460,7 @@ def build(e1, e2, e3, profiles, answers):
         "сохранённым логитам).",
     )
 
-    heading1(doc, "4 E3. Атаки FGSM и PGD")
+    heading1(doc, "4 E3. Атаки FGSM и PGD", page_break=False)
     rows = []
     for row in e3["rows"]:
         pgd = row["pgd"]
@@ -455,10 +476,10 @@ def build(e1, e2, e3, profiles, answers):
     table(doc, ["модель", "чистая", "FGSM ε=8", "PGD K=10", "уверенность PGD", "ECE PGD",
                 "PGD K=20,R=2"],
           rows, [2.2, 1.5, 1.8, 1.8, 2.4, 2.0, 2.5], size=8)
-    figure(doc, _e3_figure(e3), "Рисунок 4. E3: точность от ε для FGSM и PGD.")
+    figure(doc, _e3_figure(e3), "Рисунок 3. E3: точность от ε для FGSM и PGD.")
     examples = FIG_DIR / "E3_examples.png"
     if examples.is_file():
-        figure(doc, examples, "Рисунок 5. E3: исходное изображение, FGSM-пример и |δ|.", width_cm=16.0)
+        figure(doc, examples, "Рисунок 4. E3: исходное изображение, FGSM-пример и |δ|.", width_cm=16.0)
     body(
         doc,
         "Для всех состязательных примеров ‖δ‖∞ ≤ ε + 10⁻⁶ и x_adv ∈ [0,1]d "
@@ -468,9 +489,9 @@ def build(e1, e2, e3, profiles, answers):
         f"PGD не выше FGSM при ε профиля: {ru_bool(e3['checks']['pgd_not_above_fgsm'])}.",
     )
 
-    heading1(doc, "5 Профиль надёжности")
+    heading1(doc, "5 Профиль надёжности", page_break=False)
     paths = _profile_figures(profiles)
-    figure(doc, paths[0], "Рисунок 6. Кривые «риск — покрытие» трёх мер на чистом test.")
+    figure(doc, paths[0], "Рисунок 5. Кривые «риск — покрытие» трёх мер на чистом test.")
     rows = []
     for label, profile in profiles.items():
         clean = profile["clean"]["test_t1"]
@@ -487,23 +508,49 @@ def build(e1, e2, e3, profiles, answers):
     for label, profile in profiles.items():
         for entry in profile["undefined"]:
             undefined_rows.append([label, entry["metric"], entry["data"], entry["reason"]])
-    table_caption(doc, "Таблица 8 — Неопределённые комбинации «метрика — данные»")
+    ood_rows = []
+    for label, profile in profiles.items():
+        entry = profile["ood"]["svhn"]
+        for measure, measure_name in (("umsp", "UMSP"), ("entropy", "H"), ("margin", "margin")):
+            ood_rows.append([
+                label, measure_name,
+                f(entry["t1"][measure]["auroc"]), f(entry["t1"][measure]["aupr"]),
+                f(entry["t1"][measure]["fpr_at_95"]), f(entry["tstar"][measure]["auroc"]),
+            ])
+    table_caption(doc, "Таблица 8 — SVHN (далёкий OOD): AUROC, AUPR и FPR@95")
+    table(doc, ["модель", "мера", "AUROC T=1", "AUPR T=1", "FPR@95 T=1", "AUROC T*"],
+          ood_rows, [2.2, 1.8, 2.6, 2.6, 2.8, 2.6], size=8)
+    figure(doc, _ood_figure(profiles),
+           "Рисунок 6. Распределения UMSP для CIFAR-10 test (ID) и SVHN (OOD).", width_cm=15.5)
+    first_ood = profiles[next(iter(profiles))]["ood"]["svhn"]
+    body(
+        doc,
+        f"ID — {first_ood['num_id']} изображений CIFAR-10 test, OOD — "
+        f"{first_ood['num_ood']} изображений SVHN test. Все три меры определены так, "
+        "что большее значение означает меньшую уверенность; поэтому OOD-объекты "
+        "должны иметь более высокие оценки. Порог τ95 — 95-й процентиль "
+        "OOD-оценок; FPR@95 — доля ID-объектов выше этого порога. Метки SVHN "
+        "не использовались ни для выбора порога, ни для обучения.",
+    )
+    body(
+        doc,
+        "На SVHN CNN отделяет OOD лучше ViT: AUROC UMSP "
+        f"{f(profiles['cnn_seed1']['ood']['svhn']['t1']['umsp']['auroc'])} против "
+        f"{f(profiles['vit_seed1']['ood']['svhn']['t1']['umsp']['auroc'])} при T = 1. "
+        "Температура меняет AUROC лишь на 0.0002–0.0023, поскольку это почти "
+        "монотонное преобразование оценки.",
+    )
+    table_caption(doc, "Таблица 9 — Неопределённые комбинации «метрика — данные»")
     table(doc, ["модель", "метрика", "данные", "причина"], undefined_rows,
           [2.0, 2.6, 2.4, 8.0], size=8, first_left=False)
-    if any(profile["ood"].get("svhn", {}).get("available") for profile in profiles.values()):
-        body(
-            doc,
-            "OOD: AUROC, AUPR и FPR@95 трёх мер на SVHN сохранены в "
-            "reliability_*.json; метки классов OOD не использовались.",
-        )
-    else:
-        body(
-            doc,
-            "OOD-наборы SVHN и CIFAR-100 не загружены, поэтому метрики "
-            "обнаружения не вычислялись; соответствующие комбинации перечислены "
-            "в таблице 8 как неопределённые. Это ограничение данных, а не нулевой "
-            "результат.",
-        )
+    body(
+        doc,
+        "У OOD-объектов SVHN нет верного класса, поэтому accuracy, ECE, NLL, "
+        "Brier и risk для них не определены. CIFAR-100 как близкий OOD не "
+        "загружен, а список 11 исключаемых классов отсутствует, поэтому "
+        "AUROC/AUPR/FPR@95 на нём остаются неопределёнными; это ограничение "
+        "данных, а не нулевой результат.",
+    )
     body(
         doc,
         "Ограничения: один набор CIFAR-10 и одна пара архитектур ЛР2; три seeds "
@@ -511,11 +558,16 @@ def build(e1, e2, e3, profiles, answers):
         "переносятся на другие архитектуры, наборы и типы сдвига.",
     )
 
-    heading1(doc, "6 Ответы на контрфактические вопросы")
+    heading1(doc, "6 Ответы на контрфактические вопросы", page_break=False)
     for index in range(1, 6):
         entry = answers[f"Q{index}"]
-        body(doc, f"Q{index}. " + entry["text"]
-             + (f" RUN_ID: {entry['run_id']}." if entry.get("run_id") else ""))
+        body(doc, f"Q{index}. " + entry["text"])
+        if entry.get("run_id"):
+            run_paragraph = doc.add_paragraph()
+            run_paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            run_paragraph.paragraph_format.space_before = Pt(0)
+            run_paragraph.paragraph_format.space_after = Pt(6)
+            set_run_font(run_paragraph.add_run(f"RUN_ID: {entry['run_id']}"), 8, name="Courier New")
 
     heading1(doc, "Список использованных источников", page_break=False)
     sources = [
