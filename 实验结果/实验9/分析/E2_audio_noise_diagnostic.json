@@ -33,5 +33,6 @@
       "mean_feature_cosine": 0.41886087372899056
     }
   },
-  "note": "audio-only model; log-mel with eps=1e-6 is sensitive in low-energy bins"
+  "note": "hypothesis: log-mel with eps=1e-6 is sensitive in low-energy bins; the mechanism is not isolated",
+  "interpretation": "real observation: audio-only macro-F1 falls from 0.398 to 0.101 at 30 dB; cause is a hypothesis"
 }

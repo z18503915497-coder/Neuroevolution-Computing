@@ -17,12 +17,16 @@
     "double_control_run": "dd3905776138cd343d2a97cfa5f8d8910f348133e5cea2194dad7b1b882e328d_20261113T155320Z_dcb8fcd3",
     "double_control_parameters": 107964,
     "double_control_val_macro_f1": 0.5096077537699997,
-    "double_control_test_macro_f1": 0.4079207342055929
+    "double_control_test_macro_f1": 0.4079207342055929,
+    "interpretation": "гипотеза: возможное переобучение; механизм не изолирован одной повторностью",
+    "interpretation_note": "гипотеза: возможное переобучение; механизм не изолирован одной повторностью; однократное удвоение ширины не доказывает единственную причину"
   },
   "Q3": {
     "Ra": 0.3856339468890863,
     "shuffle_delta_a_mean": 1.3146713972091675,
-    "class_change_fraction": 0.8366666436195374
+    "class_change_fraction": 0.8366666436195374,
+    "shuffle_run_id": "4ef31b9924250266b8b658cc3f2ab6872773c798098706fc41e95572b9e8ba94_20261113T154234Z_599b91a1",
+    "shuffle_details_file": "实验结果\\实验9\\分析\\E2_shuffle_details.json"
   },
   "Q4": {
     "severity": 3,
@@ -79,7 +83,8 @@
       "dropout": 0.0
     },
     "run_id_gated": "4ef31b9924250266b8b658cc3f2ab6872773c798098706fc41e95572b9e8ba94_20261113T154234Z_599b91a1",
-    "run_id_gated_dropout": "be0192a9ba332bd37486a99fb2176177d8b47c5204aae9638fae1057e3130d3e_20261113T154907Z_49ff9438"
+    "run_id_gated_dropout": "be0192a9ba332bd37486a99fb2176177d8b47c5204aae9638fae1057e3130d3e_20261113T154907Z_49ff9438",
+    "noise_mechanism_note": "гипотеза: чувствительность log-mel в низкоэнергетических бинах; механизм не изолирован"
   },
   "cal_read": false
 }

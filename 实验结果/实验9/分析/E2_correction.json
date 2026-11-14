@@ -1,0 +1,65 @@
+{
+  "stage": "Lab 9 E2 shuffle correction",
+  "root_cause": "model-level _evaluate_all received full['probs'] as a placeholder for probs_shuffled_audio; only the gated global shuffle was real",
+  "before": {
+    "models": {
+      "early": {
+        "M_AV": 0.445762179738195,
+        "M_shuffled_audio": 0.445762179738195,
+        "delta_shuffle_mean": 0.0,
+        "class_change_fraction": null
+      },
+      "gated": {
+        "M_AV": 0.46696963628929183,
+        "M_shuffled_audio": 0.46696963628929183,
+        "delta_shuffle_mean": 0.0,
+        "class_change_fraction": null
+      },
+      "gated_dropout": {
+        "M_AV": 0.43863481047408615,
+        "M_shuffled_audio": 0.43863481047408615,
+        "delta_shuffle_mean": 0.0,
+        "class_change_fraction": null
+      },
+      "late": {
+        "M_AV": 0.3956187235732334,
+        "M_shuffled_audio": null,
+        "delta_shuffle_mean": null,
+        "class_change_fraction": null
+      }
+    },
+    "global_delta_a_mean": 1.3146713972091675,
+    "global_class_change_fraction": 0.8366666436195374
+  },
+  "after": {
+    "early": {
+      "M_shuffled_audio": 0.07623231734323199,
+      "delta_shuffle_mean": 1.142669677734375,
+      "class_change_fraction": 0.8266666531562805,
+      "run_id": "29d19adb805ac584953b1b4ffb997a7f521cb89b6b799e4062411331d90e35e4_20261113T154230Z_4168c558"
+    },
+    "gated": {
+      "M_shuffled_audio": 0.07424800075614875,
+      "delta_shuffle_mean": 1.3146713972091675,
+      "class_change_fraction": 0.8366666436195374,
+      "run_id": "4ef31b9924250266b8b658cc3f2ab6872773c798098706fc41e95572b9e8ba94_20261113T154234Z_599b91a1"
+    },
+    "gated_dropout": {
+      "M_shuffled_audio": 0.06978064902539073,
+      "delta_shuffle_mean": 1.2694802284240723,
+      "class_change_fraction": 0.8700000047683716,
+      "run_id": "be0192a9ba332bd37486a99fb2176177d8b47c5204aae9638fae1057e3130d3e_20261113T154907Z_49ff9438"
+    },
+    "late": {
+      "M_shuffled_audio": 0.03603394457861035,
+      "delta_shuffle_mean": 1.1357879638671875,
+      "class_change_fraction": 0.9233333468437195,
+      "run_id": "58803931cebdd00efd688e734cf54119d25cef4cabf828557e3f9e85ac53dc3e_20261113T154238Z_cbee289d"
+    }
+  },
+  "permutation_seed": 1,
+  "permutation_fixed_points": 0,
+  "permutation_sha256": "6760fd2deaea09948faa13be2090be05ca296be00a7d506f79f913d1256bcfb2",
+  "no_retraining": true,
+  "cal_read": false
+}

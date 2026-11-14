@@ -35,7 +35,7 @@ from .multimodal.pairs import (
     evaluate_protocol_b,
     evaluate_protocol_c,
 )
-from .utils import save_json
+from .utils import save_json, sha256_file
 
 ANALYSIS = OUTPUT_ROOT / "分析"
 
@@ -53,13 +53,13 @@ def _search_models(config, visual_bundle, audio_bundle):
     return models
 
 
-def _evaluate_all(model, records, visual_bundle, audio_bundle):
+def _evaluate_all(model, records, visual_bundle, audio_bundle, *, shuffled_probs):
     full = collect_probs(model, records, visual_bundle, audio_bundle)
     no_audio = collect_probs(model, records, visual_bundle, audio_bundle, force_mask_a=False)
     no_video = collect_probs(model, records, visual_bundle, audio_bundle, force_mask_v=False)
     summary = contribution_summary(
         full["probs"], no_audio["probs"], no_video["probs"],
-        full["probs"], full["labels"], num_classes=8,
+        shuffled_probs, full["labels"], num_classes=8,
     )
     summary["M_AV"] = metrics_from_collected(full)["macro_f1"]
     summary["M_no_audio"] = metrics_from_collected(no_audio)["macro_f1"]
@@ -115,10 +115,6 @@ def phase_e2() -> dict:
         seed=1,
     )
     gated_dropout = dropout_result["model"]
-    early_summary, _ = _evaluate_all(models["early"], test_records, visual_bundle, audio_bundle)
-    gated_summary, gated_full = _evaluate_all(models["gated"], test_records, visual_bundle, audio_bundle)
-    dropout_summary, dropout_full = _evaluate_all(gated_dropout, test_records, visual_bundle, audio_bundle)
-
     lam = float(search["late_records"]["lambda_val"]["lambda"])
     video_full = collect_probs(models["video"], test_records, visual_bundle, audio_bundle)
     audio_full = collect_probs(models["audio"], test_records, visual_bundle, audio_bundle)
@@ -126,13 +122,71 @@ def phase_e2() -> dict:
 
     permutation = derangement(len(test_records), seed=1)
     shuffled_records = [test_records[int(index)] for index in permutation]
-    shuffled = collect_mixed_probs(models["gated"], test_records, shuffled_records, visual_bundle, audio_bundle)
-    shuffle_delta = (gated_full["probs"] - shuffled["probs"]).abs().sum(dim=-1)
+    shuffled = {
+        "early": collect_mixed_probs(models["early"], test_records, shuffled_records,
+                                     visual_bundle, audio_bundle),
+        "gated": collect_mixed_probs(models["gated"], test_records, shuffled_records,
+                                     visual_bundle, audio_bundle),
+        "gated_dropout": collect_mixed_probs(gated_dropout, test_records, shuffled_records,
+                                             visual_bundle, audio_bundle),
+    }
+    audio_shuffled = collect_probs(models["audio"], shuffled_records, visual_bundle, audio_bundle)
+    late_shuffled_probs = late_probs(video_full["probs"], audio_shuffled["probs"], lam)
+    early_summary, early_full = _evaluate_all(
+        models["early"], test_records, visual_bundle, audio_bundle,
+        shuffled_probs=shuffled["early"]["probs"],
+    )
+    gated_summary, gated_full = _evaluate_all(
+        models["gated"], test_records, visual_bundle, audio_bundle,
+        shuffled_probs=shuffled["gated"]["probs"],
+    )
+    dropout_summary, dropout_full = _evaluate_all(
+        gated_dropout, test_records, visual_bundle, audio_bundle,
+        shuffled_probs=shuffled["gated_dropout"]["probs"],
+    )
+    for name, summary, full in (
+        ("early", early_summary, early_full),
+        ("gated", gated_summary, gated_full),
+        ("gated_dropout", dropout_summary, dropout_full),
+    ):
+        summary["shuffle_class_change_fraction"] = class_change_fraction(
+            full["probs"], shuffled[name]["probs"]
+        )
+        summary["shuffle_seed"] = 1
+        summary["shuffle_run_id"] = {
+            "early": search["models"]["early"]["run_id"],
+            "gated": search["models"]["gated"]["run_id"],
+            "gated_dropout": dropout_result["run_id"],
+        }[name]
+    late_summary["M_shuffled_audio"] = macro_f1(
+        late_shuffled_probs.argmax(-1).numpy(), video_full["labels"].numpy(), num_classes=8
+    )
+    late_summary["delta_shuffle_mean"] = float(
+        (late_probs(video_full["probs"], audio_full["probs"], lam) - late_shuffled_probs)
+        .abs().sum(-1).mean()
+    )
+    late_summary["shuffle_class_change_fraction"] = class_change_fraction(
+        late_probs(video_full["probs"], audio_full["probs"], lam), late_shuffled_probs
+    )
+    late_summary["shuffle_seed"] = 1
+    late_summary["shuffle_run_id"] = search["models"]["late"]["run_id"]
     shuffle_result = {
-        "delta_a_mean": float(shuffle_delta.mean()),
-        "class_change_fraction": class_change_fraction(gated_full["probs"], shuffled["probs"]),
+        "delta_a_mean": gated_summary["delta_shuffle_mean"],
+        "class_change_fraction": gated_summary["shuffle_class_change_fraction"],
         "seed": 1,
         "fixed_points": 0,
+        "permutation": permutation.astype(int).tolist(),
+        "clip_ids": [record["clip_id"] for record in test_records],
+        "by_model": {
+            "early": {key: early_summary[key] for key in ("M_shuffled_audio", "delta_shuffle_mean",
+                                                         "shuffle_class_change_fraction")},
+            "gated": {key: gated_summary[key] for key in ("M_shuffled_audio", "delta_shuffle_mean",
+                                                         "shuffle_class_change_fraction")},
+            "gated_dropout": {key: dropout_summary[key] for key in ("M_shuffled_audio", "delta_shuffle_mean",
+                                                                  "shuffle_class_change_fraction")},
+            "late": {key: late_summary[key] for key in ("M_shuffled_audio", "delta_shuffle_mean",
+                                                       "shuffle_class_change_fraction")},
+        },
     }
 
     audio_model, audio_summary = load_audio_model()
@@ -269,9 +323,13 @@ def phase_e3() -> dict:
     _, _, test_records = load_experiment_records()
     models = _search_models(config, visual_bundle, audio_bundle)
     search = models["search"]
-    lam = float(search["late_records"]["lambda_val"]["lambda"])
-    pairs = build_pairs(test_records, seed=1, min_pairs=200)
-    save_json(ANALYSIS / "E3_pairs.json", pairs)
+    lam = 0.5  # Lab 9 PDF section 9.3 requires lambda=1/2 for E3
+    pairs_path = ANALYSIS / "E3_pairs.json"
+    if pairs_path.is_file():
+        pairs = json.loads(pairs_path.read_text(encoding="utf-8"))
+    else:
+        pairs = build_pairs(test_records, seed=1, min_pairs=200)
+        save_json(pairs_path, pairs)
     original = {
         "early": collect_probs(models["early"], test_records, visual_bundle, audio_bundle),
         "gated": collect_probs(models["gated"], test_records, visual_bundle, audio_bundle),
@@ -310,10 +368,25 @@ def phase_e3() -> dict:
             "available_b": pairs["available_b"],
         },
         "late_lambda": lam,
+        "late_lambda_source": "Lab 9 PDF section 9.3 requires lambda=1/2",
+        "pair_manifest": str(pairs_path.relative_to(OUTPUT_ROOT.parent.parent)),
+        "pair_manifest_sha256": sha256_file(pairs_path),
         "models": {
             "early": {**results["early"], "run_id": search["models"]["early"]["run_id"]},
             "gated": {**results["gated"], "run_id": search["models"]["gated"]["run_id"]},
-            "late": {**results["late"], "run_id": search["models"]["late"]["run_id"]},
+            "late": {
+                **results["late"],
+                "run_id": search["models"]["late"]["run_id"],
+                "component_runs": {
+                    "video": search["models"]["video"]["run_id"],
+                    "audio": search["models"]["audio"]["run_id"],
+                },
+                "run_id_note": (
+                    "late fusion has no trainable fusion parameters; the formal late RUN "
+                    "stores the component probabilities, and this E3 evaluation is derived "
+                    "from the frozen video/audio component RUNs"
+                ),
+            },
         },
         "undefined_on_protocol_b": ["accuracy", "macro-F1", "ECE", "risk"],
         "cal_read": False,
