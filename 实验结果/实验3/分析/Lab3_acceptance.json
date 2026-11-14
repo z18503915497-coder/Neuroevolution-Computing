@@ -93,7 +93,9 @@
     "CPU-only experiment; memory proxy is the largest measured tensor, not GPU peak",
     "E1/E2 single seed; E3 three seeds"
   ],
-  "review_status": "pending_chatgpt_final_review",
+  "review_status": "accepted_with_recorded_limitations",
+  "accepted_at": "2026-11-14",
+  "acceptance_basis": "ChatGPT scientific review previously completed; local final delivery consistency check on 2026-11-14 passed: E1 negative result analyzed, E2 math/sdpa judged separately, E3 statistics consistent, Q1-Q5 and RUN_IDs complete, DOCX/PDF both 12 pages.",
   "counts": {
     "e1_modes": 4,
     "test_lengths": 4

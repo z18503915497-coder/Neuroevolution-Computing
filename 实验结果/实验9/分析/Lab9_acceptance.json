@@ -34,7 +34,7 @@
     "report_pdf": "实验报告/实验9/实验9_正式报告.pdf",
     "e2_correction": "实验结果/实验9/分析/E2_correction.json",
     "e3_correction": "实验结果/实验9/分析/E3_correction.json",
-    "correction_summary": "项目记录/Lab9_整改摘要.md"
+    "correction_summary": "实验结果/实验9/过程记录/Lab9_整改摘要.md"
   },
   "cal_read": false,
   "superseded_values": {

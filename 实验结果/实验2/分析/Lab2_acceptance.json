@@ -113,7 +113,9 @@
     "LR is selected separately per model on val and frozen; the E3 comparison is architectural under each model's fixed recipe, not a causal isolation at identical LR",
     "A2 (trivialaugment+mixup) is implemented in the registry but formal E1-E3 runs use A1"
   ],
-  "review_status": "pending_chatgpt_final_review",
+  "review_status": "accepted_with_recorded_limitations",
+  "accepted_at": "2026-11-11",
+  "acceptance_note": "ChatGPT independent review of 18 deliverable files completed; acceptance archived in 项目记录/进度与问题.md (Lab 2 验收归档).",
   "remediation_note": "Lab 2 quality remediation and independent provenance audit completed; no retraining and no changes to old RUN_IDs, checkpoints or raw results",
   "counts": {
     "e1_runs": 10,
