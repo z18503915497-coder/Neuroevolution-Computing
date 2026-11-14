@@ -78,10 +78,11 @@ def table_caption(doc, text):
     return paragraph
 
 
-def figure(doc, path, text, width_cm=15.0):
+def figure(doc, path, text, width_cm=15.0, page_break_before=False):
     paragraph = doc.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
     paragraph.paragraph_format.keep_with_next = True
+    paragraph.paragraph_format.page_break_before = bool(page_break_before)
     paragraph.add_run().add_picture(str(path), width=Cm(width_cm))
     caption(doc, text)
 
@@ -212,15 +213,23 @@ def make_figures(search, main_result, e2, e3):
     figure.savefig(FIG_DIR / "E2_modalities.png", dpi=170)
     plt.close(figure)
 
-    figure, axis = plt.subplots(figsize=(6.8, 3.6))
+    figure, axes = plt.subplots(2, 1, figsize=(8.0, 4.9), sharex=True)
     snr = sorted(float(key) for key in e2["snr"])
-    axis.plot(snr, [e2["snr"][str(int(value))]["gated_macro_f1"] for value in snr], marker="o", label="gated")
-    axis.plot(snr, [e2["snr"][str(int(value))]["dropout_macro_f1"] for value in snr], marker="s",
-              label="gated+dropout")
-    axis.axhline(e2["models"]["gated"]["M_no_audio"], linestyle="--", linewidth=0.8, label="без аудио (gated)")
-    axis.set_xlabel("SNR, дБ")
-    axis.set_ylabel("macro-F1")
-    axis.legend(fontsize=8)
+    axes[0].plot(snr, [e2["snr"][str(int(value))]["gated_macro_f1"] for value in snr],
+                 marker="o", label="gated")
+    axes[0].plot(snr, [e2["snr"][str(int(value))]["dropout_macro_f1"] for value in snr],
+                 marker="s", label="gated+dropout")
+    axes[0].axhline(e2["models"]["gated"]["M_no_audio"], linestyle="--", linewidth=0.8,
+                    label="без аудио (gated)")
+    axes[0].set_ylabel("macro-F1")
+    axes[0].legend(fontsize=8)
+    axes[1].plot(snr, [e2["snr"][str(int(value))]["gated_gate_mean"] for value in snr],
+                 marker="o", label="gated")
+    axes[1].plot(snr, [e2["snr"][str(int(value))]["dropout_gate_mean"] for value in snr],
+                 marker="s", label="gated+dropout")
+    axes[1].set_xlabel("SNR, дБ")
+    axes[1].set_ylabel("средний gate")
+    axes[1].legend(fontsize=8)
     figure.tight_layout()
     figure.savefig(FIG_DIR / "E2_snr.png", dpi=170)
     plt.close(figure)
@@ -467,6 +476,16 @@ def build(search, main_result, e2, e3, answers, audit):
     )
     body(
         doc,
+        "Сравнение с E1: M_V − M_A = −0.26581333. В E2 R_v − R_a = "
+        "−0.17335359 (early), −0.25861407 (gated), −0.25684847 "
+        "(gated+dropout), −0.26581333 (late при λ=0.1). Эти разности не обязаны "
+        "совпадать: у одномодальных моделей и у моделей слияния разные решающие "
+        "функции; вмешательство с нулевым вектором может подавать вход вне "
+        "обучающего распределения; взаимодействие модальностей меняет предельный "
+        "вклад каждой из них. Числа не являются причинной декомпозицией."
+    )
+    body(
+        doc,
         f"Маскирование и перемешивание аудио: для gated среднее δa = "
         f"{f(e2['shuffle']['delta_a_mean'])}, доля клипов со сменой класса = "
         f"{f(e2['shuffle']['class_change_fraction'])}. "
@@ -501,8 +520,6 @@ def build(search, main_result, e2, e3, answers, audit):
         "поэтому вывод ограничен наблюдением, а не доказанной причиной.",
         keep_together=True,
     )
-    figure(doc, FIG_DIR / "E2_modalities.png", "Рисунок 3 — E2: полные данные, без аудио, без видео")
-    figure(doc, FIG_DIR / "E2_snr.png", "Рисунок 4 — E2: macro-F1 от SNR и уровень «без аудио»")
     body(
         doc,
         "На рисунке 3 видно, что пропуск аудио для early и gated почти разрушает "
@@ -517,8 +534,14 @@ def build(search, main_result, e2, e3, answers, audit):
         "данные теряют около 0.03 macro-F1; для реального шума одной аугментации "
         "недостаточно."
     )
+    figure(doc, FIG_DIR / "E2_modalities.png",
+           "Рисунок 3 — E2: полные данные, без аудио, без видео",
+           width_cm=14.5, page_break_before=True)
+    figure(doc, FIG_DIR / "E2_snr.png",
+           "Рисунок 4 — E2: macro-F1 и средний gate от SNR; уровень «без аудио»",
+           width_cm=15.0)
 
-    heading1(doc, "4 E3. Конфликтующие пары")
+    heading1(doc, "4 E3. Конфликтующие пары", page_break=False)
     body(
         doc,
         "Из test сформировано по 200 пар протоколов (а) и (б); видео и аудио в паре — "

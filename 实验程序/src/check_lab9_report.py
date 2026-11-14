@@ -65,8 +65,17 @@ def main() -> dict:
         "0.4670", "0.0689", "0.0714", "0.0164",
         "0.0195", "0.0046", "0.3856", "0.1270",
         "0.1400", "0.4386", "0.69", "0.5135",
+        "105 проверок", "103 пройдены", "−0.26581333",
+        "−0.17335359", "−0.25861407", "−0.25684847",
+        "средний gate",
     ]
     missing_numbers = [value for value in key_numbers if value not in text]
+    table7_pages = [index + 1 for index, value in enumerate(page_texts) if "Таблица 7" in value]
+    table7_single_page = (
+        len(table7_pages) == 1
+        and "late (λ=1/2)" in page_texts[table7_pages[0] - 1]
+        and "0.6885" in page_texts[table7_pages[0] - 1]
+    )
 
     body_paragraphs = 0
     bad_font = 0
@@ -91,6 +100,8 @@ def main() -> dict:
         "missing_key_numbers": missing_numbers,
         "audit_passed": bool(audit["passed"]),
         "bad_font_paragraphs": bad_font,
+        "table7_pages": table7_pages,
+        "table7_single_page": table7_single_page,
     }
     checks["passed"] = bool(
         pages >= 8
@@ -101,6 +112,7 @@ def main() -> dict:
         and audit["passed"]
         and len(document.tables) >= 7
         and len(document.inline_shapes) >= 6
+        and table7_single_page
     )
     (ANALYSIS / "Lab9_report_check.json").write_text(
         json.dumps(checks, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
