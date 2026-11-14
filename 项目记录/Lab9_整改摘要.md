@@ -1,6 +1,6 @@
 # Lab 9 验收前集中整改摘要（2026-11-14）
 
-> 状态：整改完成，Lab 9 仍为「待 ChatGPT 验收」。本轮未重新训练、未重新下载 RAVDESS、未重新提取全部特征、未重抽 E3 配对、未修改任何旧正式 RUN_ID 或 checkpoint，也未改动 Lab 0–8 的正式成果。整改提交：`85e7e83`（后续记录提交在本文件末尾说明）。
+> 状态：整改完成，Lab 9 仍为「待 ChatGPT 验收」。本轮未重新训练、未重新下载 RAVDESS、未重新提取全部特征、未重抽 E3 配对、未修改任何旧正式 RUN_ID 或 checkpoint，也未改动 Lab 0–8 的正式成果。首轮整改提交：`85e7e83`；第二轮收尾提交：`f15f6dc`（记录提交见文末）。
 
 ## 一、E2 shuffle 汇总自相矛盾
 
@@ -78,7 +78,7 @@ early/gated 的协议 (а)/(б)/(в)、AUROC 和配对均未改变；E1 主判�
 - 角色证据：index 无 cal、feature bundle 的 clip_ids 与 train/val/test index 一致、所有 run summary `cal_read=false`；
 - `test_only_final_numbers` 和 `official_course_protocol` 标为 `evidence_limited`，因为无法仅凭保存工件独立证明“test 未参与任何选参”以及课程官方协议缺失；不再用恒真 pass 凑数。
 
-最终审计：**101 项检查，0 fail，2 evidence_limited**（`Lab9_audit.json`，HEAD `85e7e83`）。
+审计（第二轮后）：**105 项检查，103 项通过，0 fail，2 evidence_limited**（`Lab9_audit.json`，HEAD `f15f6dc`）。
 
 ## 四、报告修复
 
@@ -88,14 +88,14 @@ early/gated 的协议 (а)/(б)/(в)、AUROC 和配对均未改变；E1 主判�
 - Q2 改为“可能的过拟合是假说，单次加倍宽度未隔离机制”，不再断言过拟合是已证明原因。
 - 30 dB 噪声的 log-mel 低能量 bin 解释改为假说；保留“音频 CNN 在 30 dB 明显下降”这一真实观察。
 - E2 增加逐模型 shuffle 数值段落，明确修正前模型级占位值的问题。
-- 结构仍为六部分；重新导出 DOCX/PDF；最终 **10 页、7 表、5 图、16 个完整 RUN_ID**；`Lab9_report_check.json` 通过：无短页、章节齐全、RUN_ID/关键数值齐全、字体检查通过。
+- 结构仍为六部分；重新导出 DOCX/PDF；最终 **11 页、7 表、5 图、16 个完整 RUN_ID**；`Lab9_report_check.json` 通过：无短页、章节齐全、RUN_ID/关键数值齐全、字体检查通过。
 
 ## 五、测试与验证
 
 - 新增 `tests/test_lab9_shuffle.py`（3 项）和 `tests/test_lab9_e3_late.py`（3 项）。
-- 全项目 pytest：**186 passed**。
-- `Lab9_audit.json`：101 项，0 fail，2 evidence_limited。
-- `Lab9_report_check.json`：passed=true，10 页，7 表，5 图，16 RUN_ID，无短页。
+- 全项目 pytest：**187 passed**。
+- `Lab9_audit.json`：105 项，103 项通过，0 fail，2 evidence_limited。
+- `Lab9_report_check.json`：passed=true，11 页，7 表，5 图，16 RUN_ID，无短页。
 - 未重新训练；E2/E3 只做推理重算；所有旧 RUN_ID、checkpoint、E1 主比较和 early/gated E3 结果保持不变。
 - 未修改 Lab 0–8 的任何正式成果；未访问项目外用户文件。
 
@@ -105,5 +105,44 @@ early/gated 的协议 (а)/(б)/(в)、AUROC 和配对均未改变；E1 主判�
 - 审计/报告：`实验程序/src/lab9_audit.py`、`build_lab9_report.py`、`check_lab9_report.py`。
 - 派生工件：`E2.json`、`E2_shuffle_details.json`、`E2_correction.json`、`E3.json`、`E3_late_lambda05.json`、`E3_correction.json`、`Q1_Q5.json`、`Lab9_audit.json`、`Lab9_report_check.json`。
 - 报告：`实验报告/实验9/实验9_正式报告.docx`、`.pdf`。
-- 修正提交：`85e7e83`；本摘要与项目记录随后提交。
+- 修正提交：`85e7e83`、`f15f6dc`；本摘要与项目记录随后提交。
 - Lab 9 状态保持「待 ChatGPT 验收」，不自行标记已验收。
+
+
+## 七、第二轮 ChatGPT 复核后的最小收尾（提交 `f15f6dc`）
+
+### E2 逐样本 delta_shuffle 数组
+
+第二轮复核发现，首轮只更新了模型级均值，`E2.json` 中旧评估路径遗留的逐样本数组仍为错误值：early/gated/gated_dropout 的 `delta_shuffle` 均为 300 个 0，late 没有数组。根因是首轮修正脚本只改 `M_shuffled_audio`/`delta_shuffle_mean`/类别改变，没有重写旧的 `delta_shuffle` 字段。
+
+修复脚本 `src/lab9_e2_shuffle_array_fix.py` 直接读取 `E2_shuffle_details.json` 中同一 300 个 clip 顺序的 full/shuffled 概率，逐样本计算 `sum_c |p_full(c) - p_shuffled(c)|`，写回 `E2.json`；没有训练、没有重跑模型、没有用平均值填充。结果为：
+
+| 模型 | 修正前数组 | 修正后长度 | 修正后均值 | 最小/最大 | 与 delta_shuffle_mean 差 |
+|---|---|---:|---:|---|---:|
+| early | 300 个 0 | 300 | 1.1426696883 | 0.118335 / 1.967414 | 1.06e-8 |
+| gated | 300 个 0 | 300 | 1.3146714015 | 0.055468 / 1.983896 | 4.31e-9 |
+| gated+dropout | 300 个 0 | 300 | 1.2694800971 | 0.050114 / 1.970781 | 1.31e-7 |
+| late | 缺失 | 300 | 1.1357880709 | 0.108523 / 1.766351 | 1.07e-7 |
+
+`E2_correction.json` 新增 `array_correction` 段，保存错误根因、修正前状态、修正后长度/均值/极值、details SHA256，并声明 `no_retraining=true`。新增测试检查每个模型数组长度为 300、非全零、均值与 `delta_shuffle_mean` 在 1e-6 内一致；审计新增 4 项逐模型数组检查，任何模型不一致都会 fail。
+
+### 审计数字修正
+
+报告第 2 页原先写“101 проверки, все пройдены”，与 `Lab9_audit.json` 的 `99 pass + 2 evidence_limited` 不一致。现报告由审计 JSON 动态生成：
+
+> Аудит артефактов: 105 проверок; 103 пройдены, 0 ошибок, 2 проверки с ограниченной доказательной базой.
+
+两项 `evidence_limited` 的性质保持不变：`test_only_final_numbers` 和 `official_course_protocol`。
+
+### 分页收尾
+
+- 第 4 页开头的孤立句“Это не отменяет того, что абсолютный выигрыш мал…”已移入第 4 页 E1 实践结论段；第 3 页以“...аудиоконтроль.”完整结束。
+- 第 6 页开头的半句（SNR 段落跨页）通过 `keep_together=True` 消除；该段整体移到第 6 页，E2 图后段落整体位于第 7 页。
+- 报告现为 **11 页、7 表、5 图、16 个完整 RUN_ID**；`Lab9_report_check.json` 通过，无短页、无缺失数值、字体检查通过；六部分结构未变。
+
+### 第二轮验证
+
+- 新增 `test_e2_delta_shuffle_arrays_match_means`；全项目 pytest：**187 passed**。
+- `Lab9_audit.json`：**105 项，103 通过，0 fail，2 evidence_limited**。
+- E3 late 仍为 λ=0.5，E1 主比较 Δs/均值/sΔ 和结论未变；未修改任何历史 RUN_ID/checkpoint。
+- Lab 9 状态保持「待 ChatGPT 验收」。
