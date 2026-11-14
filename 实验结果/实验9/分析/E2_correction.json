@@ -61,5 +61,69 @@
   "permutation_fixed_points": 0,
   "permutation_sha256": "6760fd2deaea09948faa13be2090be05ca296be00a7d506f79f913d1256bcfb2",
   "no_retraining": true,
-  "cal_read": false
+  "cal_read": false,
+  "array_correction": {
+    "root_cause": "the first E2 correction updated model-level means but left the old delta_shuffle arrays (all zeros for early/gated/gated_dropout, absent for late) from the placeholder path",
+    "corrected_by": "src/lab9_e2_shuffle_array_fix.py",
+    "before": {
+      "early": {
+        "present": true,
+        "length": 300,
+        "all_zero": true,
+        "mean": 0.0
+      },
+      "gated": {
+        "present": true,
+        "length": 300,
+        "all_zero": true,
+        "mean": 0.0
+      },
+      "gated_dropout": {
+        "present": true,
+        "length": 300,
+        "all_zero": true,
+        "mean": 0.0
+      },
+      "late": {
+        "present": false,
+        "length": null,
+        "all_zero": null,
+        "mean": null
+      }
+    },
+    "after": {
+      "early": {
+        "length": 300,
+        "mean": 1.1426696882881757,
+        "min": 0.11833513528108597,
+        "max": 1.9674143824192072,
+        "non_zero": 300
+      },
+      "gated": {
+        "length": 300,
+        "mean": 1.314671401519115,
+        "min": 0.0554676151368767,
+        "max": 1.9838959740354767,
+        "non_zero": 300
+      },
+      "gated_dropout": {
+        "length": 300,
+        "mean": 1.2694800971174716,
+        "min": 0.050113899633288383,
+        "max": 1.9707812246915637,
+        "non_zero": 300
+      },
+      "late": {
+        "length": 300,
+        "mean": 1.1357880708637338,
+        "min": 0.10852339491248131,
+        "max": 1.7663513673469424,
+        "non_zero": 300
+      }
+    },
+    "details_file": "实验结果\\实验9\\分析\\E2_shuffle_details.json",
+    "details_sha256": "6760fd2deaea09948faa13be2090be05ca296be00a7d506f79f913d1256bcfb2",
+    "no_retraining": true,
+    "cal_read": false
+  }
 }

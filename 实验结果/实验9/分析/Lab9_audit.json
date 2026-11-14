@@ -1,7 +1,7 @@
 {
   "stage": "Lab 9 independent audit",
   "passed": true,
-  "num_checks": 101,
+  "num_checks": 105,
   "num_failed": 0,
   "num_evidence_limited": 2,
   "checks": [
@@ -590,6 +590,17 @@
       }
     },
     {
+      "name": "e2_early_delta_shuffle_array",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "length": 300,
+        "mean": 1.1426696882881757,
+        "delta_shuffle_mean": 1.142669677734375,
+        "max": 1.9674143824192072
+      }
+    },
+    {
       "name": "e2_gated_shuffle_not_placeholder",
       "status": "pass",
       "passed": true,
@@ -608,6 +619,17 @@
         "macro_f1": 0.07424800075614875,
         "delta": 1.314671401519115,
         "class_change": 0.8366666666666667
+      }
+    },
+    {
+      "name": "e2_gated_delta_shuffle_array",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "length": 300,
+        "mean": 1.314671401519115,
+        "delta_shuffle_mean": 1.3146713972091675,
+        "max": 1.9838959740354767
       }
     },
     {
@@ -632,6 +654,17 @@
       }
     },
     {
+      "name": "e2_gated_dropout_delta_shuffle_array",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "length": 300,
+        "mean": 1.2694800971174716,
+        "delta_shuffle_mean": 1.2694802284240723,
+        "max": 1.9707812246915637
+      }
+    },
+    {
       "name": "e2_late_shuffle_not_placeholder",
       "status": "pass",
       "passed": true,
@@ -650,6 +683,17 @@
         "macro_f1": 0.03603394457861035,
         "delta": 1.1357880708637338,
         "class_change": 0.9233333333333333
+      }
+    },
+    {
+      "name": "e2_late_delta_shuffle_array",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "length": 300,
+        "mean": 1.1357880708637338,
+        "delta_shuffle_mean": 1.1357879638671875,
+        "max": 1.7663513673469424
       }
     },
     {
@@ -935,6 +979,6 @@
     }
   ],
   "split_fingerprint": "57b441f2294838f081b6ed45a3f53ba5ae5a1f6374571783aaf94ed8078fc644",
-  "git_head": "7f24c020253e1ca087e216e6541c0ff35cf8fa3e",
+  "git_head": "7c5b9283959617c8248507d217fe1ed9710aa338",
   "cal_read": false
 }

@@ -41,10 +41,11 @@ def set_run_font(run, size=14, bold=False, name=BODY_FONT):
     run._element.rPr.rFonts.set(qn("w:eastAsia"), name)
 
 
-def body(doc, text, first_indent=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY):
+def body(doc, text, first_indent=True, align=WD_ALIGN_PARAGRAPH.JUSTIFY, keep_together=False):
     paragraph = doc.add_paragraph()
     paragraph.alignment = align
     paragraph.paragraph_format.line_spacing_rule = WD_LINE_SPACING.ONE_POINT_FIVE
+    paragraph.paragraph_format.keep_together = bool(keep_together)
     if first_indent:
         paragraph.paragraph_format.first_line_indent = Cm(1.25)
     set_run_font(paragraph.add_run(text), 14)
@@ -314,10 +315,12 @@ def build(search, main_result, e2, e3, answers, audit):
         size=8,
         first_left=True,
     )
+    audit_passed = int(audit["num_checks"]) - int(audit["num_failed"]) - int(audit["num_evidence_limited"])
     body(
         doc,
-        f"Аудит артефактов: {audit['num_checks']} проверки, "
-        f"{'все пройдены' if audit['passed'] else 'есть ошибки'}; "
+        f"Аудит артефактов: {audit['num_checks']} проверок; "
+        f"{audit_passed} пройдены, {audit['num_failed']} ошибок, "
+        f"{audit['num_evidence_limited']} проверки с ограниченной доказательной базой; "
         f"split fingerprint {split['fingerprint'][:16]}…; "
         f"визуальные признаки {features['visual']['frames']} кадров, "
         f"аудиопризнаки {features['audio']['frames']} кадров."
@@ -413,8 +416,7 @@ def build(search, main_result, e2, e3, answers, audit):
         f"среднее Δ̄ = {f(main_result['mean'])}, sΔ = {f(main_result['sample_std'])}, "
         f"2sΔ = {f(main_result['two_std'])}. Все три Δs одного знака и |Δ̄| ≥ 2sΔ, "
         "поэтому различие F и U установлено: gated превышает параметрически "
-        "согласованный аудиоконтроль. Это не отменяет того, что абсолютный "
-        "выигрыш мал, а video-only слаб."
+        "согласованный аудиоконтроль."
     )
     figure(doc, FIG_DIR / "E1_models.png", "Рисунок 1 — E1: macro-F1 и |θm| моделей поисковой части")
     figure(doc, FIG_DIR / "E1_main_deltas.png", "Рисунок 2 — E1: три Δs, среднее и ±2sΔ")
@@ -428,8 +430,9 @@ def build(search, main_result, e2, e3, answers, audit):
     body(
         doc,
         "Практический вывод E1: аудио — основная модальность, видео добавляет "
-        "небольшую устойчивую часть, не объяснимую числом параметров; при другом "
-        "визуальном энкодере порядок может измениться."
+        "небольшую устойчивую часть, не объяснимую числом параметров; абсолютный "
+        "выигрыш мал, а video-only слаб. При другом визуальном энкодере порядок "
+        "может измениться."
     )
 
     heading1(doc, "3 E2. Пропуск модальности и шум")
@@ -495,7 +498,8 @@ def build(search, main_result, e2, e3, answers, audit):
         "сама падает с 0.398 до 0.101 при 30 дБ, а средний косинус признаков "
         "снижается до 0.671. Одна из возможных причин — чувствительность log-mel "
         "с ε=1e-6 в низкоэнергетических бинах; этот механизм не изолирован, "
-        "поэтому вывод ограничен наблюдением, а не доказанной причиной."
+        "поэтому вывод ограничен наблюдением, а не доказанной причиной.",
+        keep_together=True,
     )
     figure(doc, FIG_DIR / "E2_modalities.png", "Рисунок 3 — E2: полные данные, без аудио, без видео")
     figure(doc, FIG_DIR / "E2_snr.png", "Рисунок 4 — E2: macro-F1 от SNR и уровень «без аудио»")
@@ -503,8 +507,9 @@ def build(search, main_result, e2, e3, answers, audit):
         doc,
         "На рисунке 3 видно, что пропуск аудио для early и gated почти разрушает "
         "качество, а выпадение модальности частично возвращает его; на рисунке 4 "
-        "кривая немонотонна, и уже 30 дБ дают сильное падение относительно чистых "
-        "данных. Оба эффекта ограничивают перенос выводов на реальный шум."
+        "кривая немонотонна, и уже 30 дБ дают сильное падение. Оба эффекта "
+        "ограничивают перенос выводов на реальный шум.",
+        keep_together=True,
     )
     body(
         doc,

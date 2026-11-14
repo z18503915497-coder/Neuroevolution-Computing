@@ -58,3 +58,15 @@ def test_e2_details_recompute_model_and_global_summaries():
     gated = e2["shuffle"]["by_model"]["gated"]
     assert gated["delta_shuffle_mean"] == pytest.approx(e2["shuffle"]["delta_a_mean"], abs=1e-6)
     assert gated["class_change_fraction"] == pytest.approx(e2["shuffle"]["class_change_fraction"], abs=1e-6)
+
+
+def test_e2_delta_shuffle_arrays_match_means():
+    e2, _ = _load()
+    for name in ("early", "gated", "gated_dropout", "late"):
+        model = e2["models"][name]
+        values = np.asarray(model.get("delta_shuffle"), dtype=np.float64)
+        assert values.shape == (300,)
+        assert np.all(values >= 0.0)
+        assert np.any(values > 1e-12)
+        assert values.mean() == pytest.approx(model["delta_shuffle_mean"], abs=1e-6)
+        assert model["delta_shuffle_array_mean"] == pytest.approx(model["delta_shuffle_mean"], abs=1e-6)

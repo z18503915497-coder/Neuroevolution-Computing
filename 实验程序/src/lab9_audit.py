@@ -274,6 +274,16 @@ def main() -> dict:
             and abs(recomputed_delta - model["delta_shuffle_mean"]) < 1e-6
             and abs(changed - model["shuffle_class_change_fraction"]) < 1e-6,
             {"macro_f1": recomputed_f1, "delta": recomputed_delta, "class_change": changed})
+        values = np.asarray(model.get("delta_shuffle"), dtype=np.float64)
+        add(checks, f"e2_{name}_delta_shuffle_array",
+            values.shape == (300,)
+            and np.all(values >= 0.0)
+            and bool(np.any(values > 1e-12))
+            and abs(float(values.mean()) - model["delta_shuffle_mean"]) <= 1e-6,
+            {"length": int(values.size),
+             "mean": None if values.size == 0 else float(values.mean()),
+             "delta_shuffle_mean": model["delta_shuffle_mean"],
+             "max": None if values.size == 0 else float(values.max())})
     gated_shuffle = e2["shuffle"]["by_model"]["gated"]
     add(checks, "e2_gated_model_global_shuffle",
         abs(gated_shuffle["delta_shuffle_mean"] - e2["shuffle"]["delta_a_mean"]) < 1e-6
