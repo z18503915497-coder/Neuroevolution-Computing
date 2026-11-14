@@ -1,6 +1,6 @@
 # Lab 9 验收前集中整改摘要（2026-11-14）
 
-> 状态：整改完成，Lab 9 仍为「待 ChatGPT 验收」。本轮未重新训练、未重新下载 RAVDESS、未重新提取全部特征、未重抽 E3 配对、未修改任何旧正式 RUN_ID 或 checkpoint，也未改动 Lab 0–8 的正式成果。首轮整改提交：`85e7e83`；第二轮收尾提交：`f15f6dc`；第三轮报告收尾提交：`2a0cc1d`（记录提交见文末）。
+> 状态：整改完成；Lab 9 于 2026-11-14 验收通过，记为「已验收（附已记录限制）」。本轮未重新训练、未重新下载 RAVDESS、未重新提取全部特征、未重抽 E3 配对、未修改任何旧正式 RUN_ID 或 checkpoint，也未改动 Lab 0–8 的正式成果。首轮整改提交：`85e7e83`；第二轮收尾提交：`f15f6dc`；第三轮报告收尾提交：`2a0cc1d`（记录提交见文末）。
 
 ## 一、E2 shuffle 汇总自相矛盾
 
@@ -106,7 +106,7 @@ early/gated 的协议 (а)/(б)/(в)、AUROC 和配对均未改变；E1 主判�
 - 派生工件：`E2.json`、`E2_shuffle_details.json`、`E2_correction.json`、`E3.json`、`E3_late_lambda05.json`、`E3_correction.json`、`Q1_Q5.json`、`Lab9_audit.json`、`Lab9_report_check.json`。
 - 报告：`实验报告/实验9/实验9_正式报告.docx`、`.pdf`。
 - 修正提交：`85e7e83`、`f15f6dc`；本摘要与项目记录随后提交。
-- Lab 9 状态保持「待 ChatGPT 验收」，不自行标记已验收。
+- 该轮结束时 Lab 9 仍待验收；2026-11-14 已验收（附已记录限制）。
 
 
 ## 七、第二轮 ChatGPT 复核后的最小收尾（提交 `f15f6dc`）
@@ -145,7 +145,7 @@ early/gated 的协议 (а)/(б)/(в)、AUROC 和配对均未改变；E1 主判�
 - 新增 `test_e2_delta_shuffle_arrays_match_means`；全项目 pytest：**187 passed**。
 - `Lab9_audit.json`：**105 项，103 通过，0 fail，2 evidence_limited**。
 - E3 late 仍为 λ=0.5，E1 主比较 Δs/均值/sΔ 和结论未变；未修改任何历史 RUN_ID/checkpoint。
-- Lab 9 状态保持「待 ChatGPT 验收」。
+- Lab 9 状态于 2026-11-14 更新为「已验收（附已记录限制）」。
 
 
 ## 八、第三轮报告内容与分页收尾（提交 `2a0cc1d`）
@@ -185,4 +185,4 @@ early/gated 的协议 (а)/(б)/(в)、AUROC 和配对均未改变；E1 主判�
 - 全项目 pytest：**187 passed**。
 - 审计未变：**105 项，103 pass，0 fail，2 evidence_limited**。
 - E3 late 仍为 λ=0.5；E1 Δs/均值/sΔ 和主判据未变；未重新训练、下载、重提特征或重评估。
-- Lab 9 状态保持「待 ChatGPT 验收」。
+- Lab 9 状态于 2026-11-14 更新为「已验收（附已记录限制）」。

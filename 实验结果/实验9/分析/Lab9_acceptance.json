@@ -1,0 +1,48 @@
+{
+  "stage": "Lab 9 acceptance",
+  "status": "accepted_with_documented_limitations",
+  "accepted_at": "2026-11-14",
+  "reviewer": "ChatGPT independent final review",
+  "review_basis": [
+    "independent check of the Lab 9 PDF, Russian DOCX/PDF report, E1/E2/E3 JSON, preregistration and Q1-Q5",
+    "independent recomputation of E1 macro-F1/accuracy from six confusion matrices and the three-seed Delta statistics",
+    "independent recomputation of E3 confidence AUROC and late lambda=1/2 after correction",
+    "E2 per-sample delta_shuffle arrays (300 values per model) verified against saved probabilities; 105-check audit: 103 pass, 0 fail, 2 evidence_limited"
+  ],
+  "limitations": [
+    "actor split is project-defined (14/3/2/5), not the official course data protocol; cal 120 clips unread",
+    "test covers five actors; E2 and E3 use one seed; E1 main comparison uses three seeds on one split",
+    "visual encoder is CIFAR-10 SimCLR with 32x32 input; RAVDESS 224x224 frames are downscaled; video-only macro-F1 0.1323 is close to chance",
+    "audio CNN is highly sensitive to additive noise; the log-mel low-energy-bin explanation is a hypothesis, not an isolated cause",
+    "official RAVDESS is 720p/30fps; the project performed its own 224x224/10fps and 16 kHz preprocessing rather than using the course package",
+    "the audio CNN and fusion models are CPU-only; no GPU training was performed"
+  ],
+  "evidence_limited": [
+    {
+      "item": "test_only_final_numbers",
+      "reason": "code/config use val for selection, but the absence of any test-based selection cannot be proven from saved artifacts alone"
+    },
+    {
+      "item": "official_course_protocol",
+      "reason": "the course data protocol and its official actor split are unavailable; the split is project-defined"
+    }
+  ],
+  "evidence": {
+    "audit": "实验结果/实验9/分析/Lab9_audit.json",
+    "report_check": "实验结果/实验9/分析/Lab9_report_check.json",
+    "report_docx": "实验报告/实验9/实验9_正式报告.docx",
+    "report_pdf": "实验报告/实验9/实验9_正式报告.pdf",
+    "e2_correction": "实验结果/实验9/分析/E2_correction.json",
+    "e3_correction": "实验结果/实验9/分析/E3_correction.json",
+    "correction_summary": "项目记录/Lab9_整改摘要.md"
+  },
+  "cal_read": false,
+  "superseded_values": {
+    "scope": "stale E2 per-sample delta_shuffle arrays and the E3 late lambda=0.1 branch",
+    "history_preserved": true,
+    "records": [
+      "实验结果/实验9/分析/E2_correction.json",
+      "实验结果/实验9/分析/E3_correction.json"
+    ]
+  }
+}
