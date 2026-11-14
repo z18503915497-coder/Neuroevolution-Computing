@@ -1,16 +1,19 @@
 {
   "stage": "Lab 9 independent audit",
   "passed": true,
-  "num_checks": 62,
+  "num_checks": 101,
   "num_failed": 0,
+  "num_evidence_limited": 2,
   "checks": [
     {
       "name": "index_clips_1320",
+      "status": "pass",
       "passed": true,
       "detail": 1320
     },
     {
       "name": "role_counts_840_180_300",
+      "status": "pass",
       "passed": true,
       "detail": {
         "train": 840,
@@ -19,12 +22,14 @@
       }
     },
     {
-      "name": "cal_not_read",
+      "name": "cal_not_in_index",
+      "status": "pass",
       "passed": true,
       "detail": 0
     },
     {
-      "name": "split_actors_24",
+      "name": "split_actors_1_24",
+      "status": "pass",
       "passed": true,
       "detail": {
         "test": [
@@ -62,22 +67,43 @@
       }
     },
     {
+      "name": "split_actor_counts",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "train": 14,
+        "val": 3,
+        "cal": 2,
+        "test": 5
+      }
+    },
+    {
+      "name": "split_actors_disjoint",
+      "status": "pass",
+      "passed": true,
+      "detail": "24 unique actors"
+    },
+    {
       "name": "quality_no_zero_detection",
+      "status": "pass",
       "passed": true,
       "detail": 0
     },
     {
       "name": "quality_detection_rate",
+      "status": "pass",
       "passed": true,
       "detail": 0.9997955470139641
     },
     {
       "name": "feature_clip_ids_match",
+      "status": "pass",
       "passed": true,
       "detail": true
     },
     {
       "name": "feature_counts",
+      "status": "pass",
       "passed": true,
       "detail": {
         "visual": 1320,
@@ -86,6 +112,7 @@
     },
     {
       "name": "feature_missing",
+      "status": "pass",
       "passed": true,
       "detail": {
         "visual": 0,
@@ -94,6 +121,7 @@
     },
     {
       "name": "feature_dims",
+      "status": "pass",
       "passed": true,
       "detail": {
         "visual": 256,
@@ -101,7 +129,14 @@
       }
     },
     {
+      "name": "audio_checkpoint_sha",
+      "status": "pass",
+      "passed": true,
+      "detail": "c6080088bf6615aee9773a8498bc12641d4e947c4bc73ac31ac4bddb83e5ce66"
+    },
+    {
       "name": "e1_search_video_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
@@ -112,6 +147,7 @@
     },
     {
       "name": "e1_search_video_metrics_match",
+      "status": "pass",
       "passed": true,
       "detail": {
         "summary": 0.13230002228163995,
@@ -119,7 +155,17 @@
       }
     },
     {
+      "name": "e1_search_video_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.13230002228163995,
+        "accuracy": 0.18666666666666668
+      }
+    },
+    {
       "name": "e1_search_audio_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
@@ -130,6 +176,7 @@
     },
     {
       "name": "e1_search_audio_metrics_match",
+      "status": "pass",
       "passed": true,
       "detail": {
         "summary": 0.39811334777632856,
@@ -137,7 +184,17 @@
       }
     },
     {
+      "name": "e1_search_audio_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.39811334777632856,
+        "accuracy": 0.45
+      }
+    },
+    {
       "name": "e1_search_early_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
@@ -148,6 +205,7 @@
     },
     {
       "name": "e1_search_early_metrics_match",
+      "status": "pass",
       "passed": true,
       "detail": {
         "summary": 0.445762179738195,
@@ -155,7 +213,17 @@
       }
     },
     {
+      "name": "e1_search_early_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.445762179738195,
+        "accuracy": 0.47
+      }
+    },
+    {
       "name": "e1_search_gated_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
@@ -166,6 +234,7 @@
     },
     {
       "name": "e1_search_gated_metrics_match",
+      "status": "pass",
       "passed": true,
       "detail": {
         "summary": 0.46696963628929183,
@@ -173,17 +242,37 @@
       }
     },
     {
+      "name": "e1_search_gated_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.46696963628929183,
+        "accuracy": 0.49666666666666665
+      }
+    },
+    {
       "name": "e1_search_ctrl_video_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
         "dirty": false,
         "code_fingerprint": "a9a0cdaeca501dddebfd1003eff6b9edbf096acbaa21470f356c09eefa895c2d",
         "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_search_ctrl_video_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.2399068629349857,
+        "accuracy": 0.2866666666666667
       }
     },
     {
       "name": "e1_search_ctrl_audio_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7fc0e00517ade7958a6bef82038052bdf4f1a5a8",
@@ -193,7 +282,17 @@
       }
     },
     {
+      "name": "e1_search_ctrl_audio_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.450586756993007,
+        "accuracy": 0.5
+      }
+    },
+    {
       "name": "g_matches",
+      "status": "pass",
       "passed": true,
       "detail": {
         "recomputed": 0.06885628851296327,
@@ -202,6 +301,7 @@
     },
     {
       "name": "g_int_matches",
+      "status": "pass",
       "passed": true,
       "detail": {
         "recomputed": 0.07135091271605842,
@@ -210,6 +310,7 @@
     },
     {
       "name": "g_ctrl_matches",
+      "status": "pass",
       "passed": true,
       "detail": {
         "recomputed": 0.016382879296284847,
@@ -218,56 +319,107 @@
     },
     {
       "name": "e1_main_seed1_F_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
         "dirty": false,
         "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
         "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_seed1_F_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.46696963628929183,
+        "accuracy": 0.49666666666666665
       }
     },
     {
       "name": "e1_main_seed1_U_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
         "dirty": false,
         "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
         "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_seed1_U_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.450586756993007,
+        "accuracy": 0.5
       }
     },
     {
       "name": "e1_main_seed2_F_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
         "dirty": false,
         "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
         "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_seed2_F_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.46338632181023487,
+        "accuracy": 0.5033333333333333
       }
     },
     {
       "name": "e1_main_seed2_U_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
         "dirty": false,
         "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
         "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_seed2_U_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.44599293716569277,
+        "accuracy": 0.5033333333333333
       }
     },
     {
       "name": "e1_main_seed3_F_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
         "dirty": false,
         "code_fingerprint": "e2d0b8e5c2dc77c46cd59090720a4dd6bb49771268b891b5244ffb5c1fe35c03",
         "dirty_scope": "实验程序/src, 实验程序/configs"
+      }
+    },
+    {
+      "name": "e1_main_seed3_F_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.47361874236874235,
+        "accuracy": 0.5066666666666667
       }
     },
     {
       "name": "e1_main_seed3_U_clean",
+      "status": "pass",
       "passed": true,
       "detail": {
         "commit": "7b6f0f969267ebb70434f3ad4765da88f749aee2",
@@ -277,7 +429,17 @@
       }
     },
     {
+      "name": "e1_main_seed3_U_confusion_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.4488392941076471,
+        "accuracy": 0.49666666666666665
+      }
+    },
+    {
       "name": "e1_main_deltas_match",
+      "status": "pass",
       "passed": true,
       "detail": {
         "recomputed": [
@@ -294,6 +456,7 @@
     },
     {
       "name": "e1_main_mean_std",
+      "status": "pass",
       "passed": true,
       "detail": {
         "mean": 0.01951857073397406,
@@ -302,6 +465,7 @@
     },
     {
       "name": "e1_main_criterion",
+      "status": "pass",
       "passed": true,
       "detail": {
         "same_sign": true,
@@ -310,22 +474,28 @@
       }
     },
     {
-      "name": "hypothesis_frozen",
-      "passed": true,
-      "detail": true
-    },
-    {
       "name": "preregistered_before_main",
+      "status": "pass",
       "passed": true,
-      "detail": "commit 7b6f0f9 at 2026-11-13T15:43:50Z; first main run at 15:44:07Z"
+      "detail": {
+        "commit": "7b6f0f9",
+        "commit_time": "2026-11-13T22:43:50+07:00",
+        "first_main_run": "fe79bf31d66fbf873f5a72753f3eed7da06ef728f7c77228539c15448f81c81d_20261113T154407Z_172da381",
+        "first_main_time": "2026-11-13T15:44:07+00:00",
+        "ancestor": true,
+        "frozen_section": true,
+        "first_run_dirty": false
+      }
     },
     {
       "name": "e2_early_run_id",
+      "status": "pass",
       "passed": true,
       "detail": "29d19adb805ac584953b1b4ffb997a7f521cb89b6b799e4062411331d90e35e4_20261113T154230Z_4168c558"
     },
     {
       "name": "e2_early_contribution",
+      "status": "pass",
       "passed": true,
       "detail": {
         "Ra": 0.3840243748601462,
@@ -334,11 +504,13 @@
     },
     {
       "name": "e2_gated_run_id",
+      "status": "pass",
       "passed": true,
       "detail": "4ef31b9924250266b8b658cc3f2ab6872773c798098706fc41e95572b9e8ba94_20261113T154234Z_599b91a1"
     },
     {
       "name": "e2_gated_contribution",
+      "status": "pass",
       "passed": true,
       "detail": {
         "Ra": 0.3856339468890863,
@@ -347,11 +519,13 @@
     },
     {
       "name": "e2_gated_dropout_run_id",
+      "status": "pass",
       "passed": true,
       "detail": "be0192a9ba332bd37486a99fb2176177d8b47c5204aae9638fae1057e3130d3e_20261113T154907Z_49ff9438"
     },
     {
       "name": "e2_gated_dropout_contribution",
+      "status": "pass",
       "passed": true,
       "detail": {
         "Ra": 0.2986249208576099,
@@ -360,11 +534,13 @@
     },
     {
       "name": "e2_late_run_id",
+      "status": "pass",
       "passed": true,
       "detail": "58803931cebdd00efd688e734cf54119d25cef4cabf828557e3f9e85ac53dc3e_20261113T154238Z_cbee289d"
     },
     {
       "name": "e2_late_contribution",
+      "status": "pass",
       "passed": true,
       "detail": {
         "Ra": 0.26331870129159346,
@@ -372,27 +548,216 @@
       }
     },
     {
-      "name": "e2_shuffle_no_fixed_points",
+      "name": "e2_shuffle_derangement",
+      "status": "pass",
       "passed": true,
-      "detail": 0
+      "detail": {
+        "size": 300,
+        "fixed_points": 0
+      }
+    },
+    {
+      "name": "e2_shuffle_details_sha",
+      "status": "pass",
+      "passed": true,
+      "detail": "6760fd2deaea09948faa13be2090be05ca296be00a7d506f79f913d1256bcfb2"
+    },
+    {
+      "name": "e2_shuffle_details_permutation",
+      "status": "pass",
+      "passed": true,
+      "detail": "same permutation"
+    },
+    {
+      "name": "e2_early_shuffle_not_placeholder",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "M_AV": 0.445762179738195,
+        "M_shuffled": 0.07623231734323199,
+        "delta": 1.142669677734375,
+        "class_change": 0.8266666531562805
+      }
+    },
+    {
+      "name": "e2_early_shuffle_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.07623231734323199,
+        "delta": 1.1426696882881757,
+        "class_change": 0.8266666666666667
+      }
+    },
+    {
+      "name": "e2_gated_shuffle_not_placeholder",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "M_AV": 0.46696963628929183,
+        "M_shuffled": 0.07424800075614875,
+        "delta": 1.3146713972091675,
+        "class_change": 0.8366666436195374
+      }
+    },
+    {
+      "name": "e2_gated_shuffle_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.07424800075614875,
+        "delta": 1.314671401519115,
+        "class_change": 0.8366666666666667
+      }
+    },
+    {
+      "name": "e2_gated_dropout_shuffle_not_placeholder",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "M_AV": 0.43863481047408615,
+        "M_shuffled": 0.06978064902539073,
+        "delta": 1.2694802284240723,
+        "class_change": 0.8700000047683716
+      }
+    },
+    {
+      "name": "e2_gated_dropout_shuffle_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.06978064902539073,
+        "delta": 1.2694800971174716,
+        "class_change": 0.87
+      }
+    },
+    {
+      "name": "e2_late_shuffle_not_placeholder",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "M_AV": 0.3956187235732334,
+        "M_shuffled": 0.03603394457861035,
+        "delta": 1.1357879638671875,
+        "class_change": 0.9233333468437195
+      }
+    },
+    {
+      "name": "e2_late_shuffle_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "macro_f1": 0.03603394457861035,
+        "delta": 1.1357880708637338,
+        "class_change": 0.9233333333333333
+      }
+    },
+    {
+      "name": "e2_gated_model_global_shuffle",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "model": {
+          "M_shuffled_audio": 0.07424800075614875,
+          "delta_shuffle_mean": 1.3146713972091675,
+          "class_change_fraction": 0.8366666436195374,
+          "run_id": "4ef31b9924250266b8b658cc3f2ab6872773c798098706fc41e95572b9e8ba94_20261113T154234Z_599b91a1"
+        },
+        "global_delta": 1.3146713972091675,
+        "global_class_change": 0.8366666436195374
+      }
+    },
+    {
+      "name": "e2_correction_record",
+      "status": "pass",
+      "passed": true,
+      "detail": "E2_correction.json"
     },
     {
       "name": "e2_cal_not_read",
+      "status": "pass",
       "passed": true,
       "detail": false
     },
     {
+      "name": "e2_noise_mechanism_is_hypothesis",
+      "status": "pass",
+      "passed": true,
+      "detail": "гипотеза: чувствительность log-mel в низкоэнергетических бинах; механизм не изолирован"
+    },
+    {
+      "name": "e3_late_lambda_05",
+      "status": "pass",
+      "passed": true,
+      "detail": 0.5
+    },
+    {
       "name": "e3_pair_counts",
+      "status": "pass",
       "passed": true,
       "detail": {
-        "count_a": 200,
-        "count_b": 200,
-        "available_a": 4640,
-        "available_b": 31360
+        "a": 200,
+        "b": 200
       }
     },
     {
+      "name": "e3_pair_manifest_sha",
+      "status": "pass",
+      "passed": true,
+      "detail": "f2b8966c1d9e669e4da37494f726c13bc3a66bddb95c08a7cd4e8b761b288579"
+    },
+    {
+      "name": "e3_pairs_cross_actor_and_labels",
+      "status": "pass",
+      "passed": true,
+      "detail": "all 400 pairs satisfy conditions"
+    },
+    {
+      "name": "e3_late_details_lambda",
+      "status": "pass",
+      "passed": true,
+      "detail": 0.5
+    },
+    {
+      "name": "e3_late_recompute",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "protocol_a": {
+          "accuracy": 0.47,
+          "macro_f1": 0.4167032881929217
+        },
+        "protocol_b": {
+          "rv": 0.075,
+          "ra": 0.48,
+          "r0": 0.44500000000000006,
+          "conf": 0.29824418187141416,
+          "delta": 0.5934234634693712
+        },
+        "protocol_c": {
+          "confidence": 0.526925,
+          "delta_a": 0.68855
+        }
+      }
+    },
+    {
+      "name": "e3_late_component_runs",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "video": "31d0d12b206f9201a706893912775182da361c0596419f62572517c1994d1477_20261113T154224Z_650cf158",
+        "audio": "67e8ba14605d39614a75d13a643a1ec489880e05da64867cd7af550efae3d51d_20261113T154226Z_35bbd081"
+      }
+    },
+    {
+      "name": "e3_correction_record",
+      "status": "pass",
+      "passed": true,
+      "detail": "E3_correction.json"
+    },
+    {
       "name": "e3_early_follow_fractions",
+      "status": "pass",
       "passed": true,
       "detail": {
         "rv": 0.12,
@@ -402,6 +767,7 @@
     },
     {
       "name": "e3_early_no_forbidden_protocol_b_metrics",
+      "status": "pass",
       "passed": true,
       "detail": [
         "rv",
@@ -415,16 +781,19 @@
     },
     {
       "name": "e3_early_confidence_auroc_range",
+      "status": "pass",
       "passed": true,
       "detail": 0.5135
     },
     {
       "name": "e3_early_delta_a_auroc_range",
+      "status": "pass",
       "passed": true,
       "detail": 0.697975
     },
     {
       "name": "e3_gated_follow_fractions",
+      "status": "pass",
       "passed": true,
       "detail": {
         "rv": 0.13,
@@ -434,6 +803,7 @@
     },
     {
       "name": "e3_gated_no_forbidden_protocol_b_metrics",
+      "status": "pass",
       "passed": true,
       "detail": [
         "rv",
@@ -447,25 +817,29 @@
     },
     {
       "name": "e3_gated_confidence_auroc_range",
+      "status": "pass",
       "passed": true,
       "detail": 0.5341
     },
     {
       "name": "e3_gated_delta_a_auroc_range",
+      "status": "pass",
       "passed": true,
       "detail": 0.694
     },
     {
       "name": "e3_late_follow_fractions",
+      "status": "pass",
       "passed": true,
       "detail": {
-        "rv": 0.065,
+        "rv": 0.075,
         "ra": 0.48,
-        "r0": 0.45500000000000007
+        "r0": 0.44500000000000006
       }
     },
     {
       "name": "e3_late_no_forbidden_protocol_b_metrics",
+      "status": "pass",
       "passed": true,
       "detail": [
         "rv",
@@ -479,44 +853,88 @@
     },
     {
       "name": "e3_late_confidence_auroc_range",
+      "status": "pass",
       "passed": true,
-      "detail": 0.520575
+      "detail": 0.526925
     },
     {
       "name": "e3_late_delta_a_auroc_range",
+      "status": "pass",
       "passed": true,
       "detail": 0.68855
     },
     {
       "name": "e3_cal_not_read",
+      "status": "pass",
       "passed": true,
       "detail": false
     },
     {
       "name": "q2_run_exists",
+      "status": "pass",
       "passed": true,
       "detail": "dd3905776138cd343d2a97cfa5f8d8910f348133e5cea2194dad7b1b882e328d_20261113T155320Z_dcb8fcd3"
     },
     {
-      "name": "q4_video_control",
+      "name": "q2_interpretation_is_hypothesis",
+      "status": "pass",
       "passed": true,
       "detail": {
-        "clean": 0.13230002228163995,
-        "blurred": 0.1309012977171545
+        "interpretation": "гипотеза: возможное переобучение; механизм не изолирован одной повторностью",
+        "note": "гипотеза: возможное переобучение; механизм не изолирован одной повторностью; однократное удвоение ширины не доказывает единственную причину"
       }
     },
     {
-      "name": "q_cal_not_read",
+      "name": "q3_shuffle_matches_e2",
+      "status": "pass",
       "passed": true,
-      "detail": false
+      "detail": {
+        "q3": 1.3146713972091675,
+        "e2": 1.3146713972091675
+      }
     },
     {
-      "name": "audio_checkpoint_sha",
+      "name": "q5_noise_note_is_hypothesis",
+      "status": "pass",
       "passed": true,
-      "detail": "c6080088bf6615aee9773a8498bc12641d4e947c4bc73ac31ac4bddb83e5ce66"
+      "detail": "гипотеза: чувствительность log-mel в низкоэнергетических бинах; механизм не изолирован"
+    },
+    {
+      "name": "test_role_300",
+      "status": "pass",
+      "passed": true,
+      "detail": 300
+    },
+    {
+      "name": "feature_bundle_clip_ids_match_index",
+      "status": "pass",
+      "passed": true,
+      "detail": {
+        "visual": 1320,
+        "audio": 1320,
+        "index": 1320
+      }
+    },
+    {
+      "name": "cal_read_flag_all_summaries",
+      "status": "pass",
+      "passed": true,
+      "detail": "all run summaries cal_read=false"
+    },
+    {
+      "name": "test_only_final_numbers",
+      "status": "evidence_limited",
+      "passed": false,
+      "detail": "code and configs select on val, but the absence of test-based selection cannot be proven from saved artifacts alone"
+    },
+    {
+      "name": "official_course_protocol",
+      "status": "evidence_limited",
+      "passed": false,
+      "detail": "the course data protocol is unavailable; the actor split is project-defined"
     }
   ],
   "split_fingerprint": "57b441f2294838f081b6ed45a3f53ba5ae5a1f6374571783aaf94ed8078fc644",
-  "git_head": "ff87963d8fe18cccfc5df92a88cb8536ccf13838",
+  "git_head": "85e7e83a7c94929aaf55612cd43973dce8809d38",
   "cal_read": false
 }
