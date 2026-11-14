@@ -27,7 +27,7 @@
   - `lab9_visual_encoder`：`cnn_lab2` / `vit_lab2` / `ssl_lab4`；
   - `lab9_encoder`：`resnet18` / `vit_small`。
   正文描述的是 Lab 2 或 Lab 4 的编码器，因此实际应优先使用 `lab9_visual_encoder`；`lab9_encoder` 按既有决定保留公式结果，实际使用规则仍需老师/用户确认。
-- Lab 2 的 6 个 r=1 checkpoint 均在 `实验结果/实验2/runs`；ResNet-8 特征维 256，ViT-tiny 隐维 192，输入均为 32×32 CIFAR。用作 RAVDESS 224×224 帧编码器时需要明确 resize/预处理策略。
+- Lab 2 的 6 个 r=1 checkpoint 均在 `实验结果/实验2/<RUN_ID>/checkpoints/`；ResNet-8 特征维 256，ViT-tiny 隐维 192，输入均为 32×32 CIFAR。用作 RAVDESS 224×224 帧编码器时需要明确 resize/预处理策略。
 - Lab 4 SimCLR 编码器可用：`实验结果/实验4/4954caed…62a50fc6`（E1_index 的 `simclr`，probe test 0.4503，feature 256，width 32）；另有 b0/b1 对照。编码器输入同为 32×32。
 - 所有编码器都按 PDF 冻结；特征只提取一次并缓存。若选 `ssl_lab4`，需在 run passport 记录其 checkpoint hash。
 
