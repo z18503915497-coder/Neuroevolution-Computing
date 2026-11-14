@@ -1,0 +1,3 @@
+{"epoch": 1, "global_step": 415, "train_loss": 0.6487400504508108, "train_accuracy": 0.8093207547169812, "val_loss": 0.45864898796081544, "val_accuracy": 0.8326, "lr": 0.001, "epoch_time_sec": 39.01381729997229, "timestamp": "2026-11-09T16:33:11+00:00"}
+{"epoch": 2, "global_step": 830, "train_loss": 0.3756646392300444, "train_accuracy": 0.8623018867924528, "val_loss": 0.40159309368133544, "val_accuracy": 0.8548, "lr": 0.001, "epoch_time_sec": 33.40475910005625, "timestamp": "2026-11-09T16:33:45+00:00"}
+{"epoch": 3, "global_step": 1245, "train_loss": 0.33430622566196155, "train_accuracy": 0.8775660377358491, "val_loss": 0.4350333104133606, "val_accuracy": 0.8272, "lr": 0.001, "epoch_time_sec": 29.48472079995554, "timestamp": "2026-11-09T16:34:15+00:00"}

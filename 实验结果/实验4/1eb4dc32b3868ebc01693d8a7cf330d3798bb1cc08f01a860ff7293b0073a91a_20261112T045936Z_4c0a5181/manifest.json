@@ -1,0 +1,80 @@
+{
+  "run_id": "1eb4dc32b3868ebc01693d8a7cf330d3798bb1cc08f01a860ff7293b0073a91a_20261112T045936Z_4c0a5181",
+  "exp_id": "1eb4dc32b3868ebc01693d8a7cf330d3798bb1cc08f01a860ff7293b0073a91a",
+  "created_at": "2026-11-12T04:59:36+00:00",
+  "profile": {
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "path": "configs/profiles/P0de9b5.yaml"
+  },
+  "git": {
+    "commit": "2aba29607d0a271e0eecdd94250cf88e7c1af265",
+    "dirty": true,
+    "code_fingerprint": "b2cb325bd6354fbabc9ff3108a25c28927f85c03ea06d4cbd23a2ce7f284ca78",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "config_hash": "27687524d1726647100c0dc3507e3d2a758c5aa50ca6532a133604ba9e4b8178",
+  "condition_hash": "6ef6d22de3a86260bfdd2ba820fe16bb406e5f4eeed652b60ad18abd3c82fb8a",
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "split_manifest": "W:\\研二\\神经进化计算\\实验数据\\数据划分\\cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "raw_data_fingerprint": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "train_indices_sha256": "72baac15314d3d9367ee3b16ea16a8cf138d5c43e1214ef668033b8cfd7a6fc9",
+    "train_size": 43000,
+    "val_size": 5000,
+    "test_size": 10000,
+    "cal_read": false,
+    "data_fingerprint": "3906034fb4a5080d3dcc215e8d235ac6d0b43269b4242ed53fb74291fc7fe1da"
+  },
+  "data_fingerprint": "3906034fb4a5080d3dcc215e8d235ac6d0b43269b4242ed53fb74291fc7fe1da",
+  "seed": 1,
+  "determinism": {
+    "deterministic": true,
+    "deterministic_strict": false,
+    "amp": false,
+    "num_workers": 0,
+    "num_threads": 4
+  },
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e",
+  "num_parameters": 2991648,
+  "resolved_config_path": "config.resolved.yaml",
+  "resume_from": null,
+  "run_dir": "实验结果/实验4/1eb4dc32b3868ebc01693d8a7cf330d3798bb1cc08f01a860ff7293b0073a91a_20261112T045936Z_4c0a5181",
+  "lab4": {
+    "mode": "simclr",
+    "tag": "e2_none",
+    "epochs": 5,
+    "batch_size": 256,
+    "tau": 0.5,
+    "third_aug": "blur",
+    "augmentations": [],
+    "removed_augmentations": [
+      "random_resized_crop",
+      "color_jitter",
+      "blur"
+    ],
+    "model": {
+      "width": 32,
+      "out_dim": 256
+    },
+    "subset": null
+  }
+}

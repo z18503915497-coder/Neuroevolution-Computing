@@ -1,0 +1,88 @@
+experiment:
+  name: lab4_e1_ssl
+  seed: 1
+  deterministic: true
+  deterministic_strict: false
+  num_threads: 4
+  device: cpu
+  output_root: 实验结果/实验4
+data:
+  name: cifar10
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
+  split_seed: 1729
+  mean:
+  - 0.4914
+  - 0.4822
+  - 0.4465
+  std:
+  - 0.2023
+  - 0.1994
+  - 0.201
+  num_workers: 0
+model:
+  name: ssl_resnet18
+  width: 32
+  projection_hidden: 512
+  projection_dim: 128
+train:
+  epochs: 20
+  batch_size: 256
+  eval_every_epochs: 4
+  diagnostics_count: 5000
+  diagnostic_batch_size: 256
+  feature_batch_size: 256
+  log_every_steps: 50
+optimizer:
+  name: adamw
+  lr: 0.03
+  momentum: 0.9
+  weight_decay: 0.0001
+scheduler:
+  name: cosine
+probe:
+  epochs: 100
+  batch_size: 512
+  lr: 0.1
+  weight_decay_grid:
+  - 1e-4
+  - 1e-3
+  - 1e-2
+knn:
+  k: 20
+  tau: 0.07
+profile:
+  path: configs/profiles/P0de9b5.yaml
+  id: P0de9b5
+  student_id_hash: 3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278
+  base_seed: 1355489063
+  test_only: false
+  lab: 1
+  lab1_depths:
+  - 8
+  - 24
+  - 48
+  - 96
+  lab1_bad_sigma: 0.1
+  lab1_optimizer: adamw
+  lab2_fractions:
+  - 0.05
+  - 0.1
+  - 0.25
+  - 0.5
+  - 1.0
+  lab2_corruptions:
+  - gaussian_noise
+  - occlusion
+  - translation
+  lab2_strong_aug: trivialaugment+mixup
+  lab3_task: needle
+  lab3_train_max: 256
+  lab3_depth: 4
+  lab4_tau: 0.5
+  lab4_third_aug: blur
+  lab4_label_fractions:
+  - 0.01
+  - 0.05
+  - 0.25
+  - 1.0

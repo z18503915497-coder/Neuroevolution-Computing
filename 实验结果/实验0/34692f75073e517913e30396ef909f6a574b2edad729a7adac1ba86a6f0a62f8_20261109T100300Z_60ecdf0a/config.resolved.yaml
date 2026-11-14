@@ -1,0 +1,71 @@
+experiment:
+  name: lab0_cifar10
+  seed: 1071358816
+  deterministic: true
+  deterministic_strict: false
+  num_threads: 4
+  device: auto
+  output_root: 实验结果/实验0
+data:
+  name: cifar10
+  root: 实验数据/数据集
+  split_dir: 实验数据/数据划分
+  download: true
+  train_fraction: 0.2
+  num_workers: 0
+  split_seed: 1729
+  subset_seed: 1729
+  val_size: 5000
+  cal_size: 2000
+  test_size: 10000
+  eval_batch_size: 256
+  mean:
+  - 0.4914
+  - 0.4822
+  - 0.4465
+  std:
+  - 0.2023
+  - 0.1994
+  - 0.201
+  input_shape:
+  - 3
+  - 32
+  - 32
+model:
+  name: small_cnn
+  width: 48
+  depth: 5
+  num_classes: 10
+optimizer:
+  name: sgd
+  lr: 0.05
+  weight_decay: 0.0001
+  momentum: 0.9
+scheduler:
+  name: cosine
+  warmup_epochs: 1
+  step_size: 3
+  gamma: 0.1
+train:
+  epochs: 10
+  batch_size: 128
+  amp: false
+  log_every: 0
+  evaluate_test: false
+profiling:
+  batch_sizes:
+  - 1
+  - 8
+  - 32
+  - 64
+  warmup: 10
+  repeats: 30
+logging:
+  backend: local
+  save_every: 1
+profile:
+  path: configs/profiles/P3fdba3.yaml
+  id: P3fdba3
+  student_id_hash: 3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278
+  base_seed: 1071358815
+  test_only: false

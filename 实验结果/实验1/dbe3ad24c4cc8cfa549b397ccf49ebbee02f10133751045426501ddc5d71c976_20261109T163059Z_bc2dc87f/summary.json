@@ -1,0 +1,280 @@
+{
+  "status": "completed",
+  "stop_after_epoch": null,
+  "stopped_after_epoch": null,
+  "run_id": "dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f",
+  "exp_id": "dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976",
+  "profile": {
+    "path": "configs/profiles/P0de9b5.yaml",
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "lab": 1,
+    "lab1_depths": [
+      8,
+      24,
+      48,
+      96
+    ],
+    "lab1_bad_sigma": 0.1,
+    "lab1_optimizer": "adamw"
+  },
+  "seed": 1355489063,
+  "epochs_requested": 3,
+  "epochs_completed": 3,
+  "epochs_completed_this_run": 3,
+  "epochs_completed_total": 3,
+  "start_epoch": 1,
+  "best_epoch": 3,
+  "best_val_accuracy": 0.8624,
+  "best_val_loss": 0.3798379092216492,
+  "final_val_accuracy": 0.8624,
+  "final_val_loss": 0.3798379092216492,
+  "checkpoints": {
+    "best": {
+      "path": "checkpoints/best.pt",
+      "epoch": 3,
+      "global_step": 1245,
+      "val_loss": 0.3798379092216492,
+      "val_accuracy": 0.8624,
+      "source": "current_run",
+      "source_run_id": "dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f"
+    },
+    "last": {
+      "path": "checkpoints/last.pt",
+      "epoch": 3,
+      "global_step": 1245,
+      "val_loss": 0.3798379092216492,
+      "val_accuracy": 0.8624
+    }
+  },
+  "test_evaluated": false,
+  "test_status": "not_evaluated",
+  "test_accuracy": null,
+  "test_loss": null,
+  "test_checkpoint": null,
+  "test_checkpoint_epoch": null,
+  "test_checkpoint_global_step": null,
+  "num_parameters": 1256202,
+  "train_time_sec": 26.256844000075944,
+  "data": {
+    "dataset": "fashion_mnist",
+    "dataset_version": "fashion-mnist-idx",
+    "root": "实验数据/数据集",
+    "split_manifest": "实验数据/数据划分/fashionmnist_seed1729.json",
+    "split_fingerprint": "ce744d8fb9da57a1390e31a0b6200facb221e3b49df95d339247eac4822d8273",
+    "label_fingerprint": "5953869dde31932a5e1decc4740637d1b0995d6dc29d9d07977a1855fde55ff5",
+    "raw_data_fingerprint": "8868b4180410341ca4c0d81465e7f9feb2419a264864cfc768f1c9469899c910",
+    "train_subset_fingerprint": "d611787307be89d6458dffcd03ad94ff20f9e65ca2bd70bf5a5fd0c64d61ed6d",
+    "split_sizes": {
+      "train": 53000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 1.0,
+    "train_subset_size": 53000,
+    "subset_seed": 1729,
+    "test_loaded": false,
+    "data_fingerprint": "f9dbe33394abe5cf17a7c6f73e8c3e7c4ccf6283f83e237b223ab586ab26c980",
+    "split_policy": "project-defined stratified train/val/cal split; PDF does not specify ratios"
+  },
+  "config_hash": "22e41113c5cc41ccdd07bee61dd7d62efa0865ea411a0b20cef6084800c669b2",
+  "condition_hash": "134dd43a7d7cb002fd33144164e084df2c9ae4fe642829ac81b74aaa468c6469",
+  "git": {
+    "commit": "416606baba5d93cb62db1db1729bce975b79ba67",
+    "dirty": false,
+    "code_fingerprint": "28bf513dd2d123f9a16a9afffc85fa502b1fa2747459321e37eefe3611b531ab"
+  },
+  "run_dir": "实验结果/实验1/dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f",
+  "summary_path": "实验结果/实验1/dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f/summary.json",
+  "evidence": {
+    "train_steps": "实验结果/实验1/dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f/train_steps.jsonl",
+    "first_batch": "实验结果/实验1/dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f/first_batch.json",
+    "trainability_steps": "实验结果/实验1/dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f/trainability_steps.jsonl",
+    "trainability_pre": "实验结果/实验1/dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f/trainability_pre.json",
+    "trainability_final": "实验结果/实验1/dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f/trainability_final.json",
+    "probe_post_training": "实验结果/实验1/dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f/probe_post_training.json",
+    "residual_growth": "实验结果/实验1/dbe3ad24c4cc8cfa549b397ccf49ebbee02f10133751045426501ddc5d71c976_20261109T163059Z_bc2dc87f/residual_growth.json"
+  },
+  "trainability": {
+    "rho_T": 0.14031477635437706,
+    "GI": 1.3977753298525781,
+    "GI_method": "layer_median_then_GI",
+    "GI_unavailable_reason": null,
+    "GI_per_epoch_median": 1.4337286014913255,
+    "GI_layer_medians": {
+      "stem": 0.0026206309484988017,
+      "res1": 0.0007253291764018662,
+      "res2": 0.0006394902454794455,
+      "res3": 0.0006087181212159223,
+      "res4": 0.000566018684997991,
+      "res5": 0.000566601941221816,
+      "res6": 0.0005248001660689898,
+      "res7": 0.0006633041928305452,
+      "res8": 0.0007561990087209175,
+      "output": 0.013115030183865069
+    },
+    "AVD": 0.5495785784321147,
+    "max_zero_fraction": 0.8057861328125,
+    "max_saturated_fraction": null,
+    "numerical_failure": false,
+    "invalid_reason": null,
+    "gradient_source": "train_loss_fixed_batch",
+    "aggregation": "GI = per-layer median g_l across epoch measurements, then formula (1.16); AVD = median over per-epoch AVD; zero/saturated = max over measurements",
+    "rho_T_source": "cross-entropy on fixed training subset after training (no test/cal)",
+    "GI_source": "per-epoch g_l from the real supervised train-loss gradient on a fixed labeled batch; per-layer median over epochs before GI",
+    "AVD_source": "per-epoch activation variance from the same fixed labeled-batch forward; median over epochs",
+    "epochs_measured": 3
+  },
+  "trainability_pre": {
+    "rho_T": null,
+    "GI": 0.2065571829372681,
+    "AVD": 0.9407068459106606,
+    "max_zero_fraction": 0.49224853515625,
+    "max_saturated_fraction": null,
+    "numerical_failure": false,
+    "invalid_reason": null,
+    "gradient_source": "label_free_probe",
+    "loss_info": {
+      "kind": "label_free_probe",
+      "seed": 1355489063,
+      "batch_size": 128
+    },
+    "probe": {
+      "seed": 1355489063,
+      "batch_size": 128,
+      "loss": -0.930622935295105
+    },
+    "layer_g_l": {
+      "stem": 0.04353895761332027,
+      "res1": 0.027059567086310517,
+      "res2": 0.030129856211877897,
+      "res3": 0.03293674166187323,
+      "res4": 0.03483431795582898,
+      "res5": 0.03409422673967661,
+      "res6": 0.03533432867177406,
+      "res7": 0.036364059994827204,
+      "res8": 0.03604371076760627,
+      "output": null
+    },
+    "layers": {
+      "stem": {
+        "msq": 1.0743113891787643,
+        "var": 0.7407314184719259,
+        "zero_fraction": 0.49224853515625,
+        "saturated_fraction": null
+      },
+      "res1": {
+        "msq": 1.333811153170981,
+        "var": 0.9591227068452124,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res2": {
+        "msq": 1.6322563772780023,
+        "var": 1.2688176377538056,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res3": {
+        "msq": 2.0899245403551734,
+        "var": 1.7309812204119452,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res4": {
+        "msq": 2.6962957507959247,
+        "var": 2.2642129385907666,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res5": {
+        "msq": 3.3980340865945275,
+        "var": 2.936216608082399,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res6": {
+        "msq": 4.21031507256431,
+        "var": 3.8249365011905123,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res7": {
+        "msq": 5.469184073686554,
+        "var": 5.086811073831395,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res8": {
+        "msq": 6.830246896276101,
+        "var": 6.462009791732508,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      }
+    }
+  },
+  "probe_pre_training": {
+    "mode": "eval",
+    "probe_seed": 1355489063,
+    "chi": {
+      "chi_fwd": 1.2601239847282748,
+      "chi_bwd": 1.2538714828219633,
+      "layers_total": 9,
+      "layers_used": 9,
+      "layers_excluded": 0,
+      "q_first": 1.0743113891787643,
+      "q_last": 6.830246896276101,
+      "reason": null
+    }
+  },
+  "probe_post_training": {
+    "mode": "eval",
+    "probe_seed": 1355489063,
+    "same_probe_inputs": true,
+    "chi": {
+      "chi_fwd": 1.1393990682359747,
+      "chi_bwd": 1.1432168102385694,
+      "layers_total": 9,
+      "layers_used": 9,
+      "layers_excluded": 0,
+      "q_first": 0.604130557698994,
+      "q_last": 1.716080605899979,
+      "reason": null
+    }
+  },
+  "chi_comparison": {
+    "chi_fwd_pre": 1.2601239847282748,
+    "chi_fwd_post": 1.1393990682359747,
+    "rel_change_fwd": 0.09580399861870137,
+    "chi_bwd_pre": 1.2538714828219633,
+    "chi_bwd_post": 1.1432168102385694,
+    "rel_change_bwd": 0.08825041010929963,
+    "computable_pre": true,
+    "computable_post": true,
+    "reason_pre": null,
+    "reason_post": null,
+    "source": "label-free probe (1.18), identical fixed inputs/u/seed, eval mode"
+  },
+  "residual_growth": {
+    "mode": "eval",
+    "depth_blocks": 8,
+    "alpha": 0.35355339059327373,
+    "alpha_mode": "inv_sqrt",
+    "q0": 1.0743113891787643,
+    "qL": 6.830246896276101,
+    "branch_msq": 1.6473100092991682,
+    "numerical_failure": false,
+    "reason": null,
+    "c": 1.5333636279872458,
+    "q_ratio": 6.357790641591676,
+    "growth_per_block": null,
+    "theory_1_plus_c": null,
+    "rel_err": null,
+    "threshold": 5.560484166523486,
+    "pass": false,
+    "criterion": "qL/q0 <= 1.2*exp(c)"
+  }
+}

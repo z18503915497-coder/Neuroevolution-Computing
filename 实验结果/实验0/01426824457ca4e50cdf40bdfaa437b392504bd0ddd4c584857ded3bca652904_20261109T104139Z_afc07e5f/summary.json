@@ -1,0 +1,86 @@
+{
+  "status": "stopped",
+  "stop_after_epoch": 5,
+  "stopped_after_epoch": 5,
+  "run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f",
+  "exp_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904",
+  "profile": {
+    "path": "configs/profiles/P3fdba3.yaml",
+    "id": "P3fdba3",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1071358815,
+    "test_only": false
+  },
+  "seed": 1071358815,
+  "epochs_requested": 10,
+  "epochs_completed": 5,
+  "epochs_completed_this_run": 5,
+  "epochs_completed_total": 5,
+  "start_epoch": 1,
+  "best_epoch": 4,
+  "best_val_accuracy": 0.5648,
+  "best_val_loss": 1.2525294485092162,
+  "final_val_accuracy": 0.5432,
+  "final_val_loss": 1.351769285774231,
+  "checkpoints": {
+    "best": {
+      "path": "checkpoints/best.pt",
+      "epoch": 4,
+      "global_step": 272,
+      "val_loss": 1.2525294485092162,
+      "val_accuracy": 0.5648,
+      "source": "current_run",
+      "source_run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f"
+    },
+    "last": {
+      "path": "checkpoints/last.pt",
+      "epoch": 5,
+      "global_step": 340,
+      "val_loss": 1.351769285774231,
+      "val_accuracy": 0.5432
+    }
+  },
+  "test_evaluated": false,
+  "test_status": "not_evaluated",
+  "test_accuracy": null,
+  "test_loss": null,
+  "test_checkpoint": null,
+  "test_checkpoint_epoch": null,
+  "test_checkpoint_global_step": null,
+  "num_parameters": 85210,
+  "train_time_sec": 42.531556400004774,
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "root": "实验数据/数据集",
+    "split_manifest": "实验数据/数据划分/cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "raw_data_fingerprint": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "train_subset_fingerprint": "7bc1eeb41459c3309d851a73477b1c54e4e2f50c5a122deda7ac7b667a00cd85",
+    "split_sizes": {
+      "train": 43000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 0.2,
+    "train_subset_size": 8600,
+    "subset_seed": 1729,
+    "test_loaded": false,
+    "data_fingerprint": "f1d0421b17fc56dc3a684c2c19855d4d8b8fcb28f7a148d84f48f08e5d7d55fe"
+  },
+  "config_hash": "bd72e9557029f42329ae39be578f9a22c979caf59e39e3d5739b3f44f7096a50",
+  "condition_hash": "e6c27f7df228c96e7aa65749c66783fda24ba6fe38d64e41fe152114a121dcb0",
+  "git": {
+    "commit": "5c5b27dd14816a818be6b3cdfb024dd9aa037ae9",
+    "dirty": false,
+    "code_fingerprint": "1c5768d7d47ac629aaffe1265b309210f384dea4026f9f890aec725819fc461a"
+  },
+  "run_dir": "实验结果/实验0/01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f",
+  "summary_path": "实验结果/实验0/01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f/summary.json",
+  "evidence": {
+    "train_steps": "实验结果/实验0/01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f/train_steps.jsonl",
+    "first_batch": "实验结果/实验0/01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f/first_batch.json"
+  }
+}

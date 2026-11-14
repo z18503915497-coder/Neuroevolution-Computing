@@ -1,0 +1,74 @@
+git status --porcelain:
+ M 实验程序/src/lab4_run.py
+
+git diff HEAD:
+diff --git a/实验程序/src/lab4_run.py b/实验程序/src/lab4_run.py
+index 5ee7676..db8a6f7 100644
+--- a/实验程序/src/lab4_run.py
++++ b/实验程序/src/lab4_run.py
+@@ -286,6 +286,48 @@ def phase_e3() -> dict:
+     return record
+ 
+ 
++def phase_e2_boundary() -> dict:
++    plan_path = OUTPUT_ROOT / "进度计划_E2边界.json"
++    if not plan_path.is_file():
++        plan = {
++            "lab": "Lab 4 E2 boundary",
++            "output_root": str(OUTPUT_ROOT),
++            "created_at": time.strftime("%Y-%m-%d %H:%M:%S", time.localtime()),
++            "completed": [],
++            "runs": [
++                {"name": "e2_only_crop", "steps": E2_EPOCHS * STEPS_PER_EPOCH, "weight": E2_EPOCHS * 43000 * 2},
++                {"name": "e2_none", "steps": E2_EPOCHS * STEPS_PER_EPOCH, "weight": E2_EPOCHS * 43000 * 2},
++            ],
++        }
++        plan_path.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    only_crop_dir = _train(
++        "e2_only_crop",
++        config="configs/lab4_e2.yaml",
++        epochs=E2_EPOCHS,
++        remove_aug=["color_jitter", "blur"],
++        plan=str(plan_path),
++    )
++    mark_completed(str(plan_path), "e2_only_crop")
++    none_dir = _train(
++        "e2_none",
++        config="configs/lab4_e2.yaml",
++        epochs=E2_EPOCHS,
++        remove_aug=["random_resized_crop", "color_jitter", "blur"],
++        plan=str(plan_path),
++    )
++    mark_completed(str(plan_path), "e2_none")
++    results = {}
++    for name, run_dir in (("only_crop", only_crop_dir), ("none", none_dir)):
++        results[name] = {"run_dir": str(run_dir.relative_to(PROJECT_ROOT)), "evaluation": _evaluate(f"e2_{name}", run_dir)}
++    record = {
++        "stage": "Lab 4 E2 boundary conditions",
++        "note": "PDF 9.2: keep only the most important operation, then remove all",
++        "variants": results,
++    }
++    save_json(ANALYSIS / "E2_boundary.json", record)
++    return record
++
++
+ def phase_q1() -> dict:
+     plan = _ensure_plan()
+     run_dir = _train(
+@@ -350,12 +392,14 @@ def phase_q5() -> dict:
+ 
+ def main() -> None:
+     parser = argparse.ArgumentParser(description="Lab 4 driver")
+-    parser.add_argument("phase", choices=["e1", "e2", "e3", "q1", "q5", "all"])
++    parser.add_argument("phase", choices=["e1", "e2", "e2-boundary", "e3", "q1", "q5", "all"])
+     args = parser.parse_args()
+     if args.phase in {"e1", "all"}:
+         phase_e1()
+     if args.phase in {"e2", "all"}:
+         phase_e2()
++    if args.phase in {"e2-boundary", "all"}:
++        phase_e2_boundary()
+     if args.phase in {"e3", "all"}:
+         phase_e3()
+     if args.phase in {"q1", "all"}:
+

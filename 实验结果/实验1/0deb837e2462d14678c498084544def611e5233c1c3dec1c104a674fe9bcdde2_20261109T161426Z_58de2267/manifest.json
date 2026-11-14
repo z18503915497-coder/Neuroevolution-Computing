@@ -1,0 +1,93 @@
+{
+  "run_id": "0deb837e2462d14678c498084544def611e5233c1c3dec1c104a674fe9bcdde2_20261109T161426Z_58de2267",
+  "exp_id": "0deb837e2462d14678c498084544def611e5233c1c3dec1c104a674fe9bcdde2",
+  "created_at": "2026-11-09T16:14:26+00:00",
+  "profile": {
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "path": "configs/profiles/P0de9b5.yaml"
+  },
+  "git": {
+    "commit": "416606baba5d93cb62db1db1729bce975b79ba67",
+    "dirty": false,
+    "code_fingerprint": "28bf513dd2d123f9a16a9afffc85fa502b1fa2747459321e37eefe3611b531ab",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "config_hash": "1a4767c550793da30417a083416de4558f6f2eeebe279c5dceb7bdec2c8cb70f",
+  "condition_hash": "75308aaddc82e2b8ca4282dcbf15fb53167721954dbd3ac78f775667a72de21e",
+  "data": {
+    "dataset": "fashion_mnist",
+    "dataset_version": "fashion-mnist-idx",
+    "root": "实验数据/数据集",
+    "split_manifest": "实验数据/数据划分/fashionmnist_seed1729.json",
+    "split_fingerprint": "ce744d8fb9da57a1390e31a0b6200facb221e3b49df95d339247eac4822d8273",
+    "label_fingerprint": "5953869dde31932a5e1decc4740637d1b0995d6dc29d9d07977a1855fde55ff5",
+    "raw_data_fingerprint": "8868b4180410341ca4c0d81465e7f9feb2419a264864cfc768f1c9469899c910",
+    "train_subset_fingerprint": "d611787307be89d6458dffcd03ad94ff20f9e65ca2bd70bf5a5fd0c64d61ed6d",
+    "split_sizes": {
+      "train": 53000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 1.0,
+    "train_subset_size": 53000,
+    "subset_seed": 1729,
+    "test_loaded": false,
+    "data_fingerprint": "f9dbe33394abe5cf17a7c6f73e8c3e7c4ccf6283f83e237b223ab586ab26c980",
+    "split_policy": "project-defined stratified train/val/cal split; PDF does not specify ratios"
+  },
+  "data_fingerprint": "f9dbe33394abe5cf17a7c6f73e8c3e7c4ccf6283f83e237b223ab586ab26c980",
+  "seed": 1355489063,
+  "determinism": {
+    "deterministic": true,
+    "deterministic_strict": false,
+    "amp": false,
+    "num_workers": 0,
+    "num_threads": 4
+  },
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e",
+  "num_parameters": 1716746,
+  "resolved_config_path": "config.resolved.yaml",
+  "resume_from": null,
+  "run_dir": "实验结果/实验1/0deb837e2462d14678c498084544def611e5233c1c3dec1c104a674fe9bcdde2_20261109T161426Z_58de2267",
+  "config_path": "configs/lab1_e2.yaml",
+  "overrides": [
+    "profile.path=configs/profiles/P0de9b5.yaml",
+    "model.name=deep_mlp",
+    "model.depth=24"
+  ],
+  "execution": {
+    "stop_after_epoch": null,
+    "resume_model_only": false,
+    "start_epoch_override": null,
+    "start_global_step_override": null
+  },
+  "diagnostics": {
+    "probe_seed": 1355489063,
+    "probe_batch_size": 128,
+    "measurement_mode": "eval",
+    "probe_batch_source": "first N samples of the deterministic train subset",
+    "pre_training_measurement": "label-free probe (1.18) on the fixed probe batch; structural diagnostics only",
+    "epoch_measurement": "real supervised cross-entropy gradient and forward activations on the fixed labeled batch; source for GI/AVD/g_l",
+    "loss_T_measurement": "cross-entropy on the first N samples of the training subset after training; source for rho_T",
+    "post_training_measurement": "label-free probe (1.18) repeated after training with identical inputs/u/seed/eval mode; source for post-training chi",
+    "loss_subset_size": 2000,
+    "residual_growth_measurement": "stem output q0, first-branch F(h0) and last-block qL, eval mode (E2)"
+  }
+}

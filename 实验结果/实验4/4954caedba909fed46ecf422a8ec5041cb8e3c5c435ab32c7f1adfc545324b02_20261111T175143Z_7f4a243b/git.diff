@@ -1,0 +1,140 @@
+git status --porcelain:
+ M 实验程序/configs/profiles/P0de9b5.yaml
+ M 实验程序/src/lab4_run.py
+ M 实验程序/src/train_lab4.py
+?? 实验程序/configs/lab4_smoke.yaml
+?? 实验程序/configs/profiles/smoke_lab4.yaml
+
+git diff HEAD:
+diff --git a/实验程序/configs/profiles/P0de9b5.yaml b/实验程序/configs/profiles/P0de9b5.yaml
+index 6cd49f5..df98a41 100644
+--- a/实验程序/configs/profiles/P0de9b5.yaml
++++ b/实验程序/configs/profiles/P0de9b5.yaml
+@@ -25,3 +25,10 @@ profile:
+   lab3_task: needle
+   lab3_train_max: 256
+   lab3_depth: 4
++  lab4_tau: 0.5
++  lab4_third_aug: blur
++  lab4_label_fractions:
++  - 0.01
++  - 0.05
++  - 0.25
++  - 1.0
+diff --git a/实验程序/src/lab4_run.py b/实验程序/src/lab4_run.py
+index 9043949..c02b4b3 100644
+--- a/实验程序/src/lab4_run.py
++++ b/实验程序/src/lab4_run.py
+@@ -29,6 +29,18 @@ B1_EPOCHS = 5
+ E2_EPOCHS = 5
+ Q1_EPOCHS = 1
+ Q5_EPOCHS = 50
++STEPS_PER_EPOCH = 43000 // 256
++
++PLAN_RUNS = [
++    {"name": "b0", "steps": 1, "weight": 1},
++    {"name": "b1", "steps": B1_EPOCHS * STEPS_PER_EPOCH, "weight": B1_EPOCHS * 43000},
++    {"name": "simclr", "steps": E1_EPOCHS * STEPS_PER_EPOCH, "weight": E1_EPOCHS * 43000 * 2},
++    {"name": "e2_T", "steps": E2_EPOCHS * STEPS_PER_EPOCH, "weight": E2_EPOCHS * 43000 * 2},
++    {"name": "e2_no_crop", "steps": E2_EPOCHS * STEPS_PER_EPOCH, "weight": E2_EPOCHS * 43000 * 2},
++    {"name": "e2_no_color", "steps": E2_EPOCHS * STEPS_PER_EPOCH, "weight": E2_EPOCHS * 43000 * 2},
++    {"name": "q1_n64", "steps": 43000 // 64, "weight": 43000},
++    {"name": "q5_b1_rmin", "steps": Q5_EPOCHS, "weight": 430 * Q5_EPOCHS},
++]
+ 
+ 
+ def _run(command: list[str], log_path: Path) -> None:
+@@ -90,18 +102,16 @@ def _evaluate(tag: str, run_dir: Path) -> dict:
+     return json.loads((run_dir / "evaluation.json").read_text(encoding="utf-8"))
+ 
+ 
+-def _plan(runs: list[dict]) -> str:
+-    info = build_plan("Lab 4", OUTPUT_ROOT, runs)
++def _ensure_plan() -> str:
++    path = OUTPUT_ROOT / "进度计划.json"
++    if path.is_file():
++        return str(path)
++    info = build_plan("Lab 4", OUTPUT_ROOT, PLAN_RUNS)
+     return info["path"]
+ 
+ 
+ def phase_e1() -> dict:
+-    runs = [
+-        {"name": "b0", "steps": 1, "weight": 1},
+-        {"name": "b1", "steps": B1_EPOCHS * (43000 // 256), "weight": B1_EPOCHS * 43000},
+-        {"name": "simclr", "steps": E1_EPOCHS * (43000 // 256), "weight": E1_EPOCHS * 43000 * 2},
+-    ]
+-    plan = _plan(runs)
++    plan = _ensure_plan()
+     b1_dir = _train("b1", config="configs/lab4_e1.yaml", mode="supervised", epochs=B1_EPOCHS, plan=plan)
+     mark_completed(plan, "b1")
+     b0_dir = _train("b0", config="configs/lab4_e1.yaml", mode="simclr", epochs=0, plan=plan)
+@@ -122,12 +132,7 @@ def phase_e1() -> dict:
+ 
+ def phase_e2() -> dict:
+     e1 = load_json(ANALYSIS / "E1_index.json")
+-    runs = [
+-        {"name": "e2_T", "steps": E2_EPOCHS * (43000 // 256), "weight": E2_EPOCHS * 43000 * 2},
+-        {"name": "e2_no_crop", "steps": E2_EPOCHS * (43000 // 256), "weight": E2_EPOCHS * 43000 * 2},
+-        {"name": "e2_no_color", "steps": E2_EPOCHS * (43000 // 256), "weight": E2_EPOCHS * 43000 * 2},
+-    ]
+-    plan = _plan(runs)
++    plan = _ensure_plan()
+     variants = {
+         "T": [],
+         "no_crop": ["random_resized_crop"],
+@@ -281,12 +286,15 @@ def phase_e3() -> dict:
+ 
+ 
+ def phase_q1() -> dict:
++    plan = _ensure_plan()
+     run_dir = _train(
+         "q1_n64",
+         config="configs/lab4_e1.yaml",
+         epochs=Q1_EPOCHS,
+         overrides=["train.batch_size=64"],
++        plan=plan,
+     )
++    mark_completed(plan, "q1_n64")
+     metrics = [json.loads(line) for line in (run_dir / "metrics.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+     losses = [row["loss"] for row in metrics if "loss" in row]
+     record = {
+@@ -317,13 +325,16 @@ def phase_q5() -> dict:
+     subset = subsets["subsets"][1][r_min]
+     subset_path = ANALYSIS / "Q5_b1_rmin_indices.json"
+     save_json(subset_path, {"indices": subset, "fraction": float(min(fractions)), "seed": 1})
++    plan = _ensure_plan()
+     run_dir = _train(
+         "q5_b1_rmin",
+         config="configs/lab4_e1.yaml",
+         mode="supervised",
+         epochs=Q5_EPOCHS,
+         subset=str(subset_path),
++        plan=plan,
+     )
++    mark_completed(plan, "q5_b1_rmin")
+     evaluation = _evaluate("q5_b1_rmin", run_dir)
+     record = {
+         "stage": "Lab 4 Q5 fair B1 on r_min",
+diff --git a/实验程序/src/train_lab4.py b/实验程序/src/train_lab4.py
+index c5e61e2..e6defee 100644
+--- a/实验程序/src/train_lab4.py
++++ b/实验程序/src/train_lab4.py
+@@ -246,6 +246,7 @@ def main() -> None:
+     parser.add_argument("--set", action="append", default=[], metavar="KEY=VALUE")
+     parser.add_argument("--mode", choices=["simclr", "supervised"], default="simclr")
+     parser.add_argument("--epochs", type=int, default=None)
++    parser.add_argument("--max-steps", type=int, default=None)
+     parser.add_argument("--resume-from", default=None)
+     parser.add_argument("--remove-aug", action="append", default=[])
+     parser.add_argument("--subset-indices", default=None, help="JSON with {'indices': [...]} to replace train split")
+@@ -447,6 +448,8 @@ def main() -> None:
+                     else:
+                         record["train_accuracy"] = epoch_correct / max(1, epoch_count)
+                     append_jsonl(metrics_path, record)
++                if args.max_steps is not None and step >= int(args.max_steps):
++                    break
+             scheduler.step()
+             epoch_time = time.perf_counter() - epoch_start
+             epoch_record = {
+

@@ -1,0 +1,71 @@
+{
+  "status": "completed",
+  "kind": "lab4_train",
+  "run_id": "4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T172418Z_d270f5fa",
+  "exp_id": "4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02",
+  "mode": "supervised",
+  "tag": "b1",
+  "seed": 1,
+  "epochs": 5,
+  "batch_size": 256,
+  "tau": 0.5,
+  "third_aug": "blur",
+  "augmentations": [
+    {
+      "name": "random_resized_crop",
+      "p": 1.0,
+      "scale": [
+        0.08,
+        1.0
+      ]
+    },
+    {
+      "name": "flip",
+      "p": 0.5
+    }
+  ],
+  "removed_augmentations": [],
+  "num_parameters": 2797610,
+  "probe_history": [],
+  "best_probe": null,
+  "train_time_sec": 1507.5590606,
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "split_manifest": "W:\\研二\\神经进化计算\\实验数据\\数据划分\\cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "raw_data_fingerprint": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "train_indices_sha256": "72baac15314d3d9367ee3b16ea16a8cf138d5c43e1214ef668033b8cfd7a6fc9",
+    "train_size": 43000,
+    "val_size": 5000,
+    "test_size": 10000,
+    "cal_read": false,
+    "data_fingerprint": "3906034fb4a5080d3dcc215e8d235ac6d0b43269b4242ed53fb74291fc7fe1da"
+  },
+  "git": {
+    "commit": "22b6d2e4e86c2b8de2fcdb0001e49395b9f90b0c",
+    "dirty": true,
+    "code_fingerprint": "973d1594c67293f2bebaef2d19d16b710f2006d3b73d40964d8c16d036ec8bae"
+  },
+  "config_hash": "061acfc2ba3292f5533b839972c48ee22f86d87af7e9f16a7162b0f76d834f87",
+  "condition_hash": "99edcbed8e7cad4ccddb77752c340dd965cb3d60d804b90e71be477c83592b94",
+  "resume_from": null,
+  "run_dir": "实验结果/实验4/4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T172418Z_d270f5fa",
+  "checkpoints": {
+    "last": "checkpoints/last.pt"
+  },
+  "features": {
+    "path": "实验结果/实验4/4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T172418Z_d270f5fa/features.pt",
+    "splits": {
+      "train": 43000,
+      "val": 5000,
+      "test": 10000
+    }
+  },
+  "subset": null,
+  "evidence": {
+    "metrics": "实验结果/实验4/4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T172418Z_d270f5fa/metrics.jsonl",
+    "diagnostics": "实验结果/实验4/4954caedba909fed46ecf422a8ec5041cb8e3c5c435ab32c7f1adfc545324b02_20261111T172418Z_d270f5fa/diagnostics.jsonl"
+  }
+}

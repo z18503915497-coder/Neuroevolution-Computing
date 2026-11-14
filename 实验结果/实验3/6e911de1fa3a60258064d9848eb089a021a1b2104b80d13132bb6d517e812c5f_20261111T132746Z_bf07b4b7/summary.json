@@ -1,0 +1,123 @@
+{
+  "status": "completed",
+  "kind": "lab3_train",
+  "run_id": "6e911de1fa3a60258064d9848eb089a021a1b2104b80d13132bb6d517e812c5f_20261111T132746Z_bf07b4b7",
+  "exp_id": "6e911de1fa3a60258064d9848eb089a021a1b2104b80d13132bb6d517e812c5f",
+  "profile": {
+    "path": "configs/profiles/P0de9b5.yaml",
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "lab": 1,
+    "lab1_depths": [
+      8,
+      24,
+      48,
+      96
+    ],
+    "lab1_bad_sigma": 0.1,
+    "lab1_optimizer": "adamw",
+    "lab2_fractions": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "lab2_corruptions": [
+      "gaussian_noise",
+      "occlusion",
+      "translation"
+    ],
+    "lab2_strong_aug": "trivialaugment+mixup",
+    "lab3_task": "needle",
+    "lab3_train_max": 256,
+    "lab3_depth": 4
+  },
+  "seed": 3,
+  "task": "needle",
+  "train_max": 256,
+  "model": {
+    "name": "sequence_transformer",
+    "d": 128,
+    "heads": 4,
+    "depth": 4,
+    "mlp_ratio": 2,
+    "max_len": 256,
+    "position": {
+      "mode": "rope",
+      "head_dim": 32,
+      "max_len": 256
+    },
+    "attention_backend": "math",
+    "causal_mask": false,
+    "padding": false
+  },
+  "position_mode": "rope",
+  "position_rule": "P2",
+  "attention_backend": "math",
+  "num_parameters": 547264,
+  "steps": 8000,
+  "steps_completed": 8000,
+  "start_step": 0,
+  "stop_step": 8000,
+  "batch_size": 32,
+  "lr": 0.003,
+  "weight_decay": 0.01,
+  "scheduler": "warmup_constant",
+  "train_loss": 4.16750623947382,
+  "train_accuracy": 0.01605078125,
+  "final_val_accuracy": 0.015625,
+  "final_val_loss": 4.1621193289756775,
+  "val_count": 512,
+  "train_time_sec": 6799.081664799989,
+  "data": {
+    "dataset": "lab3_needle",
+    "dataset_version": "synthetic-v1",
+    "root": "W:\\研二\\神经进化计算\\实验数据\\数据集\\lab3_needle",
+    "task": "needle",
+    "train_max": 256,
+    "dataset_manifest": "W:\\研二\\神经进化计算\\实验数据\\数据集\\lab3_needle\\dataset_manifest.json",
+    "dataset_manifest_fingerprint": "d5848eb4fc42c2b761af7cd4c5364bd3fcf730039a7135766f8c0f2e412ea017",
+    "train_generation": "on_the_fly",
+    "train_seed": 3,
+    "train_seeds": [
+      1,
+      2,
+      3
+    ],
+    "train_file": null,
+    "train_file_sha256": null,
+    "train_array_fingerprint": null,
+    "train_fraction": 1.0,
+    "train_subset_size": null,
+    "test_lengths": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "test_count_per_length": 512,
+    "cal_loaded": false,
+    "data_fingerprint": "d5848eb4fc42c2b761af7cd4c5364bd3fcf730039a7135766f8c0f2e412ea017",
+    "official_protocol": false,
+    "split_policy": "synthetic generator manifest from Lab 3 PDF section 6"
+  },
+  "git": {
+    "commit": "ad92dcd5f42bd599fdfd5e9ff33f43e4a16aaece",
+    "dirty": false,
+    "code_fingerprint": "0244645bc0c23ea79fbe311677c77e5a5f7d87c36ee6d90c2dc003f890f84bec"
+  },
+  "config_hash": "be54c8a8f72656b1a4a184b2a7ad1b7b45929f319fb55d22565437de5e80cd2e",
+  "condition_hash": "123d0c1df36225024395f9e5cb9cd901559b2008e8e4b38c5b035f7a58d09a01",
+  "resume_from": null,
+  "run_dir": "实验结果/实验3/6e911de1fa3a60258064d9848eb089a021a1b2104b80d13132bb6d517e812c5f_20261111T132746Z_bf07b4b7",
+  "checkpoints": {
+    "last": "checkpoints/last.pt"
+  },
+  "evidence": {
+    "metrics": "实验结果/实验3/6e911de1fa3a60258064d9848eb089a021a1b2104b80d13132bb6d517e812c5f_20261111T132746Z_bf07b4b7/metrics.jsonl",
+    "train_steps": "实验结果/实验3/6e911de1fa3a60258064d9848eb089a021a1b2104b80d13132bb6d517e812c5f_20261111T132746Z_bf07b4b7/train_steps.jsonl"
+  }
+}

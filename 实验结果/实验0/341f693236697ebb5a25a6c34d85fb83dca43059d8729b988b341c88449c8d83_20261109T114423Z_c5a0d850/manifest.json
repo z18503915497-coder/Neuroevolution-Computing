@@ -1,0 +1,75 @@
+{
+  "run_id": "341f693236697ebb5a25a6c34d85fb83dca43059d8729b988b341c88449c8d83_20261109T114423Z_c5a0d850",
+  "exp_id": "341f693236697ebb5a25a6c34d85fb83dca43059d8729b988b341c88449c8d83",
+  "created_at": "2026-11-09T11:44:23+00:00",
+  "profile": {
+    "id": "P3fdba3",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1071358815,
+    "test_only": false,
+    "path": "configs/profiles/P3fdba3.yaml"
+  },
+  "git": {
+    "commit": "a237e157210f1d23332eeae999a1c91c7a5991f6",
+    "dirty": false,
+    "code_fingerprint": "a7849d9afa7796507d4b0ef991879c18bfa1ac86752dd15db29615f185b8f6db",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "config_hash": "1284aceed8b92752deea3036cc09496d636be93627b7643bd2f21ad5261ef2fc",
+  "condition_hash": "1008860aa0d0713b71ce02067a9f2ec7ba38d7d51845a146ca08a78291b10235",
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "root": "实验数据/数据集",
+    "split_manifest": "实验数据/数据划分/cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "raw_data_fingerprint": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "train_subset_fingerprint": "7bc1eeb41459c3309d851a73477b1c54e4e2f50c5a122deda7ac7b667a00cd85",
+    "split_sizes": {
+      "train": 43000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 0.2,
+    "train_subset_size": 8600,
+    "subset_seed": 1729,
+    "test_loaded": false,
+    "data_fingerprint": "f1d0421b17fc56dc3a684c2c19855d4d8b8fcb28f7a148d84f48f08e5d7d55fe"
+  },
+  "data_fingerprint": "f1d0421b17fc56dc3a684c2c19855d4d8b8fcb28f7a148d84f48f08e5d7d55fe",
+  "seed": 1071358815,
+  "determinism": {
+    "deterministic": true,
+    "deterministic_strict": false,
+    "amp": false,
+    "num_workers": 2,
+    "num_threads": 4
+  },
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e",
+  "num_parameters": 85210,
+  "resolved_config_path": "config.resolved.yaml",
+  "resume_from": null,
+  "run_dir": "实验结果/实验0/341f693236697ebb5a25a6c34d85fb83dca43059d8729b988b341c88449c8d83_20261109T114423Z_c5a0d850",
+  "config_path": "configs/lab0.yaml",
+  "overrides": [
+    "data.num_workers=2"
+  ],
+  "execution": {
+    "stop_after_epoch": null
+  }
+}

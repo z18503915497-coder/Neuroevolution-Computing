@@ -1,0 +1,129 @@
+{
+  "status": "completed",
+  "kind": "lab2_train",
+  "run_id": "50b5f1a6f5061a0c190fe9afe8140dfeeed0c80e27ce4444a8a86c5a7706bd41_20261111T011420Z_1472265d",
+  "exp_id": "50b5f1a6f5061a0c190fe9afe8140dfeeed0c80e27ce4444a8a86c5a7706bd41",
+  "profile": {
+    "path": "configs/profiles/P0de9b5.yaml",
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "lab": 1,
+    "lab1_depths": [
+      8,
+      24,
+      48,
+      96
+    ],
+    "lab1_bad_sigma": 0.1,
+    "lab1_optimizer": "adamw",
+    "lab2_fractions": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "lab2_corruptions": [
+      "gaussian_noise",
+      "occlusion",
+      "translation"
+    ],
+    "lab2_strong_aug": "trivialaugment+mixup"
+  },
+  "seed": 2,
+  "model": "resnet8",
+  "fraction": 1.0,
+  "train_subset_size": 43000,
+  "subset_fingerprint": "fa0adcb6b2ea04cfe478c05b3a012890bf64d547ef98a0e15420ecef45bfe5ed",
+  "base_seed_lab0": 1071358815,
+  "augmentation": "A1",
+  "strong_policy": "trivialaugment+mixup",
+  "steps": 3000,
+  "batch_size": 128,
+  "epochs_completed": 9,
+  "epochs_target_approx": 8.930232558139535,
+  "lr": 0.003,
+  "optimizer": "adamw",
+  "weight_decay": 0.05,
+  "final_val_accuracy": 0.8552,
+  "final_val_loss": 0.4251117422580719,
+  "final_test_accuracy": 0.8521,
+  "final_test_loss": 0.43811813220977786,
+  "num_parameters": 1227594,
+  "resources": {
+    "num_parameters": 1227594,
+    "num_trainable_parameters": 1227594,
+    "cm_measured": 194710016,
+    "cm_formula": 194710016,
+    "cm_relative_error": 0.0,
+    "latency_b1_median_sec": 0.002132499997969717,
+    "throughput_b128_samples_per_sec": 682.1578678554158,
+    "throughput_b128_median_sec": 0.1876398499989591,
+    "cuda_peak_memory_mb": null,
+    "cuda_peak_memory_status": "not_applicable_no_cuda",
+    "parameters_unchanged_by_profiler": true,
+    "measurement": {
+      "warmup": 10,
+      "repeats": 30,
+      "statistic": "median",
+      "device": "cpu",
+      "macs_batch_for_hooks": 2
+    }
+  },
+  "train_time_sec": 2120.2344306000014,
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "root": "实验数据/数据集",
+    "split_manifest": "实验数据/数据划分/cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "raw_data_fingerprint": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "train_subset_fingerprint": "fa0adcb6b2ea04cfe478c05b3a012890bf64d547ef98a0e15420ecef45bfe5ed",
+    "split_sizes": {
+      "train": 43000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 1.0,
+    "train_subset_size": 43000,
+    "subset_seed": 1071358815,
+    "test_loaded": true,
+    "data_fingerprint": "4bfdcd0a13b0a2cfb53305a77fdb15061126f77dcb36289ed5ef4164ad2d612b",
+    "train_stats": {
+      "mean": [
+        0.49154925775907343,
+        0.4822501405395019,
+        0.4464939762169343
+      ],
+      "std": [
+        0.24713151178941806,
+        0.24357870493778563,
+        0.2617036081385112
+      ],
+      "pixels": 44032000
+    },
+    "official_protocol": false,
+    "split_policy": "project-defined Lab 0 split; official course data protocol is missing"
+  },
+  "config_hash": "80dc17d77c3eba61032b4a27db013fe2a0fe59c472d5267aabccc1b60ac893ad",
+  "condition_hash": "0b015912e62dd9a3da6858437405293da8942f838e04a302c8079737bade2a2a",
+  "git": {
+    "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+    "dirty": false,
+    "code_fingerprint": "03eec4c14e14629cc23c7c789db264329d20b2f7df2bee91a5a22e00f31647e2"
+  },
+  "run_dir": "实验结果/实验2/50b5f1a6f5061a0c190fe9afe8140dfeeed0c80e27ce4444a8a86c5a7706bd41_20261111T011420Z_1472265d",
+  "summary_path": "实验结果/实验2/50b5f1a6f5061a0c190fe9afe8140dfeeed0c80e27ce4444a8a86c5a7706bd41_20261111T011420Z_1472265d/summary.json",
+  "checkpoints": {
+    "last": "checkpoints/last.pt",
+    "best": "checkpoints/best.pt"
+  },
+  "evidence": {
+    "metrics": "实验结果/实验2/50b5f1a6f5061a0c190fe9afe8140dfeeed0c80e27ce4444a8a86c5a7706bd41_20261111T011420Z_1472265d/metrics.jsonl",
+    "train_steps": "实验结果/实验2/50b5f1a6f5061a0c190fe9afe8140dfeeed0c80e27ce4444a8a86c5a7706bd41_20261111T011420Z_1472265d/train_steps.jsonl"
+  }
+}

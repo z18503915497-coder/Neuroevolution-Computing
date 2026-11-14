@@ -1,0 +1,120 @@
+{
+  "run_id": "f1210c08a0203935864d6c5cfea1e598405dace20fc0fdaea5b1cce7f2d21f09_20261110T184858Z_43e980dd",
+  "exp_id": "f1210c08a0203935864d6c5cfea1e598405dace20fc0fdaea5b1cce7f2d21f09",
+  "created_at": "2026-11-10T18:48:58+00:00",
+  "profile": {
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "path": "configs/profiles/P0de9b5.yaml"
+  },
+  "git": {
+    "commit": "6a0ab148fee7d7cc0ae0f3481b8c9a4876171d1d",
+    "dirty": false,
+    "code_fingerprint": "7779e360618211bb6508427d5bc783c51cc1ef1a9e28969717f55301b2f0d2f3",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "config_hash": "5632421c1461f41339f254d1713ddf11adfbbeb2900c11bfbab4970359cbfb75",
+  "condition_hash": "bf84445da4843e9f263bc8f7d64030d4ce64f7da7e5cd0de544483fa6fd78c13",
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "root": "实验数据/数据集",
+    "split_manifest": "实验数据/数据划分/cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "raw_data_fingerprint": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "train_subset_fingerprint": "454552f45feea3c4a14515f411e8ce23b60621172a6ca7b48e8fa1a2efc960cb",
+    "split_sizes": {
+      "train": 43000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 0.25,
+    "train_subset_size": 10750,
+    "subset_seed": 1071358815,
+    "test_loaded": true,
+    "data_fingerprint": "7e31c6d44d8c4ea3d3de68d1aaf7d537c5fa8463e2c4363f370e1ced51e7d2f7",
+    "train_stats": {
+      "mean": [
+        0.49154925775907343,
+        0.4822501405395019,
+        0.4464939762169343
+      ],
+      "std": [
+        0.24713151178941806,
+        0.24357870493778563,
+        0.2617036081385112
+      ],
+      "pixels": 44032000
+    },
+    "official_protocol": false,
+    "split_policy": "project-defined Lab 0 split; official course data protocol is missing"
+  },
+  "data_fingerprint": "7e31c6d44d8c4ea3d3de68d1aaf7d537c5fa8463e2c4363f370e1ced51e7d2f7",
+  "seed": 1,
+  "determinism": {
+    "deterministic": true,
+    "deterministic_strict": false,
+    "amp": false,
+    "num_workers": 0,
+    "num_threads": 4
+  },
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e",
+  "num_parameters": 1227594,
+  "resolved_config_path": "config.resolved.yaml",
+  "resume_from": null,
+  "run_dir": "实验结果/实验2/f1210c08a0203935864d6c5cfea1e598405dace20fc0fdaea5b1cce7f2d21f09_20261110T184858Z_43e980dd",
+  "lab2": {
+    "fraction": 0.25,
+    "subset_size": 10750,
+    "subset_fingerprint": "454552f45feea3c4a14515f411e8ce23b60621172a6ca7b48e8fa1a2efc960cb",
+    "base_seed_lab0": 1071358815,
+    "augmentation": "A1",
+    "strong_policy": "trivialaugment+mixup",
+    "steps": 3000,
+    "batch_size": 128,
+    "warmup_fraction": 0.05,
+    "weight_decay": 0.05,
+    "optimizer": "adamw",
+    "lr": 0.003,
+    "channels_last": true,
+    "comparison_mode": "param_matched",
+    "resources": {
+      "num_parameters": 1227594,
+      "num_trainable_parameters": 1227594,
+      "cm_measured": 194710016,
+      "cm_formula": 194710016,
+      "cm_relative_error": 0.0,
+      "latency_b1_median_sec": 0.0022266499981924426,
+      "throughput_b128_samples_per_sec": 574.8920393175554,
+      "throughput_b128_median_sec": 0.2226504999998724,
+      "cuda_peak_memory_mb": null,
+      "cuda_peak_memory_status": "not_applicable_no_cuda",
+      "parameters_unchanged_by_profiler": true,
+      "measurement": {
+        "warmup": 10,
+        "repeats": 30,
+        "statistic": "median",
+        "device": "cpu",
+        "macs_batch_for_hooks": 2
+      }
+    },
+    "num_threads": 4
+  }
+}
