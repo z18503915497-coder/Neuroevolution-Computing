@@ -1,6 +1,6 @@
 # Lab 9 验收前集中整改摘要（2026-11-14）
 
-> 状态：整改完成，Lab 9 仍为「待 ChatGPT 验收」。本轮未重新训练、未重新下载 RAVDESS、未重新提取全部特征、未重抽 E3 配对、未修改任何旧正式 RUN_ID 或 checkpoint，也未改动 Lab 0–8 的正式成果。首轮整改提交：`85e7e83`；第二轮收尾提交：`f15f6dc`（记录提交见文末）。
+> 状态：整改完成，Lab 9 仍为「待 ChatGPT 验收」。本轮未重新训练、未重新下载 RAVDESS、未重新提取全部特征、未重抽 E3 配对、未修改任何旧正式 RUN_ID 或 checkpoint，也未改动 Lab 0–8 的正式成果。首轮整改提交：`85e7e83`；第二轮收尾提交：`f15f6dc`；第三轮报告收尾提交：`2a0cc1d`（记录提交见文末）。
 
 ## 一、E2 shuffle 汇总自相矛盾
 
@@ -145,4 +145,44 @@ early/gated 的协议 (а)/(б)/(в)、AUROC 和配对均未改变；E1 主判�
 - 新增 `test_e2_delta_shuffle_arrays_match_means`；全项目 pytest：**187 passed**。
 - `Lab9_audit.json`：**105 项，103 通过，0 fail，2 evidence_limited**。
 - E3 late 仍为 λ=0.5，E1 主比较 Δs/均值/sΔ 和结论未变；未修改任何历史 RUN_ID/checkpoint。
+- Lab 9 状态保持「待 ChatGPT 验收」。
+
+
+## 八、第三轮报告内容与分页收尾（提交 `2a0cc1d`）
+
+本轮只修改报告生成脚本、报告和报告检查逻辑，未改 E1/E2/E3 JSON、审计判据、RUN_ID 或任何科学数值。
+
+### E2 的 Rv−Ra 与 E1 的 MV−MA
+
+在 E2 章节增加俄语比较段：
+
+- `M_V − M_A = −0.26581333`；
+- early `R_v − R_a = −0.17335359`；
+- gated `−0.25861407`；
+- gated+dropout `−0.25684847`；
+- late (λ=0.1) `−0.26581333`。
+
+报告明确说明这些差值不必相等：单模态模型与融合模型的决策函数不同；零向量缺失干预可能产生分布外输入；融合交互会改变边际贡献。报告明确写出这些数不是因果分解。
+
+### 图 4 与 SNR 曲线
+
+`E2_snr.png` 改为上下两个子图：
+
+- 上：gated / gated+dropout 的 macro-F1 随 SNR（五个原始值 −5/0/10/20/30 dB），保留 “без аудио (gated)” 参考线；
+- 下：两模型的平均 gate 随 SNR。
+
+正文仍为五张图，未增加图号；未修改任何 SNR 指标。
+
+### 分页收尾
+
+- 第 6 页为 Table 6 + SNR/解释/实践结论；第 7 页为 E2 图 3、图 4 + E3 标题/引言 + 完整 Table 7；第 8 页为 Figure 5 + E3 正文。
+- 第 7 页不再只有两段文字；Table 7 完整位于第 7 页，未拆页。
+- 报告为 **11 页、7 表、5 图、16 个完整 RUN_ID**；`Lab9_report_check.json` 通过，`table7_pages=[7]`、`table7_single_page=true`、无短页。
+- 报告检查新增：必须出现 `105 проверок`、`103 пройдены`、Rv−Ra/MV−MA 的四个数值、`средний gate`，且 Table 7 必须同页。
+
+### 验证
+
+- 全项目 pytest：**187 passed**。
+- 审计未变：**105 项，103 pass，0 fail，2 evidence_limited**。
+- E3 late 仍为 λ=0.5；E1 Δs/均值/sΔ 和主判据未变；未重新训练、下载、重提特征或重评估。
 - Lab 9 状态保持「待 ChatGPT 验收」。
