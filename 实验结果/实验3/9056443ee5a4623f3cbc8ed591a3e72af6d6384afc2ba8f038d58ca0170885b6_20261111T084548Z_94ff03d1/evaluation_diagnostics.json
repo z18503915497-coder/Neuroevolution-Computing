@@ -1,0 +1,395 @@
+{
+  "stage": "Lab 3 evaluation",
+  "run_id": "9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1",
+  "checkpoint": "实验结果/实验3/9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1/checkpoints/last.pt",
+  "checkpoint_sha256": "3098744bdddcb63df8fd468af2e427a7249216d6e6f1041377dbb139c7568807",
+  "position_mode": "rope",
+  "position_rule": "P2",
+  "attention_backend": "math",
+  "seed": 1,
+  "task": "needle",
+  "train_max": 256,
+  "test_lengths": [
+    256,
+    512
+  ],
+  "metrics": {
+    "256": {
+      "status": "evaluated",
+      "accuracy": 0.01171875,
+      "loss": 4.158373683691025,
+      "count": 512,
+      "n_sequences": 512,
+      "er": 0.9999991466673949,
+      "er_valid": true
+    },
+    "512": {
+      "status": "evaluated",
+      "accuracy": 0.015625,
+      "loss": 4.1667643785476685,
+      "count": 512,
+      "n_sequences": 512,
+      "er": 1.3333321955565265,
+      "er_valid": false
+    }
+  },
+  "p1": null,
+  "diagnostics": [
+    {
+      "length": 256,
+      "status": "evaluated",
+      "n_sequences": 64,
+      "attention_backend": "math",
+      "summary": {
+        "window": 16,
+        "blocks": [
+          {
+            "block": 0,
+            "heads": [
+              {
+                "head": 0,
+                "entropy": 0.15010391175746918,
+                "distance": 46.797454833984375,
+                "window_mass": 0.2986549437046051,
+                "max_weight": 0.9419693350791931,
+                "entropy_answer": 0.027256326749920845,
+                "target_mass": 0.015625
+              },
+              {
+                "head": 1,
+                "entropy": 0.3946335017681122,
+                "distance": 68.00021362304688,
+                "window_mass": 0.18072892725467682,
+                "max_weight": 0.8596402406692505,
+                "entropy_answer": 0.10203221440315247,
+                "target_mass": 1.4560675490867234e-30
+              },
+              {
+                "head": 2,
+                "entropy": 0.13043621182441711,
+                "distance": 70.04474639892578,
+                "window_mass": 0.2716321647167206,
+                "max_weight": 0.9485759139060974,
+                "entropy_answer": 0.010562686249613762,
+                "target_mass": 0.0
+              },
+              {
+                "head": 3,
+                "entropy": 0.07674865424633026,
+                "distance": 77.52350616455078,
+                "window_mass": 0.1584307998418808,
+                "max_weight": 0.968437671661377,
+                "entropy_answer": 0.06147298589348793,
+                "target_mass": 1.5415956665410505e-20
+              }
+            ]
+          },
+          {
+            "block": 1,
+            "heads": [
+              {
+                "head": 0,
+                "entropy": 5.165787696838379,
+                "distance": 83.61686706542969,
+                "window_mass": 0.12442228198051453,
+                "max_weight": 0.03624443709850311,
+                "entropy_answer": 5.286441326141357,
+                "target_mass": 0.004026488866657019
+              },
+              {
+                "head": 1,
+                "entropy": 1.2609658241271973,
+                "distance": 66.82085418701172,
+                "window_mass": 0.054831597954034805,
+                "max_weight": 0.6483119130134583,
+                "entropy_answer": 0.9631566405296326,
+                "target_mass": 0.0007837057346478105
+              },
+              {
+                "head": 2,
+                "entropy": 4.913546085357666,
+                "distance": 85.84540557861328,
+                "window_mass": 0.10124262422323227,
+                "max_weight": 0.07742160558700562,
+                "entropy_answer": 5.158280372619629,
+                "target_mass": 0.0039395964704453945
+              },
+              {
+                "head": 3,
+                "entropy": 1.8853555917739868,
+                "distance": 59.784141540527344,
+                "window_mass": 0.4427991807460785,
+                "max_weight": 0.5161616802215576,
+                "entropy_answer": 1.5826846361160278,
+                "target_mass": 0.005459567531943321
+              }
+            ]
+          },
+          {
+            "block": 2,
+            "heads": [
+              {
+                "head": 0,
+                "entropy": 1.787964940071106,
+                "distance": 94.55075073242188,
+                "window_mass": 0.0757201686501503,
+                "max_weight": 0.5099377036094666,
+                "entropy_answer": 1.3562082052230835,
+                "target_mass": 8.295212319353595e-05
+              },
+              {
+                "head": 1,
+                "entropy": 1.0691211223602295,
+                "distance": 100.01294708251953,
+                "window_mass": 0.13857322931289673,
+                "max_weight": 0.6774395108222961,
+                "entropy_answer": 0.6819868683815002,
+                "target_mass": 0.007026552688330412
+              },
+              {
+                "head": 2,
+                "entropy": 2.6190972328186035,
+                "distance": 62.70343017578125,
+                "window_mass": 0.2037065178155899,
+                "max_weight": 0.3730587065219879,
+                "entropy_answer": 2.2590274810791016,
+                "target_mass": 0.00268302159383893
+              },
+              {
+                "head": 3,
+                "entropy": 1.3322418928146362,
+                "distance": 65.65922546386719,
+                "window_mass": 0.2179143875837326,
+                "max_weight": 0.6108474731445312,
+                "entropy_answer": 0.8661858439445496,
+                "target_mass": 0.0006899528088979423
+              }
+            ]
+          },
+          {
+            "block": 3,
+            "heads": [
+              {
+                "head": 0,
+                "entropy": 0.05443791300058365,
+                "distance": 75.85911560058594,
+                "window_mass": 0.06543313711881638,
+                "max_weight": 0.9772754907608032,
+                "entropy_answer": 0.07850389182567596,
+                "target_mass": 1.401298464324817e-45
+              },
+              {
+                "head": 1,
+                "entropy": 0.11865948140621185,
+                "distance": 103.34776306152344,
+                "window_mass": 0.0033671106211841106,
+                "max_weight": 0.9514499306678772,
+                "entropy_answer": 0.06615707278251648,
+                "target_mass": 0.0
+              },
+              {
+                "head": 2,
+                "entropy": 0.1703909933567047,
+                "distance": 90.01594543457031,
+                "window_mass": 5.96949685132131e-05,
+                "max_weight": 0.9321253299713135,
+                "entropy_answer": 0.07704821228981018,
+                "target_mass": 0.03124999813735485
+              },
+              {
+                "head": 3,
+                "entropy": 0.30559566617012024,
+                "distance": 91.98352813720703,
+                "window_mass": 0.11629028618335724,
+                "max_weight": 0.886229932308197,
+                "entropy_answer": 0.13781727850437164,
+                "target_mass": 3.876521673107369e-11
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "length": 512,
+      "status": "evaluated",
+      "n_sequences": 64,
+      "attention_backend": "math",
+      "summary": {
+        "window": 16,
+        "blocks": [
+          {
+            "block": 0,
+            "heads": [
+              {
+                "head": 0,
+                "entropy": 0.14007920026779175,
+                "distance": 75.17369079589844,
+                "window_mass": 0.25750941038131714,
+                "max_weight": 0.9446091651916504,
+                "entropy_answer": 0.005584530532360077,
+                "target_mass": 0.0
+              },
+              {
+                "head": 1,
+                "entropy": 0.4426705241203308,
+                "distance": 99.7695541381836,
+                "window_mass": 0.1390223652124405,
+                "max_weight": 0.8384698033332825,
+                "entropy_answer": 0.11589525640010834,
+                "target_mass": 1.7777739383346324e-23
+              },
+              {
+                "head": 2,
+                "entropy": 0.1447225660085678,
+                "distance": 126.05540466308594,
+                "window_mass": 0.2066166251897812,
+                "max_weight": 0.9419608116149902,
+                "entropy_answer": 0.01795230247080326,
+                "target_mass": 0.0
+              },
+              {
+                "head": 3,
+                "entropy": 0.08361183106899261,
+                "distance": 119.69572448730469,
+                "window_mass": 0.11062934249639511,
+                "max_weight": 0.9657225012779236,
+                "entropy_answer": 0.038994353264570236,
+                "target_mass": 0.015625
+              }
+            ]
+          },
+          {
+            "block": 1,
+            "heads": [
+              {
+                "head": 0,
+                "entropy": 5.93812894821167,
+                "distance": 161.63636779785156,
+                "window_mass": 0.06711558997631073,
+                "max_weight": 0.01848272792994976,
+                "entropy_answer": 6.089537143707275,
+                "target_mass": 0.001817322219721973
+              },
+              {
+                "head": 1,
+                "entropy": 1.1570765972137451,
+                "distance": 100.70307159423828,
+                "window_mass": 0.018081914633512497,
+                "max_weight": 0.6582608819007874,
+                "entropy_answer": 1.1211357116699219,
+                "target_mass": 0.0003871495136991143
+              },
+              {
+                "head": 2,
+                "entropy": 5.592813968658447,
+                "distance": 168.22389221191406,
+                "window_mass": 0.052961986511945724,
+                "max_weight": 0.06047789379954338,
+                "entropy_answer": 5.894878387451172,
+                "target_mass": 0.0020981994457542896
+              },
+              {
+                "head": 3,
+                "entropy": 2.3896703720092773,
+                "distance": 128.98574829101562,
+                "window_mass": 0.29165220260620117,
+                "max_weight": 0.43105870485305786,
+                "entropy_answer": 1.886616587638855,
+                "target_mass": 0.0006538750603795052
+              }
+            ]
+          },
+          {
+            "block": 2,
+            "heads": [
+              {
+                "head": 0,
+                "entropy": 1.8355960845947266,
+                "distance": 144.26626586914062,
+                "window_mass": 0.03588015213608742,
+                "max_weight": 0.5230632424354553,
+                "entropy_answer": 1.3848768472671509,
+                "target_mass": 0.00018590934632811695
+              },
+              {
+                "head": 1,
+                "entropy": 1.2172960042953491,
+                "distance": 140.52809143066406,
+                "window_mass": 0.08687015622854233,
+                "max_weight": 0.6571923494338989,
+                "entropy_answer": 0.6401694416999817,
+                "target_mass": 0.004175678826868534
+              },
+              {
+                "head": 2,
+                "entropy": 3.3252077102661133,
+                "distance": 121.1729507446289,
+                "window_mass": 0.15112383663654327,
+                "max_weight": 0.28531283140182495,
+                "entropy_answer": 2.7958908081054688,
+                "target_mass": 0.0006047846982255578
+              },
+              {
+                "head": 3,
+                "entropy": 1.512365460395813,
+                "distance": 92.84718322753906,
+                "window_mass": 0.18083283305168152,
+                "max_weight": 0.578250527381897,
+                "entropy_answer": 0.9789313673973083,
+                "target_mass": 0.0014102663844823837
+              }
+            ]
+          },
+          {
+            "block": 3,
+            "heads": [
+              {
+                "head": 0,
+                "entropy": 0.06623527407646179,
+                "distance": 133.66387939453125,
+                "window_mass": 0.022400468587875366,
+                "max_weight": 0.9726142287254333,
+                "entropy_answer": 0.030363086611032486,
+                "target_mass": 4.708379519602346e-11
+              },
+              {
+                "head": 1,
+                "entropy": 0.08671450614929199,
+                "distance": 138.5543975830078,
+                "window_mass": 0.00013703831064049155,
+                "max_weight": 0.9642413258552551,
+                "entropy_answer": 0.05227535963058472,
+                "target_mass": 0.0
+              },
+              {
+                "head": 2,
+                "entropy": 0.16025549173355103,
+                "distance": 111.5869369506836,
+                "window_mass": 7.66281573305605e-06,
+                "max_weight": 0.9353533983230591,
+                "entropy_answer": 0.07837099581956863,
+                "target_mass": 5.397856099980528e-33
+              },
+              {
+                "head": 3,
+                "entropy": 0.3029122054576874,
+                "distance": 142.08224487304688,
+                "window_mass": 0.046899035573005676,
+                "max_weight": 0.8855341672897339,
+                "entropy_answer": 0.07408183813095093,
+                "target_mass": 7.004356977584675e-18
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "data_fingerprint": "d5848eb4fc42c2b761af7cd4c5364bd3fcf730039a7135766f8c0f2e412ea017",
+  "git": {
+    "commit": "1f26b507d258a4309b162fb9d7e128fc85782e3b",
+    "dirty": false,
+    "code_fingerprint": "3e55b11db68a963f1482c13ecf94eaeb58fb8499121a10d728fcf8f513443836"
+  }
+}

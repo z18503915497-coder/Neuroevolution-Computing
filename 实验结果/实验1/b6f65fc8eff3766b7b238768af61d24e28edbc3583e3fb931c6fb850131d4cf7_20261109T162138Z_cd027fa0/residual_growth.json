@@ -1,0 +1,24 @@
+{
+  "mode": "eval",
+  "probe_batch_size": 128,
+  "measurement_mode": "eval",
+  "growth": {
+    "mode": "eval",
+    "depth_blocks": 48,
+    "alpha": 1.0,
+    "alpha_mode": "one",
+    "q0": 0.9790685576532838,
+    "qL": 4.9644980563239745e+22,
+    "branch_msq": 2.533825933166934,
+    "numerical_failure": false,
+    "reason": null,
+    "c": 2.5879964312613892,
+    "q_ratio": 5.070633733988264e+22,
+    "growth_per_block": 2.971817460625517,
+    "theory_1_plus_c": 3.5879964312613892,
+    "rel_err": 0.17173344021951814,
+    "threshold": 0.2,
+    "pass": true,
+    "criterion": "(qL/q0)^(1/L) vs 1+c, relative error <= 0.2"
+  }
+}

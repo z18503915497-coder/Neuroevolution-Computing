@@ -65,6 +65,16 @@ def caption(doc, text):
     return paragraph
 
 
+def subheading(doc, text):
+    paragraph = doc.add_paragraph()
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    paragraph.paragraph_format.space_before = Pt(10)
+    paragraph.paragraph_format.space_after = Pt(2)
+    paragraph.paragraph_format.keep_with_next = True
+    set_run_font(paragraph.add_run(text), 14, bold=True)
+    return paragraph
+
+
 def table_caption(doc, text):
     paragraph = doc.add_paragraph()
     paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
@@ -308,11 +318,10 @@ def build(e1, e2, e3, profiles, answers):
     heading1(doc, "1 Профиль и протокол", page_break=False)
     body(
         doc,
-        "Модели — контрольные точки ЛР2: ResNet-8 (CNN) и ViT-tiny. "
-        "Нормализация вынесена в первый слой модели, поэтому вход и атаки "
-        "заданы в шкале [0,1]. Разбиение CIFAR-10 взято из ЛР0; val используется "
-        "только для выбора T*, test — только для итоговых чисел; cal не читается "
-        "(конформное предсказание — дополнительное задание).",
+        "Модели — контрольные точки ЛР2: ResNet-8 (CNN) и ViT-tiny; "
+        "нормализация в первом слое, вход и атаки в шкале [0,1]. "
+        "Разбиение CIFAR-10 из ЛР0: val для T*, test для итогов, "
+        "cal не читается.",
     )
     rows = []
     for row in e1["rows"]:
@@ -320,13 +329,6 @@ def build(e1, e2, e3, profiles, answers):
                      f(row["temperature"]["temperature"], 4)])
     table_caption(doc, "Таблица 1 — Модели, RUN_ID и температуры T*")
     table(doc, ["метка", "архитектура", "RUN_ID", "T*"], rows, [3.0, 2.6, 5.0, 2.0], size=8)
-    body(
-        doc,
-        "Схема ECE: M = 15 интервалов равной ширины; для каждого значения "
-        "указаны число пустых интервалов и схема. Дополнительно E1 пересчитан "
-        "при M = 5, M = 50 и для интервалов с равным числом объектов. "
-        "Параметры искажений и атак зафиксированы в конфигурациях E2/E3.",
-    )
 
     heading1(doc, "2 E1. Калибровка и температурное масштабирование", page_break=False)
     rows = []
@@ -343,26 +345,22 @@ def build(e1, e2, e3, profiles, answers):
           rows, [2.0, 1.3, 1.3, 1.4, 1.4, 1.5, 1.4, 1.5, 1.5], size=8)
     body(
         doc,
-        "После масштабирования предсказанные классы совпадают у 100% объектов "
-        f"({ru_bool(e1['checks']['predictions_unchanged'])}); NLL на val при T* "
-        f"не больше, чем при T = 1 ({ru_bool(e1['checks']['val_nll_not_increased'])}). "
-        "Если ECE на test выросла, это указано ниже и объяснено.",
+        "Предсказанные классы после масштабирования совпадают у 100% объектов "
+        f"({ru_bool(e1['checks']['predictions_unchanged'])}), NLL на val при T* "
+        f"не больше, чем при T = 1 ({ru_bool(e1['checks']['val_nll_not_increased'])}).",
     )
+    parts = []
     for row in e1["rows"]:
-        direction = "снизилась" if row["test_tstar"]["ece"]["value"] <= row["test_t1"]["ece"]["value"] else "выросла"
-        explanation = (
-            ""
-            if row["test_tstar"]["ece"]["value"] <= row["test_t1"]["ece"]["value"]
-            else " Рост объясняется тем, что T* минимизирует NLL на val, а не ECE "
-                 "на test; знак эффекта на test не гарантирован."
+        parts.append(
+            f"{row['label']}: ECE {f(row['test_t1']['ece']['value'])} → "
+            f"{f(row['test_tstar']['ece']['value'])} (T* = "
+            f"{f(row['temperature']['temperature'])})"
         )
-        body(
-            doc,
-            f"{row['label']}: ECE {direction} с {f(row['test_t1']['ece']['value'])} "
-            f"до {f(row['test_tstar']['ece']['value'])} при T* = "
-            f"{f(row['temperature']['temperature'])}; точность не изменилась."
-            + explanation,
-        )
+    body(
+        doc,
+        "; ".join(parts) + "; точность не изменилась. Рост у ViT: T* минимизирует "
+        "NLL на val, а не ECE на test.",
+    )
     robustness_rows = []
     model_signs = {}
     for row in e1["rows"]:
@@ -386,23 +384,19 @@ def build(e1, e2, e3, profiles, answers):
     e1_robust = all(model_signs.values())
     body(
         doc,
-        "Граница применимости E1. Пересчёт при M = 5, M = 15, M = 50 и для "
-        "интервалов с равным числом объектов приведён в таблице 3. Знак изменения "
-        f"ECE внутри каждой модели одинаков во всех схемах: {ru_bool(e1_robust)}. "
-        "При этом направление эффекта различается между моделями: у CNN ECE "
-        "снижается, у ViT растёт, поэтому вывод о направлении не переносится "
-        "между архитектурами.",
+        "Знак изменения ECE внутри модели одинаков при M = 5, 15, 50 и равной "
+        f"массе ({ru_bool(e1_robust)}, таблица 3), направление различается: "
+        "у CNN ECE снижается, у ViT растёт.",
     )
     figure(doc, _e1_figure(e1), "Рисунок 1. E1: диаграммы надёжности до и после масштабирования.")
 
     heading1(doc, "3 E2. Калибровка при сдвиге распределения", page_break=False)
     body(
         doc,
-        f"Архитектура профиля — {e2['rows'][0]['arch']}; искажение "
-        f"«{e2['corruption']['name']}», силы ℓ = 0…5. Условие A — чистый test, "
-        f"условие B — сила ℓ = {e2['conditions']['B']}. T* подобрана только на "
-        "чистой val и одна и та же в A и B. Гипотеза зафиксирована в "
-        "hypothesis_lab8.md до запусков.",
+        f"Профиль — {e2['rows'][0]['arch']}; искажение "
+        f"«{e2['corruption']['name']}», ℓ = 0…5; A — чистый test, B — "
+        f"ℓ = {e2['conditions']['B']}. T* подобрана на чистой val и одна для A и B "
+        "(hypothesis_lab8.md), при ℓ = 0 метрики совпадают с E1.",
     )
     rows = []
     for row in e2["rows"]:
@@ -445,19 +439,11 @@ def build(e1, e2, e3, profiles, answers):
         + f"; Δ̄ = {difference['mean']:+.5f}; sΔ = {difference['sample_std']:.5f}; "
         f"2sΔ = {difference['two_std']:.5f}. Вывод: {conclusion_ru}. "
         + (
-            "Предсказанный знак Δ̄ > 0 не подтвердился: все три Δs отрицательны, "
-            "и |Δ̄| ≥ 2sΔ. Это означает, что предположение о большем выигрыше "
-            "температуры на чистых данных для данного искажения не выполнилось."
+            "Предсказанный знак Δ̄ > 0 не подтвердился: все три Δs отрицательны "
+            "и |Δ̄| ≥ 2sΔ."
             if difference["conclusion"] != "temperature helps more on clean data"
             else "Предсказанный знак Δ̄ > 0 подтвердился."
         ),
-    )
-    body(
-        doc,
-        "Граница применимости. T5 подобрана на val с тем же искажением силы 5; "
-        "для заранее неизвестного сдвига такую температуру подобрать нельзя. "
-        "При ℓ = 0 метрики совпадают с E1 с точностью 10⁻⁶ (проверяется по "
-        "сохранённым логитам).",
     )
 
     heading1(doc, "4 E3. Атаки FGSM и PGD", page_break=False)
@@ -480,13 +466,16 @@ def build(e1, e2, e3, profiles, answers):
     examples = FIG_DIR / "E3_examples.png"
     if examples.is_file():
         figure(doc, examples, "Рисунок 4. E3: исходное изображение, FGSM-пример и δ.", width_cm=16.0)
+    checks_ok = all([
+        e3["checks"]["all_within_eps"],
+        e3["checks"]["all_in_unit_interval"],
+        e3["checks"]["eps_zero_equals_clean"],
+        e3["checks"]["pgd_not_above_fgsm"],
+    ])
     body(
         doc,
-        "Для всех состязательных примеров ‖δ‖∞ ≤ ε + 10⁻⁶ и x_adv ∈ [0,1]d "
-        f"({ru_bool(e3['checks']['all_within_eps'])} и "
-        f"{ru_bool(e3['checks']['all_in_unit_interval'])}). При ε = 0 точность "
-        f"совпадает с чистой ({ru_bool(e3['checks']['eps_zero_equals_clean'])}). "
-        f"PGD не выше FGSM при ε профиля: {ru_bool(e3['checks']['pgd_not_above_fgsm'])}.",
+        f"Проверки выполнены ({ru_bool(checks_ok)}): ‖δ‖∞ ≤ ε + 10⁻⁶, "
+        "x_adv ∈ [0,1]d, ε = 0 даёт чистую точность, PGD ≤ FGSM.",
     )
 
     heading1(doc, "5 Профиль надёжности", page_break=False)
@@ -529,29 +518,32 @@ def build(e1, e2, e3, profiles, answers):
     body(
         doc,
         f"ID — {first_ood['num_id']} изображений CIFAR-10 test, OOD — "
-        f"{first_ood['num_ood']} изображений SVHN test. Все три меры определены так, "
-        "что большее значение означает меньшую уверенность; поэтому OOD-объекты "
-        "должны иметь более высокие оценки. Порог τ95 — наибольший наблюдаемый "
-        "OOD-score, при котором TPR ≥ 0.95; равенство порогу засчитывается как "
-        "OOD. FPR@95 — доля ID-объектов со значением ≥ τ95. Фактический TPR "
-        "приведён в таблице 8. Метки SVHN не использовались ни для выбора "
-        "порога, ни для обучения.",
+        f"{first_ood['num_ood']} SVHN test; большее значение всех трёх мер означает "
+        "меньшую уверенность. τ95 — наибольший OOD-score с TPR ≥ 0.95 (равенство "
+        "= OOD), FPR@95 — доля ID-объектов ≥ τ95. "
+        "Метки SVHN не использовались ни для порога, ни для обучения.",
+    )
+    cnn_ood = profiles["cnn_seed1"]["ood"]["svhn"]
+    vit_ood = profiles["vit_seed1"]["ood"]["svhn"]
+    body(
+        doc,
+        "Исправление протокола: ранее FPR@95 считался по 95-му процентилю "
+        "OOD-оценок, то есть при TPR ≈ 5%, а не 95%; эти значения аннулированы "
+        "и сохранены только в историческом RUN_ID. Действующие — по ROC-порогу "
+        "(TPR ≥ 0.95): UMSP "
+        f"{f(cnn_ood['t1']['umsp']['fpr_at_95_details']['id_fpr'])}/"
+        f"{f(cnn_ood['tstar']['umsp']['fpr_at_95_details']['id_fpr'])} у CNN и "
+        f"{f(vit_ood['t1']['umsp']['fpr_at_95_details']['id_fpr'])}/"
+        f"{f(vit_ood['tstar']['umsp']['fpr_at_95_details']['id_fpr'])} у ViT "
+        "(Lab8_ood_fpr95_correction.json).",
     )
     body(
         doc,
-        "Исправление протокола: ранее FPR@95 ошибочно вычислялся по 95-му "
-        "процентилю OOD-оценок, что соответствовало TPR ≈ 5%, а не 95%. Эти "
-        "значения аннулированы и сохранены только в историческом RUN_ID; "
-        "действующие значения пересчитаны по порогу ROC при TPR ≥ 0.95. "
-        "Старые и новые числа перечислены в Lab8_ood_fpr95_correction.json.",
-    )
-    body(
-        doc,
-        "На SVHN CNN отделяет OOD лучше ViT: AUROC UMSP "
+        "CNN отделяет OOD лучше ViT (AUROC UMSP "
         f"{f(profiles['cnn_seed1']['ood']['svhn']['t1']['umsp']['auroc'])} против "
-        f"{f(profiles['vit_seed1']['ood']['svhn']['t1']['umsp']['auroc'])} при T = 1. "
-        "Температура меняет AUROC лишь на 0.0002–0.0023, поскольку это почти "
-        "монотонное преобразование оценки.",
+        f"{f(profiles['vit_seed1']['ood']['svhn']['t1']['umsp']['auroc'])} при T = 1); "
+        "температура меняет AUROC на 0.0002–0.0023 — почти монотонное "
+        "преобразование.",
     )
     table_caption(doc, "Таблица 9 — Неопределённые комбинации «метрика — данные»")
     table(doc, ["модель", "метрика", "данные", "причина"], undefined_rows,
@@ -559,49 +551,57 @@ def build(e1, e2, e3, profiles, answers):
     body(
         doc,
         "У OOD-объектов SVHN нет верного класса, поэтому accuracy, ECE, NLL, "
-        "Brier и risk для них не определены. CIFAR-100 как близкий OOD не "
-        "загружен, а список 11 исключаемых классов отсутствует, поэтому "
-        "AUROC/AUPR/FPR@95 на нём остаются неопределёнными; это ограничение "
-        "данных, а не нулевой результат.",
+        "Brier и risk не определены; CIFAR-100 не загружен (нет списка 11 "
+        "исключаемых классов), поэтому AUROC/AUPR/FPR@95 на нём неопределённы — "
+        "ограничение данных, а не нулевой результат.",
     )
-    body(
-        doc,
-        "Ограничения: один набор CIFAR-10 и одна пара архитектур ЛР2; три seeds "
-        "есть только у CNN, ViT оценён одним seed в E1/E3. Результаты не "
-        "переносятся на другие архитектуры, наборы и типы сдвига.",
-    )
+    subheading(doc, "Ограничения")
+    for item in (
+        "одна пара архитектур и набор CIFAR-10; три seeds только у CNN, "
+        "ViT — один seed (E1/E3);",
+        "один тип сдвига («contrast», ℓ = 0…5); T5 требует известной силы искажения;",
+        "один далёкий OOD (SVHN); CIFAR-100 не загружен — часть комбинаций "
+        "(таблица 9) не определена;",
+        "FGSM/PGD — подвыборка 1000 изображений, без аудита устойчивости.",
+    ):
+        body(doc, "— " + item, first_indent=False)
 
     heading1(doc, "6 Ответы на контрфактические вопросы", page_break=False)
-    for index in range(1, 6):
-        entry = answers[f"Q{index}"]
-        body(doc, f"Q{index}. " + entry["text"])
-        run_ids = entry.get("run_ids") or ([entry["run_id"]] if entry.get("run_id") else [])
-        for run_id in run_ids:
-            run_paragraph = doc.add_paragraph()
-            run_paragraph.alignment = WD_ALIGN_PARAGRAPH.LEFT
-            run_paragraph.paragraph_format.space_before = Pt(0)
-            run_paragraph.paragraph_format.space_after = Pt(3)
-            set_run_font(run_paragraph.add_run(f"RUN_ID: {run_id}"), 8, name="Courier New")
+    q1, q4 = answers["Q1"], answers["Q4"]
+    v1 = {item["label"]: item for item in q1["values"]}
+    v4 = {item["label"]: item for item in q4["values"]}
+    body(
+        doc,
+        "Q1 и Q4. Случая «ECE снизилась, а NLL вырос» в E1 нет: на val NLL при T* "
+        "не растёт (T = 1 в области поиска), а на test ECE и NLL расходятся "
+        f"(CNN {v1['cnn_seed1']['delta_ece']:+.4f}/"
+        f"{v1['cnn_seed1']['delta_nll']:+.4f}, ViT {v1['vit_seed1']['delta_ece']:+.4f}/"
+        f"{v1['vit_seed1']['delta_nll']:+.4f}). Класс не меняется, поэтому уверенные "
+        "ошибки не исчезают: при ε = 8 accuracy "
+        f"{f(v4['cnn_seed1']['accuracy'])}/{f(v4['vit_seed1']['accuracy'])}, conf "
+        f"{f(v4['cnn_seed1']['confidence_t1'])}→{f(v4['cnn_seed1']['confidence_tstar'])} "
+        f"и {f(v4['vit_seed1']['confidence_t1'])}→{f(v4['vit_seed1']['confidence_tstar'])}, "
+        f"ECE {f(v4['cnn_seed1']['ece_t1'])}→{f(v4['cnn_seed1']['ece_tstar'])} и "
+        f"{f(v4['vit_seed1']['ece_t1'])}→{f(v4['vit_seed1']['ece_tstar'])} (CNN/ViT) — "
+        "исправление возможно только в калибровке уверенности, не в правильности "
+        "ответа.",
+    )
+    for index in (2, 3, 5):
+        body(doc, f"Q{index}. " + answers[f"Q{index}"]["text"])
+    body(doc, "RUN_ID — в приложении A.", first_indent=False)
 
     heading1(doc, "Список использованных источников", page_break=False)
     sources = [
         "Лабораторная работа 8. Когда предсказанию сети можно доверять. Курс «Нейронные сети», редакция 4 от 8 октября 2026 г.",
-        "Николенко С., Кадурин А., Архангельская Е. Глубокое обучение. СПб.: Питер, 2018.",
-        "Гудфеллоу Я., Бенджио И., Курвилль А. Глубокое обучение. М.: ДМК Пресс, 2018.",
         "C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger. On Calibration of Modern Neural Networks. ICML, 2017.",
-        "M. P. Naeini, G. F. Cooper, M. Hauskrecht. Obtaining Well Calibrated Probabilities Using Bayesian Binning. AAAI, 2015.",
         "J. Nixon, M. Dusenberry, L. Zhang et al. Measuring Calibration in Deep Learning. CVPR Workshops, 2019.",
         "G. W. Brier. Verification of Forecasts Expressed in Terms of Probability. Monthly Weather Review, 78(1):1–3, 1950.",
-        "T. Gneiting, A. E. Raftery. Strictly Proper Scoring Rules, Prediction, and Estimation. JASA, 102(477):359–378, 2007.",
         "Y. Ovadia, E. Fertig, J. Ren et al. Can You Trust Your Model’s Uncertainty? NeurIPS, 2019.",
         "D. Hendrycks, K. Gimpel. A Baseline for Detecting Misclassified and Out-of-Distribution Examples. ICLR, 2017.",
         "D. Hendrycks, T. Dietterich. Benchmarking Neural Network Robustness to Common Corruptions and Perturbations. ICLR, 2019.",
         "I. J. Goodfellow, J. Shlens, C. Szegedy. Explaining and Harnessing Adversarial Examples. ICLR, 2015.",
         "A. Madry, A. Makelov, L. Schmidt et al. Towards Deep Learning Models Resistant to Adversarial Attacks. ICLR, 2018.",
-        "F. Croce, M. Hein. Reliable Evaluation of Adversarial Robustness with an Ensemble of Diverse Parameter-Free Attacks. ICML, 2020.",
         "Y. Geifman, R. El-Yaniv. Selective Classification for Deep Neural Networks. NeurIPS, 2017.",
-        "Y. Geifman, U. El-Yaniv. Bias-Reduced Uncertainty Estimation for Deep Neural Classifiers. ICLR, 2019.",
-        "A. Krizhevsky. Learning Multiple Layers of Features from Tiny Images. University of Toronto, 2009.",
     ]
     for index, text in enumerate(sources, 1):
         body(doc, f"{index}. {text}", first_indent=False)

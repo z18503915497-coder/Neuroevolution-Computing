@@ -1,0 +1,74 @@
+{
+  "status": "completed",
+  "kind": "lab4_train",
+  "run_id": "23476df2bd43347b204aa87a1a6a5d364278ee0be7aae273a83d1fe1b412a160_20261112T015256Z_7eaba7c9",
+  "exp_id": "23476df2bd43347b204aa87a1a6a5d364278ee0be7aae273a83d1fe1b412a160",
+  "mode": "supervised",
+  "tag": "q5_b1_rmin",
+  "seed": 1,
+  "epochs": 50,
+  "batch_size": 256,
+  "tau": 0.5,
+  "third_aug": "blur",
+  "augmentations": [
+    {
+      "name": "random_resized_crop",
+      "p": 1.0,
+      "scale": [
+        0.08,
+        1.0
+      ]
+    },
+    {
+      "name": "flip",
+      "p": 0.5
+    }
+  ],
+  "removed_augmentations": [],
+  "num_parameters": 2797610,
+  "probe_history": [],
+  "best_probe": null,
+  "train_time_sec": 190.06928840000182,
+  "data": {
+    "dataset": "cifar10",
+    "dataset_version": "cifar10-python",
+    "split_manifest": "W:\\研二\\神经进化计算\\实验数据\\数据划分\\cifar10_seed1729.json",
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "label_fingerprint": "a3a0d804911c71de4b73015af980e237de5f82da7b1482a8efaf7adcc1722f45",
+    "raw_data_fingerprint": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "train_indices_sha256": "3821b5335d18d78398066f41c2045d1d7368aad03cab9f76f42e405c28cf615e",
+    "train_size": 430,
+    "val_size": 5000,
+    "test_size": 10000,
+    "cal_read": false,
+    "data_fingerprint": "1e74d7b174fd54c34e4d4316b99910d6c50d26dabd84c8739d2261bd19b87560"
+  },
+  "git": {
+    "commit": "22b6d2e4e86c2b8de2fcdb0001e49395b9f90b0c",
+    "dirty": true,
+    "code_fingerprint": "09900417c4870838eed95cb581f4c38d9be6954b719c7a056528fed3f50eaebd"
+  },
+  "config_hash": "061acfc2ba3292f5533b839972c48ee22f86d87af7e9f16a7162b0f76d834f87",
+  "condition_hash": "99edcbed8e7cad4ccddb77752c340dd965cb3d60d804b90e71be477c83592b94",
+  "resume_from": null,
+  "run_dir": "实验结果/实验4/23476df2bd43347b204aa87a1a6a5d364278ee0be7aae273a83d1fe1b412a160_20261112T015256Z_7eaba7c9",
+  "checkpoints": {
+    "last": "checkpoints/last.pt"
+  },
+  "features": {
+    "path": "实验结果/实验4/23476df2bd43347b204aa87a1a6a5d364278ee0be7aae273a83d1fe1b412a160_20261112T015256Z_7eaba7c9/features.pt",
+    "splits": {
+      "train": 430,
+      "val": 5000,
+      "test": 10000
+    }
+  },
+  "subset": {
+    "path": "W:\\研二\\神经进化计算\\实验结果\\实验4\\分析\\Q5_b1_rmin_indices.json",
+    "size": 430
+  },
+  "evidence": {
+    "metrics": "实验结果/实验4/23476df2bd43347b204aa87a1a6a5d364278ee0be7aae273a83d1fe1b412a160_20261112T015256Z_7eaba7c9/metrics.jsonl",
+    "diagnostics": "实验结果/实验4/23476df2bd43347b204aa87a1a6a5d364278ee0be7aae273a83d1fe1b412a160_20261112T015256Z_7eaba7c9/diagnostics.jsonl"
+  }
+}

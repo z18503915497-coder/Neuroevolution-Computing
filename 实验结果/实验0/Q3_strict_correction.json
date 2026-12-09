@@ -1,0 +1,92 @@
+{
+  "old_q3_run_id": "3f23068260774ee5f032ac1d55d386213ac993c4b611d6c138f0973a385c0e12_20261109T115130Z_4346ae9e",
+  "strict_q3_run_id": "e78097da8f005eb7edff02f591d83ff2fa1bb3f02628a2c450af273966ef1948_20261109T123357Z_564c1de8",
+  "e3_continuous_run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T103934Z_5b129bfe",
+  "strict_model_only_file": {
+    "path": "实验结果/实验0/Q3_model_only_strict.pt",
+    "keys": [
+      "model"
+    ],
+    "contains_epoch": false,
+    "contains_global_step": false,
+    "size_bytes": 352963
+  },
+  "strict_run": {
+    "exp_id": "e78097da8f005eb7edff02f591d83ff2fa1bb3f02628a2c450af273966ef1948",
+    "start_epoch": 6,
+    "epochs_completed_this_run": 5,
+    "epochs_completed_total": 10,
+    "final_val_accuracy": 0.6192,
+    "final_val_loss": 1.2207782817840576,
+    "best_epoch": 6,
+    "best_val_accuracy": 0.655,
+    "global_step": 680,
+    "train_time_sec": 43.57807450008113,
+    "manifest_resume_from": "实验结果/实验0/Q3_model_only_strict.pt",
+    "execution": {
+      "stop_after_epoch": null,
+      "resume_model_only": true,
+      "start_epoch_override": 6,
+      "start_global_step_override": 340
+    }
+  },
+  "strict_vs_old": {
+    "final_val_accuracy_equal": true,
+    "final_val_accuracy_diff_points": 0.0,
+    "final_val_loss_diff": 0.0,
+    "model_delta_theta": {
+      "delta_theta": 0.0,
+      "l2_difference": 0.0,
+      "l2_reference": 49.472616120324965
+    },
+    "optimizer_state_equal": true,
+    "optimizer_state_max_abs_diff": 0.0,
+    "scheduler_state_equal": true,
+    "scheduler_state_max_abs_diff": 0.0,
+    "rng_generator_equal": true,
+    "first_batch_equal": true,
+    "metrics_equal": false,
+    "steps_equal": true,
+    "global_step": {
+      "a": 680,
+      "b": 680
+    },
+    "metrics_fields_equal": true,
+    "metrics_field_max_abs_diff": {
+      "epoch": 0,
+      "global_step": 0,
+      "train_loss": 0.0,
+      "train_accuracy": 0.0,
+      "val_loss": 0.0,
+      "val_accuracy": 0.0,
+      "lr": 0.0
+    },
+    "metrics_note": "Epoch metric fields are identical; full-record equality is false only because timestamps and epoch_time_sec differ."
+  },
+  "strict_vs_e3_continuous": {
+    "final_val_accuracy_equal": false,
+    "final_val_accuracy_diff_points": 6.720000000000004,
+    "final_val_loss_diff": 0.28298761425018304,
+    "model_delta_theta": {
+      "delta_theta": 0.3432566762731375,
+      "l2_difference": 16.981805775999934,
+      "l2_reference": 49.472616120324965
+    },
+    "optimizer_state_equal": false,
+    "optimizer_state_max_abs_diff": 0.305339515209198,
+    "scheduler_state_equal": false,
+    "scheduler_state_max_abs_diff": 0.0,
+    "rng_generator_equal": false,
+    "first_batch_equal": true,
+    "metrics_equal": false,
+    "steps_equal": false,
+    "global_step": {
+      "a": 680,
+      "b": 680
+    }
+  },
+  "extra_run_note": "The strict Q3 correction is one additional run outside the planned 13-run budget.",
+  "source_checkpoint_sha256_before": "3071574bfd8513473363bd6f4b61f263932305f0a3430ccbd0a5d120b8cdcd8f",
+  "source_checkpoint_sha256_after": "3071574bfd8513473363bd6f4b61f263932305f0a3430ccbd0a5d120b8cdcd8f",
+  "source_checkpoint_unchanged_during_copy": true
+}

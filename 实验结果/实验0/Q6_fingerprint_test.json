@@ -1,0 +1,69 @@
+{
+  "question": "Q6",
+  "test_root": "实验数据/缓存/Q6_fingerprint_test",
+  "test_file": "实验数据/缓存/Q6_fingerprint_test/cifar-10-batches-py/data_batch_1",
+  "isolated_copy": true,
+  "real_data_untouched": true,
+  "byte_change": {
+    "offset": 1024,
+    "old_byte": 75,
+    "new_byte": 180,
+    "file_size_unchanged": true,
+    "file_sha256_before": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+    "file_sha256_after": "83de55a6a406df692a4516cecd7bc40c7eccd2b3c630f73642fceb03886205f9"
+  },
+  "raw_data_fingerprint": {
+    "real_before": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "test_before": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "test_after": "7e405d1a4724036ee01609daba0720f5b2835e57bc2d699c099874131f40c78b",
+    "real_after": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+    "test_before_equals_real": true,
+    "changed": true
+  },
+  "data_fingerprint": {
+    "before": "f1d0421b17fc56dc3a684c2c19855d4d8b8fcb28f7a148d84f48f08e5d7d55fe",
+    "after": "632d475891e7a4b64253e8ba5a35f1f8b471013f40bf51d3f7e7da59a71ff575",
+    "before_equals_e1_manifest": true,
+    "changed": true,
+    "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+    "train_subset_fingerprint": "7bc1eeb41459c3309d851a73477b1c54e4e2f50c5a122deda7ac7b667a00cd85",
+    "train_subset_fingerprint_equals_e1": true
+  },
+  "exp_id": {
+    "before": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf",
+    "after": "fb2e87e4fb3e4a5d00712af46f7d347f59124c98f850e00280a3ffbb8ac53116",
+    "before_equals_e1_exp_id": true,
+    "changed": true
+  },
+  "manifest_content_diff": {
+    "changed_keys": [
+      "data.data_fingerprint",
+      "data.raw_data_fingerprint",
+      "data_fingerprint",
+      "exp_id"
+    ],
+    "unchanged_keys": [
+      "config_hash",
+      "condition_hash",
+      "data.split_fingerprint",
+      "data.label_fingerprint",
+      "data.train_subset_fingerprint",
+      "data.split_sizes",
+      "seed",
+      "determinism",
+      "git.commit",
+      "git.code_fingerprint",
+      "environment",
+      "lock_hash",
+      "num_parameters",
+      "profile"
+    ],
+    "note": "A real new run would also receive a new RUN_ID/timestamp/run_dir; those are not caused by the byte change."
+  },
+  "notes": [
+    "The test root is an isolated copy under 实验数据/缓存; the real CIFAR-10 files were not modified.",
+    "The byte change is intentionally performed on a copy, not on the official data.",
+    "The data fingerprint before the change matches the E1 manifest, confirming the test setup.",
+    "This is a fingerprint-mechanism test, not a formal training run."
+  ]
+}

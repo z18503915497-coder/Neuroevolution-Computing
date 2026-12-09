@@ -1,0 +1,264 @@
+{
+  "stage": "Lab 3 E2 complexity profiling",
+  "seed": 1,
+  "task": "needle",
+  "batch_size": 4,
+  "lengths": [
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "warmup": 10,
+  "repeats": 30,
+  "backends": {
+    "math": {
+      "lengths": [
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "by_length": {
+        "64": {
+          "forward_median_sec": 0.005939000002399553,
+          "forward_mean_sec": 0.0059784933313494545,
+          "forward_p95_sec": 0.0069524999998975545,
+          "train_step_median_sec": 0.023393449999275617,
+          "train_step_mean_sec": 0.022582469999421543,
+          "max_forward_tensor_bytes": 393216,
+          "tracemalloc_forward_peak_bytes": 4184,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "128": {
+          "forward_median_sec": 0.009841300008702092,
+          "forward_mean_sec": 0.00970215000124881,
+          "forward_p95_sec": 0.013387300001340918,
+          "train_step_median_sec": 0.03521704999729991,
+          "train_step_mean_sec": 0.0330677166673316,
+          "max_forward_tensor_bytes": 1048576,
+          "tracemalloc_forward_peak_bytes": 4184,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "256": {
+          "forward_median_sec": 0.019474949993309565,
+          "forward_mean_sec": 0.017988463334525782,
+          "forward_p95_sec": 0.02077350000035949,
+          "train_step_median_sec": 0.061354000004939735,
+          "train_step_mean_sec": 0.06236418666618799,
+          "max_forward_tensor_bytes": 4194304,
+          "tracemalloc_forward_peak_bytes": 4184,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "512": {
+          "forward_median_sec": 0.05639280000468716,
+          "forward_mean_sec": 0.056375373333867176,
+          "forward_p95_sec": 0.06161589999101125,
+          "train_step_median_sec": 0.1613361999989138,
+          "train_step_mean_sec": 0.16174304666831935,
+          "max_forward_tensor_bytes": 16777216,
+          "tracemalloc_forward_peak_bytes": 4248,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "1024": {
+          "forward_median_sec": 0.18487910000112606,
+          "forward_mean_sec": 0.18450150999900264,
+          "forward_p95_sec": 0.19255669999984093,
+          "train_step_median_sec": 0.4944055000014487,
+          "train_step_mean_sec": 0.49589739666504706,
+          "max_forward_tensor_bytes": 67108864,
+          "tracemalloc_forward_peak_bytes": 4248,
+          "measurements": 30,
+          "warmup": 10
+        }
+      },
+      "alpha": {
+        "forward_median_sec": {
+          "slope_loglog": 1.2439026764640733,
+          "slope_r2": 0.9711453212163329,
+          "slope_two_largest": 1.7129992595731192,
+          "doubling_ratios": {
+            "64->128": 1.6570634794958548,
+            "128->256": 1.978900142876347,
+            "256->512": 2.8956582699344735,
+            "512->1024": 3.278416747984842
+          }
+        },
+        "train_step_median_sec": {
+          "slope_loglog": 1.099876070214382,
+          "slope_r2": 0.959710818611397,
+          "slope_two_largest": 1.6156246113507524,
+          "doubling_ratios": {
+            "64->128": 1.505423526602122,
+            "128->256": 1.7421675015267817,
+            "256->512": 2.6295954621691218,
+            "512->1024": 3.064442450019136
+          }
+        },
+        "max_forward_tensor_bytes": {
+          "slope_loglog": 1.8830074998557682,
+          "slope_r2": 0.9961546249857306,
+          "slope_two_largest": 2.0,
+          "doubling_ratios": {
+            "64->128": 2.6666666666666665,
+            "128->256": 4.0,
+            "256->512": 4.0,
+            "512->1024": 4.0
+          }
+        },
+        "tracemalloc_forward_peak_bytes": {
+          "slope_loglog": 0.0065702743671639165,
+          "slope_r2": 0.7500000000000585,
+          "slope_two_largest": 0.0,
+          "doubling_ratios": {
+            "64->128": 1.0,
+            "128->256": 1.0,
+            "256->512": 1.0152963671128108,
+            "512->1024": 1.0
+          }
+        }
+      }
+    },
+    "sdpa": {
+      "lengths": [
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "by_length": {
+        "64": {
+          "forward_median_sec": 0.0038910500006750226,
+          "forward_mean_sec": 0.004084203333574502,
+          "forward_p95_sec": 0.005264299994450994,
+          "train_step_median_sec": 0.017125450001913123,
+          "train_step_mean_sec": 0.018954913333194174,
+          "max_forward_tensor_bytes": 393216,
+          "tracemalloc_forward_peak_bytes": 3968,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "128": {
+          "forward_median_sec": 0.008806649995676707,
+          "forward_mean_sec": 0.008639249998668674,
+          "forward_p95_sec": 0.00936830000136979,
+          "train_step_median_sec": 0.03410920000169426,
+          "train_step_mean_sec": 0.03231265666739394,
+          "max_forward_tensor_bytes": 786432,
+          "tracemalloc_forward_peak_bytes": 3968,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "256": {
+          "forward_median_sec": 0.017305550005403347,
+          "forward_mean_sec": 0.016813423331768718,
+          "forward_p95_sec": 0.018217300006654114,
+          "train_step_median_sec": 0.061909449999802746,
+          "train_step_mean_sec": 0.062472653333679774,
+          "max_forward_tensor_bytes": 1572864,
+          "tracemalloc_forward_peak_bytes": 3968,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "512": {
+          "forward_median_sec": 0.04343304999929387,
+          "forward_mean_sec": 0.04257974666543305,
+          "forward_p95_sec": 0.044846899996628053,
+          "train_step_median_sec": 0.15437790000578389,
+          "train_step_mean_sec": 0.14699514333333355,
+          "max_forward_tensor_bytes": 3145728,
+          "tracemalloc_forward_peak_bytes": 4032,
+          "measurements": 30,
+          "warmup": 10
+        },
+        "1024": {
+          "forward_median_sec": 0.13108614999509882,
+          "forward_mean_sec": 0.1262302966671996,
+          "forward_p95_sec": 0.1357955999992555,
+          "train_step_median_sec": 0.4088673000005656,
+          "train_step_mean_sec": 0.41004161666545164,
+          "max_forward_tensor_bytes": 6291456,
+          "tracemalloc_forward_peak_bytes": 4032,
+          "measurements": 30,
+          "warmup": 10
+        }
+      },
+      "alpha": {
+        "forward_median_sec": {
+          "slope_loglog": 1.2450551901990305,
+          "slope_r2": 0.9918078344383241,
+          "slope_two_largest": 1.5936500927484818,
+          "doubling_ratios": {
+            "64->128": 2.263309387992681,
+            "128->256": 1.9650548181089125,
+            "256->512": 2.509775764753659,
+            "512->1024": 3.0181198418538417
+          }
+        },
+        "train_step_median_sec": {
+          "slope_loglog": 1.1333071178502514,
+          "slope_r2": 0.9895777852563942,
+          "slope_two_largest": 1.4051664468518854,
+          "doubling_ratios": {
+            "64->128": 1.9917257647468445,
+            "128->256": 1.8150367055435952,
+            "256->512": 2.493608003402966,
+            "512->1024": 2.648483364427467
+          }
+        },
+        "max_forward_tensor_bytes": {
+          "slope_loglog": 1.0,
+          "slope_r2": 1.0,
+          "slope_two_largest": 1.0,
+          "doubling_ratios": {
+            "64->128": 2.0,
+            "128->256": 2.0,
+            "256->512": 2.0,
+            "512->1024": 2.0
+          }
+        },
+        "tracemalloc_forward_peak_bytes": {
+          "slope_loglog": 0.006925083933912279,
+          "slope_r2": 0.7499999999999815,
+          "slope_two_largest": 0.0,
+          "doubling_ratios": {
+            "64->128": 1.0,
+            "128->256": 1.0,
+            "256->512": 1.0161290322580645,
+            "512->1024": 1.0
+          }
+        }
+      }
+    }
+  },
+  "width_probe": {
+    "length": 256,
+    "d_base": 128,
+    "d_wide": 256,
+    "forward_median_base_sec": 0.019474949993309565,
+    "forward_median_wide_sec": 0.04601484999875538,
+    "measured_ratio": 2.3627711503528044,
+    "attention_term_expected_ratio": 2.0,
+    "projection_term_expected_ratio": 4.0,
+    "combined_expected_ratio": 2.6666666666666665
+  },
+  "run_id": "2ff8ac4f2d472228573c0b43e92a0a06a30d762060b215585d77495cd43690d4_20261111T105827Z_0a49bee6",
+  "git": {
+    "commit": "1f26b507d258a4309b162fb9d7e128fc85782e3b",
+    "dirty": false
+  },
+  "data_fingerprint": "d5848eb4fc42c2b761af7cd4c5364bd3fcf730039a7135766f8c0f2e412ea017",
+  "figures": {
+    "forward_median_sec": "W:\\研二\\神经进化计算\\实验结果\\实验3\\2ff8ac4f2d472228573c0b43e92a0a06a30d762060b215585d77495cd43690d4_20261111T105827Z_0a49bee6\\E2_time_forward.png",
+    "train_step_median_sec": "W:\\研二\\神经进化计算\\实验结果\\实验3\\2ff8ac4f2d472228573c0b43e92a0a06a30d762060b215585d77495cd43690d4_20261111T105827Z_0a49bee6\\E2_time_train.png",
+    "max_forward_tensor_bytes": "W:\\研二\\神经进化计算\\实验结果\\实验3\\2ff8ac4f2d472228573c0b43e92a0a06a30d762060b215585d77495cd43690d4_20261111T105827Z_0a49bee6\\E2_memory.png"
+  },
+  "note": "max_forward_tensor_bytes is a measured largest output tensor (not 4hL^2); tracemalloc tracks Python allocations and may miss PyTorch C++ allocations"
+}

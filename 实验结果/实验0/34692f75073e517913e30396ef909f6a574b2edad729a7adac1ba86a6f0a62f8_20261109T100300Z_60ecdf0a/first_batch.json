@@ -1,0 +1,1 @@
+{"epoch": 1, "batch_index": 1, "global_step": 1, "input_sha256": "523163cb383e86b24fc85d8c93d57c44b383bf2abcd567ad6aff90e3b77ab2af", "target_sha256": "ab648be983eac68c1adbcddfa76a2bdcebd900e84f6da44e7341b150d43687cc", "input_shape": [128, 3, 32, 32], "target_shape": [128], "input_dtype": "torch.float32", "target_dtype": "torch.int64", "batch_size": 128}

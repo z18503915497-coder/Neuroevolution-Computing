@@ -1,0 +1,21 @@
+{"step": 100, "length": 211, "train_loss": 4.231541781425476, "train_accuracy": 0.0184375, "lr": 0.001}
+{"step": 200, "length": 151, "train_loss": 4.215719285011292, "train_accuracy": 0.015, "lr": 0.001}
+{"step": 300, "length": 163, "train_loss": 4.2030467653274535, "train_accuracy": 0.015625, "lr": 0.001}
+{"step": 400, "length": 247, "train_loss": 4.195304808616638, "train_accuracy": 0.0184375, "lr": 0.001}
+{"step": 500, "length": 176, "train_loss": 4.1899810218811036, "train_accuracy": 0.015, "lr": 0.001}
+{"step": 600, "length": 132, "train_loss": 4.194070496559143, "train_accuracy": 0.0159375, "lr": 0.001}
+{"step": 700, "length": 186, "train_loss": 4.186743578910828, "train_accuracy": 0.0140625, "lr": 0.001}
+{"step": 800, "length": 144, "train_loss": 4.186974949836731, "train_accuracy": 0.015, "lr": 0.001}
+{"step": 900, "length": 248, "train_loss": 4.183435935974121, "train_accuracy": 0.0178125, "lr": 0.001}
+{"step": 1000, "length": 129, "train_loss": 4.188626732826233, "train_accuracy": 0.0134375, "lr": 0.001}
+{"step": 1100, "length": 195, "train_loss": 4.170768504142761, "train_accuracy": 0.015625, "lr": 0.001}
+{"step": 1200, "length": 242, "train_loss": 4.180250363349915, "train_accuracy": 0.01875, "lr": 0.001}
+{"step": 1300, "length": 209, "train_loss": 4.177771406173706, "train_accuracy": 0.014375, "lr": 0.001}
+{"step": 1400, "length": 180, "train_loss": 4.178041768074036, "train_accuracy": 0.01375, "lr": 0.001}
+{"step": 1500, "length": 203, "train_loss": 4.177410011291504, "train_accuracy": 0.014375, "lr": 0.001}
+{"step": 1600, "length": 178, "train_loss": 4.174726686477661, "train_accuracy": 0.015, "lr": 0.001}
+{"step": 1700, "length": 223, "train_loss": 4.175598616600037, "train_accuracy": 0.01625, "lr": 0.001}
+{"step": 1800, "length": 137, "train_loss": 4.177664294242859, "train_accuracy": 0.0140625, "lr": 0.001}
+{"step": 1900, "length": 217, "train_loss": 4.169443402290344, "train_accuracy": 0.013125, "lr": 0.001}
+{"step": 2000, "length": 205, "train_loss": 4.174438576698304, "train_accuracy": 0.010625, "lr": 0.001}
+{"step": 2000, "train_loss": 4.186577949285507, "train_accuracy": 0.015234375, "val_loss": 4.169683456420898, "val_accuracy": 0.02734375, "val_count": 512}

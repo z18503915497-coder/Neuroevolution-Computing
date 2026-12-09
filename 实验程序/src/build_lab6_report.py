@@ -201,9 +201,8 @@ def _strip_template_body(doc):
 def _selection_note(regimes):
     if str(regimes.get("working_note", "")).startswith("no eta"):
         return (
-            "Ни один η не дал одновременно отсутствия NaN, доли вне Ω не больше 5 % и "
-            "перехода не менее 20 % цепей; по правилу 10.1 взят устойчивый шаг с "
-            "наименьшим MMD²."
+            "Ни один η не дал одновременно отсутствия NaN, доли вне Ω ≤ 5 % и перехода "
+            "≥ 20 % цепей; по правилу 10.1 взят устойчивый шаг с наименьшим MMD²."
         )
     return "Рабочий шаг выбран по первому η, удовлетворившему правилу смешивания."
 
@@ -213,7 +212,7 @@ def _depth_selection_note(e2):
         return "Все последовательные улучшения NLL значимы, поэтому взято Kf = 8."
     return (
         "Выбрана наименьшая глубина, после которой следующий шаг NLL уже не "
-        "отличается от предыдущего более чем на две стандартные ошибки парной разности."
+        "отличается более чем на две стандартные ошибки."
     )
 
 
@@ -245,13 +244,8 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     heading1(doc, "1 Профиль и протокол", page_break=False)
     body(
         doc,
-        "Работа сравнивает две модели плотности на одних и тех же двумерных целях. "
-        "Профиль ЛР6: трудная цель E3 — "
-        f"{e3['target']}; сетка шагов Ланжевена η = "
-        + ", ".join(f"{value:g}" for value in protocol)
-        + f"; предел масштаба слоя связи c = {freeze['scale_limit']:g}. "
-        "Область Ω = [−15, 15]², удержание s = 3, нижняя граница остатка r_min = −1. "
-        "Все запуски идут на CPU в детерминированном режиме.",
+        "Работа сравнивает EBM и поток на двумерных целях; протокол — в табл. 1. "
+        "Ω = [−15, 15]², s = 3, r_min = −1; запуски на CPU детерминированы.",
     )
     table_caption(doc, "Таблица 1 — Протокол ЛР6")
     table(
@@ -276,50 +270,30 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     )
     body(
         doc,
-        "Данные — смеси равных круговых нормальных компонент: two_blobs (2 моды, σ = 0.3), "
-        "eight_gaussians (8 мод, σ = 0.2), four_corners (4 моды, σ = 0.3), "
-        "three_blobs (3 моды, σ = 0.25). Train 20 000, val 5 000, test 5 000; "
-        "генераторы train/val/test имеют начальные значения 601/602/603; cal не создаётся. "
-        "Координаты не стандартизуются. Ширина ядра MMD² — медиана попарных расстояний "
-        "по 2 000 точкам train, своя для каждой цели, семя 1729. "
-        "В середине между центрами two_blobs истинный log p = −21.65.",
+        "Данные — четыре гауссовы смеси: two_blobs (2 моды, σ = 0.3), "
+        "eight_gaussians (8, σ = 0.2), four_corners (4, σ = 0.3), three_blobs (3, σ = 0.25); "
+        "train 20 000, val 5 000, test 5 000, генераторы 601/602/603. Ширина ядра MMD² — "
+        "медиана попарных расстояний по 2 000 точкам train (своя для цели, семя 1729); "
+        "в середине two_blobs истинный log p = −21.65.",
     )
     body(
         doc,
-        "EBM: энергия (6.2), остаток — сеть 2 → 128 → 128 → 128 → 1 с ReLU и tanh на выходе; "
-        "Adam, lr = 10⁻³, пакет 256, 5 000 шагов, K = 50, T = 1, буфер 10 000 с prestart = 0.05. "
-        "Шаг Ланжевена — (6.6) при σ² = 2ηT, граница — отражение внутрь Ω. "
-        "Flow: Kf слоёв связи (6.10)–(6.11), сети s и t ширины 64 с двумя скрытыми слоями ReLU, "
-        f"предел c = {freeze['scale_limit']:g}, между слоями Kf − 1 перестановка; "
-        "Adam, lr = 10⁻³, пакет 256, 5 000 шагов. "
-        f"Для E3 выбраны η = {freeze['selected_eta_from_E1']:g} (E1) и Kf = {freeze['selected_kf_from_E2']} "
-        f"(E2); ширина энергии {freeze['energy_width']} подобрана так, чтобы числа параметров "
-        f"различались не более чем на 20 %: EBM {freeze['energy_parameters']}, flow {freeze['flow_parameters']}.",
+        "EBM: энергия (6.2), сеть 2 → 128 → 128 → 128 → 1 (ReLU, tanh); Adam, lr = 10⁻³, "
+        "K = 50, T = 1; шаг (6.6) при σ² = 2ηT, отражение в Ω. "
+        "Flow: Kf слоёв (6.10)–(6.11), сети s и t ширины 64 с двумя скрытыми слоями ReLU, "
+        f"предел c = {freeze['scale_limit']:g}; тот же Adam. "
+        f"Для E3: η = {freeze['selected_eta_from_E1']:g}, Kf = {freeze['selected_kf_from_E2']}.",
     )
-    heading1(doc, "2 E1. Шаг Ланжевена")
+    heading1(doc, "2 E1. Шаг Ланжевена", page_break=False)
     two_case = next(case for case in limits["cases"] if case["target"] == "two_blobs")
     e1_model = next(item for item in limits["trained_models"] if item["tag"] == "e1_ebm")
     body(
         doc,
-        f"Одна энергия обучена на two_blobs и заморожена (RUN_ID {e1['run_id']}). "
-        f"Энергия в центрах: {f(e1['energy_at_centers'][0])} и {f(e1['energy_at_centers'][1])}; "
-        f"в нуле: {f(e1['energy_at_zero'])}; средняя энергия на test: {f(e1['energy_test_mean'])}. "
-        f"Оба центра ниже нуля: {ru_bool(e1['acceptance']['energy_centers_below_zero'])}.",
-    )
-    body(
-        doc,
-        "Однако разность энергий здесь упирается в структурный предел модели, а не "
-        "только в качество обучения. При s = 3 и |r| < 1 энергия в центре не может быть "
-        f"ниже {two_case['quadratic_center']:.4f} − 1 = {e1_model['center_lower_bound']:.4f}, "
-        f"а в нуле — выше +1; наблюдаемые {e1_model['energy_center']:.4f} и "
-        f"{e1_model['energy_zero']:.4f} совпадают с этими границами. Максимальная "
-        f"разность E(0) − E(центр) равна {two_case['max_energy_contrast']:.4f}, тогда как "
-        f"истинная разность log p(центр) − log p(0) равна {two_case['true_log_ratio']:.4f}. "
-        "То есть модель может изобразить отношение плотностей не более "
-        f"exp({two_case['max_energy_contrast']:.4f}) ≈ {math.exp(two_case['max_energy_contrast']):.2f}, "
-        f"а цель требует exp({two_case['true_log_ratio']:.4f}); дефицит составляет "
-        f"{two_case['deficit_nats']:.2f} нат. Это ограничение класса энергии, отдельное "
-        "от ограничения короткой цепи.",
+        f"Одна энергия обучена на two_blobs и заморожена (RUN_ID {e1['run_id']}): "
+        f"в центрах {f(e1['energy_at_centers'][0])} и {f(e1['energy_at_centers'][1])}, "
+        f"в нуле {f(e1['energy_at_zero'])}, средняя на test {f(e1['energy_test_mean'])}; "
+        f"оба центра ниже нуля — {ru_bool(e1['acceptance']['energy_centers_below_zero'])}. "
+        "Значения стоят на границах класса (§4.1).",
     )
     table_caption(doc, "Таблица 2 — E1: энергия в характерных точках")
     table(
@@ -357,12 +331,6 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
         "Рисунок 1. E1: карта E_θ и карта log10 p̂_θ (нормировка на Ω) с точками test.",
         width_cm=15.0,
     )
-    body(
-        doc,
-        f"Оценка хвоста (6.3) при R = 14: {f(e1['tail']['analytic_bound'], 5)}; "
-        f"эмпирическая масса сетки вне радиуса 14: {sci(e1['tail']['empirical_grid_mass_outside'])}. "
-        "Порог приёмки 0.01 выполнен.",
-    )
     rows = []
     for row in e1["eta_rows"]:
         rows.append(
@@ -386,9 +354,8 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     )
     body(
         doc,
-        "DK — среднее ‖x_K − x_0‖² по 5 000 цепям. Смена моды — минимальная доля цепей, "
-        "стартовавших в одном центре и закончивших в другом (по 200 цепей на направление). "
-        "Вне Ω — доля точек за границей квадрата после отражения.",
+        "DK — среднее ‖x_K − x_0‖²; смена моды — доля цепей между центрами; вне Ω — "
+        "доля точек за границей.",
     )
     figure(doc, FIG_DIR / "E1_metrics_vs_eta.png", "Рисунок 2. E1: MMD², Cov, DK и смена моды от η.")
     rows = []
@@ -424,32 +391,30 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     )
     body(
         doc,
-        "Протокол: 8 цепей, 2·10⁵ шагов после отбрасывания 10⁴, энергия E(x)=x²/2 без границы. "
-        "Контроль: σ второго η применён к наибольшему η без пересчёта; "
-        f"эффективная температура T = σ²/(2η) = {control['effective_temperature']:.4f}, "
-        f"измеренная дисперсия {control['measured_variance_mean']:.5f}. "
-        "Цепь сходится к стационарному закону дискретной рекурсии; при малом шаге он близок "
-        "к N(0, T), но имеет дисперсию σ²/(2η − η²).",
+        "Протокол: 8 цепей, 2·10⁵ шагов после 10⁴ отбрасывания, E(x)=x²/2 без границы; "
+        "все ошибки ≤ 5 %. Контроль: σ второго η в наибольшем η без пересчёта, "
+        f"T = {control['effective_temperature']:.4f}, v = "
+        f"{control['measured_variance_mean']:.5f}; стационарный закон имеет дисперсию "
+        "σ²/(2η − η²).",
     )
     figure(doc, FIG_DIR / "E1_variance_vs_eta.png", "Рисунок 3. E1: измеренная дисперсия и (6.7).")
     regimes = e1["regimes"]
     body(
         doc,
-        f"Режимы шага: слишком малый η = {regimes['too_small']:g} (при K = 50 цепь почти не "
-        f"смещается, DK = {e1['eta_rows'][0]['dk']:.3f}), рабочий η = {regimes['working']:g}, "
-        f"слишком большой η = {regimes['too_large']:g}. "
+        f"Режимы: η = {regimes['too_small']:g} слишком мал (DK = {e1['eta_rows'][0]['dk']:.3f} "
+        f"при K = 50), η = {regimes['working']:g} рабочий, η = {regimes['too_large']:g} "
+        "слишком велик. "
         + _selection_note(regimes)
-        + f" Предсказанная v при наибольшем η = {e1['variance_rows'][-1]['predicted_variance']:.4f} ≥ 1.2. "
-        f"Приёмка E1: {ru_pass(e1['acceptance']['passed'])}.",
+        + f" Хвост (6.3): {f(e1['tail']['analytic_bound'], 5)} < 0.01; приёмка E1: "
+        f"{ru_pass(e1['acceptance']['passed'])}.",
     )
     body(
         doc,
-        "Протокол выбора η: раздел 10.1 предписывает запасное правило «устойчивый шаг с "
-        "наименьшим MMD²», а раздел 6.4 определяет MMD² через точки test; отдельного "
-        "val-набора для этого правила PDF не задаёт. Исторический выбор η = 0.02 опирался "
-        "на MMD² относительно test. Это соответствует букве ЛР6, но расходится с общим "
-        "принципом ЛР0 «test не для выбора»; выбор не изменялся задним числом. Контрольный "
-        "пересчёт по val даёт тот же η = 0.02 (таблица 6).",
+        "Раздел 10.1 задаёт запасное правило «устойчивый шаг с наименьшим MMD²», "
+        "раздел 6.4 определяет MMD² через test, val-набора не задаёт. Исторический "
+        "выбор η = 0.02 опирался на MMD² по test: это буква ЛР6, но расходится с принципом "
+        "ЛР0 «test не для выбора»; выбор не менялся. Пересчёт по val даёт тот же η = 0.02 "
+        "(табл. 6).",
     )
     rows = []
     for row in eta_audit["rows"]:
@@ -472,7 +437,7 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
         size=9,
     )
 
-    heading1(doc, "3 E2. Глубина потока")
+    heading1(doc, "3 E2. Глубина потока", page_break=False)
     rows = []
     for row in e2["rows"]:
         rows.append(
@@ -496,12 +461,10 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     )
     body(
         doc,
-        "NLL val приведён со стандартной ошибкой среднего по 5 000 точкам. "
-        "Улучшение считается заметным, если NLL падает больше чем на две стандартные "
-        "ошибки парной разности средних log p на одних и тех же точках val. "
+        "NLL val — со стандартной ошибкой по 5 000 точкам; заметное улучшение — падение "
+        "NLL больше чем на две стандартные ошибки парной разности. "
         + _depth_selection_note(e2)
-        + f" Выбранная глубина для E3: Kf = {e2['selected_kf']}. "
-        f"Приёмка E2: {ru_pass(e2['acceptance']['passed'])}.",
+        + f" Kf = {e2['selected_kf']}; приёмка E2: {ru_pass(e2['acceptance']['passed'])}.",
     )
     figure(doc, FIG_DIR / "E2_depth_summary.png", "Рисунок 4. E2: NLL, MMD² и ε_inv от Kf.", width_cm=15.5)
     rows = []
@@ -527,49 +490,31 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     )
     body(
         doc,
-        "На test точки имеют ‖x‖ ≤ 5; отдельно взяты 100 точек с нормой 20. "
-        "Аналитический логарифм определителя совпадает с автографом не хуже "
-        f"{sci(max(row['logdet_max_abs_difference'] for row in e2['rows']))}. "
-        "На норме 20 ошибка обратимости растёт с глубиной (до 1.38e−4 при Kf = 16), "
-        "что согласуется с усилением exp(−s); порог 10⁻⁵ относится к точкам данных, "
-        "а не к норме 20.",
-    )
-    selected_timing = next(row for row in timing["rows"] if row["tag"] == f"e2_flow_kf{e2['selected_kf']}")
-    body(
-        doc,
-        f"Время порождения 5 000 точек для выбранной глубины: старое измерение "
-        f"{selected_timing['old_generation_sec_5000']:.4f} с (один прогон без прогрева), "
-        f"новое — медиана {selected_timing['new_median_sec']:.4f} с по трём прогонам после "
-        f"прогрева (разброс {selected_timing['new_std_sec']:.4f} с). Исходные значения в "
-        "summary не перезаписывались.",
+        "На test ‖x‖ ≤ 5; отдельно 100 точек с ‖x‖ = 20. Логарифм определителя "
+        "совпадает с автографом не хуже "
+        f"{sci(max(row['logdet_max_abs_difference'] for row in e2['rows']))}. На норме 20 "
+        "ошибка обратимости растёт с глубиной (до 1.38e−4 при Kf = 16), порог 10⁻⁵ "
+        "относится к точкам данных.",
     )
 
-    heading1(doc, "4 E3. Энергетическая модель и поток на трудной цели")
+    heading1(doc, "4 E3. Энергетическая модель и поток на трудной цели", page_break=False)
     body(
         doc,
-        "Гипотеза зафиксирована в hypothesis.md до запусков E3 (коммит b19ab4a). Q — MMD²; "
-        "модель A — EBM, модель B — поток, поэтому Δ_s = MMD²(EBM, s) − MMD²(Flow, s). "
-        "По итогам E1 ожидался знак Δ̄ > 0: цепь K = 50 при η = 0.02 не покрыла моды, "
-        "поэтому качество примеров EBM должно быть хуже. Дополнительно ожидалось, что "
-        "поток оставит на мосту между модами более высокую плотность, чем энергия. "
-        "Опровержение основного предсказания — Δ̄ ≤ 0 при |Δ̄| ≥ 2s_Δ и |Δ̄| не ниже "
-        "уровня шума; опровержение дополнительного — более низкая плотность потока на мосту.",
+        "Гипотеза зафиксирована в hypothesis.md до E3 (коммит b19ab4a): Q — MMD², "
+        "Δ_s = MMD²(EBM, s) − MMD²(Flow, s). Ожидалось Δ̄ > 0 (цепь K = 50 при η = 0.02 "
+        "не покрыла моды). Опровержение — Δ̄ ≤ 0 при |Δ̄| ≥ 2s_Δ и выше шума.",
     )
     four_case = next(case for case in limits["cases"] if case["target"] == "four_corners")
     e3_model = next(item for item in limits["trained_models"] if item["tag"] == "e3_ebm_s1")
     heading2(doc, "4.1 Предел выразительности энергии")
     body(
         doc,
-        "Энергия (6.2) с s = 3 и |r| < 1 не может создать произвольно большой перепад: "
-        f"в центре четырёх углов она не ниже {e3_model['center_lower_bound']:.4f}, "
-        f"а в середине моста — не выше {four_case['quadratic_bridge'] + 1:.4f}. "
-        f"Максимальная разность E(мост) − E(центр) равна {four_case['max_energy_contrast']:.4f}, "
-        f"тогда как истинная разность log p(центр) − log p(мост) равна "
-        f"{four_case['true_log_ratio']:.4f}. Обученные модели достигают обеих границ: "
-        f"E(центр) = {e3_model['energy_center']:.4f}, E(мост) = {e3_model['energy_bridge']:.4f}. "
-        "Следовательно, EBM не может одновременно сделать центры глубокими, а промежуток "
-        "пустым: класс энергии исчерпан. Это ограничение представления, а не только "
-        "короткой цепи Ланжевена.",
+        "При s = 3 и |r| < 1 энергия в центре не ниже квадратичной части минус 1, а на "
+        "мосту — не выше плюс 1. Для two_blobs разность "
+        f"E(0) − E(центр) не более {two_case['max_energy_contrast']:.4f} при истинной "
+        f"{two_case['true_log_ratio']:.4f}, "
+        f"для four_corners — не более {four_case['max_energy_contrast']:.4f} при истинной "
+        f"{four_case['true_log_ratio']:.4f}. Это ограничение представления, а не короткой цепи.",
     )
     table_caption(doc, "Таблица 9 — E3: предел выразительности энергии на four_corners")
     table(
@@ -632,15 +577,10 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     )
     body(
         doc,
-        "Для энергии указана нормировка на Ω и хвост (6.3); для потока — точное правдоподобие. "
-        "Dgrid — ошибка сетки (6.12); Cov и Dmode посчитаны по 5 000 примерам модели и точкам test. "
-        "Значения MMD² ниже уровня шума показаны как «≈0».",
-    )
-    body(
-        doc,
-        "MMD² — несмещённая U-статистика; её ожидание для двух независимых выборок "
-        "одной цели равно нулю, поэтому отдельные значения могут быть слегка "
-        f"отрицательными. В таблицах значения с |MMD²| ≤ {noise_level:.2e} показаны как «≈0».",
+        "Для энергии — нормировка на Ω и хвост (6.3), для потока — точное правдоподобие; "
+        "Dgrid — ошибка сетки (6.12), Cov и Dmode — по 5 000 примерам и точкам test. "
+        "MMD² — несмещённая U-статистика с нулевым ожиданием, поэтому значения бывают "
+        f"отрицательными; при |MMD²| ≤ {noise_level:.2e} стоит «≈0».",
     )
 
     figure(doc, FIG_DIR / "E3_samples_and_bridge.png", "Рисунок 5. E3: примеры моделей и отрезок между центрами.", width_cm=15.5)
@@ -673,21 +613,16 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     flow_higher = flow_mean > ebm_mean
     body(
         doc,
-        "Мост между ближайшими центрами: истинный log p = "
-        f"{true_value:.3f}; log p потока по семенам = "
-        + ", ".join(f"{value:.3f}" for value in flow_values)
-        + f" (среднее {flow_mean:.3f}); log p̂ энергии по семенам = "
-        + ", ".join(f"{value:.3f}" for value in ebm_values)
-        + f" (среднее {ebm_mean:.3f}). "
+        f"Мост: истинный log p = {true_value:.3f}, log p потока = {flow_mean:.3f}, "
+        f"log p̂ энергии = {ebm_mean:.3f} (табл. 12). "
         + (
-            "Дополнительное предсказание о более высоком мосте потока не подтвердилось: "
-            "плотность энергии на мосту выше плотности потока. "
+            "Дополнительное предсказание не подтвердилось: энергия на мосту выше "
+            "плотности потока. "
             if not flow_higher
-            else "Плотность потока на мосту выше плотности энергии, как и предполагалось. "
+            else "Плотность потока на мосту выше плотности энергии. "
         )
-        + "При этом обе плотности на мосту далеки от истинной: энергия даёт на много "
-        "порядков больше массы в промежутке, а поток сильно зависит от семени. "
-        "Низкая энергия на точках данных сама по себе не показывает, что промежуток пуст.",
+        + "Обе оценки далеки от истинной: энергия на много порядков выше, поток зависит "
+        "от семени.",
     )
     heading2(doc, "4.3 Устойчивость к семени сэмплирования")
     ebm_std_mean = sum(
@@ -695,12 +630,11 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     ) / sum(1 for row in noise["per_checkpoint"] if row["model_class"] == "ebm")
     body(
         doc,
-        "Для каждой из шести замороженных контрольных точек E3 взяты пять фиксированных "
-        "семян сэмплирования (51001–51005) по 5 000 примеров. Это отделяет разброс между "
-        "обучающими семенами от ошибки Монте-Карло при фиксированной модели. "
-        f"Средний разброс MMD² EBM внутри одной точки — около {ebm_std_mean:.5f}, "
-        f"что сравнимо с 2s_Δ = {e3['difference_mmd2']['two_std']:.5f}, вычисленной только "
-        "по трём обучающим семенам. Поэтому 2s_Δ не описывает полную неопределённость.",
+        "Для шести замороженных точек E3 — пять фиксированных семян (51001–51005) по "
+        "5 000 примеров: это отделяет разброс между обучающими семенами от ошибки "
+        f"Монте-Карло. Средний разброс MMD² EBM {ebm_std_mean:.5f} сравним с "
+        f"2s_Δ = {e3['difference_mmd2']['two_std']:.5f} по трём семенам; 2s_Δ не "
+        "описывает полную неопределённость.",
     )
     rows = []
     for row in noise["per_checkpoint"]:
@@ -724,15 +658,11 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
     )
     body(
         doc,
-        "Все 15 парных разностей (одинаковое семя сэмплирования для EBM и потока) "
-        f"положительны; минимум {noise['paired_deltas_same_sampling_seed']['min']:.4f}, "
-        f"среднее {noise['paired_deltas_same_sampling_seed']['mean']:.4f}. "
-        "Все 225 перекрёстных разностей (любая точка EBM против любой точки потока) "
-        f"также положительны; минимум {noise['all_cross_deltas']['min']:.4f}. "
-        "Ошибка повторной оценки EBM, семя 3 (0.001793) в 1.59 раза больше 2s_Δ, то есть "
-        "сопоставима с ошибкой сэмплирования, но средняя разность 0.0264 примерно в 50 раз "
-        "больше стандартного отклонения фиксированной точки. Положительный знак различия "
-        "устойчив; исторический вывод и предрегистрированное правило не изменяются.",
+        "Все 15 парных разностей положительны, минимум "
+        f"{noise['paired_deltas_same_sampling_seed']['min']:.4f}; все 225 перекрёстных — "
+        f"тоже, минимум {noise['all_cross_deltas']['min']:.4f}. Ошибка повторной оценки "
+        "EBM (семя 3, 0.001793) в 1.59 раза больше 2s_Δ, но средняя разность 0.0264 в "
+        "50 раз больше стандартного отклонения; знак устойчив.",
     )
     difference = e3["difference_mmd2"]
     body(
@@ -740,89 +670,86 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
         "Δ_s = "
         + ", ".join(f"{value:+.4f}" for value in difference["deltas"])
         + f"; Δ̄ = {difference['mean']:+.4f}; s_Δ = {difference['sample_std']:.4f}; "
-        f"2s_Δ = {difference['two_std']:.4f}; уровень шума MMD² = {difference['noise_level']:.4f}. "
+        f"2s_Δ = {difference['two_std']:.4f}; шум MMD² = {difference['noise_level']:.4f}. "
         f"Знаки совпали: {ru_bool(difference['same_sign'])}; |Δ̄| ≥ 2s_Δ: "
         f"{ru_bool(difference['magnitude_at_least_two_std'])}; |Δ̄| выше шума: "
         f"{ru_bool(difference['mean_above_noise'])}. Вывод: {difference['conclusion_ru']}.",
     )
-    dmode_difference = e3["difference_dmode"]
     body(
         doc,
-        "Вспомогательно для Dmode: Δ_s = "
-        + ", ".join(f"{value:+.4f}" for value in dmode_difference["deltas"])
-        + f"; Δ̄ = {dmode_difference['mean']:+.4f}; s_Δ = {dmode_difference['sample_std']:.4f}; "
-        f"вывод: {dmode_difference['conclusion_ru']}.",
-    )
-    body(
-        doc,
-        "Итог E3 разделяет две причины. Во-первых, класс энергии (6.2) исчерпан по "
-        "амплитуде: максимальный перепад 1.653 нат против истинных 34.029 нат, поэтому "
-        "EBM не может представить нужную концентрацию даже при идеальном сэмплере. "
-        "Во-вторых, короткая цепь K = 50 добавляет собственную ошибку: E1 показал Cov = 0 "
-        "при всех η. Оба ограничения действуют одновременно; приписывать провал EBM "
-        "только плохому перемешиванию нельзя.",
+        "Итог E3: класс (6.2) исчерпан по амплитуде (1.653 нат против 34.029), а короткая "
+        "цепь K = 50 добавляет ошибку (Cov = 0 при всех η); провал нельзя приписывать "
+        "только перемешиванию.",
     )
 
     heading1(doc, "5 Ответы на контрфактические вопросы", page_break=False)
     q1 = answers["Q1"]
     body(
         doc,
-        "Q1. Два наименьших η и их DK: "
-        + "; ".join(
-            f"η = {row['eta']:g}, DK = {row['dk']:.3f}, смена моды = {row['mode_switch_fraction']:.3f}"
-            for row in q1["two_smallest"]
-        )
-        + ". "
-        + q1["answer"]
-        + f" RUN_ID: {q1['run_id']}.",
+        "Q1. Два наименьших η: "
+        f"{q1['two_smallest'][0]['eta']:g} (DK = {q1['two_smallest'][0]['dk']:.3f}) и "
+        f"{q1['two_smallest'][1]['eta']:g} (DK = {q1['two_smallest'][1]['dk']:.3f}). "
+        "DK растёт с η: при η→0 сдвиг и шум σ=√(2ηT) стремятся к нулю, поэтому "
+        "при фиксированном K цепь почти не уходит от x0, возвращая начальное "
+        "распределение, а не p_θ. См. приложение A.",
     )
     q2 = answers["Q2"]
     body(
         doc,
-        f"Q2. При наибольшем η = {q2['largest_eta']:g} измеренная дисперсия квадратичной цепи "
-        f"{q2['measured_variance']:.5f} против {q2['predicted_variance']:.5f} по (6.7), "
-        f"относительная ошибка {100.0 * q2['relative_error']:.2f}%. "
+        f"Q2. При η = {q2['largest_eta']:g} дисперсия {q2['measured_variance']:.5f} против "
+        f"{q2['predicted_variance']:.5f} по (6.7), ошибка {100.0 * q2['relative_error']:.2f}%. "
         f"У выученной энергии: устойчивость {ru_bool(q2['learned_energy']['stable'])}, "
-        f"Cov {q2['learned_energy']['cov']:.3f} против {q2['learned_energy']['working_cov']:.3f} "
-        f"при рабочем η, MMD² {q2['learned_energy']['mmd2']:.4f} против "
-        f"{q2['learned_energy']['working_mmd2']:.4f}. " + q2["answer"] + f" RUN_ID: {q2['run_id']}.",
+        f"Cov {q2['learned_energy']['cov']:.3f} при обоих η, "
+        f"MMD² {q2['learned_energy']['mmd2']:.4f} против "
+        f"{q2['learned_energy']['working_mmd2']:.4f}. NaN нет; Cov не различает шаги, "
+        "первой ухудшается MMD² — σ² = 2ηT верна, страдает качество короткой цепи. "
+        "См. приложение A.",
     )
     q3 = answers["Q3"]
     body(
         doc,
-        f"Q3. Эффективная температура {q3['effective_temperature']:.4f}, измеренная дисперсия "
-        f"{q3['measured_variance']:.5f}, предсказание {q3['predicted_variance']:.5f}. "
-        + q3["answer"] + f" RUN_ID: {q3['run_id']}.",
+        f"Q3. T = {q3['effective_temperature']:.4f}, дисперсия {q3['measured_variance']:.5f}, "
+        f"предсказание {q3['predicted_variance']:.5f}. Цепь сходится к стационарному "
+        "закону рекурсии (6.6) с дисперсией σ²/(2η−η²), близкому к N(0,T); измерение "
+        "согласуется с предсказанием. См. приложение A.",
     )
     q4 = answers["Q4"]
     body(
         doc,
-        "Q4. По глубинам E2: "
-        + "; ".join(
-            f"Kf = {row['kf']}: NLL = {row['nll_val']:.4f}, MMD² = {fmt_mmd(row['mmd2'], 1e-4)}"
-            for row in q4["rows"]
-        )
-        + f". Лучшее правдоподобие при Kf = {q4['best_nll_kf']}, лучшие примеры при Kf = "
-        f"{q4['best_mmd_kf']}. " + q4["answer"],
+        "Q4. По глубинам E2: Kf = "
+        + "/".join(str(row["kf"]) for row in q4["rows"])
+        + "; NLL = "
+        + "/".join(f"{row['nll_val']:.4f}" for row in q4["rows"])
+        + ", MMD² = "
+        + "/".join(fmt_mmd(row["mmd2"], 1e-4) for row in q4["rows"])
+        + f". NLL минимален при Kf = {q4['best_nll_kf']}, MMD² — при Kf = {q4['best_mmd_kf']}; "
+        "они не совпадают; различия MMD² между Kf = 4, 8 и 16 на уровне шума, "
+        "устойчиво отличается только Kf = 2.",
     )
     q5 = answers["Q5"]
-    body(doc, "Q5. " + q5["answer"])
+    bridge_mean = q5["bridge_mean"]
+    body(
+        doc,
+        "Q5. Нет: низкая энергия на данных не доказывает пустой промежуток. "
+        f"Плотность энергии на мосту ({bridge_mean['ebm_log_p_hat']:.3f}) получается из "
+        f"нормировки на Ω и на много порядков выше истинной ({bridge_mean['true_log_p']:.3f}), "
+        f"поток даёт {bridge_mean['flow_log_p']:.3f}; ожидание «мост потока выше» "
+        "не подтвердилось (§4.2).",
+    )
 
     heading1(doc, "Ограничения", page_break=False)
     body(
         doc,
-        "Все выводы относятся к двумерным смесям, области Ω = [−15, 15]² и профилю ЛР6. "
-        "E1 и E2 поисковые, один seed; E3 — три обучающих seed на одной цели. Плотность "
-        "энергии известна только в нормировке на Ω; хвост оценивается по (6.3). Цепи "
-        "Ланжевена короткие (K = 50), поэтому сэмплер даёт приближение короткой цепи, "
-        "а не выборку из p_θ. Доказанное ограничение: класс энергии (6.2) с s = 3 и |r| < 1 "
-        "не может представить отношение плотностей больше exp(1.7778) для two_blobs и "
-        "exp(1.6528) для four_corners; наблюдаемые энергии стоят на границах r = −1 и r = +1. "
-        "Выбор η = 0.02 исторически опирался на MMD² относительно test, как определено в 6.4; "
-        "это расходится с общим принципом ЛР0, хотя контроль по val даёт то же значение. "
-        "Ошибка сэмплирования при фиксированной модели сравнима с 2s_Δ, но не меняет знак "
-        "различия. Дополнительные задания (число шагов цепи, OOD-правдоподобие, изображения) "
-        "не входят в обязательный объём и не выполнялись.",
+        "Все выводы относятся к двумерным смесям, Ω = [−15, 15]² и профилю ЛР6. E1 и E2 "
+        "поисковые, один seed; E3 — три seed на одной цели. Плотность энергии известна "
+        "в нормировке на Ω, хвост — по (6.3); цепь K = 50 даёт приближение короткой "
+        "цепи, а не выборку из p_θ. Класс (6.2) при "
+        "s = 3 и |r| < 1 не представляет отношение плотностей больше exp(1.7778) для "
+        "two_blobs и exp(1.6528) для four_corners; энергии стоят на границах r = −1 и "
+        "r = +1. Выбор η = 0.02 исторически опирался на MMD² по test (6.4), что "
+        "расходится с принципом ЛР0 «test не для выбора», хотя val даёт то же значение. "
+        "Ошибка сэмплирования сравнима с 2s_Δ, но знак различия не меняет. "
+        "Дополнительные задания не выполнялись.",
     )
 
     heading1(doc, "Список использованных источников", page_break=False)
@@ -855,12 +782,12 @@ def build(e1, e2, e3, answers, freeze, limits, noise, eta_audit, timing, registr
         if label not in registry:
             continue
         paragraph = doc.add_paragraph()
-        paragraph.paragraph_format.space_before = Pt(3)
+        paragraph.paragraph_format.space_before = Pt(0)
         paragraph.paragraph_format.space_after = Pt(0)
         set_run_font(paragraph.add_run(label), 9.5, bold=True)
         id_paragraph = doc.add_paragraph()
         id_paragraph.paragraph_format.space_before = Pt(0)
-        id_paragraph.paragraph_format.space_after = Pt(3)
+        id_paragraph.paragraph_format.space_after = Pt(0)
         id_paragraph.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE
         set_run_font(id_paragraph.add_run(registry[label]), 8, name="Courier New")
 

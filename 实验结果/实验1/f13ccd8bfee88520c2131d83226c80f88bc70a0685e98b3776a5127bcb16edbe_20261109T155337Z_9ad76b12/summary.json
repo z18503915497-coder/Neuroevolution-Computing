@@ -1,0 +1,165 @@
+{
+  "status": "completed",
+  "kind": "lab1_probe",
+  "run_id": "f13ccd8bfee88520c2131d83226c80f88bc70a0685e98b3776a5127bcb16edbe_20261109T155337Z_9ad76b12",
+  "exp_id": "f13ccd8bfee88520c2131d83226c80f88bc70a0685e98b3776a5127bcb16edbe",
+  "profile": {
+    "path": "configs/profiles/P0de9b5.yaml",
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "lab": 1,
+    "lab1_depths": [
+      8,
+      24,
+      48,
+      96
+    ],
+    "lab1_bad_sigma": 0.1,
+    "lab1_optimizer": "adamw"
+  },
+  "seed": 1355489063,
+  "probe": {
+    "probe_seed": 1355489063,
+    "probe_batch_size": 128,
+    "mode": "eval"
+  },
+  "chi": {
+    "chi_fwd": 1.2701897256240309,
+    "chi_bwd": 1.2656347062400513,
+    "layers_total": 8,
+    "layers_used": 8,
+    "layers_excluded": 0,
+    "q_first": 3.650441992944955,
+    "q_last": 19.47267520236526,
+    "reason": null
+  },
+  "chi_check": {
+    "chi_theory": 1.2800000000000002,
+    "rel_err_fwd": 0.007664276856226072,
+    "rel_err_bwd": 0.01122288574996015,
+    "threshold": 0.2,
+    "pass_fwd": true,
+    "pass_bwd": true,
+    "status": "pass",
+    "reason": null,
+    "note": "acceptance applies to the largest profile depth; evaluate here per run"
+  },
+  "trainability": {
+    "rho_T": null,
+    "GI": 0.7444686869427313,
+    "AVD": 0.71050589478187,
+    "max_zero_fraction": 0.537139892578125,
+    "max_saturated_fraction": null,
+    "numerical_failure": false,
+    "invalid_reason": null,
+    "gradient_source": "label_free_probe",
+    "loss_info": {
+      "kind": "label_free_probe",
+      "seed": 1355489063,
+      "batch_size": 128
+    },
+    "probe": {
+      "seed": 1355489063,
+      "batch_size": 128,
+      "loss": -0.6908274292945862
+    },
+    "layer_g_l": {
+      "h1": 0.022170654454497816,
+      "h2": 0.048280641792341164,
+      "h3": 0.05930555971937629,
+      "h4": 0.0793005086114336,
+      "h5": 0.09115618698430432,
+      "h6": 0.11368544220161117,
+      "h7": 0.12309692384554403,
+      "h8": 0.11912987526334322,
+      "output": null
+    },
+    "layers": {
+      "h1": {
+        "msq": 3.650441992944955,
+        "var": 2.6008987129278935,
+        "zero_fraction": 0.520721435546875,
+        "saturated_fraction": null
+      },
+      "h2": {
+        "msq": 3.933116736266235,
+        "var": 2.7816667284613095,
+        "zero_fraction": 0.52569580078125,
+        "saturated_fraction": null
+      },
+      "h3": {
+        "msq": 5.651414023897958,
+        "var": 3.912258502484604,
+        "zero_fraction": 0.49627685546875,
+        "saturated_fraction": null
+      },
+      "h4": {
+        "msq": 8.080933970595202,
+        "var": 5.5189663391262735,
+        "zero_fraction": 0.481964111328125,
+        "saturated_fraction": null
+      },
+      "h5": {
+        "msq": 10.328631226846378,
+        "var": 7.174880941456559,
+        "zero_fraction": 0.48516845703125,
+        "saturated_fraction": null
+      },
+      "h6": {
+        "msq": 13.772639107572976,
+        "var": 9.452845875356525,
+        "zero_fraction": 0.482513427734375,
+        "saturated_fraction": null
+      },
+      "h7": {
+        "msq": 13.018439056022157,
+        "var": 9.427129790728356,
+        "zero_fraction": 0.537139892578125,
+        "saturated_fraction": null
+      },
+      "h8": {
+        "msq": 19.47267520236526,
+        "var": 13.354552339450935,
+        "zero_fraction": 0.469696044921875,
+        "saturated_fraction": null
+      }
+    }
+  },
+  "num_parameters": 664074,
+  "data": {
+    "dataset": "fashion_mnist",
+    "dataset_version": "fashion-mnist-idx",
+    "root": "实验数据/数据集",
+    "split_manifest": "实验数据/数据划分/fashionmnist_seed1729.json",
+    "split_fingerprint": "ce744d8fb9da57a1390e31a0b6200facb221e3b49df95d339247eac4822d8273",
+    "label_fingerprint": "5953869dde31932a5e1decc4740637d1b0995d6dc29d9d07977a1855fde55ff5",
+    "raw_data_fingerprint": "8868b4180410341ca4c0d81465e7f9feb2419a264864cfc768f1c9469899c910",
+    "train_subset_fingerprint": "d611787307be89d6458dffcd03ad94ff20f9e65ca2bd70bf5a5fd0c64d61ed6d",
+    "split_sizes": {
+      "train": 53000,
+      "val": 5000,
+      "cal": 2000,
+      "test": 10000
+    },
+    "train_fraction": 1.0,
+    "train_subset_size": 53000,
+    "subset_seed": 1729,
+    "test_loaded": false,
+    "data_fingerprint": "f9dbe33394abe5cf17a7c6f73e8c3e7c4ccf6283f83e237b223ab586ab26c980",
+    "split_policy": "project-defined stratified train/val/cal split; PDF does not specify ratios"
+  },
+  "config_hash": "312805d77eb1e34006071a6be5f98e34cc6f268135312e262f8baccd9cb5a1dc",
+  "condition_hash": "030c239fa39c7a7ef5be9e5361d442659dce25309712f959c7ace67b29af00af",
+  "git": {
+    "commit": "56dc91b2645ded670d90ec491531073eb058c3df",
+    "dirty": false,
+    "code_fingerprint": "5e283a7fbdd941615974e0c30b09549e51bfc7fa43d932340bd0ab70d0e8bf4f"
+  },
+  "run_dir": "实验结果/实验1/f13ccd8bfee88520c2131d83226c80f88bc70a0685e98b3776a5127bcb16edbe_20261109T155337Z_9ad76b12",
+  "summary_path": "实验结果/实验1/f13ccd8bfee88520c2131d83226c80f88bc70a0685e98b3776a5127bcb16edbe_20261109T155337Z_9ad76b12/summary.json",
+  "evidence": {
+    "probe": "实验结果/实验1/f13ccd8bfee88520c2131d83226c80f88bc70a0685e98b3776a5127bcb16edbe_20261109T155337Z_9ad76b12/probe.json"
+  }
+}

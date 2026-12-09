@@ -1,0 +1,375 @@
+{
+  "loss_T": 0.4549942650794983,
+  "summary": {
+    "rho_T": 0.19760149862165152,
+    "GI": 1.1719268564522252,
+    "GI_method": "layer_median_then_GI",
+    "GI_unavailable_reason": null,
+    "GI_per_epoch_median": 1.1528486865472325,
+    "GI_layer_medians": {
+      "stem": 0.009659390471068757,
+      "res1": 0.00595116859278986,
+      "res2": 0.004500969319333863,
+      "res3": 0.004573932789974368,
+      "res4": 0.004499613455118013,
+      "res5": 0.004862564699119991,
+      "res6": 0.005271526602902791,
+      "res7": 0.006615061763134148,
+      "res8": 0.007353155154105187,
+      "output": 0.06685010031716995
+    },
+    "AVD": 2.1387268397454036,
+    "max_zero_fraction": 0.846923828125,
+    "max_saturated_fraction": null,
+    "numerical_failure": false,
+    "invalid_reason": null,
+    "gradient_source": "train_loss_fixed_batch",
+    "aggregation": "GI = per-layer median g_l across epoch measurements, then formula (1.16); AVD = median over per-epoch AVD; zero/saturated = max over measurements",
+    "rho_T_source": "cross-entropy on fixed training subset after training (no test/cal)",
+    "GI_source": "per-epoch g_l from the real supervised train-loss gradient on a fixed labeled batch; per-layer median over epochs before GI",
+    "AVD_source": "per-epoch activation variance from the same fixed labeled-batch forward; median over epochs",
+    "epochs_measured": 3
+  },
+  "pre": {
+    "rho_T": null,
+    "GI": 0.35241236287739475,
+    "AVD": 3.8518233763202763,
+    "max_zero_fraction": 0.49224853515625,
+    "max_saturated_fraction": null,
+    "numerical_failure": false,
+    "invalid_reason": null,
+    "gradient_source": "label_free_probe",
+    "loss_info": {
+      "kind": "label_free_probe",
+      "seed": 1355489063,
+      "batch_size": 128
+    },
+    "probe": {
+      "seed": 1355489063,
+      "batch_size": 128,
+      "loss": -38.63278579711914
+    },
+    "layer_g_l": {
+      "stem": 0.9086709204769335,
+      "res1": 1.0859479289032032,
+      "res2": 1.2140358440368526,
+      "res3": 1.3648805674812599,
+      "res4": 1.4421904133928112,
+      "res5": 1.6123492881266424,
+      "res6": 1.7454049410736252,
+      "res7": 1.9670675912150648,
+      "res8": 2.0455918878318746,
+      "output": null
+    },
+    "layers": {
+      "stem": {
+        "msq": 1.0743113891787643,
+        "var": 0.7407314184719259,
+        "zero_fraction": 0.49224853515625,
+        "saturated_fraction": null
+      },
+      "res1": {
+        "msq": 2.873185552996274,
+        "var": 2.4171584405918307,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res2": {
+        "msq": 7.925944082202269,
+        "var": 7.519663231946528,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res3": {
+        "msq": 23.703820726544883,
+        "var": 23.347993091386858,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res4": {
+        "msq": 71.7466786396347,
+        "var": 70.39203118476514,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res5": {
+        "msq": 213.51762092086247,
+        "var": 209.7360935597501,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res6": {
+        "msq": 642.4657343553338,
+        "var": 642.4557531663138,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res7": {
+        "msq": 1930.3617144007553,
+        "var": 1929.3622624312616,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res8": {
+        "msq": 5266.045795150698,
+        "var": 5266.039861210152,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      }
+    }
+  },
+  "epoch_measurements": [
+    {
+      "rho_T": null,
+      "GI": 1.1528486865472325,
+      "AVD": 2.3160079833256577,
+      "max_zero_fraction": 0.826995849609375,
+      "max_saturated_fraction": null,
+      "numerical_failure": false,
+      "invalid_reason": null,
+      "gradient_source": "train_loss_fixed_batch",
+      "loss_info": {
+        "kind": "train_loss_fixed_batch",
+        "batch_size": 128,
+        "criterion": "cross_entropy"
+      },
+      "probe": null,
+      "layer_g_l": {
+        "stem": 0.013327737783659636,
+        "res1": 0.008321062583297711,
+        "res2": 0.006703851538349289,
+        "res3": 0.006999794891936381,
+        "res4": 0.006638445932364448,
+        "res5": 0.007016966561771472,
+        "res6": 0.008449218143280406,
+        "res7": 0.009977172528121149,
+        "res8": 0.011318956242122598,
+        "output": 0.09438763600271564
+      },
+      "layers": {
+        "stem": {
+          "msq": 0.26623360868254875,
+          "var": 0.23909481195200188,
+          "zero_fraction": 0.826995849609375,
+          "saturated_fraction": null
+        },
+        "res1": {
+          "msq": 0.6157823697422447,
+          "var": 0.6037322557780376,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res2": {
+          "msq": 1.0790870075877261,
+          "var": 1.0776741730020365,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res3": {
+          "msq": 2.191546305606938,
+          "var": 2.191374985472226,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res4": {
+          "msq": 4.161327655745714,
+          "var": 4.159459670166773,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res5": {
+          "msq": 8.09294751679191,
+          "var": 8.092856279046467,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res6": {
+          "msq": 15.82393637988888,
+          "var": 15.793821509538528,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res7": {
+          "msq": 29.896257143775415,
+          "var": 29.880654238234253,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res8": {
+          "msq": 49.66130666133769,
+          "var": 49.49691550865838,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        }
+      }
+    },
+    {
+      "rho_T": null,
+      "GI": 1.1440271807499427,
+      "AVD": 2.1387268397454036,
+      "max_zero_fraction": 0.83935546875,
+      "max_saturated_fraction": null,
+      "numerical_failure": false,
+      "invalid_reason": null,
+      "gradient_source": "train_loss_fixed_batch",
+      "loss_info": {
+        "kind": "train_loss_fixed_batch",
+        "batch_size": 128,
+        "criterion": "cross_entropy"
+      },
+      "probe": null,
+      "layer_g_l": {
+        "stem": 0.008546517275067759,
+        "res1": 0.005387609931301766,
+        "res2": 0.004500969319333863,
+        "res3": 0.004573932789974368,
+        "res4": 0.004499613455118013,
+        "res5": 0.004862564699119991,
+        "res6": 0.00513056265534415,
+        "res7": 0.006327946858884638,
+        "res8": 0.0071470475541394055,
+        "output": 0.06269059439926454
+      },
+      "layers": {
+        "stem": {
+          "msq": 0.2407827000647369,
+          "var": 0.21837739101317957,
+          "zero_fraction": 0.83935546875,
+          "saturated_fraction": null
+        },
+        "res1": {
+          "msq": 0.5687324613853162,
+          "var": 0.5598594894949064,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res2": {
+          "msq": 0.9333763385503306,
+          "var": 0.9327870276988243,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res3": {
+          "msq": 1.8209387758119977,
+          "var": 1.8207290666239189,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res4": {
+          "msq": 3.2443013820212174,
+          "var": 3.243137905885038,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res5": {
+          "msq": 6.02076024567427,
+          "var": 6.020515133047895,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res6": {
+          "msq": 11.01644830154663,
+          "var": 11.0027494172149,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res7": {
+          "msq": 19.476094705767395,
+          "var": 19.474421696353417,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res8": {
+          "msq": 30.088285048752578,
+          "var": 30.05623051372074,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        }
+      }
+    },
+    {
+      "rho_T": null,
+      "GI": 1.2098390800075556,
+      "AVD": 2.079670877488053,
+      "max_zero_fraction": 0.846923828125,
+      "max_saturated_fraction": null,
+      "numerical_failure": false,
+      "invalid_reason": null,
+      "gradient_source": "train_loss_fixed_batch",
+      "loss_info": {
+        "kind": "train_loss_fixed_batch",
+        "batch_size": 128,
+        "criterion": "cross_entropy"
+      },
+      "probe": null,
+      "layer_g_l": {
+        "stem": 0.009659390471068757,
+        "res1": 0.00595116859278986,
+        "res2": 0.004461210520648747,
+        "res3": 0.00450339364550993,
+        "res4": 0.004123471366976356,
+        "res5": 0.004338183403278028,
+        "res6": 0.005271526602902791,
+        "res7": 0.006615061763134148,
+        "res8": 0.007353155154105187,
+        "output": 0.06685010031716995
+      },
+      "layers": {
+        "stem": {
+          "msq": 0.2272081235778599,
+          "var": 0.20688423766433608,
+          "zero_fraction": 0.846923828125,
+          "saturated_fraction": null
+        },
+        "res1": {
+          "msq": 0.520229078354312,
+          "var": 0.5137712461420788,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res2": {
+          "msq": 0.86075131223567,
+          "var": 0.8606208771674688,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res3": {
+          "msq": 1.624624703764828,
+          "var": 1.6237650005768822,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res4": {
+          "msq": 2.9026031518546143,
+          "var": 2.9025759933757143,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res5": {
+          "msq": 5.183849349642027,
+          "var": 5.183632483286196,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res6": {
+          "msq": 9.39149758324957,
+          "var": 9.373040183868424,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res7": {
+          "msq": 16.22494985437945,
+          "var": 16.222310373990496,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res8": {
+          "msq": 24.89818975810084,
+          "var": 24.854113706649883,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        }
+      }
+    }
+  ]
+}

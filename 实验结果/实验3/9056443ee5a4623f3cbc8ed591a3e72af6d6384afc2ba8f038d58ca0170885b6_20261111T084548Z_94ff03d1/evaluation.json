@@ -1,0 +1,64 @@
+{
+  "stage": "Lab 3 evaluation",
+  "run_id": "9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1",
+  "checkpoint": "实验结果/实验3/9056443ee5a4623f3cbc8ed591a3e72af6d6384afc2ba8f038d58ca0170885b6_20261111T084548Z_94ff03d1/checkpoints/last.pt",
+  "checkpoint_sha256": "3098744bdddcb63df8fd468af2e427a7249216d6e6f1041377dbb139c7568807",
+  "position_mode": "rope",
+  "position_rule": "P2",
+  "attention_backend": "math",
+  "seed": 1,
+  "task": "needle",
+  "train_max": 256,
+  "test_lengths": [
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "metrics": {
+    "256": {
+      "status": "evaluated",
+      "accuracy": 0.01171875,
+      "loss": 4.158373683691025,
+      "count": 512,
+      "n_sequences": 512,
+      "er": 0.9999991466673949,
+      "er_valid": true
+    },
+    "512": {
+      "status": "evaluated",
+      "accuracy": 0.015625,
+      "loss": 4.1667643785476685,
+      "count": 512,
+      "n_sequences": 512,
+      "er": 1.3333321955565265,
+      "er_valid": false
+    },
+    "1024": {
+      "status": "evaluated",
+      "accuracy": 0.015625,
+      "loss": 4.165464520454407,
+      "count": 512,
+      "n_sequences": 512,
+      "er": 1.3333321955565265,
+      "er_valid": false
+    },
+    "2048": {
+      "status": "evaluated",
+      "accuracy": 0.015625,
+      "loss": 4.162949949502945,
+      "count": 512,
+      "n_sequences": 512,
+      "er": 1.3333321955565265,
+      "er_valid": false
+    }
+  },
+  "p1": null,
+  "diagnostics": null,
+  "data_fingerprint": "d5848eb4fc42c2b761af7cd4c5364bd3fcf730039a7135766f8c0f2e412ea017",
+  "git": {
+    "commit": "1f26b507d258a4309b162fb9d7e128fc85782e3b",
+    "dirty": false,
+    "code_fingerprint": "3e55b11db68a963f1482c13ecf94eaeb58fb8499121a10d728fcf8f513443836"
+  }
+}

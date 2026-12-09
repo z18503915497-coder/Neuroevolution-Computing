@@ -1,0 +1,31 @@
+{
+  "lab": "Lab 4 E2 boundary",
+  "status": "completed",
+  "error": null,
+  "started_at": "2026-11-12 11:02:24",
+  "updated_at": "2026-11-12 12:52:13",
+  "current_run": {
+    "name": "e2_none",
+    "step": 835,
+    "total_steps": 835,
+    "percent": 100.0
+  },
+  "runs_completed": 2,
+  "runs_total": 2,
+  "overall_percent": 100.0,
+  "elapsed_sec": 3157.0,
+  "eta_sec": null,
+  "eta_note": "估计，按当前实测速度动态更新",
+  "plan": [
+    {
+      "name": "e2_only_crop",
+      "steps": 835,
+      "weight": 430000
+    },
+    {
+      "name": "e2_none",
+      "steps": 835,
+      "weight": 430000
+    }
+  ]
+}

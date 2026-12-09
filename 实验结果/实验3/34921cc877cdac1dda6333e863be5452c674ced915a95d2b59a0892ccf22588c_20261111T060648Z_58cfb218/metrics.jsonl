@@ -1,0 +1,2 @@
+{"step": 100, "length": 225, "train_loss": 4.28181613445282, "train_accuracy": 0.0221875, "lr": 0.003}
+{"step": 200, "length": 244, "train_loss": 4.216045899391174, "train_accuracy": 0.016875, "lr": 0.003}

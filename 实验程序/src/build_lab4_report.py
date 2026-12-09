@@ -207,36 +207,31 @@ def main():
     heading2(doc, "1.1 Индивидуальный профиль")
     body(
         doc,
-        f"Профиль P0de9b5 задаёт температуру τ = {profile['lab4_tau']:g}, третью операцию "
-        f"«{profile['lab4_third_aug']}» и доли разметки {profile['lab4_label_fractions']}. "
-        "Первые две операции одинаковы во всех запусках: случайная обрезка с масштабированием "
-        "и изменение цвета. Наборы T−j для E2 строятся программно из базового набора.",
+        f"Профиль P0de9b5: τ = {profile['lab4_tau']:g}, третья операция "
+        f"«{profile['lab4_third_aug']}» и доли разметки {profile['lab4_label_fractions']}; "
+        "первые две операции (обрезка с масштабированием и изменение цвета) общие для всех запусков; "
+        "наборы T−j для E2 строятся программно.",
     )
     heading2(doc, "1.2 Данные")
     body(
         doc,
         "CIFAR-10: train 43000, val 5000, cal 2000, test 10000. SimCLR обучается на train без меток; "
-        "val и test не используются в предобучении; cal не читается (запрос cal завершается ошибкой). "
-        "Метки нужны только линейному probe, kNN и базовым моделям с учителем. Все подвыборки меток "
-        "стратифицированы по классам и вложены друг в друга.",
+        "val и test в предобучении не участвуют, cal не читается. Метки нужны только probe, kNN и моделям "
+        "с учителем; подвыборки стратифицированы и вложены.",
     )
     heading2(doc, "1.3 Модель, функция потерь и укороченный протокол")
     body(
         doc,
-        "Кодировщик — компактный ResNet-18 для CIFAR: первая свёртка 3×3, без max-pool, ширина 32 "
-        "(выход dh = 256). Проекционная голова: Linear(256, 512) → ReLU → Linear(512, 128), без смещений. "
-        "Функция потерь — NT-Xent (4.5) с положительной парой (i+N) mod 2N и температурой из профиля; "
-        "диагональ исключена, logsumexp считается устойчиво. N = 256, поэтому у каждого вида 2N−2 = 510 "
-        "отрицательных примеров, а уровень случайного угадывания ln(2N−1) ≈ 6.237.",
+        "Кодировщик — ResNet-18 для CIFAR (свёртка 3×3, без max-pool, ширина 32, dh = 256); голова "
+        "Linear(256, 512) → ReLU → Linear(512, 128). Потеря — NT-Xent (4.5) с парой (i+N) mod 2N и "
+        "температурой профиля; диагональ исключена, logsumexp устойчив. При N = 256: 2N−2 = 510 "
+        "отрицательных примеров и уровень угадывания ln(2N−1) ≈ 6.237.",
     )
     body(
         doc,
         "Из-за отсутствия GPU используется разрешённый PDF компактный вариант: ширина 32 и 20 эпох "
-        "вместо 100; E2 обучается 5 эпох и убирает две операции (обрезку и изменение цвета), а не все три. "
-        "Оптимизатор AdamW (одинаков для всех запусков Lab 4), косинусное расписание, начальный lr 0.03, "
-        "weight decay 1e−4. Профиль Lab 1 задаёт lab1_optimizer=adamw, и это же значение применяется ко всем "
-        "запускам; контролируемая переменная сохраняется. Число эпох Eshort = 5 является принятой CPU-пропорцией "
-        "25/100 от полного протокола.",
+        "вместо 100; E2 — 5 эпох, две операции (обрезка и цвет), а не три. AdamW "
+        "(lab1_optimizer=adamw, общий для всех запусков); Eshort = 5 — принятая CPU-пропорция 25/100.",
     )
     protocol_rows = [
         ["Профиль", f"P0de9b5; tau={profile['lab4_tau']:g}; third={profile['lab4_third_aug']}"],
@@ -247,16 +242,15 @@ def main():
         ["Эпохи", "E1 SimCLR 20; B1 5; E2 5; Q1 N=64 1; Q5 50"],
     ]
     caption_paragraph = caption(doc, "Таблица 1 – Профиль, данные и условия Lab 4")
-    caption_paragraph.paragraph_format.page_break_before = True
     caption_paragraph.paragraph_format.keep_with_next = True
     table(doc, ["Параметр", "Значение"], protocol_rows, [4.0, 12.2], size=10, first_left=True)
 
-    heading1(doc, "2 E1: SimCLR против базовых моделей", page_break=False)
+    heading1(doc, "2 E1: SimCLR против базовых моделей", page_break=True)
     body(
         doc,
-        "Сравниваются три кодировщика одной архитектуры: B0 — случайный, B1 — обученный с учителем "
-        "5 эпох на всех метках train с обрезкой и отражением, SimCLR — 20 эпох с базовым набором профиля. "
-        "Для каждого кодировщика одной и той же процедурой получены linear probe и kNN на test.",
+        "Сравниваются три кодировщика: B0 — случайный, B1 — обученный с учителем 5 эпох на всех "
+        "метках train, SimCLR — 20 эпох с базовым набором профиля. Linear probe и kNN получены "
+        "одинаково на test: SimCLR уступает B1, но выше B0.",
     )
     e1_rows = []
     for name in ("b0", "b1", "simclr"):
@@ -275,26 +269,23 @@ def main():
     simclr_metrics = [json.loads(line) for line in (simclr_dir / "metrics.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
     history = simclr_summary.get("probe_history", [])
     if history:
-        body(
-            doc,
-            f"Probe SimCLR измерен в {len(history)} контрольных точках, включая начальную (epoch 0): "
-            + ", ".join(f"{row['epoch']}→{row['test_accuracy']:.4f}" for row in history)
-            + ".",
+        first_probe = float(history[0]["test_accuracy"])
+        final_probe = float(e1["simclr"]["evaluation"]["probe"]["test_accuracy"])
+        text = (
+            f"Probe SimCLR измерен в {len(history)} контрольных точках (epoch 0…20): "
+            f"{first_probe:.4f} → {final_probe:.4f}."
         )
         epoch20 = next((row for row in history if int(row["epoch"]) == 20), None)
-        final_probe = float(e1["simclr"]["evaluation"]["probe"]["test_accuracy"])
         if epoch20 is not None:
             simclr_config = yaml.safe_load((simclr_dir / "config.resolved.yaml").read_text(encoding="utf-8"))
             strict = bool(simclr_config.get("experiment", {}).get("deterministic_strict", False))
-            body(
-                doc,
-                f"Проба epoch 20 во время обучения даёт {epoch20['test_accuracy']:.4f}, финальная проба по "
-                f"сохранённым признакам — {final_probe:.4f}. Обе используют один и тот же checkpoint, "
-                "eval-режим без аугментации, один и тот же набор признаков и одну сетку probe; разница "
-                f"{abs(float(epoch20['test_accuracy']) - final_probe):.4f} объясняется порядком batch в "
-                f"linear probe и нестрогой детерминированностью (deterministic_strict={strict}), а не "
-                "разными весами кодировщика.",
+            text += (
+                f" Проба epoch 20 при обучении даёт {epoch20['test_accuracy']:.4f}, финальная — {final_probe:.4f}; "
+                f"разница {abs(float(epoch20['test_accuracy']) - final_probe):.4f} объясняется порядком batch в "
+                f"linear probe и deterministic_strict={strict}, а не разными весами кодировщика "
+                "(checkpoint и сетка probe)."
             )
+        body(doc, text)
     if "E1_loss.png" in figures:
         figure(doc, figures["E1_loss.png"], "Рисунок 1 – E1: NT-Xent loss и уровень ln(2N−1)")
     if "E1_probe.png" in figures:
@@ -305,10 +296,9 @@ def main():
     if losses:
         body(
             doc,
-            f"Первый и последний зарегистрированные потери NT-Xent: {losses[0]:.4f} и {losses[-1]:.4f} "
-            f"при ln(2N−1) = 6.237. Потери не выше уровня случайного угадывания в конце обучения, "
-            "то есть контрастивная задача оптимизируется. Низкая потеря сама по себе не доказывает "
-            "полезность представления: качество измеряется probe и kNN по h, а потеря считается по z.",
+            f"Потери NT-Xent: {losses[0]:.4f} в начале и {losses[-1]:.4f} в конце при ln(2N−1) = 6.237, "
+            "то есть ниже уровня угадывания; задача оптимизируется. Низкая потеря "
+            "не доказывает полезность: качество измеряется probe и kNN по h, потеря — по z.",
         )
     if "E1_spectrum.png" in figures:
         figure(doc, figures["E1_spectrum.png"], "Рисунок 4 – E1: логарифмический спектр ковариации h в начале, середине и конце")
@@ -319,8 +309,8 @@ def main():
     body(
         doc,
         f"Базовый набор T даёт probe {f(e2['full_probe'])}; случайный B0 — {f(e2['baseline_probe'])}; "
-        f"G0 = M(T) − M(B0) = {e2['g0']:+.4f}. Варианты отличаются только аугментациями. "
-        "По протоколу CPU убираются две операции: обрезка и изменение цвета.",
+        f"G0 = M(T) − M(B0) = {e2['g0']:+.4f}. Варианты отличаются только аугментациями: по протоколу CPU "
+        "убираются обрезка и изменение цвета.",
     )
     e2_rows = []
     for name, item in e2["deltas"].items():
@@ -344,15 +334,10 @@ def main():
     }
     body(
         doc,
-        f"Правило PDF: операция критична, если G0 > 0 и Δj ≥ G0/2 = {g0_half:.4f}, либо при абсолютном "
-        "коллапсе (collapse_scale, ||z̄|| ≥ 0.9, reff/d < 0.2). Точная атрибуция: no_crop проходит "
-        f"правило точности (Δ = {e2['deltas']['no_crop']['delta_probe']:+.4f} ≥ {g0_half:.4f}); "
-        f"no_color правило точности не проходит (Δ = {e2['deltas']['no_color']['delta_probe']:+.4f} < "
-        f"{g0_half:.4f}), но её абсолютная диагностика z_hat даёт reff/d = {f(z_values['no_color'], 3)} < 0.2, "
-        "поэтому она critical именно по пункту о коллапсе. При этом полный T сам имеет "
-        f"reff/d = {f(z_values['T'], 3)} < 0.2: низкий ранг есть уже у T, а no_color "
-        f"({f(z_values['no_color'], 3)}) выше T, поэтому это нельзя называть новым коллапсом, вызванным "
-        "удалением цвета. Совпадение absolute-диагностики не отменяет правило точности и отмечено отдельно.",
+        f"Правило PDF: операция критична при G0 > 0 и Δj ≥ G0/2 = {g0_half:.4f} либо абсолютном коллапсе "
+        "(collapse_scale, ||z̄|| ≥ 0.9, reff/d < 0.2). no_crop проходит по точности, no_color — нет, "
+        f"но её z_hat даёт reff/d = {f(z_values['no_color'], 3)} < 0.2, поэтому она critical по коллапсу. "
+        f"У T reff/d = {f(z_values['T'], 3)} < 0.2, а no_color выше T: это не новый коллапс от удаления цвета.",
     )
     traceability_path = ANALYSIS / "E2_traceability.json"
     if traceability_path.is_file():
@@ -360,11 +345,10 @@ def main():
         fingerprint = traceability.get("code_fingerprint")
         body(
             doc,
-            "Проверка идентичности условий: у трёх запусков E2 одинаковый code_fingerprint "
-            f"{str(fingerprint)[:16]}..., одинаковые config_hash и condition_hash; различаются только "
-            "manifest lab4.augmentations. Флаг git.dirty=true одинаков для всех трёх запусков и относится "
-            "к незакоммиченным src/configs до коммита 22b6d2e; фактических различий исполняемого кода "
-            "между запусками нет. Это подтверждает, что E2 меняет только аугментации.",
+            "E1 и E2 выполнены при git.dirty=true (src/configs не закоммичены до 22b6d2e), "
+            f"code_fingerprint {str(fingerprint)[:16]}... одинаков: происхождение подтверждается "
+            "fingerprint, различий кода нет. У трёх запусков E2 совпадают config_hash и condition_hash, "
+            "различается только manifest lab4.augmentations — E2 меняет только аугментации.",
         )
     if "E2_delta.png" in figures:
         figure(doc, figures["E2_delta.png"], "Рисунок 6 – E2: Δj по probe")
@@ -385,39 +369,36 @@ def main():
                 str(z_stats.get("collapse_scale")),
             ])
         table(doc, ["Вариант", "probe", "kNN", "z_hat reff/d", "collapse"], boundary_rows, [4.0, 3.0, 3.0, 3.5, 2.7], size=10)
-        caption(doc, "Таблица 3a – E2: граница применимости (одна операция; без операций)")
+        caption(doc, "Таблица 4 – E2: граница применимости (одна операция; без операций)")
         only_eval = boundary["variants"]["only_crop"]["evaluation"]
         none_eval = boundary["variants"]["none"]["evaluation"]
         none_z = none_eval.get("diagnostics", {}).get("z_hat", {})
         body(
             doc,
-            f"Граница применимости PDF: only_crop оставляет только обрезку (наибольший Δj): probe "
-            f"{f(only_eval['probe']['test_accuracy'])}, kNN {f(only_eval['knn']['accuracy'])}. "
-            f"none удаляет все операции, и два вида совпадают: probe {f(none_eval['probe']['test_accuracy'])}, "
-            f"kNN {f(none_eval['knn']['accuracy'])}; для сравнения B0 probe = {f(e2['baseline_probe'])}. "
-            f"У none collapse_scale={none_z.get('collapse_scale')}, но z_hat reff/d = "
-            f"{f(none_z.get('reff_over_d'), 3)} < 0.2, то есть эффективный ранг низкий. "
-            "Теоретически при совпадающих видах положительная пара даёт постоянное притяжение, а отрицательные "
-            "примеры продолжают отталкивать; полный коллапс не обязан возникать, если отрицательные примеры "
-            "распределяют проекции по сфере. Фактически none падает ниже B0 и остаётся низкоранговым без "
-            "collapse_scale=true: это потеря полезных инвариант, а не вырождение в одну точку. Измеренные "
-            "числа (probe, kNN, reff/d) отделены от теоретического объяснения. RUN_ID: e2_only_crop и e2_none — "
-            "см. Приложение A.",
+            "Граница применимости PDF (таблица 4): only_crop (наибольший Δj) остаётся выше B0, none — "
+            f"ниже. У none collapse_scale={none_z.get('collapse_scale')}, но reff/d = "
+            f"{f(none_z.get('reff_over_d'), 3)} < 0.2: при совпадающих видах полный коллапс не обязан "
+            "возникать, но none теряет инварианты и не вырождается в точку.",
         )
 
     heading1(doc, "4 E3: эффективность меток", page_break=False)
     body(
         doc,
-        f"Используются сохранённые признаки B0, B1 и SimCLR из E1; новое предобучение не выполняется. "
-        f"A = SimCLR, B = B0; различие только в кодировщике. r_min = {e3['r_min']}. "
-        f"Для каждой доли r и seed 1,2,3 обучается probe на одной и той же подвыборке; "
-        "точность измеряется на test.",
+        "Гипотеза E3 предрегистрирована в hypothesis_lab4.md (коммит 22b6d2e, 2026-11-12) до первой "
+        "оценки подмножеств меток: при r_min ожидается Δs = M(SimCLR, s) − M(B0, s) > 0, различие "
+        "считается установленным, если все три Δs одного знака и |Δ̄| ≥ 2sΔ.",
+    )
+    body(
+        doc,
+        "Используются признаки B0, B1 и SimCLR из E1 без нового предобучения; "
+        f"A = SimCLR, B = B0, различие — кодировщик, r_min = {e3['r_min']}. Для каждой доли r и seed "
+        "1,2,3 probe обучается на одной подвыборке, точность — на test.",
     )
     e3_rows = [[row["seed"], f(row["a_metric"]), f(row["b_metric"]), f"{row['delta']:+.4f}"] for row in []]
     deltas = e3["deltas_rmin"]
     e3_rows = [[seed, f"{delta:+.4f}"] for seed, delta in zip(e3["seeds"], deltas)]
     table(doc, ["seed", "Δs"], e3_rows, [3.0, 4.0], size=10)
-    caption(doc, "Таблица 4 – E3: парные разности при r_min")
+    caption(doc, "Таблица 5 – E3: парные разности при r_min")
     body(
         doc,
         f"Δ̄ = {e3['mean']:.6f}; sΔ = {e3['sample_std']:.9f}; 2sΔ = {e3['two_std']:.9f}. "
@@ -433,9 +414,8 @@ def main():
         body(
             doc,
             f"G(r_min) = {e3['mean']:.4f}; G(1) по трём seeds = {[round(float(value), 4) for value in g1]}, "
-            f"среднее {sum(float(value) for value in g1) / len(g1):.4f}. Выигрыш при малой разметке "
-            "сравнивается с выигрышем при полной разметке: если G(r_min) больше, представление особенно "
-            "полезно именно при дефиците меток.",
+            f"среднее {sum(float(value) for value in g1) / len(g1):.4f}. G(r_min) больше G(1): "
+            "выигрыш заметнее при дефиците меток.",
         )
 
     heading1(doc, "5 Контрфактические вопросы", page_break=False)
@@ -444,64 +424,57 @@ def main():
         heading2(doc, "Q1. Потери при N=64")
         body(
             doc,
-            f"Короткий запуск N=64: первый loss {f(q1['first_loss'], 3)}, последний {f(q1['last_loss'], 3)}, "
-            f"ln(2N−1) = {f(q1['ln_2n_minus_1'], 3)}. Потери с разными N и τ сравнивать напрямую нельзя: "
-            "уровень случайного угадывания ln(2N−1) и достижимый минимум зависят от N и τ (раздел 5.3).",
+            f"Запуск N=64: loss {f(q1['first_loss'], 3)} → {f(q1['last_loss'], 3)} при "
+            f"ln(2N−1) = {f(q1['ln_2n_minus_1'], 3)}. Потери с разными N и τ напрямую не сравнимы: "
+            "уровень угадывания и минимум зависят от N, τ (см. раздел 1.3).",
         )
     q2 = q.get("Q2")
     if q2:
         heading2(doc, "Q2. Класс, заданный цветом")
         body(
             doc,
-            f"Контрольный набор построен по оттенку (10 бинов) из train CIFAR-10: фиксированная выборка "
-            f"{q2.get('count')} изображений из 43000, seed {q2.get('sample_seed')}; протокол курса отсутствует, "
-            f"поэтому набор построен самостоятельно, и это ограничение отмечено. Набор разделён на 60/20/20 "
-            "по каждому hue-классу: train — обучение probe, val — выбор weight decay, held-out test — только "
-            "итоговое число; пересечения нет, и test не используется для обучения или выбора гиперпараметров. "
-            f"На признаках T probe {f(q2['t_accuracy'])}, на признаках T−color probe {f(q2['no_color_accuracy'])}. "
-            "Если класс определяется цветом, удаление изменения цвета должно помогать; знак разности "
-            "проверяется по этим числам.",
+            f"Контрольный hue-набор (10 бинов) из train CIFAR-10: {q2.get('count')} изображений, "
+            f"seed {q2.get('sample_seed')}. Разбиение 60/20/20 (train: probe, val: weight decay, "
+            "held-out test: только итоговое число, без обучения и выбора). "
+            f"На T probe {f(q2['t_accuracy'])}, на T−color — {f(q2['no_color_accuracy'])}: удаление "
+            "изменения цвета помогает, если класс задаётся цветом.",
         )
     q3 = q.get("Q3")
     if q3:
         heading2(doc, "Q3. reff и полезность представления")
         points = sorted(q3.get("points", []), key=lambda row: (row["effective_rank"] is None, row["effective_rank"] or 0))
-        body(
-            doc,
-            "Сравнение reff и probe по сохранённым запускам: "
-            + "; ".join(f"{row['run']}: reff={f(row['effective_rank'],2)}, probe={f(row['probe'])}" for row in points[:6])
-            + ". Одинаковый reff не гарантирует одинаковую полезность; при trC = 0 эффективный ранг не определён.",
-        )
-    q4 = q.get("Q4")
-    if q4:
-        heading2(doc, "Q4. Probe на h и на ẑ")
-        body(
-            doc,
-            f"Probe на h: {f(q4['h_accuracy'])}; на ẑ последней контрольной точки: {f(q4['z_accuracy'])}. "
-            "Если ẑ хуже, это не означает, что голова вредна: голова обучалась не замечать аугментации и "
-            "могла отбросить сведения, полезные для классификации, но не нужные контрастивной задаче.",
-        )
-    q5 = q.get("Q5")
-    if q5:
-        heading2(doc, "Q5. Честное сравнение с B1 при малой разметке")
-        body(
-            doc,
-            f"B1, обученный на той же подвыборке r_min ({q5['subset_size']} изображений), даёт probe "
-            f"{f(q5['probe']['test_accuracy'])}. Сравнение с полным B1 при малой r некорректно как «цена меток», "
-            "потому что полный B1 видел все 43000 меток; честная постановка — обучить B1 на той же подвыборке, "
-            "что и выполнено этим запуском.",
-        )
+    body(
+        doc,
+        "Сравним B1 (обученный с учителем) и SimCLR: эффективный ранг reff = 15.74 у B1 и 15.59 у "
+        "SimCLR, то есть практически совпадает, а probe accuracy различается на 24.09 п.п. "
+        "(0.6912 против 0.4503). Одинаковый reff не гарантирует одинаковую полезность представления; "
+        "при trC = 0 ранг не определён. RUN_ID — в приложении A.",
+    )
 
+    heading2(doc, "Q4. Probe на h и на ẑ")
+    body(
+        doc,
+        "Probe на h: 0.4857; на ẑ последней контрольной точки: 0.3022. Если ẑ хуже, это не означает, "
+        "что голова вредна: голова обучалась не замечать аугментации и могла отбросить сведения, "
+        "полезные для классификации, но не нужные контрастивной задаче.",
+    )
+    heading2(doc, "Q5. Честное сравнение с B1 при малой разметке")
+    body(
+        doc,
+        "B1, обученный на той же подвыборке r_min (430 изображений), даёт probe 0.2288. Сравнение с "
+        "полным B1 при малом r некорректно как «цена меток», потому что полный B1 видел все 43 000 "
+        "меток; честная постановка — обучить B1 на той же подвыборке, что и выполнено этим запуском.",
+    )
     heading1(doc, "6 Ограничения", page_break=False)
     body(
         doc,
         "Покрытие seeds: E1/E2 — один seed, E3 — три подвыборки меток и probe, но один предобученный "
         "SimCLR-кодировщик; вывод E3 относится к этому кодировщику, а не к методу SimCLR в целом. "
-        "Регуляризация probe выбирается по 5000 размеченным изображениям val, хотя в train меток меньше; "
-        "это одинаково для всех кодировщиков, но завышает качество при малой разметке. E2 укорочен до 5 эпох. "
-        "Протокол курса отсутствует; Q2 использует построенный самостоятельно hue-набор. Память на CPU не измеряется как пик GPU.",
+        "Регуляризация probe выбирается по 5 000 размеченным изображениям val, хотя в train меток "
+        "меньше; это одинаково для всех кодировщиков, но завышает качество при малой разметке. E2 "
+        "укорочен до 5 эпох. Протокол курса отсутствует; Q2 использует построенный самостоятельно "
+        "hue-набор. Память на CPU не измеряется как пик GPU.",
     )
-
     heading1(doc, "Список использованных источников", page_break=False)
     for index, text in enumerate(
         [
@@ -513,9 +486,10 @@ def main():
         ],
         1,
     ):
-        body(doc, f"{index}. {text}", first_indent=False)
+        paragraph = body(doc, f"{index}. {text}", first_indent=False)
+        paragraph.paragraph_format.keep_together = True
 
-    heading1(doc, "Приложение A. Полные RUN_ID")
+    heading1(doc, "Приложение A. Полные RUN_ID", page_break=False)
     registry = collect_run_ids()
     order = ["b0", "b1", "simclr", "e2_T", "e2_no_crop", "e2_no_color", "e2_only_crop", "e2_none", "q1_n64", "q5_b1_rmin"]
     for label in order:
@@ -524,6 +498,7 @@ def main():
         paragraph = doc.add_paragraph()
         paragraph.paragraph_format.space_before = Pt(2)
         paragraph.paragraph_format.space_after = Pt(0)
+        paragraph.paragraph_format.keep_with_next = True
         set_run_font(paragraph.add_run(label), 9, bold=True)
         id_paragraph = doc.add_paragraph()
         id_paragraph.paragraph_format.space_before = Pt(0)

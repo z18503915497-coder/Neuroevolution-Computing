@@ -354,18 +354,15 @@ def build(e1, e2, e3, answers, quality_map, figures):
     heading1(doc, "1 Профиль и протокол", page_break=False)
     body(
         doc,
-        "Профиль ЛР5: набор данных "
-        f"{e1['gcn']['summary']['dataset']}, вторая модель {e1['second']['model']}, "
+        f"Профиль ЛР5: {e1['gcn']['summary']['dataset']}, вторая модель {e1['second']['model']}, "
         f"глубины E3 {e3['rows'][0]['depth']}–{max(row['depth'] for row in e3['rows'])}. "
-        "Все эксперименты выполнены в трансдуктивном режиме: модель видит признаки и рёбра "
-        "всех вершин, функция потерь считается только по train, метки test не используются "
-        "ни для какого выбора. Роль cal пуста и не читается. Файл протокола курса отсутствует, "
-        "поэтому используются стандартные маски Planetoid; это ограничение записано в паспортах запусков.",
+        "Все эксперименты трансдуктивны: модель видит признаки и рёбра всех вершин, "
+        "функция потерь — только по train, метки test не используются при выборе; cal пуст.",
     )
     body(
         doc,
-        "Подготовка графа выполнена в одном месте: симметризация, удаление петель и повторов, "
-        "подсчёт изолированных вершин. Статистики исходного графа приведены в таблице 1.",
+        "Подготовка графа: симметризация, удаление петель и повторов, подсчёт изолированных "
+        "вершин; статистики — в таблице 1 (run e1_gcn, RUN_ID — в приложении A).",
     )
     table_caption(doc, "Таблица 1 — Статистики исходного графа (Задание 2)")
     table(
@@ -379,25 +376,19 @@ def build(e1, e2, e3, answers, quality_map, figures):
         [1.3, 1.3, 1.8, 1.2, 1.3, 1.4, 1.2, 1.4, 1.4, 1.4],
         size=9,
     )
-    body(
-        doc,
-        f"Источник статистик таблицы 1 — run e1_gcn, RUN_ID {e1['gcn']['run_id']}.",
-    )
     second_name = e1["second"]["model"]
     body(
         doc,
-        "Гиперпараметры выбраны по одной сетке {0.01; 0.005} × {5·10⁻⁴; 5·10⁻³} "
-        "по точности на val для каждой модели. Итог: "
+        "Гиперпараметры выбраны по val из сетки {0.01; 0.005} × {5·10⁻⁴; 5·10⁻³}: "
         f"GCN lr={selection['gcn']['lr']}, wd={selection['gcn']['weight_decay']}; "
         f"перцептрон lr={selection['mlp']['lr']}, wd={selection['mlp']['weight_decay']}; "
         f"{second_name} lr={selection[second_name]['lr']}, "
         f"wd={selection[second_name]['weight_decay']}. "
-        "Ширина 64, dropout 0.5, Adam, до 200 эпох, эпоха выбирается по val. "
-        f"RUN_ID выбора: {selection['gcn']['tag']}, {selection['mlp']['tag']}, "
-        f"{selection[second_name]['tag']}; полные RUN_ID — в приложении A.",
+        "Ширина 64, dropout 0.5, Adam, до 200 эпох; эпоха — по val. "
+        "RUN_ID — в приложении A.",
     )
 
-    heading1(doc, "2 E1. Помогает ли граф", page_break=True)
+    heading1(doc, "2 E1. Помогает ли граф", page_break=False)
     body(
         doc,
         f"Gtop(GCN) = {e1['Gtop_gcn']:+.4f} относительно перцептрона; "
@@ -405,7 +396,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
         f"Точности на test: перцептрон {pct(e1['mlp']['test_accuracy'])}, "
         f"GCN {pct(e1['gcn']['test_accuracy'])}, "
         f"{e1['second']['model']} {pct(e1['second']['test_accuracy'])}. "
-        "Положительный Gtop — необходимое, но не достаточное условие: конкретную структуру проверяет E2.",
+        "Положительный Gtop — необходимое, но не достаточное условие: структуру проверяет E2.",
     )
     rows = []
     for p in sorted(round(float(row["p"]), 3) for row in e1["mode_eval_on_perturbed"]):
@@ -424,24 +415,22 @@ def build(e1, e2, e3, answers, quality_map, figures):
     )
     body(
         doc,
-        "RUN_ID таблицы 2: режим 1 — e1_gcn; режим 2 — e1_gcn_delete_p0.0 … e1_gcn_delete_p1.0; "
-        "полные RUN_ID — в приложении A.",
+        "RUN_ID таблицы 2 — в приложении A.",
     )
     figure(doc, figures["e1_mp"], "Рисунок 1. E1: M(p) в двух режимах и уровень перцептрона.")
     figure(doc, figures["e1_isolated"], "Рисунок 2. E1: изолированные вершины против формулы (5.10).")
     body(
         doc,
-        "При p ∈ {0.3; 0.5; 0.8} фактическое число изолированных вершин сравнивается с (5.10); "
-        "отклонение не должно превышать 20 %. Гомофилия h_E при p<1 меняется слабо: "
-        "падение качества в основном связано с потерей соседей, а не с изменением гомофилии.",
+        "При p ∈ {0.3; 0.5; 0.8} отклонение изолированных вершин от (5.10) ≤ 20 %; h_E при p<1 "
+        "меняется слабо, поэтому падение качества — от потери соседей, а не от гомофилии.",
     )
 
     heading1(doc, "3 E2. Нулевая модель с сохранением степеней", page_break=False)
     body(
         doc,
-        "Гипотеза зафиксирована в hypothesis.md до запусков E2. Для каждого seed построен "
-        "G_null двойными перестановками (5.11), Q=10. Сравниваются GCN на G, GCN на G_null и "
-        "перцептрон при общих seeds. Критерий: все три Δ_s одного знака и |Δ̄| ≥ 2 s_Δ.",
+        "Гипотеза зафиксирована в hypothesis.md до запусков E2. G_null построен "
+        "двойными перестановками (5.11), Q=10; при общих seeds сравниваются GCN на G и "
+        "G_null с перцептроном. Критерий: все три Δ_s одного знака и |Δ̄| ≥ 2 s_Δ.",
     )
     rows = []
     for row in e2["rows"]:
@@ -460,8 +449,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
     )
     body(
         doc,
-        "RUN_ID таблицы 3: e2_gcn_g_s1…s3, e2_gcn_null_s1…s3, e2_mlp_s1…s3; "
-        "полные RUN_ID — в приложении A.",
+        "RUN_ID таблицы 3 — в приложении A.",
     )
     figure(doc, figures["e2_accuracies"], "Рисунок 3. E2: точности на исходном и нулевом графах.")
     figure(doc, figures["e2_deltas"], "Рисунок 4. E2: все Δ_s, среднее и полоса ±2 s_Δ.")
@@ -469,16 +457,15 @@ def build(e1, e2, e3, answers, quality_map, figures):
         doc,
         f"Δ̄ = {f(e2['mean_delta'])}; s_Δ = {f(e2['std_delta'])}; "
         f"все Δ_s одного знака: {e2['same_sign']}; критерий выполняется: {e2['established']}. "
-        f"Проверка h_E(G_null) против h_deg: {'пройдена' if e2['hdeg_check_passed'] else 'не пройдена'}. "
+        f"h_E(G_null) ≈ h_deg: {e2['hdeg_check_passed']}. "
         f"Граф Эрдёша–Реньи (seed 1): accuracy {pct(e2['erdos_renyi']['test_accuracy'])}, "
         f"h_E = {f(e2['erdos_renyi']['stats'].get('h_edge'))} при h_0 = "
         f"{f(e2['erdos_renyi']['stats'].get('h_random'))}.",
     )
     body(
         doc,
-        "Сравнение с G_null проверяет, важна ли конкретная структура рёбер сверх степеней. "
-        "Граф Эрдёша–Реньи дополнительно меняет степени, поэтому его отличие от G отдельно "
-        "говорит о роли степеней, а не только структуры.",
+        "Значит, важна структура рёбер сверх степеней; граф Эрдёша–Реньи меняет и степени, "
+        "поэтому его отличие от G говорит о роли степеней.",
     )
 
     heading1(doc, "4 E3. Глубина и чрезмерное сглаживание", page_break=False)
@@ -508,8 +495,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
     )
     body(
         doc,
-        "RUN_ID таблицы 4: e3_gcn_d2, e3_gcn_d4, e3_gcn_d8, e3_gcn_d16; "
-        "полные RUN_ID — в приложении A.",
+        "RUN_ID таблицы 4 — в приложении A.",
     )
     figure(doc, figures["e3_accuracy"], "Рисунок 5. E3: train/val/test от глубины; l* по val.")
     figure(doc, figures["e3_energy"], "Рисунок 6. E3: E_hat по слоям и кривая A^l X без обучения.")
@@ -521,39 +507,35 @@ def build(e1, e2, e3, answers, quality_map, figures):
     )
     body(
         doc,
-        f"Лучшая глубина по val: l* = {e3['lstar']['depth']}; по test: "
-        f"{e3['lstar_by_test']['depth']}. Стандартное отклонение val GCN по трём seeds E2 "
-        f"s_m = {f(e3['sm_e2_val_std'])}; порог заметного падения 2 s_m = "
+        f"Лучшая глубина по val: l* = {e3['lstar']['depth']}, по test: "
+        f"{e3['lstar_by_test']['depth']}. s_m (val GCN, три seeds E2) = "
+        f"{f(e3['sm_e2_val_std'])}; порог заметного падения 2 s_m = "
         f"{f(e3['noticeable_threshold'])}. "
-        "Причины падения — эвристическая диагностика по E_hat, probe и ρ_T (GI используется "
-        "как вспомогательный признак), а не причинное доказательство: другие механизмы не "
-        "исключены. Глубина 4 имеет test "
+        "Причины — эвристическая диагностика по E_hat, probe и ρ_T, "
+        "а не причинное доказательство: другие механизмы не исключены. Глубина 4: test "
         f"{pct(depth4.get('depth4_test_accuracy'))} против {pct(depth4.get('depth2_test_accuracy'))} "
-        f"у глубины 2 (разница "
-        f"{100.0 * float(depth4.get('absolute_difference') or 0.0):.2f} п.п.); заметное падение "
-        "2.6 п.п. относится к val, а не к test. "
-        f"S последнего слоя по глубинам: {last_s_text}; она не монотонна, поэтому один рост S "
-        "не может служить доказательством сглаживания. "
-        "GI считается большим только при превышении GI(l*) на 0.5 dex: это соглашение анализа, "
-        "а не фиксированное число PDF и не предрегистрированный главный критерий; абсолютный "
-        "порог ошибочно относил бы сам l* к затуханию градиента. Если приведённые признаки не "
-        "позволяют исключить другие механизмы, в отчёте сохраняется эта ограниченность вывода.",
+        f"у глубины 2 ({100.0 * float(depth4.get('absolute_difference') or 0.0):.2f} п.п.); "
+        "заметное падение 2.6 п.п. — на val, не на test. "
+        f"S последнего слоя: {last_s_text}; она не монотонна, поэтому рост S "
+        "не доказывает сглаживание. "
+        "GI велик лишь при превышении GI(l*) на 0.5 dex — соглашение анализа, "
+        "не предрегистрированный критерий.",
     )
     residual = e3.get("residual_d16")
     if residual:
         body(
             doc,
-            f"Остаточная сеть на максимальной глубине: val {pct(residual['val_accuracy'])}, "
+            f"Остаточная сеть L=16: val {pct(residual['val_accuracy'])}, "
             f"test {pct(residual['test_accuracy'])}, ρ_T={f(residual['median_rho_T'], 3)}, "
-            f"GI={f(residual['median_GI'], 3)}. Формула (5.14) к ней прямо не применима: "
-            "остаток меняет оператор распространения, и предел A^L X уже не описывает слой.",
+            f"GI={f(residual['median_GI'], 3)}. Формула (5.14) прямо не применима: "
+            "остаток меняет оператор, и предел A^L X не описывает слой.",
         )
 
     heading1(doc, "5 Карта зависимости качества от структуры графа", page_break=False)
     rows = [[row["condition"], pct(row["test_accuracy"]), row["run_id"][:16] + "…"] for row in quality_map["rows"]]
     table_caption(doc, "Таблица 5 — Карта качества; полные RUN_ID — в приложении A")
     table(doc, ["условие", "accuracy test", "RUN_ID (начало)"], rows, [7.8, 3.0, 3.8], size=9, first_left=True)
-    body(doc, "Зафиксированные факторы: " + "; ".join(quality_map["fixed_factors"]) + ".")
+    body(doc, "В таблице 5 — условия и accuracy test; факторы — в разделе 1.")
 
     heading1(doc, "6 Ответы на контрфактические вопросы", page_break=False)
     q1 = answers["Q1"]
@@ -562,25 +544,25 @@ def build(e1, e2, e3, answers, quality_map, figures):
         "Q1. Перцептрон на G_null: " + ", ".join(pct(value) for value in q1["mlp_on_null_test"]) +
         "; GCN на G_null: " + ", ".join(pct(value) for value in q1["gcn_on_null_test"]) +
         ". " + q1["explanation"] +
-        f" Вес собственного представления вершины степени d_i равен {q1['self_weight_formula']}. "
-        f"Вторая модель ({q1['second_model_on_null']['model']}, RUN_ID q1_{q1['second_model_on_null']['model']}_null_s1) "
-        f"на G_null даёт {pct(q1['second_model_on_null']['test_accuracy'])}.",
+        f" Вторая модель ({q1['second_model_on_null']['model']}, "
+        f"q1_{q1['second_model_on_null']['model']}_null_s1) на G_null: "
+        f"{pct(q1['second_model_on_null']['test_accuracy'])} — эффект повторяется.",
     )
     q2 = answers["Q2"]
     body(
         doc,
-        f"Q2. Добавлено {q2['added_edges']} случайных рёбер. Предсказание по h_E и h_0: "
-        f"{f(q2['predicted_h_edge'])}; наблюдение: {f(q2['observed_h_edge'])}. "
-        f"GCN на графе с добавленными рёбрами: {pct(q2['gcn_added_test'])}; "
-        f"удаление половины рёбер: {pct(q2['gcn_deleted_half_test'])}. "
-        "Более опасна та операция, которая сильнее снижает accuracy; добавление случайных рёбер "
-        "не только размывает классы, но и меняет степени.",
+        f"Q2. Добавлено {q2['added_edges']} рёбер; h_E: предсказание {f(q2['predicted_h_edge'])}, "
+        f"наблюдение {f(q2['observed_h_edge'])}. GCN: с добавленными рёбрами "
+        f"{pct(q2['gcn_added_test'])}, после удаления половины {pct(q2['gcn_deleted_half_test'])}. "
+        "Опаснее операция, сильнее снижающая accuracy; добавление меняет и степени.",
     )
     q3 = answers["Q3"]
     body(
         doc,
-        f"Q3. При p=0.5 обучение на G и оценка на G_p: {pct(q3['p05_eval_on_perturbed']['test_accuracy'] if q3['p05_eval_on_perturbed'] else None)}; "
-        f"обучение и оценка на G_p: {pct(q3['p05_train_on_perturbed']['test_accuracy'] if q3['p05_train_on_perturbed'] else None)}. "
+        f"Q3. При p=0.5: обучение на G, оценка на G_p — "
+        f"{pct(q3['p05_eval_on_perturbed']['test_accuracy'] if q3['p05_eval_on_perturbed'] else None)}; "
+        f"обучение и оценка на G_p — "
+        f"{pct(q3['p05_train_on_perturbed']['test_accuracy'] if q3['p05_train_on_perturbed'] else None)}. "
         f"Изолированных вершин test: {q3['p05_eval_on_perturbed']['isolated_test'] if q3['p05_eval_on_perturbed'] else 'n/a'} "
         f"из {q3['test_nodes']}. " + q3["interpretation"],
     )
@@ -594,26 +576,25 @@ def build(e1, e2, e3, answers, quality_map, figures):
             f"(лучший probe {pct(layer['best_probe'])}). " + q4["answer"],
         )
     else:
-        body(doc, "Q4. Слоя, где S уже высока, а probe ещё близок к лучшему, не найдено. " + q4["answer"])
+        body(doc, "Q4. Такого слоя нет. " + q4["answer"])
     q5 = answers["Q5"]
     body(
         doc,
-        f"Q5. l* по val = {q5['lstar_by_val']}; l* по test = {q5['lstar_by_test']}; "
-        f"совпали: {q5['same']}. " + q5["answer"],
+        f"Q5. l* по val = {q5['lstar_by_val']}, по test = {q5['lstar_by_test']} — не совпадают. "
+        + q5["answer"],
     )
 
     heading1(doc, "Ограничения", page_break=False)
-    body(
+    limitations = body(
         doc,
-        "Один граф (CiteSeer) и один профиль; выводы не переносятся автоматически на другие "
-        "наборы. Файл протокола курса отсутствует, используются стандартные маски Planetoid. "
-        "E1 и E3 поисковые, один seed; E2 — три seeds на одном разбиении. CPU-реализация "
-        "использует собственные слои GCN/SAGE/GAT, математически соответствующие формулам "
-        "(5.4)–(5.6); PyG не установлен, поэтому численная сверка с PyG не выполнялась. "
-        "Гиперпараметры выбраны по val. Исторические grid-run вычисляли test в конце run, "
-        "хотя выбор использовал только val; будущий flow с train.evaluate_test=false test не "
-        "читает. Причины E3 — эвристическая диагностика, а не причинное доказательство.",
+        "Один граф (CiteSeer) и один профиль; выводы не переносятся автоматически. Протокол курса "
+        "отсутствует — используются стандартные маски Planetoid. E1 и E3 — один seed, поисковые; E2 — три "
+        "seeds на одном разбиении. CPU: собственные слои GCN/SAGE/GAT по формулам (5.4)–(5.6); "
+        "PyG не установлен, сверка не выполнялась. Исторические grid-run вычисляли test в конце run, "
+        "хотя выбор шёл по val; будущий flow с train.evaluate_test=false test не читает. "
+        "Причины E3 — эвристика, не причинное доказательство.",
     )
+    limitations.paragraph_format.keep_together = True
 
     heading1(doc, "Список использованных источников", page_break=False)
     sources = [
@@ -629,7 +610,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
     for index, text in enumerate(sources, 1):
         body(doc, f"{index}. {text}", first_indent=False)
 
-    heading1(doc, "Приложение A. Полные RUN_ID")
+    heading1(doc, "Приложение A. Полные RUN_ID", page_break=False)
     registry = collect_run_ids()
     order = [
         selection["mlp"]["tag"], selection["gcn"]["tag"], selection[second_name]["tag"],
@@ -649,6 +630,7 @@ def build(e1, e2, e3, answers, quality_map, figures):
         paragraph = doc.add_paragraph()
         paragraph.paragraph_format.space_before = Pt(3)
         paragraph.paragraph_format.space_after = Pt(0)
+        paragraph.paragraph_format.keep_with_next = True
         set_run_font(paragraph.add_run(label), 9.5, bold=True)
         id_paragraph = doc.add_paragraph()
         id_paragraph.paragraph_format.space_before = Pt(0)

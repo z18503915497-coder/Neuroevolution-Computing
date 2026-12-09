@@ -1,0 +1,799 @@
+{
+  "metadata": {
+    "profile": "P3fdba3",
+    "official_data_protocol": false,
+    "data_protocol_note": "Project-defined CIFAR-10 split; the official course data protocol is missing.",
+    "code_commits": {
+      "Q2": "a237e157210f1d23332eeae999a1c91c7a5991f6",
+      "Q3": "a237e157210f1d23332eeae999a1c91c7a5991f6",
+      "E1": "86f4421d334c6fbf9f97a1c29368cfb1914ddc5e",
+      "E3": "5c5b27dd14816a818be6b3cdfb024dd9aa037ae9",
+      "Q3_strict_correction": "4ff700546804c0b8c6d27116a4018904c1423537"
+    },
+    "formal_training_budget": {
+      "planned": 13,
+      "used": 13,
+      "breakdown": {
+        "E0": 1,
+        "E1": 2,
+        "E2": 5,
+        "E3": 2,
+        "Q2": 2,
+        "Q3": 1
+      },
+      "extra_nonformal": "Failed first E0, two learning-rate diagnostics, and the strict Q3 correction (4 extra runs).",
+      "remaining": 0
+    },
+    "evidence_files": {
+      "Q3_diagnostic": "实验结果/实验0/Q3_diagnostic.json",
+      "Q6_fingerprint": "实验结果/实验0/Q6_fingerprint_test.json",
+      "Q7_Q8": "实验结果/实验0/性能分析/E4_profiling.json"
+    }
+  },
+  "Q1": {
+    "question": "Q1",
+    "source": "实验结果/实验0/E2_variance.json",
+    "e2_runs": [
+      {
+        "seed": 1071358815,
+        "run_id": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf_20261109T100108Z_2a25644d",
+        "exp_id": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf"
+      },
+      {
+        "seed": 1071358816,
+        "run_id": "34692f75073e517913e30396ef909f6a574b2edad729a7adac1ba86a6f0a62f8_20261109T100300Z_60ecdf0a",
+        "exp_id": "34692f75073e517913e30396ef909f6a574b2edad729a7adac1ba86a6f0a62f8"
+      },
+      {
+        "seed": 1071358817,
+        "run_id": "379537de7fa239c396f21a4622b1fc1908d2135175fed2d41fe72de92cbdfc8f_20261109T100541Z_3d1ace22",
+        "exp_id": "379537de7fa239c396f21a4622b1fc1908d2135175fed2d41fe72de92cbdfc8f"
+      },
+      {
+        "seed": 1071358818,
+        "run_id": "e30270e6bbb50f610ba36800615bc2520305da2023281519577c7f14c6faa1af_20261109T100723Z_633e286c",
+        "exp_id": "e30270e6bbb50f610ba36800615bc2520305da2023281519577c7f14c6faa1af"
+      },
+      {
+        "seed": 1071358819,
+        "run_id": "36a729eef552bd9b278ad49a90f3f9e54720ac98d1dcb7cd66c3584ac57648fe_20261109T101216Z_ce5106e2",
+        "exp_id": "36a729eef552bd9b278ad49a90f3f9e54720ac98d1dcb7cd66c3584ac57648fe"
+      }
+    ],
+    "observed": {
+      "mean_accuracy_percent": 68.976,
+      "sample_std_percentage_points": 0.46848692617830756,
+      "two_s_percentage_points": 0.9369738523566151,
+      "ci95_percent": [
+        68.39429665013525,
+        69.55770334986474
+      ],
+      "ci95_half_width_percentage_points": 0.5817033498647501
+    },
+    "question_1_answer": "Under the empirical 2s rule, the 5-run series can only treat improvements of about 0.9370 percentage points or larger as distinguishable from seed noise. Differences below 2s are not established without additional runs.",
+    "question_2_sample_size": {
+      "target_improvement_percentage_points": 0.46848692617830756,
+      "assumptions": "independent runs, equal variance, normal approximation, two-sided alpha=0.05, power=0.80",
+      "z_alpha_two_sided": 1.959963984540054,
+      "z_power": 0.8416212335729143,
+      "formula_one_sample": "n >= ((z_alpha+z_power) * s / delta)^2",
+      "n_one_sample": 8,
+      "formula_two_sample": "n_per_group >= 2 * ((z_alpha+z_power) * s / delta)^2",
+      "n_two_sample_per_group": 16,
+      "budget": "13 formal training runs are exhausted by E0/E1/E2/E3/Q2/Q3; no extra seed runs remain",
+      "feasible": false
+    },
+    "distinctions": {
+      "empirical_2s": "A practical noise scale: ~0.937 pp; not a formal test.",
+      "ci95": "CI for the mean is [68.394%, 69.558%], half-width ~0.582 pp; it describes mean precision, not power to detect a new method's improvement.",
+      "power_analysis": "The 8/16-run estimates are approximate power calculations under stated assumptions; they are not the same as the empirical 2s rule or the CI."
+    }
+  },
+  "Q2": {
+    "question": "Q2",
+    "condition": {
+      "changed_factor": "data.num_workers: 0 -> 2",
+      "mode": "C (num_workers>0, per PDF section 6)",
+      "profile": "P3fdba3",
+      "seed": 1071358815,
+      "epochs": 10,
+      "batch_size": 128,
+      "optimizer": "SGD lr=0.05 momentum=0.9 weight_decay=1e-4",
+      "data": "CIFAR-10 project-defined split, train subset 8600",
+      "git_commit": "a237e157210f1d23332eeae999a1c91c7a5991f6"
+    },
+    "runs": {
+      "A": {
+        "run_id": "341f693236697ebb5a25a6c34d85fb83dca43059d8729b988b341c88449c8d83_20261109T114423Z_c5a0d850",
+        "exp_id": "341f693236697ebb5a25a6c34d85fb83dca43059d8729b988b341c88449c8d83",
+        "condition_hash": "1008860aa0d0713b71ce02067a9f2ec7ba38d7d51845a146ca08a78291b10235",
+        "config_hash": "1284aceed8b92752deea3036cc09496d636be93627b7643bd2f21ad5261ef2fc",
+        "train_time_sec": 184.45081359997857,
+        "final_val_accuracy": 0.6864,
+        "final_val_loss": 0.9377906675338745
+      },
+      "B": {
+        "run_id": "341f693236697ebb5a25a6c34d85fb83dca43059d8729b988b341c88449c8d83_20261109T114801Z_090b1587",
+        "exp_id": "341f693236697ebb5a25a6c34d85fb83dca43059d8729b988b341c88449c8d83",
+        "condition_hash": "1008860aa0d0713b71ce02067a9f2ec7ba38d7d51845a146ca08a78291b10235",
+        "config_hash": "1284aceed8b92752deea3036cc09496d636be93627b7643bd2f21ad5261ef2fc",
+        "train_time_sec": 183.3832053000806,
+        "final_val_accuracy": 0.6864,
+        "final_val_loss": 0.9377906675338745
+      }
+    },
+    "q2_a_vs_b": {
+      "run_a": "341f693236697ebb5a25a6c34d85fb83dca43059d8729b988b341c88449c8d83_20261109T114423Z_c5a0d850",
+      "run_b": "341f693236697ebb5a25a6c34d85fb83dca43059d8729b988b341c88449c8d83_20261109T114801Z_090b1587",
+      "exp_id_equal": true,
+      "run_id_different": true,
+      "config_hash_equal": true,
+      "condition_hash_equal": true,
+      "seed_equal": true,
+      "data_fingerprint_equal": true,
+      "split_fingerprint_equal": true,
+      "git_commit_equal": true,
+      "code_fingerprint_equal": true,
+      "first_batch_equal": true,
+      "step_count": {
+        "a": 680,
+        "b": 680,
+        "equal": true
+      },
+      "step_loss_max_abs_diff": 0.0,
+      "step_lr_max_abs_diff": 0.0,
+      "step_mismatches": [],
+      "epoch_count": {
+        "a": 10,
+        "b": 10,
+        "equal": true
+      },
+      "epoch_metric_max_abs_diff": {
+        "train_loss": 0.0,
+        "train_accuracy": 0.0,
+        "val_loss": 0.0,
+        "val_accuracy": 0.0,
+        "lr": 0.0
+      },
+      "epoch_metric_mismatch_count": 0,
+      "final_val_accuracy_diff_points": 0.0,
+      "final_val_loss_diff": 0.0,
+      "model_delta_theta": {
+        "delta_theta": 0.0,
+        "l2_difference": 0.0,
+        "l2_reference": 37.2927031507995
+      },
+      "optimizer_state_equal": true,
+      "optimizer_state_max_abs_diff": 0.0,
+      "scheduler_state_equal": true,
+      "scheduler_state_max_abs_diff": 0.0,
+      "rng_and_generator_equal": true,
+      "global_step": {
+        "a": 680,
+        "b": 680
+      }
+    },
+    "q2_a_vs_e1_mode_a": {
+      "run_a": "341f693236697ebb5a25a6c34d85fb83dca43059d8729b988b341c88449c8d83_20261109T114423Z_c5a0d850",
+      "run_b": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf_20261109T055205Z_06997182",
+      "exp_id_equal": false,
+      "run_id_different": true,
+      "config_hash_equal": false,
+      "condition_hash_equal": false,
+      "seed_equal": true,
+      "data_fingerprint_equal": true,
+      "split_fingerprint_equal": true,
+      "git_commit_equal": false,
+      "code_fingerprint_equal": false,
+      "first_batch_equal": true,
+      "step_count": {
+        "a": 680,
+        "b": 680,
+        "equal": true
+      },
+      "step_loss_max_abs_diff": 0.0,
+      "step_lr_max_abs_diff": 0.0,
+      "step_mismatches": [],
+      "epoch_count": {
+        "a": 10,
+        "b": 10,
+        "equal": true
+      },
+      "epoch_metric_max_abs_diff": {
+        "train_loss": 0.0,
+        "train_accuracy": 0.0,
+        "val_loss": 0.0,
+        "val_accuracy": 0.0,
+        "lr": 0.0
+      },
+      "epoch_metric_mismatch_count": 0,
+      "final_val_accuracy_diff_points": 0.0,
+      "final_val_loss_diff": 0.0,
+      "model_delta_theta": {
+        "delta_theta": 0.0,
+        "l2_difference": 0.0,
+        "l2_reference": 37.2927031507995
+      },
+      "optimizer_state_equal": true,
+      "optimizer_state_max_abs_diff": 0.0,
+      "scheduler_state_equal": true,
+      "scheduler_state_max_abs_diff": 0.0,
+      "rng_and_generator_equal": true,
+      "global_step": {
+        "a": 680,
+        "b": 680
+      }
+    },
+    "e1_mode_a_reference": {
+      "run_id": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf_20261109T055205Z_06997182",
+      "exp_id": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf",
+      "condition_hash": "e6c27f7df228c96e7aa65749c66783fda24ba6fe38d64e41fe152114a121dcb0",
+      "config_hash": "bd72e9557029f42329ae39be578f9a22c979caf59e39e3d5739b3f44f7096a50",
+      "num_workers": 0,
+      "final_val_accuracy": 0.6864,
+      "final_val_loss": 0.9377906675338745,
+      "train_time_sec": 85.77273500000592
+    },
+    "mode_c_verdict": {
+      "exp_id_exact_between_q2_runs": true,
+      "split_indices_exact": true,
+      "first_batch_checksum_exact": true,
+      "per_step_loss_relative_error": 0.0,
+      "final_metric_difference": 0.0,
+      "threshold_note": "PDF mode C sets no numeric threshold for per-step loss or final metrics; exact EXP_ID/split/first-batch checksum are required.",
+      "interpretation": "Observed Q2 A/B differences are zero; because num_workers>0 the run is still mode C, not mode A. The zero difference is consistent with a main-process sampler, deterministic ToTensor/Normalize transforms, no random augmentation, and model computation in the main process; worker RNG is not used by the transforms."
+    },
+    "train_time_ratio_vs_e1": {
+      "A": 2.1504597422475316,
+      "B": 2.138012799755866
+    },
+    "limitations": "Mode C has no numeric threshold; zero observed differences are descriptive, not a mode-A threshold claim. Q2 code commit a237e15 differs from E1 86f4421 by profiling-only changes; num_workers=2 increases epoch time about 2.1x."
+  },
+  "Q3": {
+    "question": "Q3",
+    "experiment_type": "deliberately incomplete resume; counterfactual, not a normal E3",
+    "source_interrupted_run": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f",
+    "source_checkpoint": "实验结果/实验0/01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f/checkpoints/last.pt",
+    "model_only_checkpoint": {
+      "path": "实验结果/实验0/Q3_model_only.pt",
+      "sha256": "52fa41527b9d995677ae1f8dd851cc0bd16b6edf4938fa4faf2b1a9f342366c6",
+      "keys": [
+        "epoch",
+        "global_step",
+        "model"
+      ],
+      "epoch": 5,
+      "global_step": 340,
+      "omitted_state": [
+        "optimizer",
+        "scheduler",
+        "python_rng",
+        "numpy_rng",
+        "torch_rng",
+        "data_generator_state"
+      ]
+    },
+    "q3_run": {
+      "run_id": "3f23068260774ee5f032ac1d55d386213ac993c4b611d6c138f0973a385c0e12_20261109T115130Z_4346ae9e",
+      "exp_id": "3f23068260774ee5f032ac1d55d386213ac993c4b611d6c138f0973a385c0e12",
+      "start_epoch": 6,
+      "epochs_completed_this_run": 5,
+      "epochs_completed_total": 10,
+      "final_val_accuracy": 0.6192,
+      "final_val_loss": 1.2207782817840576,
+      "best_epoch": 6,
+      "best_val_accuracy": 0.655,
+      "global_step": 680,
+      "train_time_sec": 42.83829290000722
+    },
+    "e3_continuous_reference": {
+      "run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T103934Z_5b129bfe",
+      "final_val_accuracy": 0.6864,
+      "final_val_loss": 0.9377906675338745,
+      "global_step": 680
+    },
+    "comparison_to_e3_continuous": {
+      "model_delta_theta": {
+        "delta_theta": 0.3432566762731375,
+        "l2_difference": 16.981805775999934,
+        "l2_reference": 49.472616120324965
+      },
+      "final_val_accuracy_diff_points": 6.720000000000004,
+      "final_val_loss_diff": 0.28298761425018304,
+      "optimizer_state_equal": false,
+      "optimizer_state_max_abs_diff": 0.305339515209198,
+      "scheduler_state_equal": false,
+      "scheduler_state_max_abs_diff": 0.0,
+      "step_loss_max_abs_diff_epochs_6_10": 0.5871396958827972,
+      "epoch_metric_max_abs_diff_epochs_6_10": {
+        "train_loss": 0.2746343214567317,
+        "train_accuracy": 0.11069767441860456,
+        "val_loss": 0.35177001361846916,
+        "val_accuracy": 0.09160000000000001,
+        "lr": 0.038302222155948897
+      },
+      "lr_trajectory_q3": [
+        0.005000000000000001,
+        0.05,
+        0.048492315519647715,
+        0.044151111077974446,
+        0.0375
+      ],
+      "lr_trajectory_e3_epochs_6_10": [
+        0.029341204441673263,
+        0.020658795558326743,
+        0.012500000000000006,
+        0.005848888922025552,
+        0.0015076844803522923
+      ],
+      "scheduler_state_note": "Scheduler state dict structures differ (e.g. last_epoch/_last_lr); max_abs_diff=0.0 is not a meaningful numeric summary, but the LR trajectory clearly differs.",
+      "lr_trajectory_max_abs_diff": 0.038302222155948897
+    },
+    "one_step_diagnostic": {
+      "source_checkpoint": {
+        "path": "实验结果/实验0/01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f/checkpoints/last.pt",
+        "run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f",
+        "epoch": 5,
+        "global_step": 340
+      },
+      "reference": {
+        "b2_first_batch": {
+          "epoch": 6,
+          "batch_index": 1,
+          "global_step": 341,
+          "input_sha256": "57322b6c0793a87f7c40d6c75431d07b3031d45063ba494e152e2d4b67d5a4bd",
+          "target_sha256": "e084720ae4de73f7bcb021c3bc9137701fefc251a123ee3343c2e3418f967ce6",
+          "input_shape": [
+            128,
+            3,
+            32,
+            32
+          ],
+          "target_shape": [
+            128
+          ],
+          "input_dtype": "torch.float32",
+          "target_dtype": "torch.int64",
+          "batch_size": 128
+        },
+        "q3_first_batch": {
+          "epoch": 6,
+          "batch_index": 1,
+          "global_step": 341,
+          "input_sha256": "f58eee7f4e5c84c83ef69289c12296dfe3ae763022eecc3ef26426ce77bd05ef",
+          "target_sha256": "f010648fb32e07d053330058bf364baf79331a3fc6e18e3c804ae98b3d6f638a",
+          "input_shape": [
+            128,
+            3,
+            32,
+            32
+          ],
+          "target_shape": [
+            128
+          ],
+          "input_dtype": "torch.float32",
+          "target_dtype": "torch.int64",
+          "batch_size": 128
+        },
+        "b2_first_step_loss": 0.7986344695091248,
+        "q3_first_step_loss": 0.8642653822898865
+      },
+      "measured_first_batches": {
+        "restored_generator_full_data": {
+          "input_sha256": "57322b6c0793a87f7c40d6c75431d07b3031d45063ba494e152e2d4b67d5a4bd",
+          "target_sha256": "e084720ae4de73f7bcb021c3bc9137701fefc251a123ee3343c2e3418f967ce6",
+          "shape": [
+            [
+              128,
+              3,
+              32,
+              32
+            ],
+            [
+              128
+            ]
+          ]
+        },
+        "fresh_generator_fresh_data": {
+          "input_sha256": "f58eee7f4e5c84c83ef69289c12296dfe3ae763022eecc3ef26426ce77bd05ef",
+          "target_sha256": "f010648fb32e07d053330058bf364baf79331a3fc6e18e3c804ae98b3d6f638a",
+          "shape": [
+            [
+              128,
+              3,
+              32,
+              32
+            ],
+            [
+              128
+            ]
+          ]
+        },
+        "restored_matches_b2": true,
+        "fresh_matches_q3": true,
+        "model_only_loss_matches_q3_first_step": true,
+        "full_loss_matches_b2_first_step": true
+      },
+      "variants": {
+        "full_state": {
+          "lr_at_step": 0.029341204441673263,
+          "loss": 0.7986344695091248,
+          "batch_source": "restored_data_generator_state"
+        },
+        "missing_optimizer_state": {
+          "lr_at_step": 0.029341204441673263,
+          "loss": 0.7986344695091248,
+          "batch_source": "restored_data_generator_state",
+          "delta_theta_vs_full_one_step": {
+            "delta_theta": 0.0032348554865243846,
+            "l2_difference": 0.12089148481333242,
+            "l2_reference": 37.371525657617006
+          }
+        },
+        "missing_scheduler_state": {
+          "lr_at_step": 0.005,
+          "loss": 0.7986344695091248,
+          "batch_source": "restored_data_generator_state",
+          "delta_theta_vs_full_one_step": {
+            "delta_theta": 0.0027920788709437437,
+            "l2_difference": 0.10434424716356724,
+            "l2_reference": 37.371525657617006
+          }
+        },
+        "missing_rng_generator_state": {
+          "lr_at_step": 0.029341204441673263,
+          "loss": 0.8642653822898865,
+          "batch_source": "fresh_data_generator_seed",
+          "delta_theta_vs_full_one_step": {
+            "delta_theta": 0.0041911455894659295,
+            "l2_difference": 0.15662950493153854,
+            "l2_reference": 37.371525657617006
+          }
+        },
+        "model_only_all_missing": {
+          "lr_at_step": 0.005000000000000001,
+          "loss": 0.8642653822898865,
+          "batch_source": "fresh_data_generator_seed",
+          "delta_theta_vs_full_one_step": {
+            "delta_theta": 0.005159499905656927,
+            "l2_difference": 0.19281838310473554,
+            "l2_reference": 37.371525657617006
+          }
+        }
+      },
+      "conclusion": "The one-step controls isolate the missing-state effects: optimizer state controls the momentum contribution, scheduler state changes the LR used for the resumed step, and RNG/DataLoader generator state changes the first batch order. Model-only recovery combines all three."
+    },
+    "cause_conclusion": "The one-step controls show that all three omitted state classes contribute to parameter divergence: missing optimizer state gives delta_theta=0.0032349, missing scheduler state gives 0.0027921, missing RNG/DataLoader generator state gives 0.0041911, and model-only gives 0.0051595. The RNG/DataLoader data order is the largest single-step contributor, but optimizer momentum and the changed LR trajectory also contribute; the final Q3 divergence is cumulative, not purely random noise.",
+    "limitations": "Q3 uses code commit a237e15; E3 used 5c5b27d. The training code path is unchanged by the later profiling-only commits, but EXP_ID differs by code fingerprint. The model-only checkpoint retains epoch/global_step as position metadata; optimizer, scheduler, both RNG states and the DataLoader generator state are deliberately absent.",
+    "source_checkpoint_sha256": "3071574bfd8513473363bd6f4b61f263932305f0a3430ccbd0a5d120b8cdcd8f",
+    "source_checkpoint_unchanged_during_copy": true,
+    "strict_correction": {
+      "primary_run_id": "e78097da8f005eb7edff02f591d83ff2fa1bb3f02628a2c450af273966ef1948_20261109T123357Z_564c1de8",
+      "exp_id": "e78097da8f005eb7edff02f591d83ff2fa1bb3f02628a2c450af273966ef1948",
+      "model_only_file": {
+        "path": "实验结果/实验0/Q3_model_only_strict.pt",
+        "keys": [
+          "model"
+        ],
+        "contains_epoch": false,
+        "contains_global_step": false,
+        "size_bytes": 352963
+      },
+      "run": {
+        "exp_id": "e78097da8f005eb7edff02f591d83ff2fa1bb3f02628a2c450af273966ef1948",
+        "start_epoch": 6,
+        "epochs_completed_this_run": 5,
+        "epochs_completed_total": 10,
+        "final_val_accuracy": 0.6192,
+        "final_val_loss": 1.2207782817840576,
+        "best_epoch": 6,
+        "best_val_accuracy": 0.655,
+        "global_step": 680,
+        "train_time_sec": 43.57807450008113,
+        "manifest_resume_from": "实验结果/实验0/Q3_model_only_strict.pt",
+        "execution": {
+          "stop_after_epoch": null,
+          "resume_model_only": true,
+          "start_epoch_override": 6,
+          "start_global_step_override": 340
+        }
+      },
+      "strict_vs_old_q3": {
+        "final_val_accuracy_equal": true,
+        "final_val_accuracy_diff_points": 0.0,
+        "final_val_loss_diff": 0.0,
+        "model_delta_theta": {
+          "delta_theta": 0.0,
+          "l2_difference": 0.0,
+          "l2_reference": 49.472616120324965
+        },
+        "optimizer_state_equal": true,
+        "optimizer_state_max_abs_diff": 0.0,
+        "scheduler_state_equal": true,
+        "scheduler_state_max_abs_diff": 0.0,
+        "rng_generator_equal": true,
+        "first_batch_equal": true,
+        "metrics_equal": false,
+        "steps_equal": true,
+        "global_step": {
+          "a": 680,
+          "b": 680
+        },
+        "metrics_fields_equal": true,
+        "metrics_field_max_abs_diff": {
+          "epoch": 0,
+          "global_step": 0,
+          "train_loss": 0.0,
+          "train_accuracy": 0.0,
+          "val_loss": 0.0,
+          "val_accuracy": 0.0,
+          "lr": 0.0
+        },
+        "metrics_note": "Epoch metric fields are identical; full-record equality is false only because timestamps and epoch_time_sec differ."
+      },
+      "strict_vs_e3_continuous": {
+        "final_val_accuracy_equal": false,
+        "final_val_accuracy_diff_points": 6.720000000000004,
+        "final_val_loss_diff": 0.28298761425018304,
+        "model_delta_theta": {
+          "delta_theta": 0.3432566762731375,
+          "l2_difference": 16.981805775999934,
+          "l2_reference": 49.472616120324965
+        },
+        "optimizer_state_equal": false,
+        "optimizer_state_max_abs_diff": 0.305339515209198,
+        "scheduler_state_equal": false,
+        "scheduler_state_max_abs_diff": 0.0,
+        "rng_generator_equal": false,
+        "first_batch_equal": true,
+        "metrics_equal": false,
+        "steps_equal": false,
+        "global_step": {
+          "a": 680,
+          "b": 680
+        }
+      },
+      "relationship": "The strict run creates a file containing only model.state_dict(). The resume position (epoch 6, global step 340) is supplied by CLI arguments and is not stored in the weights file. All other training state is absent. Its final weights, metrics and state match the older Q3 run, so the form correction did not change the counterfactual; the older run and its one-step diagnostic remain valid and are retained.",
+      "extra_run_note": "This strict Q3 correction is one additional run outside the planned 13-run budget."
+    }
+  },
+  "Q4": {
+    "question": "Q4",
+    "strict_requirement": "exists a pair with final validation accuracy difference < 0.1 percentage points",
+    "strict_requirement_met": false,
+    "closest_pair": {
+      "seed_a": 1071358818,
+      "run_a": "e30270e6bbb50f610ba36800615bc2520305da2023281519577c7f14c6faa1af_20261109T100723Z_633e286c",
+      "exp_id_a": "e30270e6bbb50f610ba36800615bc2520305da2023281519577c7f14c6faa1af",
+      "accuracy_a": 0.6928,
+      "seed_b": 1071358819,
+      "run_b": "36a729eef552bd9b278ad49a90f3f9e54720ac98d1dcb7cd66c3584ac57648fe_20261109T101216Z_ce5106e2",
+      "exp_id_b": "36a729eef552bd9b278ad49a90f3f9e54720ac98d1dcb7cd66c3584ac57648fe",
+      "accuracy_b": 0.6916,
+      "difference_percentage_points": 0.11999999999999789
+    },
+    "trajectory_comparison": {
+      "step_count": 680,
+      "step_loss_max_abs_diff": 0.8307077884674072,
+      "step_loss_mean_abs_diff": 0.09414453508661073,
+      "first_step_loss": {
+        "a": 2.3067586421966553,
+        "b": 2.4267094135284424
+      },
+      "last_step_loss": {
+        "a": 0.8861307501792908,
+        "b": 0.34451091289520264
+      },
+      "per_epoch_max_abs_diff": {
+        "train_loss": 0.045003163509590716,
+        "train_accuracy": 0.022674418604651136,
+        "val_loss": 0.2629106832504273,
+        "val_accuracy": 0.08239999999999997,
+        "lr": 0.0
+      },
+      "first_batch_equal": false,
+      "final_model_delta_theta": {
+        "delta_theta": 0.8119652907319206,
+        "l2_difference": 30.80924637413088,
+        "l2_reference": 37.94404357649086
+      },
+      "condition_hash_equal": true,
+      "config_hash_equal": false,
+      "data_fingerprint_equal": true,
+      "final_val_accuracy_diff_points": 0.11999999999999789,
+      "final_val_loss_diff": 0.0203098242759705
+    },
+    "conclusion": "No E2 pair satisfies the strict <0.1 percentage point condition. The closest pair differs by 0.12 pp. Their final accuracy is close, but they use different seeds, EXP_IDs/config hashes, different data order and different parameter trajectories; final accuracy alone is therefore insufficient evidence of reproduction.",
+    "strict_requirement_note": "No E2 pair satisfies the strict <0.1 percentage point condition. The closest pair differs by 0.12 pp; no additional seed runs were added.",
+    "limitations": "The strict <0.1 pp pair does not exist; no additional E2 seeds were run. The 0.12 pp pair is a supplementary illustration, not a qualifying case."
+  },
+  "Q5": {
+    "question": "Q5",
+    "e1_reference": {
+      "run_id": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf_20261109T055205Z_06997182",
+      "exp_id": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf",
+      "exp_id_recomputed": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf",
+      "environment_cuda": null,
+      "environment_cudnn": null,
+      "torch": "2.15.0+cpu",
+      "device_type": "cpu",
+      "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e"
+    },
+    "actual_cuda_test": false,
+    "note": "The current machine is CPU-only; this is a manifest-structure counterfactual, not an actual cuDNN switch.",
+    "hypothetical_change": {
+      "changed_manifest_fields": [
+        "environment.cudnn"
+      ],
+      "changed_environment_txt_line": "cuDNN",
+      "unchanged_fields": [
+        "exp_id",
+        "config_hash",
+        "condition_hash",
+        "data.split_fingerprint",
+        "data.label_fingerprint",
+        "data.train_subset_fingerprint",
+        "seed",
+        "determinism",
+        "git.commit",
+        "git.code_fingerprint",
+        "lock_hash",
+        "num_parameters"
+      ],
+      "exp_id_before": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf",
+      "exp_id_after_hypothetical": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf",
+      "exp_id_unchanged": true,
+      "run_id_note": "A new run would get a new RUN_ID from timestamp/nonce; this is not a content change."
+    },
+    "r_level_implication": {
+      "guaranteed": "R0 and R1",
+      "not_guaranteed_without_rerun": "R2 and R3",
+      "reason": "Code, config, data, split and seed are unchanged, so provenance and the same input stream remain determinable (R0/R1). A cuDNN change is a different execution environment; E1 repeatability and E3 resume equivalence must be re-established under the new cuDNN before R2/R3 can be claimed. On CPU mode A, cuDNN is not used, so the recorded mode A E1/E3 results are unaffected by cuDNN."
+    }
+  },
+  "Q6": {
+    "question": "Q6",
+    "test_root": "实验数据/缓存/Q6_fingerprint_test",
+    "test_file": "实验数据/缓存/Q6_fingerprint_test/cifar-10-batches-py/data_batch_1",
+    "isolated_copy": true,
+    "real_data_untouched": true,
+    "byte_change": {
+      "offset": 1024,
+      "old_byte": 75,
+      "new_byte": 180,
+      "file_size_unchanged": true,
+      "file_sha256_before": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+      "file_sha256_after": "83de55a6a406df692a4516cecd7bc40c7eccd2b3c630f73642fceb03886205f9"
+    },
+    "raw_data_fingerprint": {
+      "real_before": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+      "test_before": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+      "test_after": "7e405d1a4724036ee01609daba0720f5b2835e57bc2d699c099874131f40c78b",
+      "real_after": "cb12fd1b85e8bfff510ef374151a307c89c39ef3012491747ee9f8707ca00c48",
+      "test_before_equals_real": true,
+      "changed": true
+    },
+    "data_fingerprint": {
+      "before": "f1d0421b17fc56dc3a684c2c19855d4d8b8fcb28f7a148d84f48f08e5d7d55fe",
+      "after": "632d475891e7a4b64253e8ba5a35f1f8b471013f40bf51d3f7e7da59a71ff575",
+      "before_equals_e1_manifest": true,
+      "changed": true,
+      "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+      "train_subset_fingerprint": "7bc1eeb41459c3309d851a73477b1c54e4e2f50c5a122deda7ac7b667a00cd85",
+      "train_subset_fingerprint_equals_e1": true
+    },
+    "exp_id": {
+      "before": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf",
+      "after": "fb2e87e4fb3e4a5d00712af46f7d347f59124c98f850e00280a3ffbb8ac53116",
+      "before_equals_e1_exp_id": true,
+      "changed": true
+    },
+    "manifest_content_diff": {
+      "changed_keys": [
+        "data.data_fingerprint",
+        "data.raw_data_fingerprint",
+        "data_fingerprint",
+        "exp_id"
+      ],
+      "unchanged_keys": [
+        "config_hash",
+        "condition_hash",
+        "data.split_fingerprint",
+        "data.label_fingerprint",
+        "data.train_subset_fingerprint",
+        "data.split_sizes",
+        "seed",
+        "determinism",
+        "git.commit",
+        "git.code_fingerprint",
+        "environment",
+        "lock_hash",
+        "num_parameters",
+        "profile"
+      ],
+      "note": "A real new run would also receive a new RUN_ID/timestamp/run_dir; those are not caused by the byte change."
+    },
+    "notes": [
+      "The test root is an isolated copy under 实验数据/缓存; the real CIFAR-10 files were not modified.",
+      "The byte change is intentionally performed on a copy, not on the official data.",
+      "The data fingerprint before the change matches the E1 manifest, confirming the test setup.",
+      "This is a fingerprint-mechanism test, not a formal training run."
+    ],
+    "conclusion": "A one-byte change in the isolated CIFAR-10 copy changes the raw-data content fingerprint, the composed data fingerprint and the EXP_ID. The split, label and train-subset fingerprints, config hash, condition hash, seed, code and environment remain unchanged, so the manifest correctly localizes the change to data content.",
+    "limitations": "The test was performed on an isolated copy under 实验数据/缓存/Q6_fingerprint_test. The real CIFAR-10 files were not modified and no training was run. The changed copy is a test fixture, not an official modified-data experiment.",
+    "e1_reference_run_id": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf_20261109T055205Z_06997182",
+    "e1_reference_manifest": "实验结果/实验0/ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf_20261109T055205Z_06997182/manifest.json"
+  },
+  "Q7_Q8_reference": {
+    "source": "实验结果/实验0/性能分析/E4_profiling.json",
+    "Q7": {
+      "batch_size": 1,
+      "first_unwarmed_latency_ms": 5.739899934269488,
+      "warmed_median_latency_ms": 0.4620499676093459,
+      "ratio_first_over_warmed_median": 12.422682256570267,
+      "source_run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T103934Z_5b129bfe"
+    },
+    "Q8": {
+      "min_latency_batch_size": 1,
+      "min_latency_median_ms": 0.4620499676093459,
+      "max_throughput_batch_size": 64,
+      "max_throughput_samples_per_sec": 4041.6160074149398,
+      "same_batch_size": false,
+      "source_run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T103934Z_5b129bfe"
+    },
+    "note": "Q7/Q8 are answered in E4_profiling.json and referenced here to avoid duplicating raw data."
+  },
+  "R0_R3": {
+    "R0": {
+      "achieved": true,
+      "evidence": [
+        "E0-E4, Q2 and Q3 manifests contain code commit/code fingerprint, resolved config, data/split fingerprints, seed, environment and dependency lock hash.",
+        "The provenance fields are present for both mode A and mode C runs."
+      ],
+      "modes": [
+        "A",
+        "C"
+      ],
+      "limitation": "Official course data protocol is missing; data provenance is for the project-defined split."
+    },
+    "R1": {
+      "achieved": true,
+      "mode_A_evidence": "E1 Run A/B: identical split indices and first-batch checksum; see E1_comparison.json.",
+      "mode_C_evidence": "Q2 Run A/B: identical split/data fingerprints and first-batch checksum; see Q2 section.",
+      "modes": [
+        "A",
+        "C"
+      ],
+      "limitation": "The split is project-defined, not the official course protocol; R1 is claimed only for this split."
+    },
+    "R2": {
+      "achieved_mode_A": true,
+      "mode_A_evidence": "E1 mode A: per-step train-loss relative error 0 and final metric difference 0.",
+      "mode_C_claim": false,
+      "mode_C_observed": "Q2 mode C observed zero per-step/final differences, but PDF mode C defines no numeric threshold; no formal R2 claim is made for mode C.",
+      "limitation": "R2 is claimed for mode A only; mode C evidence is descriptive, not threshold-based."
+    },
+    "R3": {
+      "achieved_mode_A": true,
+      "mode_A_evidence": "E3 mode A: delta_theta=0, final metric difference=0, optimizer steps exact.",
+      "mode_C_claim": false,
+      "mode_C_note": "No mode C E3 run exists; Q3 is a deliberately incomplete-recovery counterfactual and fails equivalence (delta_theta=0.3433, val accuracy difference=6.72 pp). It cannot support R3.",
+      "limitation": "Mode A R3 cannot be generalized to mode C without a separate mode C E3 experiment."
+    },
+    "maximum": {
+      "level": "R3",
+      "mode": "A",
+      "mode_C_level": "R1",
+      "reason": "R0/R1 are supported in both modes; R2/R3 are demonstrated only in mode A. Official protocol remains unverified."
+    }
+  },
+  "summary_answers": {
+    "Q1": "5-run empirical 2s resolution is about 0.937 pp; detecting half of that (0.4685 pp) needs about 8 one-sample runs or 16 runs per group in a two-sample design; the 13-run budget is exhausted.",
+    "Q2": "Q2 Run A/B share EXP_ID 341f6932..., with identical first batch, per-step losses, final metrics and final parameters. Mode C has no numeric threshold; versus E1 the training trajectory is identical, while EXP_ID/config/condition/code fingerprint and epoch time differ.",
+    "Q3": "Strict model-only recovery (RUN e78097da...) gives delta_theta=0.3433 and a final val accuracy drop of 6.72 pp versus E3 continuous; it matches the older Q3 exactly. One-step controls show missing optimizer, scheduler and RNG/DataLoader states each contribute.",
+    "Q4": "The strict <0.1 pp pair does not exist. The closest pair (seeds 1071358818/1071358819) differs by 0.12 pp, with different EXP_IDs, trajectories and parameters.",
+    "Q5": "A cuDNN version change would alter environment.cudnn (and the cuDNN line in environment.txt) but not EXP_ID/config/data/seed/code/lock fields. R0/R1 remain supportable; R2/R3 cannot be inherited across the environment change without rerunning E1/E3. No actual CUDA test was performed.",
+    "Q6": "One byte changed on an isolated copy changes raw/data fingerprints and EXP_ID; split/label/train-subset/config/seed/code/environment remain unchanged; real CIFAR-10 data was untouched.",
+    "R0_R3": "R0 in modes A/C; R1 in modes A/C; R2/R3 in mode A only. Maximum proved level is R3 in mode A, with R1 in mode C and no mode C R3 evidence."
+  }
+}

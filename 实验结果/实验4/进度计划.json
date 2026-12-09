@@ -1,0 +1,57 @@
+{
+  "lab": "Lab 4",
+  "output_root": "W:\\研二\\神经进化计算\\实验结果\\实验4",
+  "created_at": "2026-11-12 00:24:15",
+  "completed": [
+    "b1",
+    "b0",
+    "simclr",
+    "e2_T",
+    "e2_no_crop",
+    "e2_no_color",
+    "q1_n64",
+    "q5_b1_rmin"
+  ],
+  "runs": [
+    {
+      "name": "b0",
+      "steps": 1,
+      "weight": 1.0
+    },
+    {
+      "name": "b1",
+      "steps": 835,
+      "weight": 215000.0
+    },
+    {
+      "name": "simclr",
+      "steps": 3340,
+      "weight": 1720000.0
+    },
+    {
+      "name": "e2_T",
+      "steps": 835,
+      "weight": 430000.0
+    },
+    {
+      "name": "e2_no_crop",
+      "steps": 835,
+      "weight": 430000.0
+    },
+    {
+      "name": "e2_no_color",
+      "steps": 835,
+      "weight": 430000.0
+    },
+    {
+      "name": "q1_n64",
+      "steps": 671,
+      "weight": 43000.0
+    },
+    {
+      "name": "q5_b1_rmin",
+      "steps": 50,
+      "weight": 21500.0
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "mode": "eval",
+  "probe_seed": 1355489063,
+  "probe_batch_size": 128,
+  "same_probe_inputs": true,
+  "gradient_source": "label_free_probe",
+  "chi": {
+    "chi_fwd": 7.010433008997564,
+    "chi_bwd": null,
+    "layers_total": 8,
+    "layers_used": 6,
+    "layers_excluded": 2,
+    "q_first": 695.8543009703396,
+    "q_last": 11782637.968856566,
+    "reason": "delta_values_unavailable_or_nonpositive"
+  },
+  "summary": {
+    "rho_T": null,
+    "GI": 0.0,
+    "AVD": 14.822326668107182,
+    "max_zero_fraction": 1.0,
+    "max_saturated_fraction": null,
+    "numerical_failure": false,
+    "invalid_reason": null,
+    "gradient_source": "label_free_probe",
+    "loss_info": {
+      "kind": "label_free_probe",
+      "seed": 1355489063,
+      "batch_size": 128
+    },
+    "probe": {
+      "seed": 1355489063,
+      "batch_size": 128,
+      "loss": 0.0
+    },
+    "layer_g_l": {
+      "h1": 0.0,
+      "h2": 0.0,
+      "h3": 0.0,
+      "h4": 0.0,
+      "h5": 0.0,
+      "h6": 0.0,
+      "h7": 0.0,
+      "h8": 0.0,
+      "output": null
+    },
+    "layers": {
+      "h1": {
+        "msq": 695.8543009703396,
+        "var": 664.242513216161,
+        "zero_fraction": 0.904998779296875,
+        "saturated_fraction": null
+      },
+      "h2": {
+        "msq": 10784.659314209484,
+        "var": 10655.183761193475,
+        "zero_fraction": 0.939544677734375,
+        "saturated_fraction": null
+      },
+      "h3": {
+        "msq": 42436.809880413915,
+        "var": 41869.82673934491,
+        "zero_fraction": 0.9627685546875,
+        "saturated_fraction": null
+      },
+      "h4": {
+        "msq": 46627.14061760655,
+        "var": 46399.275431274014,
+        "zero_fraction": 0.988983154296875,
+        "saturated_fraction": null
+      },
+      "h5": {
+        "msq": 303740.2436756651,
+        "var": 290920.1929180867,
+        "zero_fraction": 0.879425048828125,
+        "saturated_fraction": null
+      },
+      "h6": {
+        "msq": 11782637.968856566,
+        "var": 11652985.808299437,
+        "zero_fraction": 0.9588623046875,
+        "saturated_fraction": null
+      },
+      "h7": {
+        "msq": 0.0,
+        "var": 0.0,
+        "zero_fraction": 1.0,
+        "saturated_fraction": null
+      },
+      "h8": {
+        "msq": 0.0,
+        "var": 0.0,
+        "zero_fraction": 1.0,
+        "saturated_fraction": null
+      }
+    }
+  },
+  "measurement": {
+    "loss": 0.0,
+    "loss_info": {
+      "kind": "label_free_probe",
+      "seed": 1355489063,
+      "batch_size": 128
+    },
+    "gradient_source": "label_free_probe",
+    "activations": {
+      "h1": {
+        "numel": 32768,
+        "mean": 5.622436104933513,
+        "std": 25.772902692870296,
+        "var": 664.242513216161,
+        "msq": 695.8543009703396,
+        "min": 0.0,
+        "max": 574.4805908203125,
+        "zero_fraction": 0.904998779296875,
+        "saturated_fraction": null,
+        "nonfinite_fraction": 0.0
+      },
+      "h2": {
+        "numel": 32768,
+        "mean": 11.378732487560228,
+        "std": 103.22394955238573,
+        "var": 10655.183761193475,
+        "msq": 10784.659314209484,
+        "min": 0.0,
+        "max": 4257.9736328125,
+        "zero_fraction": 0.939544677734375,
+        "saturated_fraction": null,
+        "nonfinite_fraction": 0.0
+      },
+      "h3": {
+        "numel": 32768,
+        "mean": 23.811407792434693,
+        "std": 204.62117861879526,
+        "var": 41869.82673934491,
+        "msq": 42436.809880413915,
+        "min": 0.0,
+        "max": 6050.50390625,
+        "zero_fraction": 0.9627685546875,
+        "saturated_fraction": null,
+        "nonfinite_fraction": 0.0
+      },
+      "h4": {
+        "numel": 32768,
+        "mean": 15.09520408341632,
+        "std": 215.4049104158817,
+        "var": 46399.275431274014,
+        "msq": 46627.14061760655,
+        "min": 0.0,
+        "max": 6604.8681640625,
+        "zero_fraction": 0.988983154296875,
+        "saturated_fraction": null,
+        "nonfinite_fraction": 0.0
+      },
+      "h5": {
+        "numel": 32768,
+        "mean": 113.22566298127913,
+        "std": 539.370181710193,
+        "var": 290920.1929180867,
+        "msq": 303740.2436756651,
+        "min": 0.0,
+        "max": 10965.9658203125,
+        "zero_fraction": 0.879425048828125,
+        "saturated_fraction": null,
+        "nonfinite_fraction": 0.0
+      },
+      "h6": {
+        "numel": 32768,
+        "mean": 360.0724379325693,
+        "std": 3413.646995267589,
+        "var": 11652985.808299437,
+        "msq": 11782637.968856566,
+        "min": 0.0,
+        "max": 96661.84375,
+        "zero_fraction": 0.9588623046875,
+        "saturated_fraction": null,
+        "nonfinite_fraction": 0.0
+      },
+      "h7": {
+        "numel": 32768,
+        "mean": 0.0,
+        "std": 0.0,
+        "var": 0.0,
+        "msq": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "zero_fraction": 1.0,
+        "saturated_fraction": null,
+        "nonfinite_fraction": 0.0
+      },
+      "h8": {
+        "numel": 32768,
+        "mean": 0.0,
+        "std": 0.0,
+        "var": 0.0,
+        "msq": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "zero_fraction": 1.0,
+        "saturated_fraction": null,
+        "nonfinite_fraction": 0.0
+      }
+    },
+    "delta": {
+      "h1": {
+        "msq_delta": 0.0,
+        "grad_norm_output": 0.0,
+        "nonfinite": false
+      },
+      "h2": {
+        "msq_delta": 0.0,
+        "grad_norm_output": 0.0,
+        "nonfinite": false
+      },
+      "h3": {
+        "msq_delta": 0.0,
+        "grad_norm_output": 0.0,
+        "nonfinite": false
+      },
+      "h4": {
+        "msq_delta": 0.0,
+        "grad_norm_output": 0.0,
+        "nonfinite": false
+      },
+      "h5": {
+        "msq_delta": 0.0,
+        "grad_norm_output": 0.0,
+        "nonfinite": false
+      },
+      "h6": {
+        "msq_delta": 0.0,
+        "grad_norm_output": 0.0,
+        "nonfinite": false
+      },
+      "h7": {
+        "msq_delta": 0.0,
+        "grad_norm_output": 0.0,
+        "nonfinite": false
+      },
+      "h8": {
+        "msq_delta": 2.3841857973762315e-07,
+        "grad_norm_output": 0.08838834776622106,
+        "nonfinite": false
+      }
+    },
+    "params": {
+      "h1": {
+        "grad_norm": 0.0,
+        "param_norm": 248.44399131070816,
+        "param_count": 200960,
+        "g_l": 0.0,
+        "grad_param_ratio": 0.0,
+        "nonfinite": false
+      },
+      "h2": {
+        "grad_norm": 0.0,
+        "param_norm": 147.64191016898246,
+        "param_count": 65792,
+        "g_l": 0.0,
+        "grad_param_ratio": 0.0,
+        "nonfinite": false
+      },
+      "h3": {
+        "grad_norm": 0.0,
+        "param_norm": 145.39064971516135,
+        "param_count": 65792,
+        "g_l": 0.0,
+        "grad_param_ratio": 0.0,
+        "nonfinite": false
+      },
+      "h4": {
+        "grad_norm": 0.0,
+        "param_norm": 141.68598922215187,
+        "param_count": 65792,
+        "g_l": 0.0,
+        "grad_param_ratio": 0.0,
+        "nonfinite": false
+      },
+      "h5": {
+        "grad_norm": 0.0,
+        "param_norm": 140.53382757790502,
+        "param_count": 65792,
+        "g_l": 0.0,
+        "grad_param_ratio": 0.0,
+        "nonfinite": false
+      },
+      "h6": {
+        "grad_norm": 0.0,
+        "param_norm": 140.6371394279499,
+        "param_count": 65792,
+        "g_l": 0.0,
+        "grad_param_ratio": 0.0,
+        "nonfinite": false
+      },
+      "h7": {
+        "grad_norm": 0.0,
+        "param_norm": 134.56516901618812,
+        "param_count": 65792,
+        "g_l": 0.0,
+        "grad_param_ratio": 0.0,
+        "nonfinite": false
+      },
+      "h8": {
+        "grad_norm": 0.0,
+        "param_norm": 137.51542830216317,
+        "param_count": 65792,
+        "g_l": 0.0,
+        "grad_param_ratio": 0.0,
+        "nonfinite": false
+      },
+      "output": {
+        "grad_norm": null,
+        "param_norm": 31.640062562593457,
+        "param_count": 2570,
+        "g_l": null,
+        "grad_param_ratio": null,
+        "nonfinite": false
+      }
+    },
+    "probe": {
+      "seed": 1355489063,
+      "batch_size": 128,
+      "loss": 0.0
+    }
+  }
+}

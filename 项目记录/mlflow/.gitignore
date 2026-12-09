@@ -1,0 +1,7 @@
+# MLflow 本地运行产物（可由 import_results.py 重新生成，不纳入版本管理）
+mlflow.db
+mlflow.db-*
+mlruns/
+_t.*
+_ui_test.*
+__pycache__/

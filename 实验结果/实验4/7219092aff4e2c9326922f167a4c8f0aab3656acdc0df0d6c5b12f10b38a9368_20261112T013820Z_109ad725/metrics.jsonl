@@ -1,0 +1,15 @@
+{"epoch": 1, "step": 50, "loss": 4.065568923950195, "lr": 0.03, "positive_similarity": 0.8422930240631104, "negative_similarity": 0.03133309260010719}
+{"epoch": 1, "step": 100, "loss": 4.341789245605469, "lr": 0.03, "positive_similarity": 0.7327550649642944, "negative_similarity": 0.15030993521213531}
+{"epoch": 1, "step": 150, "loss": 4.152551651000977, "lr": 0.03, "positive_similarity": 0.7804359197616577, "negative_similarity": 0.05714702233672142}
+{"epoch": 1, "step": 200, "loss": 4.200592994689941, "lr": 0.03, "positive_similarity": 0.7932544350624084, "negative_similarity": 0.14806076884269714}
+{"epoch": 1, "step": 250, "loss": 4.1065192222595215, "lr": 0.03, "positive_similarity": 0.7580645680427551, "negative_similarity": 0.031035002321004868}
+{"epoch": 1, "step": 300, "loss": 3.9966304302215576, "lr": 0.03, "positive_similarity": 0.8022347688674927, "negative_similarity": 0.019997846335172653}
+{"epoch": 1, "step": 350, "loss": 3.868260383605957, "lr": 0.03, "positive_similarity": 0.8124762773513794, "negative_similarity": -0.00858532078564167}
+{"epoch": 1, "step": 400, "loss": 4.078980445861816, "lr": 0.03, "positive_similarity": 0.732428252696991, "negative_similarity": 0.04190156236290932}
+{"epoch": 1, "step": 450, "loss": 4.1453142166137695, "lr": 0.03, "positive_similarity": 0.6729413270950317, "negative_similarity": 0.023419823497533798}
+{"epoch": 1, "step": 500, "loss": 3.8914449214935303, "lr": 0.03, "positive_similarity": 0.7947142124176025, "negative_similarity": 0.005553596653044224}
+{"epoch": 1, "step": 550, "loss": 3.948674201965332, "lr": 0.03, "positive_similarity": 0.7673240900039673, "negative_similarity": 0.03890641778707504}
+{"epoch": 1, "step": 600, "loss": 3.87801456451416, "lr": 0.03, "positive_similarity": 0.794567883014679, "negative_similarity": 0.019441429525613785}
+{"epoch": 1, "step": 650, "loss": 3.8847131729125977, "lr": 0.03, "positive_similarity": 0.761260986328125, "negative_similarity": 0.0019611387979239225}
+{"epoch": 1, "step": 671, "loss": 4.034475326538086, "lr": 0.03, "positive_similarity": 0.6994320750236511, "negative_similarity": 0.0006079077138565481}
+{"epoch_end": true, "epoch": 1, "train_loss": 4.06808423498526, "lr": 0.0, "epoch_time_sec": 440.92556289999993, "global_step": 671}

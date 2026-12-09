@@ -130,3 +130,13 @@ matplotlib_cache/
 
 # --- Notebooks ---
 .ipynb_checkpoints/
+
+# --- 上传 GitHub 时排除的本地内容（2026-12-09） ---
+.obsidian/
+项目记录/历史备份/
+项目记录/权限诊断/
+项目记录/临时工作区/
+项目记录/mlflow/mlflow.db
+项目记录/mlflow/mlruns/
+~$*
+老师给的文件/Лабораторная работа № 1_Чжи Жуйпэн(8ВМ53).docx

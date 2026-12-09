@@ -1,0 +1,839 @@
+{
+  "loss_T": 82.23734252929688,
+  "summary": {
+    "rho_T": 35.715224066861246,
+    "GI": 1.520541432128852,
+    "GI_method": "layer_median_then_GI",
+    "GI_unavailable_reason": null,
+    "GI_per_epoch_median": 1.520541432128852,
+    "GI_layer_medians": {
+      "stem": 6.706975247246405,
+      "res1": 6.493760289752372,
+      "res2": 6.3518173306752415,
+      "res3": 6.282419164181699,
+      "res4": 5.434421364001234,
+      "res5": 5.342858664965267,
+      "res6": 4.67216561420297,
+      "res7": 3.9599304245828324,
+      "res8": 4.419164477027196,
+      "res9": 3.983904151892763,
+      "res10": 3.853613269626745,
+      "res11": 3.5977687281341186,
+      "res12": 3.542252940196063,
+      "res13": 3.2005282485693325,
+      "res14": 3.1839916600571168,
+      "res15": 3.6650767617168922,
+      "res16": 3.615709897258227,
+      "res17": 4.165892203439821,
+      "res18": 4.314527196184348,
+      "res19": 4.8428687641962656,
+      "res20": 4.905859280224116,
+      "res21": 7.299034855690141,
+      "res22": 9.707467048368796,
+      "res23": 11.478590843399509,
+      "res24": 14.804881363175761,
+      "output": 105.56339612195634
+    },
+    "AVD": 7.351374228460861,
+    "max_zero_fraction": 0.756134033203125,
+    "max_saturated_fraction": null,
+    "numerical_failure": false,
+    "invalid_reason": null,
+    "gradient_source": "train_loss_fixed_batch",
+    "aggregation": "GI = per-layer median g_l across epoch measurements, then formula (1.16); AVD = median over per-epoch AVD; zero/saturated = max over measurements",
+    "rho_T_source": "cross-entropy on fixed training subset after training (no test/cal)",
+    "GI_source": "per-epoch g_l from the real supervised train-loss gradient on a fixed labeled batch; per-layer median over epochs before GI",
+    "AVD_source": "per-epoch activation variance from the same fixed labeled-batch forward; median over epochs",
+    "epochs_measured": 3
+  },
+  "pre": {
+    "rho_T": null,
+    "GI": 0.5660902242630121,
+    "AVD": 11.479534069836376,
+    "max_zero_fraction": 0.49908447265625,
+    "max_saturated_fraction": null,
+    "numerical_failure": false,
+    "invalid_reason": null,
+    "gradient_source": "label_free_probe",
+    "loss_info": {
+      "kind": "label_free_probe",
+      "seed": 2,
+      "batch_size": 128
+    },
+    "probe": {
+      "seed": 2,
+      "batch_size": 128,
+      "loss": 366332.1875
+    },
+    "layer_g_l": {
+      "stem": 4977.82948094926,
+      "res1": 5247.248662964651,
+      "res2": 6780.876811959206,
+      "res3": 7099.859062756226,
+      "res4": 7761.505326780745,
+      "res5": 8630.922119037636,
+      "res6": 10364.697791635763,
+      "res7": 9820.617467053087,
+      "res8": 10022.42693303072,
+      "res9": 12273.768326269388,
+      "res10": 12694.495808611147,
+      "res11": 12384.48779146017,
+      "res12": 13258.688454527632,
+      "res13": 14082.635105395335,
+      "res14": 15092.594308123103,
+      "res15": 17490.98507682376,
+      "res16": 15412.567533761558,
+      "res17": 15637.893298445766,
+      "res18": 16050.787765138304,
+      "res19": 16798.93721531632,
+      "res20": 17001.74552760765,
+      "res21": 18328.639939799956,
+      "res22": 18154.14563318482,
+      "res23": 16741.868444754946,
+      "res24": 16302.718092719406,
+      "output": null
+    },
+    "layers": {
+      "stem": {
+        "msq": 1.0171059651122811,
+        "var": 0.7100128105269746,
+        "zero_fraction": 0.49908447265625,
+        "saturated_fraction": null
+      },
+      "res1": {
+        "msq": 3.4898297185228326,
+        "var": 3.1349249936541983,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res2": {
+        "msq": 11.084656884674501,
+        "var": 10.519642881824835,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res3": {
+        "msq": 31.33674617884943,
+        "var": 30.980826370414288,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res4": {
+        "msq": 105.64527706138082,
+        "var": 105.26367336711611,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res5": {
+        "msq": 333.2657420031502,
+        "var": 333.0432427709022,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res6": {
+        "msq": 964.2305082941223,
+        "var": 962.8838217834573,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res7": {
+        "msq": 2762.23260689126,
+        "var": 2746.0203592352805,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res8": {
+        "msq": 7257.6284877149055,
+        "var": 7255.4250847955045,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res9": {
+        "msq": 22054.77172629165,
+        "var": 22038.311173680064,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res10": {
+        "msq": 71362.50491832555,
+        "var": 71361.20776867076,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res11": {
+        "msq": 197995.31701812873,
+        "var": 197943.29458035727,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res12": {
+        "msq": 528353.0718439601,
+        "var": 528315.9322017131,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res13": {
+        "msq": 1627397.7746108815,
+        "var": 1621055.1131059686,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res14": {
+        "msq": 5251682.736075065,
+        "var": 5250275.407092691,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res15": {
+        "msq": 14718989.012294786,
+        "var": 14467697.955937287,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res16": {
+        "msq": 35298447.73134129,
+        "var": 35230323.48136709,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res17": {
+        "msq": 119512791.89860195,
+        "var": 119496971.80523452,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res18": {
+        "msq": 394953021.0755012,
+        "var": 393860937.100226,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res19": {
+        "msq": 1070378339.945334,
+        "var": 1057406250.8095443,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res20": {
+        "msq": 3924166944.234421,
+        "var": 3920205195.783949,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res21": {
+        "msq": 10983863573.107033,
+        "var": 10983726467.529562,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res22": {
+        "msq": 35655042609.42229,
+        "var": 35450094877.99463,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res23": {
+        "msq": 85950467381.80858,
+        "var": 85891670294.2118,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      },
+      "res24": {
+        "msq": 214780104759.69797,
+        "var": 214190524569.22513,
+        "zero_fraction": 0.0,
+        "saturated_fraction": null
+      }
+    }
+  },
+  "epoch_measurements": [
+    {
+      "rho_T": null,
+      "GI": 1.295750933080504,
+      "AVD": 7.723824442630218,
+      "max_zero_fraction": 0.74267578125,
+      "max_saturated_fraction": null,
+      "numerical_failure": false,
+      "invalid_reason": null,
+      "gradient_source": "train_loss_fixed_batch",
+      "loss_info": {
+        "kind": "train_loss_fixed_batch",
+        "batch_size": 128,
+        "criterion": "cross_entropy"
+      },
+      "probe": null,
+      "layer_g_l": {
+        "stem": 17.59468856765089,
+        "res1": 15.68347215212022,
+        "res2": 14.778294807701199,
+        "res3": 14.776737944196928,
+        "res4": 14.125018606890828,
+        "res5": 13.361215079197386,
+        "res6": 12.694734894698586,
+        "res7": 11.086357736076955,
+        "res8": 11.799711988022151,
+        "res9": 10.889536935478842,
+        "res10": 11.37189640069041,
+        "res11": 11.565487653275222,
+        "res12": 11.50961461769435,
+        "res13": 10.874470935820561,
+        "res14": 9.49058507816371,
+        "res15": 10.93683001349678,
+        "res16": 10.575778408903059,
+        "res17": 11.402539108826568,
+        "res18": 10.726058587799837,
+        "res19": 11.928124953824629,
+        "res20": 11.260501531941676,
+        "res21": 15.10126369519288,
+        "res22": 19.409491836826803,
+        "res23": 23.28384655807034,
+        "res24": 27.37019779071862,
+        "output": 187.51841342797303
+      },
+      "layers": {
+        "stem": {
+          "msq": 0.8266089886843422,
+          "var": 0.6994807303097164,
+          "zero_fraction": 0.74267578125,
+          "saturated_fraction": null
+        },
+        "res1": {
+          "msq": 1.9041074955485604,
+          "var": 1.8570097634775755,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res2": {
+          "msq": 4.368539632295998,
+          "var": 4.336337325366309,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res3": {
+          "msq": 8.111328115179965,
+          "var": 8.076211489981116,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res4": {
+          "msq": 14.869494658500347,
+          "var": 14.854673702042964,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res5": {
+          "msq": 25.837735500423975,
+          "var": 25.77413600836305,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res6": {
+          "msq": 49.87254082111658,
+          "var": 49.76780462460338,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res7": {
+          "msq": 91.79818077726426,
+          "var": 91.76815276465287,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res8": {
+          "msq": 203.3355093756294,
+          "var": 203.15701762953447,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res9": {
+          "msq": 434.64265580956334,
+          "var": 434.2874753936279,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res10": {
+          "msq": 1061.8639156590934,
+          "var": 1061.8590263837682,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res11": {
+          "msq": 2238.627656029841,
+          "var": 2237.9543638628948,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res12": {
+          "msq": 4566.791021520316,
+          "var": 4558.588576970593,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res13": {
+          "msq": 9255.364558686319,
+          "var": 9246.242412572494,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res14": {
+          "msq": 16289.705341657369,
+          "var": 16288.537324397163,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res15": {
+          "msq": 34316.93546203768,
+          "var": 34298.85928863075,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res16": {
+          "msq": 59810.239115227916,
+          "var": 59767.792415057345,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res17": {
+          "msq": 146522.8756261691,
+          "var": 146492.39504848977,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res18": {
+          "msq": 254168.53117597144,
+          "var": 253828.09540612347,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res19": {
+          "msq": 658497.9513207901,
+          "var": 657944.4009196796,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res20": {
+          "msq": 1365806.800294703,
+          "var": 1364141.4611953616,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res21": {
+          "msq": 3054011.6339436783,
+          "var": 3052530.148418069,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res22": {
+          "msq": 7680652.150219753,
+          "var": 7658040.909713841,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res23": {
+          "msq": 16584588.717185445,
+          "var": 16272810.988571052,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res24": {
+          "msq": 37428570.18209676,
+          "var": 37033963.7756878,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        }
+      }
+    },
+    {
+      "rho_T": null,
+      "GI": 1.520541432128852,
+      "AVD": 7.351374228460861,
+      "max_zero_fraction": 0.751190185546875,
+      "max_saturated_fraction": null,
+      "numerical_failure": false,
+      "invalid_reason": null,
+      "gradient_source": "train_loss_fixed_batch",
+      "loss_info": {
+        "kind": "train_loss_fixed_batch",
+        "batch_size": 128,
+        "criterion": "cross_entropy"
+      },
+      "probe": null,
+      "layer_g_l": {
+        "stem": 6.706975247246405,
+        "res1": 6.493760289752372,
+        "res2": 6.3518173306752415,
+        "res3": 6.282419164181699,
+        "res4": 5.434421364001234,
+        "res5": 5.342858664965267,
+        "res6": 4.67216561420297,
+        "res7": 3.9599304245828324,
+        "res8": 4.419164477027196,
+        "res9": 3.983904151892763,
+        "res10": 3.853613269626745,
+        "res11": 3.5977687281341186,
+        "res12": 3.542252940196063,
+        "res13": 3.2005282485693325,
+        "res14": 3.1839916600571168,
+        "res15": 3.6650767617168922,
+        "res16": 3.615709897258227,
+        "res17": 4.165892203439821,
+        "res18": 4.314527196184348,
+        "res19": 4.8428687641962656,
+        "res20": 4.905859280224116,
+        "res21": 7.299034855690141,
+        "res22": 9.707467048368796,
+        "res23": 11.478590843399509,
+        "res24": 14.804881363175761,
+        "output": 105.56339612195634
+      },
+      "layers": {
+        "stem": {
+          "msq": 0.7741647568051825,
+          "var": 0.6595895171959891,
+          "zero_fraction": 0.751190185546875,
+          "saturated_fraction": null
+        },
+        "res1": {
+          "msq": 1.75439025822492,
+          "var": 1.7129807109067892,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res2": {
+          "msq": 3.921214484721113,
+          "var": 3.902443295756835,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res3": {
+          "msq": 6.998273731427086,
+          "var": 6.9791126304536855,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res4": {
+          "msq": 12.27894693646139,
+          "var": 12.275784585413097,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res5": {
+          "msq": 20.385873389542713,
+          "var": 20.360841483930855,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res6": {
+          "msq": 37.87749601207513,
+          "var": 37.83655891698565,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res7": {
+          "msq": 71.38943302473437,
+          "var": 71.31435799778546,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res8": {
+          "msq": 151.60957782247732,
+          "var": 151.337895408001,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res9": {
+          "msq": 309.2541068884128,
+          "var": 308.7284727711884,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res10": {
+          "msq": 719.400691362945,
+          "var": 719.3636955677913,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res11": {
+          "msq": 1387.9400422459325,
+          "var": 1387.6101357443056,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res12": {
+          "msq": 2729.3814841528565,
+          "var": 2727.132154280405,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res13": {
+          "msq": 4994.910610387249,
+          "var": 4993.875820199395,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res14": {
+          "msq": 8773.832801926223,
+          "var": 8773.151529818871,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res15": {
+          "msq": 17435.894509739843,
+          "var": 17420.065132729153,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res16": {
+          "msq": 31766.446940812606,
+          "var": 31746.964021176325,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res17": {
+          "msq": 70655.755276293,
+          "var": 70647.38183908553,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res18": {
+          "msq": 119555.66583081087,
+          "var": 119412.49647598207,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res19": {
+          "msq": 295189.01809667354,
+          "var": 295149.6259271357,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res20": {
+          "msq": 592991.9225740089,
+          "var": 592642.531121199,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res21": {
+          "msq": 1286494.3693342614,
+          "var": 1284228.5293398772,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res22": {
+          "msq": 3129581.3820395553,
+          "var": 3112850.686193341,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res23": {
+          "msq": 6698907.960551413,
+          "var": 6550857.7507574735,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res24": {
+          "msq": 14981188.411544131,
+          "var": 14813168.851692282,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        }
+      }
+    },
+    {
+      "rho_T": null,
+      "GI": 1.5499554601770618,
+      "AVD": 7.050020573941955,
+      "max_zero_fraction": 0.756134033203125,
+      "max_saturated_fraction": null,
+      "numerical_failure": false,
+      "invalid_reason": null,
+      "gradient_source": "train_loss_fixed_batch",
+      "loss_info": {
+        "kind": "train_loss_fixed_batch",
+        "batch_size": 128,
+        "criterion": "cross_entropy"
+      },
+      "probe": null,
+      "layer_g_l": {
+        "stem": 4.622968954133009,
+        "res1": 3.901743522559924,
+        "res2": 3.6803258445799796,
+        "res3": 3.663598033044764,
+        "res4": 3.133342634659794,
+        "res5": 2.97532509662261,
+        "res6": 2.7745007502034276,
+        "res7": 2.7141011576157985,
+        "res8": 2.6807884980460437,
+        "res9": 2.774239546970706,
+        "res10": 2.7783518373235316,
+        "res11": 2.6681325043096997,
+        "res12": 2.697899052485469,
+        "res13": 2.6138637190674774,
+        "res14": 2.3786643441048616,
+        "res15": 2.714680386143578,
+        "res16": 2.725435044021687,
+        "res17": 3.131941574165267,
+        "res18": 3.2923401055720483,
+        "res19": 3.436219202830389,
+        "res20": 3.564552015162774,
+        "res21": 5.280829471225255,
+        "res22": 7.255538941044945,
+        "res23": 8.762048115391108,
+        "res24": 11.588872009292906,
+        "output": 84.38954061878052
+      },
+      "layers": {
+        "stem": {
+          "msq": 0.7440415438346314,
+          "var": 0.6363015938051744,
+          "zero_fraction": 0.756134033203125,
+          "saturated_fraction": null
+        },
+        "res1": {
+          "msq": 1.6526928848821272,
+          "var": 1.6143911652176774,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res2": {
+          "msq": 3.545870098340633,
+          "var": 3.525954072012635,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res3": {
+          "msq": 6.415048962452675,
+          "var": 6.3870516154817825,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res4": {
+          "msq": 10.676968912324252,
+          "var": 10.667782284688295,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res5": {
+          "msq": 17.66140975983319,
+          "var": 17.600066512225254,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res6": {
+          "msq": 30.85792690791743,
+          "var": 30.817115708804675,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res7": {
+          "msq": 57.13891213440618,
+          "var": 57.11020635450797,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res8": {
+          "msq": 120.1030243154309,
+          "var": 119.93847173493262,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res9": {
+          "msq": 251.2227951924047,
+          "var": 250.9257922755383,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res10": {
+          "msq": 551.059890766925,
+          "var": 550.951341422864,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res11": {
+          "msq": 1064.430815754524,
+          "var": 1064.4284699050309,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res12": {
+          "msq": 2042.6597188959154,
+          "var": 2041.1317352260317,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res13": {
+          "msq": 3735.2611833597325,
+          "var": 3735.113209398613,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res14": {
+          "msq": 6098.830967777143,
+          "var": 6098.572508326399,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res15": {
+          "msq": 11824.548972229051,
+          "var": 11815.951616840106,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res16": {
+          "msq": 19598.685709761485,
+          "var": 19589.74129771506,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res17": {
+          "msq": 42580.88319929717,
+          "var": 42580.59070781045,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res18": {
+          "msq": 68879.72961255538,
+          "var": 68814.6083408385,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res19": {
+          "msq": 162431.72678742843,
+          "var": 162397.26182083762,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res20": {
+          "msq": 321368.63809468027,
+          "var": 321262.6082748944,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res21": {
+          "msq": 664745.3142333264,
+          "var": 663546.4973178917,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res22": {
+          "msq": 1558397.349134573,
+          "var": 1550891.858513023,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res23": {
+          "msq": 3278085.072132145,
+          "var": 3215254.6821355307,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        },
+        "res24": {
+          "msq": 7216184.20101202,
+          "var": 7139759.533139237,
+          "zero_fraction": 0.0,
+          "saturated_fraction": null
+        }
+      }
+    }
+  ]
+}

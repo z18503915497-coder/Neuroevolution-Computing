@@ -1,0 +1,316 @@
+{
+  "e3_comparison": {
+    "continuous_run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T103934Z_5b129bfe",
+    "interrupted_run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f",
+    "resumed_run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104250Z_59b003ff",
+    "interrupt_epoch": 5,
+    "resume_start_epoch": 6,
+    "total_epochs": 10,
+    "mode": "A",
+    "delta_theta_formula": "||theta_A - theta_B||_2 / (||theta_A||_2 + 1e-12)",
+    "mode_a_thresholds": {
+      "delta_theta": 1e-07,
+      "final_metric_difference": 0.0,
+      "optimizer_steps": "exact"
+    },
+    "epochs": {
+      "continuous_completed": 10,
+      "interrupted_completed_before_stop": 5,
+      "resumed_completed_this_run": 5,
+      "resumed_total": 10
+    },
+    "global_steps": {
+      "continuous": 680,
+      "interrupted_at_stop": 340,
+      "resumed_this_run_start": 6,
+      "resumed_final": 680,
+      "continuous_step_sequence_first_last": [
+        1,
+        680
+      ],
+      "interrupted_step_sequence_first_last": [
+        1,
+        680
+      ]
+    },
+    "resume_boundary": {
+      "interrupt_epoch": 5,
+      "interrupt_global_step": 340,
+      "resume_start_epoch": 6,
+      "first_resumed_global_step": 341,
+      "mid_checkpoint": {
+        "checkpoint_epoch": 5,
+        "checkpoint_global_step": 340,
+        "required_keys_present": true,
+        "keys": [
+          "best_epoch",
+          "best_global_step",
+          "best_val_accuracy",
+          "best_val_loss",
+          "condition_hash",
+          "config_hash",
+          "cuda_rng",
+          "data_generator_state",
+          "epoch",
+          "exp_id",
+          "global_step",
+          "last_val_accuracy",
+          "last_val_loss",
+          "model",
+          "numpy_rng",
+          "optimizer",
+          "python_rng",
+          "run_id",
+          "scaler",
+          "scheduler",
+          "torch_rng"
+        ]
+      },
+      "continuity_ok": true
+    },
+    "delta_theta": {
+      "all_floating_state_dict_tensors": {
+        "delta_theta": 0.0,
+        "l2_difference": 0.0,
+        "l2_reference": 37.2927031507995
+      },
+      "trainable_parameters": {
+        "delta_theta": 0.0,
+        "l2_difference": 0.0,
+        "l2_reference": 22.56263889683106
+      },
+      "best_checkpoint_all_floating": {
+        "delta_theta": 0.0,
+        "l2_difference": 0.0,
+        "l2_reference": 37.2927031507995
+      }
+    },
+    "final_metrics": {
+      "continuous": {
+        "final_val_accuracy": 0.6864,
+        "final_val_loss": 0.9377906675338745,
+        "best_val_accuracy": 0.6864,
+        "best_val_loss": 0.9377906675338745
+      },
+      "resumed": {
+        "final_val_accuracy": 0.6864,
+        "final_val_loss": 0.9377906675338745,
+        "best_val_accuracy": 0.6864,
+        "best_val_loss": 0.9377906675338745
+      },
+      "absolute_difference": {
+        "final_val_accuracy_percentage_points": 0.0,
+        "final_val_loss": 0.0,
+        "best_val_accuracy_percentage_points": 0.0,
+        "best_val_loss": 0.0
+      }
+    },
+    "optimizer": {
+      "continuous": {
+        "parameter_state_count": 17,
+        "states_with_step_key": 0,
+        "step_values_min": null,
+        "step_values_max": null,
+        "momentum_buffer_count": 17,
+        "global_step": 680,
+        "checkpoint_epoch": 10
+      },
+      "resumed": {
+        "parameter_state_count": 17,
+        "states_with_step_key": 0,
+        "step_values_min": null,
+        "step_values_max": null,
+        "momentum_buffer_count": 17,
+        "global_step": 680,
+        "checkpoint_epoch": 10
+      },
+      "state_equal": true,
+      "state_max_abs_diff": 0.0,
+      "state_details": null,
+      "best_state_equal": true,
+      "best_state_max_abs_diff": 0.0,
+      "step_count_note": "PyTorch SGD stores momentum_buffer but no per-parameter step key; optimizer step count is the checkpoint global_step."
+    },
+    "scheduler": {
+      "state_equal": true,
+      "state_max_abs_diff": 0.0,
+      "state_details": null,
+      "lr_trajectory_continuous": [
+        0.005000000000000001,
+        0.05,
+        0.048492315519647715,
+        0.044151111077974446,
+        0.0375,
+        0.029341204441673263,
+        0.020658795558326743,
+        0.012500000000000006,
+        0.005848888922025552,
+        0.0015076844803522923
+      ],
+      "lr_trajectory_interrupted_then_resumed": [
+        0.005000000000000001,
+        0.05,
+        0.048492315519647715,
+        0.044151111077974446,
+        0.0375,
+        0.029341204441673263,
+        0.020658795558326743,
+        0.012500000000000006,
+        0.005848888922025552,
+        0.0015076844803522923
+      ],
+      "best_state_equal": true,
+      "best_state_max_abs_diff": 0.0
+    },
+    "model": {
+      "keys_equal": true,
+      "shapes_equal": true,
+      "state_equal": true,
+      "state_max_abs_diff": 0.0,
+      "best_state_equal": true,
+      "best_state_max_abs_diff": 0.0
+    },
+    "randomness": {
+      "torch_rng_equal": true,
+      "python_rng_equal": true,
+      "numpy_rng_equal": true,
+      "data_generator_state_equal": true
+    },
+    "first_batch": {
+      "continuous": {
+        "epoch": 1,
+        "batch_index": 1,
+        "global_step": 1,
+        "input_sha256": "f58eee7f4e5c84c83ef69289c12296dfe3ae763022eecc3ef26426ce77bd05ef",
+        "target_sha256": "f010648fb32e07d053330058bf364baf79331a3fc6e18e3c804ae98b3d6f638a",
+        "input_shape": [
+          128,
+          3,
+          32,
+          32
+        ],
+        "target_shape": [
+          128
+        ],
+        "input_dtype": "torch.float32",
+        "target_dtype": "torch.int64",
+        "batch_size": 128
+      },
+      "interrupted_first_segment": {
+        "epoch": 1,
+        "batch_index": 1,
+        "global_step": 1,
+        "input_sha256": "f58eee7f4e5c84c83ef69289c12296dfe3ae763022eecc3ef26426ce77bd05ef",
+        "target_sha256": "f010648fb32e07d053330058bf364baf79331a3fc6e18e3c804ae98b3d6f638a",
+        "input_shape": [
+          128,
+          3,
+          32,
+          32
+        ],
+        "target_shape": [
+          128
+        ],
+        "input_dtype": "torch.float32",
+        "target_dtype": "torch.int64",
+        "batch_size": 128
+      },
+      "resumed_first_batch_of_epoch_6": {
+        "epoch": 6,
+        "batch_index": 1,
+        "global_step": 341,
+        "input_sha256": "57322b6c0793a87f7c40d6c75431d07b3031d45063ba494e152e2d4b67d5a4bd",
+        "target_sha256": "e084720ae4de73f7bcb021c3bc9137701fefc251a123ee3343c2e3418f967ce6",
+        "input_shape": [
+          128,
+          3,
+          32,
+          32
+        ],
+        "target_shape": [
+          128
+        ],
+        "input_dtype": "torch.float32",
+        "target_dtype": "torch.int64",
+        "batch_size": 128
+      }
+    },
+    "epoch_metrics": {
+      "continuous_records": 10,
+      "interrupted_records": 5,
+      "resumed_records": 5,
+      "concatenated_records": 10,
+      "max_abs_diff": {
+        "epoch": 0.0,
+        "global_step": 0.0,
+        "train_loss": 0.0,
+        "train_accuracy": 0.0,
+        "val_loss": 0.0,
+        "val_accuracy": 0.0,
+        "lr": 0.0
+      },
+      "mismatches": []
+    },
+    "train_steps": {
+      "continuous_records": 680,
+      "interrupted_records": 340,
+      "resumed_records": 340,
+      "concatenated_records": 680,
+      "max_abs_loss_diff": 0.0,
+      "max_abs_lr_diff": 0.0,
+      "mismatches": []
+    },
+    "provenance": {
+      "exp_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904",
+      "config_hash": "bd72e9557029f42329ae39be578f9a22c979caf59e39e3d5739b3f44f7096a50",
+      "condition_hash": "e6c27f7df228c96e7aa65749c66783fda24ba6fe38d64e41fe152114a121dcb0",
+      "seed": 1071358815,
+      "git_commit": "5c5b27dd14816a818be6b3cdfb024dd9aa037ae9",
+      "code_fingerprint": "1c5768d7d47ac629aaffe1265b309210f384dea4026f9f890aec725819fc461a",
+      "data_fingerprint": "f1d0421b17fc56dc3a684c2c19855d4d8b8fcb28f7a148d84f48f08e5d7d55fe",
+      "split_fingerprint": "e6903f48d0d945c09f53ff94200443402156472791665dae0165338811c69ed6",
+      "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e",
+      "data_protocol": "project_defined_cifar10_split_not_official",
+      "data_protocol_note": "Official course data protocol is missing; the current project-defined CIFAR-10 split was used."
+    },
+    "checks": {
+      "delta_theta_mode_a": true,
+      "delta_theta_trainable_mode_a": true,
+      "final_val_accuracy_diff_zero": true,
+      "final_val_loss_diff_zero": true,
+      "best_val_accuracy_diff_zero": true,
+      "best_val_loss_diff_zero": true,
+      "optimizer_step_count_exact": true,
+      "optimizer_global_step_exact": true,
+      "optimizer_state_equal": true,
+      "best_optimizer_state_equal": true,
+      "scheduler_state_equal": true,
+      "learning_rate_trajectory_equal": true,
+      "global_step_sequence_equal": true,
+      "model_keys_equal": true,
+      "model_shapes_equal": true,
+      "model_state_equal": true,
+      "first_batch_equal": true,
+      "epoch_metrics_concatenation_equal": true,
+      "train_steps_concatenation_equal": true,
+      "torch_rng_equal": true,
+      "python_rng_equal": true,
+      "numpy_rng_equal": true,
+      "data_generator_state_equal": true,
+      "exp_id_equal": true,
+      "config_hash_equal": true,
+      "condition_hash_equal": true,
+      "seed_equal": true,
+      "code_equal": true,
+      "data_equal": true,
+      "environment_equal": true,
+      "b1_stopped_not_completed": true,
+      "b2_resumed_from_epoch_6": true,
+      "b2_resume_link_recorded": true,
+      "b1_checkpoint_has_required_state": true,
+      "b1_checkpoint_position_exact": true,
+      "global_step_continuity_across_resume": true
+    },
+    "e3_pass": true
+  }
+}

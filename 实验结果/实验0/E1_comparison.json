@@ -1,0 +1,73 @@
+{
+  "e1_comparison": {
+    "expected_exp_id": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf",
+    "run_a": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf_20261109T055205Z_06997182",
+    "run_b": "ec68fdd400b2ddf1676072e9449a1bad130747c18769adf8b7b93b3b0ec63fdf_20261109T055351Z_5f71c651",
+    "mode": "A",
+    "mode_a_thresholds": {
+      "per_step_loss_relative_error": 0.0,
+      "final_metric_difference": 0.0
+    }
+  },
+  "checks": {
+    "exp_id_equal": true,
+    "run_id_different": true,
+    "split_fingerprint_equal": true,
+    "label_fingerprint_equal": true,
+    "train_subset_fingerprint_equal": true,
+    "raw_data_fingerprint_equal": true,
+    "data_fingerprint_equal": true,
+    "split_sizes_equal": true,
+    "split_manifest_path_equal": true,
+    "first_batch_input_sha_equal": true,
+    "first_batch_target_sha_equal": true,
+    "first_batch_shape_equal": true,
+    "step_counts": {
+      "run_a": 680,
+      "run_b": 680
+    },
+    "step_global_steps_equal": true,
+    "step_epochs_equal": true,
+    "per_step_loss_max_abs_diff": 0.0,
+    "per_step_loss_max_rel_diff": 0.0,
+    "per_step_loss_nonzero_steps": 0,
+    "per_step_lr_max_abs_diff": 0.0,
+    "epoch_records": {
+      "run_a": 10,
+      "run_b": 10
+    },
+    "epoch_metric_max_abs_diff": {
+      "train_loss": 0.0,
+      "train_accuracy": 0.0,
+      "val_loss": 0.0,
+      "val_accuracy": 0.0,
+      "lr": 0.0
+    },
+    "epoch_metric_max_rel_diff": {
+      "train_loss": 0.0,
+      "train_accuracy": 0.0,
+      "val_loss": 0.0,
+      "val_accuracy": 0.0,
+      "lr": 0.0
+    },
+    "final_val_accuracy_diff_points": 0.0,
+    "final_val_loss_diff": 0.0,
+    "best_val_accuracy_diff_points": 0.0,
+    "best_val_loss_diff": 0.0,
+    "model_parameter_keys_equal": true,
+    "model_parameters_all_equal": true,
+    "model_parameter_max_abs_diff": 0.0,
+    "model_parameter_max_rel_diff": 0.0,
+    "model_parameter_nonzero_values": 0,
+    "git_commit_equal": true,
+    "code_fingerprint_equal": true,
+    "config_hash_equal": true,
+    "condition_hash_equal": true,
+    "seed_equal": true,
+    "environment_equal": true,
+    "lock_hash_equal": true,
+    "determinism_equal": true,
+    "num_parameters_equal": true
+  },
+  "mode_a_pass": true
+}

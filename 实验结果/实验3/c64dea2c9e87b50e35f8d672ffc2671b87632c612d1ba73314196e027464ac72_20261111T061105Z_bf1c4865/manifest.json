@@ -1,0 +1,104 @@
+{
+  "run_id": "c64dea2c9e87b50e35f8d672ffc2671b87632c612d1ba73314196e027464ac72_20261111T061105Z_bf1c4865",
+  "exp_id": "c64dea2c9e87b50e35f8d672ffc2671b87632c612d1ba73314196e027464ac72",
+  "created_at": "2026-11-11T06:11:06+00:00",
+  "profile": {
+    "id": "P0de9b5",
+    "student_id_hash": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278",
+    "base_seed": 1355489063,
+    "test_only": false,
+    "path": "configs/profiles/P0de9b5.yaml"
+  },
+  "git": {
+    "commit": "0da4bb16b179fca3f597c077e35609f52110432e",
+    "dirty": false,
+    "code_fingerprint": "3436966fd88aa671516b684c19bc6f96a23efdf459331aa2c0780998e2444024",
+    "dirty_scope": "实验程序/src, 实验程序/configs"
+  },
+  "config_hash": "68d956fb20ce01a01703608edb54b752918e0ee4d550f60e1d4c8c0d6ec063d5",
+  "condition_hash": "53719e990b3fa90c60ac0e2fce24f5b32232b24e675566fd3350651b5c3f83a9",
+  "data": {
+    "dataset": "lab3_needle",
+    "dataset_version": "synthetic-v1",
+    "root": "W:\\研二\\神经进化计算\\实验数据\\数据集\\lab3_needle",
+    "task": "needle",
+    "train_max": 256,
+    "dataset_manifest": "W:\\研二\\神经进化计算\\实验数据\\数据集\\lab3_needle\\dataset_manifest.json",
+    "dataset_manifest_fingerprint": "d2a0bd6987873f28517c9359b37c189caf688916becd617b0576c945b1cb9a70",
+    "train_seed": 1,
+    "train_file": "train_s1",
+    "train_file_sha256": "7b313f156dd8bbfb951172854ac0cdced4b4045208ae3ab577d8ccabf41748a2",
+    "train_array_fingerprint": "a326eb35048d5dff017cfbe93aa240584afba972475813f73d3efbf5895a7fc2",
+    "train_fraction": 1.0,
+    "train_subset_size": 16512,
+    "test_lengths": [
+      256,
+      512,
+      1024,
+      2048
+    ],
+    "test_count_per_length": 512,
+    "cal_loaded": false,
+    "data_fingerprint": "d2a0bd6987873f28517c9359b37c189caf688916becd617b0576c945b1cb9a70",
+    "official_protocol": false,
+    "split_policy": "synthetic generator manifest from Lab 3 PDF section 6"
+  },
+  "data_fingerprint": "d2a0bd6987873f28517c9359b37c189caf688916becd617b0576c945b1cb9a70",
+  "seed": 1,
+  "determinism": {
+    "deterministic": true,
+    "deterministic_strict": false,
+    "amp": false,
+    "num_workers": 0,
+    "num_threads": 4
+  },
+  "environment": {
+    "python": "3.13.2",
+    "python_executable": "W:\\研二\\神经进化计算\\.venv\\Scripts\\python.exe",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.5.4",
+    "cuda": null,
+    "cudnn": null,
+    "os": "Windows-11-10.0.26100-SP0",
+    "device_type": "cpu",
+    "device_name": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "num_threads": 4
+  },
+  "lock_hash": "5760172cf18c92ab2eb0d0a5dc96d90fef27dd67d2fc8033573a0c0db742989e",
+  "num_parameters": 547264,
+  "resolved_config_path": "config.resolved.yaml",
+  "resume_from": null,
+  "run_dir": "实验结果/实验3/c64dea2c9e87b50e35f8d672ffc2671b87632c612d1ba73314196e027464ac72_20261111T061105Z_bf1c4865",
+  "lab3": {
+    "task": "needle",
+    "train_max": 256,
+    "position": {
+      "mode": "sinusoidal",
+      "base": 10000.0
+    },
+    "attention_backend": "math",
+    "model": {
+      "name": "sequence_transformer",
+      "d": 128,
+      "heads": 4,
+      "depth": 4,
+      "mlp_ratio": 2,
+      "max_len": 256,
+      "position": {
+        "mode": "sinusoidal",
+        "base": 10000.0
+      },
+      "attention_backend": "math",
+      "causal_mask": false,
+      "padding": false
+    },
+    "steps_target": 2000,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "weight_decay": 0.01,
+    "start_step": 0,
+    "resume_from": null,
+    "train_file": "train_s1"
+  }
+}

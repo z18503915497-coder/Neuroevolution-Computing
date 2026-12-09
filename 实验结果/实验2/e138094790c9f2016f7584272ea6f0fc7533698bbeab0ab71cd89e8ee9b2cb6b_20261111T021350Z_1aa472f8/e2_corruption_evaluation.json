@@ -1,0 +1,285 @@
+{
+  "stage": "Lab 2 E2 distribution shift",
+  "cnn_run_id": "e138094790c9f2016f7584272ea6f0fc7533698bbeab0ab71cd89e8ee9b2cb6b_20261111T021350Z_1aa472f8",
+  "vit_run_id": "34f9cbdbc97b06db39d7d5f6b5af1ad4035b20f2e315b3b0e1a9bc9d45fe501a_20261111T025020Z_1f65901f",
+  "seed": 20261110,
+  "corruption_seed": 20261110,
+  "severities": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "corruptions": [
+    "gaussian_noise",
+    "occlusion",
+    "translation"
+  ],
+  "clean_accuracy": {
+    "cnn": 0.8481,
+    "vit": 0.6786
+  },
+  "table": {
+    "gaussian_noise": {
+      "0": {
+        "cnn_accuracy": 0.8481,
+        "vit_accuracy": 0.6786,
+        "delta_vit_minus_cnn": -0.16949999999999998,
+        "corrupted_checksum": "b855b5ac38c53e822bc39ccdb88e2c73bb861901b75c190abdcc69cff025d36e",
+        "spec": {
+          "name": "gaussian_noise",
+          "severity": 0,
+          "parameter": 0,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "1": {
+        "cnn_accuracy": 0.7038,
+        "vit_accuracy": 0.6465,
+        "delta_vit_minus_cnn": -0.05730000000000002,
+        "corrupted_checksum": "03305bffd47a2df5c4ab47dc274e183c2937b0082ca0c4d5d81087452481507b",
+        "spec": {
+          "name": "gaussian_noise",
+          "severity": 1,
+          "parameter": 0.04,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "2": {
+        "cnn_accuracy": 0.4165,
+        "vit_accuracy": 0.5365,
+        "delta_vit_minus_cnn": 0.12,
+        "corrupted_checksum": "a83d8e04e2ab113dc1e8d818c73a67cf132df671674d12dacda8c32b936494c6",
+        "spec": {
+          "name": "gaussian_noise",
+          "severity": 2,
+          "parameter": 0.08,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "3": {
+        "cnn_accuracy": 0.2688,
+        "vit_accuracy": 0.4142,
+        "delta_vit_minus_cnn": 0.14540000000000003,
+        "corrupted_checksum": "26902f9a78544a053dc7be04d48417be5e09b9da1b8d161f79374110161594f6",
+        "spec": {
+          "name": "gaussian_noise",
+          "severity": 3,
+          "parameter": 0.12,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "summary": {
+        "cnn_mean_accuracy": 0.46303333333333335,
+        "vit_mean_accuracy": 0.5324,
+        "cnn_relative_drop": [
+          0.17014503006700843,
+          0.5089022520923135,
+          0.683056243366722
+        ],
+        "vit_relative_drop": [
+          0.0473032714411328,
+          0.20940170940140085,
+          0.3896256999699534
+        ],
+        "cnn_mean_relative_drop": 0.45403450850868127,
+        "vit_mean_relative_drop": 0.215443560270829,
+        "clean_difference_vit_minus_cnn": -0.16949999999999998,
+        "mean_difference_vit_minus_cnn": 0.06936666666666663,
+        "leader_change": true,
+        "leader_change_threshold_pp": 1.0
+      }
+    },
+    "occlusion": {
+      "0": {
+        "cnn_accuracy": 0.8481,
+        "vit_accuracy": 0.6786,
+        "delta_vit_minus_cnn": -0.16949999999999998,
+        "corrupted_checksum": "b855b5ac38c53e822bc39ccdb88e2c73bb861901b75c190abdcc69cff025d36e",
+        "spec": {
+          "name": "occlusion",
+          "severity": 0,
+          "parameter": 0,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "1": {
+        "cnn_accuracy": 0.8211,
+        "vit_accuracy": 0.6594,
+        "delta_vit_minus_cnn": -0.16170000000000007,
+        "corrupted_checksum": "7914d33a51fe888aa775c7e5177180e6ac8c04a6ebe4dd38405113e2d9b634fd",
+        "spec": {
+          "name": "occlusion",
+          "severity": 1,
+          "parameter": 6,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "2": {
+        "cnn_accuracy": 0.7655,
+        "vit_accuracy": 0.6049,
+        "delta_vit_minus_cnn": -0.16059999999999997,
+        "corrupted_checksum": "ae44eb125f23d632c7031270c3f65493507176bfb3151b790d3ae5f8aa4aa86d",
+        "spec": {
+          "name": "occlusion",
+          "severity": 2,
+          "parameter": 10,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "3": {
+        "cnn_accuracy": 0.6625,
+        "vit_accuracy": 0.5149,
+        "delta_vit_minus_cnn": -0.14759999999999995,
+        "corrupted_checksum": "f3a65654c1ef85f33832b6f058c6f8eb68cbbaf9600345d0cba3f4b4dd5a0d69",
+        "spec": {
+          "name": "occlusion",
+          "severity": 3,
+          "parameter": 14,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "summary": {
+        "cnn_mean_accuracy": 0.7496999999999999,
+        "vit_mean_accuracy": 0.5930666666666666,
+        "cnn_relative_drop": [
+          0.03183586841170626,
+          0.09739417521507207,
+          0.21884211767454445
+        ],
+        "vit_relative_drop": [
+          0.028293545534883145,
+          0.10860595343337959,
+          0.24123194812814433
+        ],
+        "cnn_mean_relative_drop": 0.1160240537671076,
+        "vit_mean_relative_drop": 0.12604381569880235,
+        "clean_difference_vit_minus_cnn": -0.16949999999999998,
+        "mean_difference_vit_minus_cnn": -0.1566333333333333,
+        "leader_change": false,
+        "leader_change_threshold_pp": 1.0
+      }
+    },
+    "translation": {
+      "0": {
+        "cnn_accuracy": 0.8481,
+        "vit_accuracy": 0.6786,
+        "delta_vit_minus_cnn": -0.16949999999999998,
+        "corrupted_checksum": "b855b5ac38c53e822bc39ccdb88e2c73bb861901b75c190abdcc69cff025d36e",
+        "spec": {
+          "name": "translation",
+          "severity": 0,
+          "parameter": 0,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "1": {
+        "cnn_accuracy": 0.8527,
+        "vit_accuracy": 0.6752,
+        "delta_vit_minus_cnn": -0.1775,
+        "corrupted_checksum": "36738ba28bea06c65f431a7bf4c63a279d93acf036cdf84ad30d2dd97ee31b45",
+        "spec": {
+          "name": "translation",
+          "severity": 1,
+          "parameter": 2,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "2": {
+        "cnn_accuracy": 0.8453,
+        "vit_accuracy": 0.6611,
+        "delta_vit_minus_cnn": -0.18420000000000003,
+        "corrupted_checksum": "1d549223a8625fcf56165595453407c8dd5c2d66d53f1d862bc120545c16f2a9",
+        "spec": {
+          "name": "translation",
+          "severity": 2,
+          "parameter": 4,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "3": {
+        "cnn_accuracy": 0.8059,
+        "vit_accuracy": 0.5895,
+        "delta_vit_minus_cnn": -0.21639999999999993,
+        "corrupted_checksum": "cb94c805c191011dfd0c9778710aa63dc399ca5c1388e66f8dc40c3e0ae2b7e2",
+        "spec": {
+          "name": "translation",
+          "severity": 3,
+          "parameter": 8,
+          "seed": 20261110,
+          "note": "applied to [0,1] tensors before normalization; labels unchanged"
+        }
+      },
+      "summary": {
+        "cnn_mean_accuracy": 0.8346333333333332,
+        "vit_mean_accuracy": 0.6419333333333334,
+        "cnn_relative_drop": [
+          -0.005423888692364845,
+          0.003301497464917595,
+          0.049758283221259594
+        ],
+        "vit_relative_drop": [
+          0.005010315355135497,
+          0.025788387857315315,
+          0.13129973474781706
+        ],
+        "cnn_mean_relative_drop": 0.015878630664604116,
+        "vit_mean_relative_drop": 0.05403281265342263,
+        "clean_difference_vit_minus_cnn": -0.16949999999999998,
+        "mean_difference_vit_minus_cnn": -0.19269999999999987,
+        "leader_change": false,
+        "leader_change_threshold_pp": 1.0
+      }
+    }
+  },
+  "leader_change_rule": "sign(clean difference) != sign(mean difference) and both |difference| >= 0.01",
+  "leader_changes": {
+    "gaussian_noise": true,
+    "occlusion": false,
+    "translation": false
+  },
+  "preview": "实验结果/实验2/分析/E2_corruption_preview.png",
+  "note": "test used only for final numbers; no tuning on test; cal untouched",
+  "git": {
+    "cnn_commit": {
+      "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+      "dirty": false,
+      "code_fingerprint": "03eec4c14e14629cc23c7c789db264329d20b2f7df2bee91a5a22e00f31647e2"
+    },
+    "vit_commit": {
+      "commit": "79099302fac30d4cfa2a81968047589913b31ab1",
+      "dirty": false,
+      "code_fingerprint": "03eec4c14e14629cc23c7c789db264329d20b2f7df2bee91a5a22e00f31647e2"
+    }
+  },
+  "config": {
+    "batch_size": 256,
+    "models": {
+      "cnn": "resnet8",
+      "vit": "vit_tiny"
+    },
+    "train_stats": {
+      "mean": [
+        0.49154925775907343,
+        0.4822501405395019,
+        0.4464939762169343
+      ],
+      "std": [
+        0.24713151178941806,
+        0.24357870493778563,
+        0.2617036081385112
+      ]
+    }
+  }
+}

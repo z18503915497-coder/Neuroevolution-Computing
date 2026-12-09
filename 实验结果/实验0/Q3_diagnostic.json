@@ -1,0 +1,134 @@
+{
+  "source_checkpoint": {
+    "path": "实验结果/实验0/01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f/checkpoints/last.pt",
+    "run_id": "01426824457ca4e50cdf40bdfaa437b392504bd0ddd4c584857ded3bca652904_20261109T104139Z_afc07e5f",
+    "epoch": 5,
+    "global_step": 340
+  },
+  "reference": {
+    "b2_first_batch": {
+      "epoch": 6,
+      "batch_index": 1,
+      "global_step": 341,
+      "input_sha256": "57322b6c0793a87f7c40d6c75431d07b3031d45063ba494e152e2d4b67d5a4bd",
+      "target_sha256": "e084720ae4de73f7bcb021c3bc9137701fefc251a123ee3343c2e3418f967ce6",
+      "input_shape": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "target_shape": [
+        128
+      ],
+      "input_dtype": "torch.float32",
+      "target_dtype": "torch.int64",
+      "batch_size": 128
+    },
+    "q3_first_batch": {
+      "epoch": 6,
+      "batch_index": 1,
+      "global_step": 341,
+      "input_sha256": "f58eee7f4e5c84c83ef69289c12296dfe3ae763022eecc3ef26426ce77bd05ef",
+      "target_sha256": "f010648fb32e07d053330058bf364baf79331a3fc6e18e3c804ae98b3d6f638a",
+      "input_shape": [
+        128,
+        3,
+        32,
+        32
+      ],
+      "target_shape": [
+        128
+      ],
+      "input_dtype": "torch.float32",
+      "target_dtype": "torch.int64",
+      "batch_size": 128
+    },
+    "b2_first_step_loss": 0.7986344695091248,
+    "q3_first_step_loss": 0.8642653822898865
+  },
+  "measured_first_batches": {
+    "restored_generator_full_data": {
+      "input_sha256": "57322b6c0793a87f7c40d6c75431d07b3031d45063ba494e152e2d4b67d5a4bd",
+      "target_sha256": "e084720ae4de73f7bcb021c3bc9137701fefc251a123ee3343c2e3418f967ce6",
+      "shape": [
+        [
+          128,
+          3,
+          32,
+          32
+        ],
+        [
+          128
+        ]
+      ]
+    },
+    "fresh_generator_fresh_data": {
+      "input_sha256": "f58eee7f4e5c84c83ef69289c12296dfe3ae763022eecc3ef26426ce77bd05ef",
+      "target_sha256": "f010648fb32e07d053330058bf364baf79331a3fc6e18e3c804ae98b3d6f638a",
+      "shape": [
+        [
+          128,
+          3,
+          32,
+          32
+        ],
+        [
+          128
+        ]
+      ]
+    },
+    "restored_matches_b2": true,
+    "fresh_matches_q3": true,
+    "model_only_loss_matches_q3_first_step": true,
+    "full_loss_matches_b2_first_step": true
+  },
+  "variants": {
+    "full_state": {
+      "lr_at_step": 0.029341204441673263,
+      "loss": 0.7986344695091248,
+      "batch_source": "restored_data_generator_state"
+    },
+    "missing_optimizer_state": {
+      "lr_at_step": 0.029341204441673263,
+      "loss": 0.7986344695091248,
+      "batch_source": "restored_data_generator_state",
+      "delta_theta_vs_full_one_step": {
+        "delta_theta": 0.0032348554865243846,
+        "l2_difference": 0.12089148481333242,
+        "l2_reference": 37.371525657617006
+      }
+    },
+    "missing_scheduler_state": {
+      "lr_at_step": 0.005,
+      "loss": 0.7986344695091248,
+      "batch_source": "restored_data_generator_state",
+      "delta_theta_vs_full_one_step": {
+        "delta_theta": 0.0027920788709437437,
+        "l2_difference": 0.10434424716356724,
+        "l2_reference": 37.371525657617006
+      }
+    },
+    "missing_rng_generator_state": {
+      "lr_at_step": 0.029341204441673263,
+      "loss": 0.8642653822898865,
+      "batch_source": "fresh_data_generator_seed",
+      "delta_theta_vs_full_one_step": {
+        "delta_theta": 0.0041911455894659295,
+        "l2_difference": 0.15662950493153854,
+        "l2_reference": 37.371525657617006
+      }
+    },
+    "model_only_all_missing": {
+      "lr_at_step": 0.005000000000000001,
+      "loss": 0.8642653822898865,
+      "batch_source": "fresh_data_generator_seed",
+      "delta_theta_vs_full_one_step": {
+        "delta_theta": 0.005159499905656927,
+        "l2_difference": 0.19281838310473554,
+        "l2_reference": 37.371525657617006
+      }
+    }
+  },
+  "conclusion": "The one-step controls isolate the missing-state effects: optimizer state controls the momentum contribution, scheduler state changes the LR used for the resumed step, and RNG/DataLoader generator state changes the first batch order. Model-only recovery combines all three."
+}

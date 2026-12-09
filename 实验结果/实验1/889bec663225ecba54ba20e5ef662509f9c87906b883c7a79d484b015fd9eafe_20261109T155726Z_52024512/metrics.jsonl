@@ -1,0 +1,1 @@
+{"epoch": 1, "global_step": 415, "train_loss": 1625.8261905005472, "train_accuracy": 0.273811320754717, "val_loss": 1.6099537242889403, "val_accuracy": 0.393, "lr": 0.001, "epoch_time_sec": 27.414661799906753, "timestamp": "2026-11-09T15:57:54+00:00"}

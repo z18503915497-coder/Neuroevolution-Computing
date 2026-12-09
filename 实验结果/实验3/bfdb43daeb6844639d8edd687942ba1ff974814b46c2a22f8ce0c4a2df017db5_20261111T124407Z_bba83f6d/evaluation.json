@@ -1,0 +1,40 @@
+{
+  "stage": "Lab 3 evaluation",
+  "run_id": "bfdb43daeb6844639d8edd687942ba1ff974814b46c2a22f8ce0c4a2df017db5_20261111T124407Z_bba83f6d",
+  "checkpoint": "实验结果/实验3/bfdb43daeb6844639d8edd687942ba1ff974814b46c2a22f8ce0c4a2df017db5_20261111T124407Z_bba83f6d/checkpoints/last.pt",
+  "checkpoint_sha256": "4313af4efb041b8ac8adc009e4202e7d410503da20f9d05e6d74259b808a5c64",
+  "position_mode": "learned",
+  "position_rule": "P2",
+  "attention_backend": "math",
+  "seed": 2,
+  "task": "needle",
+  "train_max": 256,
+  "test_lengths": [
+    1024
+  ],
+  "metrics": {
+    "1024": {
+      "status": "evaluated",
+      "accuracy": 0.01953125,
+      "loss": 4.160120725631714,
+      "count": 512,
+      "n_sequences": 512,
+      "er": null
+    }
+  },
+  "p1": {
+    "length": 512,
+    "rule": "P1",
+    "status": "evaluated",
+    "accuracy": 0.0078125,
+    "loss": 4.165275573730469,
+    "count": 512
+  },
+  "diagnostics": null,
+  "data_fingerprint": "d5848eb4fc42c2b761af7cd4c5364bd3fcf730039a7135766f8c0f2e412ea017",
+  "git": {
+    "commit": "ad92dcd5f42bd599fdfd5e9ff33f43e4a16aaece",
+    "dirty": false,
+    "code_fingerprint": "0244645bc0c23ea79fbe311677c77e5a5f7d87c36ee6d90c2dc003f890f84bec"
+  }
+}
