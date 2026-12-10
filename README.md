@@ -108,7 +108,7 @@
 - 任务书：[lab8_robustness_calibration_uncertainty_1010.pdf](老师给的文件/lab8_robustness_calibration_uncertainty_1010.pdf)
 - 结果：[分析汇总](实验结果/实验8/分析) · [全部运行目录](实验结果/实验8)
 - 主要结果：CNN 的 ECE 由 0.0216 降到 0.0077，ViT 反而由 0.0141 升到 0.0182；E2 三个配对差全为负，预注册的 Δ̄>0 未获证实；E3 FGSM ε=8 时 CNN 0.0400、ViT 0.0020，PGD 为 0；FPR@95 按正确协议更正为 0.4950/0.4954 与 0.6274/0.6279（旧值作废）。
-- 已记录限制：FGSM/PGD 评估使用 1000 张子集；E2 中 CNN 使用三个 seed、ViT 为单 seed；E3 为单 seed；旧 FPR@95 数值已作废。
+- 已记录限制：FGSM/PGD 评估使用 1000 张子集；E2 只使用三个 CNN seed（不含 ViT）；E3 为单 seed；旧 FPR@95 数值已作废。
 
 ### Lab 9：多模态表示学习：音视频情绪识别、融合、模态缺失与冲突对
 
